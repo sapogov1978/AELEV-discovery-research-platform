@@ -1,0 +1,24 @@
+{
+  "artifact_version": "1.0.0",
+  "canonical_source": "service-owned standalone contract snapshot",
+  "catalog_source": "tools/prune_contract_artifacts.py",
+  "events": [
+    "DiscoveryStageCommand",
+    "DomainDelegationDeltaBatch",
+    "DomainDelegationLifecycleChanged",
+    "DomainDelegationSnapshot",
+    "PolicyPublishedV3",
+    "PolicyLocalizationRequestedV3",
+    "PolicyLocalizationProvidedV3",
+    "PolicyPublishedV4",
+    "PolicyLocalizationRequestedV4",
+    "PolicyLocalizationProvidedV4"
+  ],
+  "files": {
+    "asyncapi.json": "abd41a6b7c9511bfb3cc36e0040d95552f044ab764dbddd4afb127aadbd6516e",
+    "examples/DomainDelegationDeltaBatch.json": "66fcb4fd405fd75fa6ea1e628401cd8f49a3568aa44e3f45208e8519ac74c9d0",
+    "schemas/common.schema.json": "38c411af36b7953522f449b7859d921dad53cfa425987a21e8081b718c9bb8cd",
+    "schemas/discovery-cascade.schema.json": "66d07c5bb162c059b42d5702e8267bdcbc5e9dad69cc4381f93f22407a0b3148",
+    "schemas/events.schema.json": "2bad8ce4f0308b1813c285b7baa188d1e5ca301edb50d58525ea3581fe45e266"
+  }
+}

@@ -1,0 +1,430 @@
+{
+  "id": null,
+  "uid": "aelev-advance-screening",
+  "title": "DRP - Продвинутый отсев",
+  "schemaVersion": 41,
+  "version": 0,
+  "tags": [
+    "aelev",
+    "advance-screening"
+  ],
+  "timezone": "utc",
+  "refresh": "15s",
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Скорость обработки",
+      "type": "timeseries",
+      "description": "Фактические завершённые обработки из того же источника, что и операторский обзор; операторское ожидание не считается завершением. Средняя скорость равна числу за 24 часа / 24.",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "aelev-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "aelev_asc_processed_last_hour{owner_id=\"advance-screening\"}",
+          "legendFormat": "За последний час"
+        },
+        {
+          "refId": "B",
+          "expr": "aelev_asc_processed_per_hour_24h{owner_id=\"advance-screening\"}",
+          "legendFormat": "Средняя за 24 часа"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: заданий/ч",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "Давность наблюдения",
+      "type": "stat",
+      "description": "Учитывает возраст исходного наблюдения, включая задержку доставки. Отсутствие данных не заменяется нулём.",
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 24,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "aelev-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "time() - last_over_time(aelev_asc_observation_timestamp_seconds{owner_id=\"advance-screening\"}[24h])",
+          "legendFormat": "Возраст последнего снимка",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "orientation": "horizontal",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 3,
+      "title": "Очереди",
+      "type": "stat",
+      "description": "Собственная входящая очередь и отдельное операторское ожидание. Пауза не обнуляет очередь.",
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 12,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "aelev-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "aelev_asc_queue_depth{owner_id=\"advance-screening\"}",
+          "legendFormat": "В очереди",
+          "instant": true,
+          "range": false
+        },
+        {
+          "refId": "B",
+          "expr": "aelev_asc_operator_required{owner_id=\"advance-screening\"}",
+          "legendFormat": "Решения оператора",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "orientation": "horizontal",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 4,
+      "title": "Обработка",
+      "type": "stat",
+      "description": "Фактическое разрешение обработки с учётом свежего heartbeat и блокирующих причин; не состояние доставки телеметрии.",
+      "gridPos": {
+        "x": 12,
+        "y": 12,
+        "w": 12,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "aelev-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "aelev_asc_processing_enabled{owner_id=\"advance-screening\"}",
+          "legendFormat": "Обработка",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Выключена",
+                  "color": "orange"
+                },
+                "1": {
+                  "text": "Включена",
+                  "color": "green"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "orientation": "horizontal",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 5,
+      "title": "Результаты",
+      "type": "stat",
+      "description": "Те же счётчики, что в обзоре оператора. Передано далее означает успешную публикацию в Kafka, не одно положительное решение.",
+      "gridPos": {
+        "x": 0,
+        "y": 19,
+        "w": 24,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "aelev-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "aelev_asc_received_jobs{owner_id=\"advance-screening\"}",
+          "legendFormat": "Принято от предыдущей ступени",
+          "instant": true,
+          "range": false
+        },
+        {
+          "refId": "B",
+          "expr": "aelev_asc_published_jobs{owner_id=\"advance-screening\"}",
+          "legendFormat": "Передано далее",
+          "instant": true,
+          "range": false
+        },
+        {
+          "refId": "C",
+          "expr": "aelev_asc_rejected_jobs{owner_id=\"advance-screening\"}",
+          "legendFormat": "Отсеяно",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "orientation": "horizontal",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 6,
+      "title": "Модель",
+      "type": "stat",
+      "description": "Фактическая версия выпуска доступна в метках технического просмотра. Наличие выпуска не является независимым допуском качества.",
+      "gridPos": {
+        "x": 0,
+        "y": 26,
+        "w": 12,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "aelev-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "aelev_asc_model_info{owner_id=\"advance-screening\"}",
+          "legendFormat": "{{name}} · {{quantization}} · {{admission}}",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "orientation": "horizontal",
+        "textMode": "name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 7,
+      "title": "Обучение",
+      "type": "stat",
+      "description": "Только собственные пригодные тематические решения оператора. Активная команда не означает завершённое обучение или допуск нового выпуска.",
+      "gridPos": {
+        "x": 12,
+        "y": 26,
+        "w": 12,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "aelev-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "aelev_asc_training_eligible_count{owner_id=\"advance-screening\"}",
+          "legendFormat": "Пригодных решений оператора",
+          "instant": true,
+          "range": false
+        },
+        {
+          "refId": "B",
+          "expr": "aelev_asc_training_active{owner_id=\"advance-screening\"}",
+          "legendFormat": "Обучение",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Обучение"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "Не выполняется"
+                      },
+                      "1": {
+                        "text": "Команда активна"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "orientation": "horizontal",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 8,
+      "title": "Сопровождение удостоверений",
+      "type": "stat",
+      "description": "Свежесть задачи продления, не живость процесса. Подробные безопасные коды доступны в API состояния.",
+      "gridPos": {"x": 0, "y": 33, "w": 12, "h": 5},
+      "datasource": {"type": "prometheus", "uid": "aelev-prometheus"},
+      "targets": [
+        {"refId": "A", "expr": "aelev_asc_sql_certificate_renewal_healthy{owner_id=\"advance-screening\"}", "legendFormat": "SQL", "instant": true, "range": false},
+        {"refId": "B", "expr": "aelev_asc_telemetry_certificate_renewal_healthy{owner_id=\"advance-screening\"}", "legendFormat": "Телеметрия", "instant": true, "range": false}
+      ],
+      "fieldConfig": {"defaults": {"min": 0, "max": 1, "mappings": [{"type": "value", "options": {"0": {"text": "Ошибка", "color": "red"}, "1": {"text": "В порядке", "color": "green"}}}]}, "overrides": []},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"], "values": false}, "orientation": "horizontal", "textMode": "value_and_name", "colorMode": "value", "graphMode": "none"}
+    },
+    {
+      "id": 9,
+      "title": "Дней до истечения удостоверений",
+      "type": "stat",
+      "description": "Сроки действующих SQL/TLS-сертификатов. Продление начинается за 30 дней; CA не заменяются автоматически.",
+      "gridPos": {"x": 12, "y": 33, "w": 12, "h": 5},
+      "datasource": {"type": "prometheus", "uid": "aelev-prometheus"},
+      "targets": [
+        {"refId": "A", "expr": "(aelev_asc_sql_certificate_expires_at{owner_id=\"advance-screening\"} - time()) / 86400", "legendFormat": "SQL", "instant": true, "range": false},
+        {"refId": "B", "expr": "(min(aelev_asc_telemetry_certificate_expires_at{owner_id=\"advance-screening\"}) - time()) / 86400", "legendFormat": "Телеметрия · ближайший срок", "instant": true, "range": false}
+      ],
+      "fieldConfig": {"defaults": {"unit": "d", "decimals": 1, "min": 0}, "overrides": []},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"], "values": false}, "orientation": "horizontal", "textMode": "value_and_name", "colorMode": "value", "graphMode": "none"}
+    }
+  ]
+}

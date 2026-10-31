@@ -1,0 +1,21 @@
+groups:
+  - name: zone-ingestion
+    rules:
+      - alert: AelevZoneIngestionMetricsMissing
+        expr: absent(up{owner_id="zone-ingestion",job="zone-ingestion"})
+        for: 2m
+        labels: {severity: critical, owner_id: zone-ingestion}
+        annotations:
+          summary: Zone Ingestion stopped supplying its metrics
+      - alert: AelevZoneIngestionOutboxStalled
+        expr: aelev_zone_ingestion_outbox_oldest_age_seconds{owner_id="zone-ingestion"} > 300
+        for: 5m
+        labels: {severity: critical, owner_id: zone-ingestion}
+        annotations:
+          summary: Zone Ingestion Kafka outbox has remained pending for five minutes
+      - alert: AelevZoneIngestionRevisionFailed
+        expr: aelev_zone_ingestion_revisions{owner_id="zone-ingestion",state="FAILED"} > 0
+        for: 5m
+        labels: {severity: warning, owner_id: zone-ingestion}
+        annotations:
+          summary: Zone Ingestion has a failed zone revision

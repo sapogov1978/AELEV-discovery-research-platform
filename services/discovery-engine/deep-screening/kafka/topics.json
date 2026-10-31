@@ -1,0 +1,16 @@
+{
+  "owner": "deep-screening",
+  "topics": [
+    "discovery.sensor-surface-packages.v2",
+    "discovery.sensor-surface-package-revocations.v2",
+    "discovery.sensor-surface-packages.v3",
+    "discovery.sensor-surface-package-revocations.v3",
+    "discovery.sensor-surface-packages.v4",
+    "discovery.sensor-surface-package-revocations.v4"
+  ],
+  "config": {
+    "cleanup.policy": "delete",
+    "retention.ms": "-1",
+    "retention.bytes": "-1"
+  }
+}

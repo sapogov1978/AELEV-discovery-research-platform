@@ -1,0 +1,91 @@
+{
+  "id": null,
+  "uid": "aelev-policy-management",
+  "title": "DRP - Управление политикой",
+  "schemaVersion": 41,
+  "version": 0,
+  "tags": ["aelev", "policy-management"],
+  "timezone": "utc",
+  "refresh": "15s",
+  "time": {"from": "now-6h", "to": "now"},
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Локализации",
+      "gridPos": {"x": 0, "y": 0, "w": 8, "h": 7},
+      "datasource": {"type": "prometheus", "uid": "aelev-prometheus"},
+      "targets": [{"refId": "A", "expr": "aelev_pms_localizations{owner_id=\"policy-management\"}", "legendFormat": "{{state}}"}],
+      "fieldConfig": {"defaults": {"unit": "short", "min": 0}, "overrides": []},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"], "values": false}, "orientation": "horizontal", "textMode": "auto", "colorMode": "value", "graphMode": "area", "justifyMode": "auto"}
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Очереди",
+      "gridPos": {"x": 8, "y": 0, "w": 8, "h": 7},
+      "datasource": {"type": "prometheus", "uid": "aelev-prometheus"},
+      "targets": [
+        {"refId": "A", "expr": "aelev_pms_translation_lines_pending{owner_id=\"policy-management\"}", "legendFormat": "строки"},
+        {"refId": "B", "expr": "aelev_pms_localization_requests_pending{owner_id=\"policy-management\"}", "legendFormat": "запросы"},
+        {"refId": "C", "expr": "aelev_pms_outbox_pending{owner_id=\"policy-management\"}", "legendFormat": "outbox"}
+      ],
+      "fieldConfig": {"defaults": {"unit": "short", "min": 0}, "overrides": []},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"], "values": false}, "orientation": "horizontal", "textMode": "auto", "colorMode": "value", "graphMode": "area", "justifyMode": "auto"}
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Ошибки и повторы за всю историю",
+      "description": "Накопленные значения по всей сохранённой истории PMS. Неудачные переводы строк включают ошибки прежних попыток и сохраняются после успешного повторного перевода; это не число текущих ошибок. Выбранный период Grafana не ограничивает подсчёт: показано последнее доступное значение, а не прирост за период.",
+      "gridPos": {"x": 16, "y": 0, "w": 8, "h": 7},
+      "datasource": {"type": "prometheus", "uid": "aelev-prometheus"},
+      "targets": [
+        {"refId": "A", "expr": "aelev_pms_translation_line_failures_total{owner_id=\"policy-management\"}", "legendFormat": "Неудачные переводы строк за всю историю"},
+        {"refId": "B", "expr": "aelev_pms_localization_retries_total{owner_id=\"policy-management\"}", "legendFormat": "Повторы за всю историю"}
+      ],
+      "fieldConfig": {"defaults": {"unit": "short", "min": 0}, "overrides": []},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"], "values": false}, "orientation": "horizontal", "textMode": "auto", "colorMode": "value", "graphMode": "area", "justifyMode": "auto"}
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Время выполнения перевода",
+      "description": "Для каждой готовой локализации суммируется фактически измеренное переводчиком время выполнения её строк в текущей попытке. Показаны среднее и максимум этих сумм по полностью измеренным готовым локализациям. Очередь, доставка Kafka, прежние попытки, миграции и технические изменения записей не входят. Это сумма времени работы над строками, не календарный срок готовности; при параллельной обработке сумма может превышать этот срок. Прежние результаты без измерений исключены, а при отсутствии полностью измеренных переводов показано «Нет данных». Выбранный период задаёт историю измерений, а не фильтр по времени завершения локализаций.",
+      "gridPos": {"x": 0, "y": 7, "w": 12, "h": 9},
+      "datasource": {"type": "prometheus", "uid": "aelev-prometheus"},
+      "targets": [
+        {"refId": "A", "expr": "(aelev_pms_translation_execution_seconds_sum{owner_id=\"policy-management\"} / aelev_pms_translation_execution_seconds_count{owner_id=\"policy-management\"}) and (aelev_pms_translation_execution_seconds_count{owner_id=\"policy-management\"} > 0)", "legendFormat": "среднее время перевода локализации"},
+        {"refId": "B", "expr": "aelev_pms_translation_execution_seconds_max{owner_id=\"policy-management\"} and (aelev_pms_translation_execution_seconds_count{owner_id=\"policy-management\"} > 0)", "legendFormat": "максимальное время перевода локализации"}
+      ],
+      "fieldConfig": {"defaults": {"unit": "s", "min": 0}, "overrides": []},
+      "options": {"legend": {"displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "multi", "sort": "desc"}}
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Самый долгий незавершённый запрос локализации",
+      "description": "Максимальное время с устойчивого создания построчных заданий текущей попытки среди локализаций в состоянии PENDING. Включает ожидание и обработку, но не является временем работы переводчика. Частичные результаты и технические изменения записи не сбрасывают отсчёт; явный или плановый повтор начинает новую попытку. Готовые, неудачные и прежние попытки исключены. Если незавершённых локализаций нет, значение равно 0.",
+      "gridPos": {"x": 12, "y": 7, "w": 12, "h": 9},
+      "datasource": {"type": "prometheus", "uid": "aelev-prometheus"},
+      "targets": [
+        {"refId": "A", "expr": "aelev_pms_localization_pending_age_seconds{owner_id=\"policy-management\"}", "legendFormat": "время с начала текущей попытки"}
+      ],
+      "fieldConfig": {"defaults": {"unit": "s", "min": 0}, "overrides": []},
+      "options": {"legend": {"displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "multi", "sort": "desc"}}
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Самое долгое ожидание отправки события в Kafka",
+      "description": "Время с устойчивой записи самого старого события в исходящий журнал PMS до подтверждённой отправки в Kafka. Учитываются только события в состоянии PENDING; после подтверждения событие исключается из расчёта. Это задержка доставки событий, а не перевода. Если неотправленных событий нет, значение равно 0.",
+      "gridPos": {"x": 0, "y": 16, "w": 24, "h": 9},
+      "datasource": {"type": "prometheus", "uid": "aelev-prometheus"},
+      "targets": [
+        {"refId": "A", "expr": "aelev_pms_outbox_oldest_age_seconds{owner_id=\"policy-management\"}", "legendFormat": "время без подтверждения отправки"}
+      ],
+      "fieldConfig": {"defaults": {"unit": "s", "min": 0}, "overrides": []},
+      "options": {"legend": {"displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "multi", "sort": "desc"}}
+    }
+  ]
+}

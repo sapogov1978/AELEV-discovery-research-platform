@@ -1,0 +1,20 @@
+services:
+  deep-screening-api:
+    volumes:
+      - type: bind
+        source: ${AELEV_DSS_MODEL_CLIENT_SECRET_ROOT:?set model client secret root}
+        target: /run/secrets/model-client
+        read_only: true
+        bind: {create_host_path: false}
+  deep-screening-worker:
+    volumes:
+      - type: bind
+        source: ${AELEV_DSS_MODEL_CLIENT_SECRET_ROOT:?set model client secret root}
+        target: /run/secrets/model-client
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_DSS_EGRESS_SECRET_ROOT:?set egress client secret root}
+        target: /run/secrets/egress
+        read_only: true
+        bind: {create_host_path: false}

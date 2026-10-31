@@ -1,0 +1,31 @@
+# Zone Ingestion
+
+Сервис получения и обработки доменных зон: каталог TLD из IANA, разрешённые файлы ICANN CZDS и временные zone files экспертной стадии.
+
+## Основные возможности
+
+- Загрузка и нормализация ревизий зон.
+- Вычисление добавлений, удалений и жизненного цикла доменов.
+- Устойчивая публикация изменений в Kafka.
+- Управление зонами и процессами через собственные API и UI.
+- Резервирование и собственное наблюдение.
+
+## Запуск
+
+После [подготовки](USER_MANUAL.md#настройка-запуск-и-остановка), из этого каталога:
+
+```sh
+docker compose --env-file .env --profile ui up -d --build \
+  zone-ingestion-database-identity-preparer zone-ingestion-migrator zone-ingestion-topic-provisioner \
+  zone-ingestion-api zone-ingestion-publisher zone-ingestion-temporary-zone-consumer \
+  zone-ingestion-ui zone-ingestion-operator-ingress zone-ingestion-status-publisher
+```
+
+Worker включается отдельно после проверки CZDS-допуска по руководству. Ручной выбор зон сохраняется. Общий запуск стадий — в [Discovery Engine](../README.md#запуск).
+
+## Навигация
+
+- [src/](src/), [ui/](ui/README.md) — backend и интерфейс.
+- [deployment/](deployment/README.md), [secrets/](secrets/README.md) — развёртывание и описание секретов.
+- [USER_MANUAL.md](USER_MANUAL.md), [SPEC.md](SPEC.md), [ENDPOINTS.md](ENDPOINTS.md) — эксплуатация, правила и HTTP API.
+- [test/](test/), [index.md](index.md), [TASKS.md](TASKS.md), [CHANGELOG.md](CHANGELOG.md) — проверки, карта, готовность и история.

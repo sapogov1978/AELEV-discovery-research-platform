@@ -1,0 +1,306 @@
+name: ${AELEV_DSC_COMPOSE_PROJECT:-aelev_discovery_scope}
+
+x-database-secret: &database-secret
+  type: bind
+  source: ${AELEV_DSC_DATABASE_SECRET_ROOT:?set database secret root}
+  target: /run/secrets/database
+  read_only: true
+  bind: {create_host_path: false}
+
+x-kafka-secret: &kafka-secret
+  type: bind
+  source: ${AELEV_DSC_KAFKA_SECRET_ROOT:?set Kafka identity root}
+  target: /run/secrets/kafka
+  read_only: true
+  bind: {create_host_path: false}
+
+x-runtime-environment: &runtime-environment
+  AELEV_DSC_ENVIRONMENT: ${AELEV_DSC_ENVIRONMENT:-local}
+  AELEV_DSC_DATABASE_PASSWORD_FILE: /run/secrets/database/password
+  AELEV_DSC_DATABASE_HOST: discovery-scope-database
+  AELEV_DSC_DATABASE_USER: discovery_scope
+  AELEV_DSC_DATABASE_NAME: discovery_scope
+  AELEV_DSC_KAFKA_BOOTSTRAP_SERVERS: ${AELEV_DSC_KAFKA_BOOTSTRAP_SERVERS:-kafka:9092}
+  AELEV_DSC_KAFKA_SECURITY_PROTOCOL: ${AELEV_DSC_KAFKA_SECURITY_PROTOCOL:-PLAINTEXT}
+  AELEV_DSC_KAFKA_CA_FILE: /run/secrets/kafka/ca.crt
+  AELEV_DSC_KAFKA_CLIENT_CERT_FILE: /run/secrets/kafka/client.crt
+  AELEV_DSC_KAFKA_CLIENT_KEY_FILE: /run/secrets/kafka/client.key
+
+x-runtime: &runtime
+  image: ${AELEV_DSC_IMAGE:-aelev/discovery-scope:local}
+  build: .
+  profiles: [ui]
+  environment: *runtime-environment
+  volumes: [*database-secret]
+  networks: [discovery-scope-data, discovery-scope-events]
+  restart: "no"
+  read_only: true
+  tmpfs: ["/tmp:size=16m,mode=1777"]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  mem_limit: 128m
+
+services:
+  discovery-scope-topic-provisioner:
+    image: ${AELEV_DSC_TOPIC_PROVISIONER_IMAGE:?set topic provisioner image}
+    build: .
+    profiles: [provisioning]
+    command: [topics]
+    environment:
+      AELEV_DSC_ENVIRONMENT: ${AELEV_DSC_ENVIRONMENT:?set environment}
+      AELEV_DSC_KAFKA_BOOTSTRAP_SERVERS: ${AELEV_DSC_KAFKA_BOOTSTRAP_SERVERS:?set Kafka bootstrap}
+      AELEV_DSC_KAFKA_SECURITY_PROTOCOL: ${AELEV_DSC_KAFKA_SECURITY_PROTOCOL:?set Kafka protocol}
+      AELEV_DSC_KAFKA_ADMIN_CA_FILE: /run/secrets/kafka-admin/ca.crt
+      AELEV_DSC_KAFKA_ADMIN_CLIENT_CERT_FILE: /run/secrets/kafka-admin/client.crt
+      AELEV_DSC_KAFKA_ADMIN_CLIENT_KEY_FILE: /run/secrets/kafka-admin/client.key
+      AELEV_DSC_TOPIC_PARTITIONS: ${AELEV_DSC_TOPIC_PARTITIONS:-3}
+      AELEV_DSC_TOPIC_REPLICATION_FACTOR: ${AELEV_DSC_TOPIC_REPLICATION_FACTOR:-1}
+      AELEV_DSC_TOPIC_MIN_INSYNC_REPLICAS: ${AELEV_DSC_TOPIC_MIN_INSYNC_REPLICAS:-1}
+      AELEV_DSC_TOPIC_MAX_MESSAGE_BYTES: ${AELEV_DSC_TOPIC_MAX_MESSAGE_BYTES:-1048576}
+    volumes:
+      - type: bind
+        source: ${AELEV_DSC_KAFKA_ADMIN_SECRET_ROOT:?set Kafka admin identity root}
+        target: /run/secrets/kafka-admin
+        read_only: true
+        bind: {create_host_path: false}
+    networks: [discovery-scope-events]
+    restart: "no"
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+
+  discovery-scope-database:
+    image: postgres:17.6-bookworm@sha256:f3bd19c606e442c3d7bdfa8002e03fe260a1023351e0ea4598032022b68dd6e3
+    profiles: [ui]
+    environment:
+      POSTGRES_DB: discovery_scope
+      POSTGRES_USER: discovery_scope
+      POSTGRES_PASSWORD_FILE: /run/secrets/database/password
+    volumes: [*database-secret, discovery-scope-database-data:/var/lib/postgresql/data]
+    networks: [discovery-scope-data]
+    restart: "no"
+    labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U discovery_scope -d discovery_scope"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  discovery-scope-migrator:
+    <<: *runtime
+    entrypoint: [alembic]
+    command: [-c, /opt/aelev/alembic.ini, upgrade, head]
+    depends_on: {discovery-scope-database: {condition: service_healthy}}
+
+  discovery-scope-api:
+    <<: *runtime
+    command: [api]
+    environment:
+      <<: *runtime-environment
+      AELEV_DSC_HTTP_PORT: "8080"
+    ports: ["127.0.0.1:${AELEV_DSC_HTTP_PORT:-18187}:8080"]
+    depends_on: {discovery-scope-migrator: {condition: service_completed_successfully}}
+    networks:
+      discovery-scope-data: {}
+      discovery-scope-operator: {aliases: [discovery-scope-api]}
+      discovery-scope-telemetry: {aliases: [api]}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/readyz', timeout=2).read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+    labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
+
+  discovery-scope-outbox:
+    <<: *runtime
+    command: [outbox]
+    volumes: [*database-secret, *kafka-secret]
+    depends_on:
+      discovery-scope-database: {condition: service_healthy}
+      discovery-scope-migrator: {condition: service_completed_successfully}
+    labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
+    healthcheck:
+      test: [CMD-SHELL, "find /tmp/aelev-discovery-scope-outbox-heartbeat -mmin -0.5 -print -quit | grep -q ."]
+      interval: 10s
+      timeout: 2s
+      retries: 6
+      start_period: 20s
+
+  discovery-scope-ui:
+    image: ${AELEV_DSC_UI_IMAGE:-aelev/discovery-scope-ui:local}
+    build:
+      context: ./ui
+      args:
+        AELEV_DSC_PLATFORM_UI_ORIGIN: ${AELEV_DSC_PLATFORM_UI_ORIGIN:?set Platform UI origin}
+    profiles: [ui]
+    ports: ["127.0.0.1:${AELEV_DSC_UI_PUBLIC_PORT:-18089}:8080"]
+    depends_on: {discovery-scope-api: {condition: service_healthy}}
+    networks: [discovery-scope-operator]
+    restart: "no"
+    labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777", "/var/cache/nginx:size=16m", "/var/run:size=1m"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 96m
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8080/healthz]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+
+  discovery-scope-status-publisher:
+    <<: *runtime
+    entrypoint: [python, -m, discovery_scope.status_publisher]
+    command: [run]
+    environment:
+      AELEV_DSC_PRESENTATION_UI_URL: ${AELEV_DSC_PRESENTATION_UI_URL:?set Platform UI URL}
+      AELEV_DSC_PRESENTATION_UI_IDENTITY_URL: ${AELEV_DSC_PRESENTATION_UI_IDENTITY_URL:?set identity URL}
+      AELEV_DSC_PRESENTATION_UI_REALM: ${AELEV_DSC_PRESENTATION_UI_REALM:?set realm}
+      AELEV_DSC_PRESENTATION_UI_CLIENT_ID: ${AELEV_DSC_PRESENTATION_UI_CLIENT_ID:?set publisher client}
+      AELEV_DSC_PRESENTATION_UI_AUDIENCE: ${AELEV_DSC_PRESENTATION_UI_AUDIENCE:?set Platform UI audience}
+      AELEV_DSC_PRESENTATION_UI_MODULE_ID: ${AELEV_DSC_PRESENTATION_UI_MODULE_ID:?set stable module UUID}
+      AELEV_DSC_PRESENTATION_UI_INTERVAL_SECONDS: ${AELEV_DSC_PRESENTATION_UI_INTERVAL_SECONDS:-30}
+      AELEV_DSC_PRESENTATION_UI_TIMEOUT_SECONDS: ${AELEV_DSC_PRESENTATION_UI_TIMEOUT_SECONDS:-5}
+      AELEV_DSC_PRESENTATION_UI_DESCRIPTION_REVISION: ${AELEV_DSC_PRESENTATION_UI_DESCRIPTION_REVISION:?set description revision}
+      AELEV_DSC_PRESENTATION_UI_PUBLIC_URL: ${AELEV_DSC_PRESENTATION_UI_PUBLIC_URL:?set browser UI URL}
+    volumes:
+      - type: bind
+        source: ${AELEV_DSC_PRESENTATION_UI_SECRET_ROOT:?set publisher secret root}
+        target: /run/secrets/status
+        read_only: true
+        bind: {create_host_path: false}
+      - discovery-scope-status-data:/var/lib/aelev-status
+    extra_hosts: ["host.docker.internal:host-gateway", "keycloak:host-gateway"]
+    networks: [discovery-scope-operator]
+    depends_on:
+      discovery-scope-api: {condition: service_healthy}
+      discovery-scope-ui: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -S, /opt/aelev/publisher-health.py, AELEV_DSC_PRESENTATION_]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+    labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
+
+  discovery-scope-status-provision:
+    <<: *runtime
+    profiles: [provision]
+    entrypoint: [python, -m, discovery_scope.status_publisher]
+    command: [provision]
+    environment:
+      AELEV_DSC_PRESENTATION_UI_URL: ${AELEV_DSC_PRESENTATION_UI_URL:?set Platform UI URL}
+      AELEV_DSC_PRESENTATION_UI_IDENTITY_URL: ${AELEV_DSC_PRESENTATION_UI_IDENTITY_URL:?set identity URL}
+      AELEV_DSC_PRESENTATION_UI_REALM: ${AELEV_DSC_PRESENTATION_UI_REALM:?set realm}
+      AELEV_DSC_PRESENTATION_UI_CLIENT_ID: ${AELEV_DSC_PRESENTATION_UI_CLIENT_ID:?set publisher client}
+      AELEV_DSC_PRESENTATION_UI_AUDIENCE: ${AELEV_DSC_PRESENTATION_UI_AUDIENCE:?set Platform UI audience}
+      AELEV_DSC_PRESENTATION_UI_MODULE_ID: ${AELEV_DSC_PRESENTATION_UI_MODULE_ID:?set stable module UUID}
+      AELEV_DSC_PRESENTATION_UI_INTERVAL_SECONDS: ${AELEV_DSC_PRESENTATION_UI_INTERVAL_SECONDS:-30}
+      AELEV_DSC_PRESENTATION_UI_TIMEOUT_SECONDS: ${AELEV_DSC_PRESENTATION_UI_TIMEOUT_SECONDS:-5}
+      AELEV_DSC_PRESENTATION_UI_DESCRIPTION_REVISION: ${AELEV_DSC_PRESENTATION_UI_DESCRIPTION_REVISION:?set description revision}
+      AELEV_DSC_PRESENTATION_UI_PUBLIC_URL: ${AELEV_DSC_PRESENTATION_UI_PUBLIC_URL:?set browser UI URL}
+    user: "${AELEV_DSC_PRESENTATION_UI_PROVISION_UID:?set provision UID}:${AELEV_DSC_SECRET_GID:?set secret group}"
+    extra_hosts: ["host.docker.internal:host-gateway", "keycloak:host-gateway"]
+    volumes:
+      - type: bind
+        source: ${AELEV_DSC_PRESENTATION_UI_SECRET_ROOT:?set publisher secret root}
+        target: /run/secrets/status
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_DSC_PRESENTATION_UI_ADMIN_ROOT:?set admin secret root}
+        target: /run/secrets/status-admin
+        read_only: true
+        bind: {create_host_path: false}
+    networks: [discovery-scope-operator]
+
+  discovery-scope-telemetry-data-init:
+    image: ${AELEV_DSC_TELEMETRY_SENDER_IMAGE:?set sender image}
+    profiles: [provision]
+    network_mode: none
+    user: "0:0"
+    entrypoint: [python, -c]
+    command: ["import os; os.chown('/journal',10001,10001); os.chmod('/journal',0o700)"]
+    restart: "no"
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER]
+    security_opt: [no-new-privileges:true]
+    volumes: [discovery-scope-telemetry-data:/journal]
+
+  discovery-scope-telemetry-sender:
+    image: ${AELEV_DSC_TELEMETRY_SENDER_IMAGE:?set sender image}
+    profiles: [ui]
+    command: [python, /opt/aelev/delivery.py, run, --config, /etc/aelev/sender.local.json]
+    user: "10001:10001"
+    group_add: ["${AELEV_DSC_SECRET_GID:?set secret group}"]
+    restart: "no"
+    labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
+    stop_grace_period: 1m
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    extra_hosts: ["delivery:host-gateway"]
+    mem_limit: ${AELEV_DSC_TELEMETRY_MEMORY_LIMIT:-256m}
+    depends_on: {discovery-scope-api: {condition: service_healthy}}
+    volumes:
+      - type: bind
+        source: ./observability
+        target: /etc/aelev
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_DSC_TELEMETRY_SECRET_ROOT:?set telemetry secret root}/sender
+        target: /run/secrets/telemetry/sender
+        read_only: true
+        bind: {create_host_path: false}
+      - discovery-scope-telemetry-data:/var/lib/delivery
+    networks: [discovery-scope-telemetry, discovery-scope-telemetry-uplink]
+    healthcheck:
+      test: [CMD, python, -S, /opt/aelev/delivery_health.py]
+      interval: 10s
+      timeout: 15s
+      retries: 6
+
+networks:
+  discovery-scope-data:
+    name: aelev_discovery_scope_discovery-scope-data
+    external: ${AELEV_DSC_EXISTING_NETWORKS_EXTERNAL:-false}
+    internal: true
+    ipam:
+      config: [{subnet: "${AELEV_DSC_DATA_SUBNET:-10.253.46.0/24}"}]
+  discovery-scope-operator:
+    name: aelev_discovery_scope_discovery-scope-operator
+    external: ${AELEV_DSC_EXISTING_NETWORKS_EXTERNAL:-false}
+    ipam:
+      config: [{subnet: "${AELEV_DSC_OPERATOR_SUBNET:-10.253.45.0/24}"}]
+  discovery-scope-telemetry:
+    name: aelev_discovery_scope_discovery-scope-telemetry
+    external: ${AELEV_DSC_EXISTING_NETWORKS_EXTERNAL:-false}
+    internal: true
+    ipam:
+      config: [{subnet: "${AELEV_DSC_TELEMETRY_SUBNET:-10.253.47.0/28}"}]
+  discovery-scope-telemetry-uplink:
+    name: aelev_discovery_scope_discovery-scope-telemetry-uplink
+    external: ${AELEV_DSC_EXISTING_NETWORKS_EXTERNAL:-false}
+    ipam:
+      config: [{subnet: "${AELEV_DSC_TELEMETRY_UPLINK_SUBNET:-10.253.48.0/28}"}]
+  discovery-scope-events:
+    external: true
+    name: ${AELEV_DSC_KAFKA_NETWORK:-aelev-infrastructure-kafka}
+
+volumes:
+  discovery-scope-database-data:
+    name: aelev-discovery-scope_database-data
+    external: ${AELEV_DSC_EXISTING_VOLUMES_EXTERNAL:-false}
+  discovery-scope-status-data:
+    name: aelev-discovery-scope_status-data
+    external: ${AELEV_DSC_EXISTING_VOLUMES_EXTERNAL:-false}
+  discovery-scope-telemetry-data:
+    name: aelev-discovery-scope_telemetry-data
+    external: ${AELEV_DSC_EXISTING_VOLUMES_EXTERNAL:-false}

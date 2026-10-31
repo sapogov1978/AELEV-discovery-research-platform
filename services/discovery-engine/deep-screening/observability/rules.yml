@@ -1,0 +1,17 @@
+groups:
+  - name: deep-screening
+    rules:
+      - alert: DeepScreeningPreviewUnavailable
+        expr: up{job="deep-screening"} == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Недоступен неактивный обзор Deep Screening"
+      - alert: DeepScreeningUnexpectedActivation
+        expr: aelev_deep_screening_processing_active != 0
+        for: 0m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Обработка Deep Screening включена до допуска"

@@ -1,0 +1,9 @@
+flowchart LR
+    Owner[Service owner] --> Sender[Durable telemetry sender]
+    Sender --> Delivery[Telemetry delivery]
+    Delivery --> Metrics[Metrics]
+    Delivery --> Logs[Logs]
+    Delivery --> Traces[Traces]
+    Metrics --> UI[Operator UI]
+    Logs --> UI
+    Traces --> UI

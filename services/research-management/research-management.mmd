@@ -1,0 +1,7 @@
+flowchart LR
+    group[Управление исследованием: физическая Compose-группа]
+    group -.-> policy[Policy Management: что исследовать]
+    group -.-> scope[Discovery Scope: где исследовать]
+    policy -->|Kafka: активный снимок политики| base[Base Screening и другие владельческие потребители]
+    scope -->|Kafka: режим V2 и admissions точных целей| deep[Deep Screening]
+    policy ~~~ scope

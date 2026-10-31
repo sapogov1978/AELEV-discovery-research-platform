@@ -1,0 +1,11 @@
+.env
+runtime/
+.pytest_cache/
+.ruff_cache/
+**/__pycache__/
+**/*.py[cod]
+ui/dist/
+ui/node_modules/
+ui/tsconfig.tsbuildinfo
+secrets/*
+!secrets/README.md

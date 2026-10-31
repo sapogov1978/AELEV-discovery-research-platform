@@ -1,0 +1,35 @@
+services:
+  deep-screening-model-module:
+    environment:
+      AELEV_DSS_REMOTE_PROVIDER: ALIBABA_MODEL_STUDIO
+      AELEV_DSS_MODEL_MODULE_ALLOWED_CLIENT_SPIFFE_ID: ${AELEV_DSS_MODEL_MODULE_ALLOWED_CLIENT_SPIFFE_ID:?set exact Deep Screening runtime SPIFFE ID}
+      AELEV_DSS_REMOTE_PROVIDER_BASE_URL: ${AELEV_DSS_REMOTE_PROVIDER_BASE_URL:?set exact regional Model Studio base URL}
+      AELEV_DSS_REMOTE_PROVIDER_MODEL_ID: ${AELEV_DSS_REMOTE_PROVIDER_MODEL_ID:-qwen3.8-max-0902}
+      AELEV_DSS_REMOTE_PROVIDER_REASONING_EFFORT: ${AELEV_DSS_REMOTE_PROVIDER_REASONING_EFFORT:-xhigh}
+      AELEV_DSS_REMOTE_PROVIDER_API_KEY_FILE: /run/secrets/remote-provider/api-key
+      AELEV_DSS_REMOTE_PROVIDER_MAX_CONCURRENCY: "1"
+      AELEV_DSS_REMOTE_PROVIDER_TIMEOUT_SECONDS: "120"
+      AELEV_DSS_REMOTE_PROVIDER_PROBE_TIMEOUT_SECONDS: "5"
+      AELEV_DSS_REMOTE_PROVIDER_PROBE_INTERVAL_SECONDS: "60"
+      AELEV_DSS_REMOTE_PROVIDER_MAX_OUTPUT_TOKENS: "32768"
+    volumes:
+      - type: bind
+        source: ${AELEV_DSS_REMOTE_PROVIDER_SECRET_ROOT:?set remote provider secret root}
+        target: /run/secrets/remote-provider
+        read_only: true
+        bind: {create_host_path: false}
+    networks: [model-control, remote-provider-egress]
+    init: true
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import socket; connection=socket.create_connection(('127.0.0.1',18486),2); connection.close()"
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 10s
+
+networks:
+  remote-provider-egress: {}

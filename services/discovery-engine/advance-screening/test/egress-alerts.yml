@@ -1,0 +1,36 @@
+rule_files:
+  - /etc/aelev/rules.yml
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      - series: aelev_asc_egress_renewal_healthy
+        values: '0 0 0 0 1 1'
+      - series: aelev_asc_egress_ca_replacement_required
+        values: '0 0 0 0 0 0'
+      - series: aelev_asc_egress_certificate_expires_at
+        values: '999999 999999 999999 999999 999999 999999'
+      - series: aelev_asc_egress_grant_expires_at
+        values: '1000 1000 1000 1000 999999 999999'
+      - series: aelev_asc_egress_server_certificate_expires_at
+        values: '999999 999999 999999 999999 999999 999999'
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: AdvanceScreeningEgressRenewalFailed
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations:
+              summary: "Сетевой допуск Advance: ошибка продления или устаревшая диагностика"
+              description: "Проверьте /egress-access: текущий код, последний сбой и сроки сертификата/grant/CA. Не включайте прямой выход."
+      - eval_time: 3m
+        alertname: AdvanceScreeningEgressExpiryNear
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations:
+              summary: "До истечения сетевого удостоверения/разрешения Advance менее суток"
+      - eval_time: 5m
+        alertname: AdvanceScreeningEgressRenewalFailed
+        exp_alerts: []
+      - eval_time: 5m
+        alertname: AdvanceScreeningEgressExpiryNear
+        exp_alerts: []

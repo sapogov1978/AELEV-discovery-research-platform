@@ -1,0 +1,62 @@
+{
+  "export_kind": "SAVED_MACHINE_EVIDENCE_NOT_HUMAN_LABEL",
+  "canonical_owner": "advance-screening",
+  "job_id": "f9b43b6e-7276-5b24-87b6-879995c79d37",
+  "attempt": 1,
+  "request_id": "5f9e9651-1c19-4a11-a63c-21af82e191d1",
+  "documents": [
+    {
+      "text": "default web site page sorry! if you are the owner of this website, please contact your hosting provider: webmaster@sanrafaelpolice.gov it is possible you have reached this page because: the ip address has changed. the ip address for this domain may have changed recently. check your dns settings to verify that the domain is set up correctly. it may take 8-24 hours for dns changes to propagate. it may be possible to restore access to this site by following these instructions for clearing your dns cache. there has been a server misconfiguration. you must verify that your hosting provider has the correct ip address configured for your apache settings and dns records. a restart of apache may be required for new settings to take effect. the site may have moved to a different server. the url for this domain may have changed or the hosting provider may have moved the account to a different server. copyright © 2026 cpanel, l.l.c.",
+      "url": "http://sanrafaelpolice.gov/cgi-sys/defaultwebpage.cgi"
+    }
+  ],
+  "snapshots": [
+    {
+      "snapshot_id": "sha256:d6c1b9160f57089171855d1524c1e629330b329ac2415fcb2d9877c6e9ba4964",
+      "url": "http://sanrafaelpolice.gov/",
+      "status": 200,
+      "content_type": "text/html",
+      "body": "<html><head><META HTTP-EQUIV=\"Cache-control\" CONTENT=\"no-cache\"><META HTTP-EQUIV=\"refresh\" CONTENT=\"0;URL=/cgi-sys/defaultwebpage.cgi\"></head><body></body></html>\n",
+      "body_digest": "sha256:9278d16ed2fdcd5dc651615b0b8adc6b55fb667a9d106a9891b861d4561d9a24",
+      "recorded_at": "2026-10-18 12:02:37.466840+00:00"
+    }
+  ],
+  "collection": {
+    "flow": "BASE_PLUS_EQUAL_PLAIN_TEXT_BUDGET_V2",
+    "attempts": [
+      {
+        "url": "http://sanrafaelpolice.gov/",
+        "status": 200,
+        "selection_reason": "ROOT_NAVIGATION"
+      }
+    ],
+    "requests": 1,
+    "documents": [
+      {
+        "url": "http://sanrafaelpolice.gov/cgi-sys/defaultwebpage.cgi",
+        "source": "BASE_HANDOFF",
+        "text_sha256": "5b5e0567070bae118e4905f3dd7020281b258024ca006b42f8813380410f70e1"
+      }
+    ],
+    "extraction": "HTML_TO_PLAIN_TEXT_NO_SCRIPT_EXECUTION",
+    "added_pages": 0,
+    "seed_sha256": "5b5e0567070bae118e4905f3dd7020281b258024ca006b42f8813380410f70e1",
+    "budget_filled": false,
+    "snapshot_refs": [
+      {
+        "url": "http://sanrafaelpolice.gov/",
+        "body_digest": "sha256:9278d16ed2fdcd5dc651615b0b8adc6b55fb667a9d106a9891b861d4561d9a24",
+        "snapshot_id": "sha256:d6c1b9160f57089171855d1524c1e629330b329ac2415fcb2d9877c6e9ba4964"
+      }
+    ],
+    "link_selection": {
+      "rule": "OBSERVED_CONTENT_LINKS_V1",
+      "candidate_limit": 64,
+      "excluded_service_links": 0
+    },
+    "base_text_limit": 4000,
+    "added_characters": 0,
+    "full_site_coverage": false,
+    "additional_text_limit": 4000
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "module_id": "base-screening",
+  "release": "0.1.0",
+  "title": {
+    "ru": "Базовый отсев",
+    "en": "Base screening"
+  },
+  "entry_path": "/",
+  "state_path": "/?view=state"
+}

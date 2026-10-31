@@ -1,0 +1,13 @@
+.env
+models
+secrets/
+runtime/
+observability/egress/*
+observability/sql-renewal/*
+observability/telemetry-renewal/*
+ui/node_modules/
+ui/dist/
+**/__pycache__/
+**/*.py[cod]
+.pytest_cache/
+.ruff_cache/

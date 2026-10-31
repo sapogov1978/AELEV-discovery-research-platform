@@ -1,0 +1,7 @@
+.env
+runtime/
+models/*
+!models/README.md
+secrets/*
+!secrets/README.md
+!secrets/USER_MANUAL.md

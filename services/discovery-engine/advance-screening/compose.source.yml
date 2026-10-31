@@ -1,0 +1,497 @@
+# Canonical source recipe; installation compiles this, never a deployed derivative.
+name: ${AELEV_ASC_COMPOSE_PROJECT:?set owner Compose project}
+
+x-image: &image
+  image: ${AELEV_ASC_IMAGE:?set owner runtime image}
+  build:
+    context: .
+    target: runtime
+
+x-environment: &environment
+  AELEV_ASC_MODE: ${AELEV_ASC_MODE:?set PREVIEW or SERVICE}
+  AELEV_ASC_ENVIRONMENT: ${AELEV_ASC_ENVIRONMENT:?set environment}
+  AELEV_ASC_LOG_LEVEL: ${AELEV_ASC_LOG_LEVEL:?set log level}
+  AELEV_ASC_DATABASE_URL_FILE: /run/secrets/database/url
+  AELEV_ASC_OIDC_ISSUER: ${AELEV_ASC_OIDC_ISSUER:?set issuer}
+  AELEV_ASC_OIDC_JWKS_URL: ${AELEV_ASC_OIDC_JWKS_URL:?set JWKS}
+  AELEV_ASC_OIDC_AUDIENCE: ${AELEV_ASC_OIDC_AUDIENCE:?set audience}
+  AELEV_ASC_OIDC_CLIENT_ID: ${AELEV_ASC_OIDC_CLIENT_ID:?set Swagger client}
+  AELEV_ASC_OIDC_CA_FILE: /run/secrets/identity/ca.crt
+  AELEV_ASC_OTLP_HTTP_ENDPOINT: ${AELEV_ASC_OTLP_HTTP_ENDPOINT:?set sender}
+  AELEV_ASC_TELEMETRY_CA_FILE: /run/secrets/telemetry/client/sender-ca.crt
+  AELEV_ASC_TELEMETRY_CLIENT_CERT_FILE: /run/secrets/telemetry/client/runtime.crt
+  AELEV_ASC_TELEMETRY_CLIENT_KEY_FILE: /run/secrets/telemetry/client/runtime.key
+  AELEV_ASC_KAFKA_BOOTSTRAP_SERVERS: ${AELEV_ASC_KAFKA_BOOTSTRAP_SERVERS:?set Kafka bootstrap}
+  AELEV_ASC_KAFKA_SECURITY_PROTOCOL: ${AELEV_ASC_KAFKA_SECURITY_PROTOCOL:?set Kafka protocol}
+  AELEV_ASC_KAFKA_CA_FILE: /run/secrets/kafka/ca.crt
+  AELEV_ASC_KAFKA_CLIENT_CERT_FILE: /run/secrets/kafka/client.crt
+  AELEV_ASC_KAFKA_CLIENT_KEY_FILE: /run/secrets/kafka/client.key
+  AELEV_ASC_DELIVERY_RETRY_SECONDS: ${AELEV_ASC_DELIVERY_RETRY_SECONDS:?set delivery retry}
+
+x-database: &database
+  type: bind
+  source: ${AELEV_ASC_DATABASE_SECRET_ROOT:?set database secret root}
+  target: /run/secrets/database
+  read_only: true
+  bind: {create_host_path: false}
+x-identity: &identity
+  type: bind
+  source: ${AELEV_ASC_OIDC_CA_SOURCE:?set identity CA}
+  target: /run/secrets/identity/ca.crt
+  read_only: true
+  bind: {create_host_path: false}
+x-telemetry: &telemetry
+  type: bind
+  source: ${AELEV_ASC_TELEMETRY_SECRET_ROOT:?set telemetry secret root}/client
+  target: /run/secrets/telemetry/client
+  read_only: true
+  bind: {create_host_path: false}
+x-status-secrets: &status-secrets
+  type: bind
+  source: ${AELEV_ASC_PRESENTATION_UI_SECRET_ROOT:?set publisher secret root}
+  target: /run/secrets/status
+  bind: {create_host_path: false}
+x-admin: &admin
+  type: bind
+  source: ${AELEV_ASC_PRESENTATION_UI_ADMIN_ROOT:?set deployment admin secret root}
+  target: /run/secrets/status-admin
+  read_only: true
+  bind: {create_host_path: false}
+
+x-runtime: &runtime
+  <<: *image
+  environment: *environment
+  read_only: true
+  tmpfs: ["/tmp:size=32m,mode=1777"]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  group_add: ["${AELEV_ASC_SECRET_GID:?set secret group}"]
+
+x-queue-networks: &queue-networks [advance-screening-data, advance-screening-events, advance-screening-telemetry]
+
+x-queue-role: &queue-role
+  <<: *runtime
+  profiles: [runtime]
+  restart: "on-failure:3"
+  depends_on:
+    advance-screening-migrator: {condition: service_completed_successfully}
+  volumes:
+    - *database
+    - *telemetry
+    - type: bind
+      source: ${AELEV_ASC_KAFKA_SECRET_ROOT:?set own Kafka identity directory}
+      target: /run/secrets/kafka
+      read_only: true
+      bind: {create_host_path: false}
+  mem_limit: 384m
+  stop_grace_period: 30s
+
+x-presentation: &presentation
+  AELEV_ASC_PRESENTATION_UI_URL: ${AELEV_ASC_PRESENTATION_UI_URL:?set platform URL}
+  AELEV_ASC_PRESENTATION_UI_IDENTITY_URL: ${AELEV_ASC_PRESENTATION_UI_IDENTITY_URL:?set identity URL}
+  AELEV_ASC_PRESENTATION_UI_REALM: ${AELEV_ASC_PRESENTATION_UI_REALM:?set realm}
+  AELEV_ASC_PRESENTATION_UI_CLIENT_ID: ${AELEV_ASC_PRESENTATION_UI_CLIENT_ID:?set publisher client}
+  AELEV_ASC_PRESENTATION_UI_AUDIENCE: ${AELEV_ASC_PRESENTATION_UI_AUDIENCE:?set platform audience}
+  AELEV_ASC_PRESENTATION_UI_MODULE_ID: ${AELEV_ASC_PRESENTATION_UI_MODULE_ID:?set stable module UUID}
+  AELEV_ASC_PRESENTATION_UI_INTERVAL_SECONDS: ${AELEV_ASC_PRESENTATION_UI_INTERVAL_SECONDS:?set interval}
+  AELEV_ASC_PRESENTATION_UI_TIMEOUT_SECONDS: ${AELEV_ASC_PRESENTATION_UI_TIMEOUT_SECONDS:?set timeout}
+  AELEV_ASC_PRESENTATION_UI_DESCRIPTION_REVISION: ${AELEV_ASC_PRESENTATION_UI_DESCRIPTION_REVISION:?set revision}
+  AELEV_ASC_PRESENTATION_UI_PUBLIC_URL: ${AELEV_ASC_PRESENTATION_UI_PUBLIC_URL:?set UI public URL}
+  AELEV_ASC_PRESENTATION_UI_SWAGGER_URL: ${AELEV_ASC_PRESENTATION_UI_SWAGGER_URL:?set Swagger public URL}
+
+services:
+  advance-screening-topic-provisioner:
+    <<: *image
+    image: ${AELEV_ASC_TOPIC_PROVISIONER_IMAGE:?set own topic deployment image}
+    profiles: [provisioning]
+    entrypoint: [python, -m, advance_screening.kafka_topics]
+    environment:
+      AELEV_ASC_ENVIRONMENT: ${AELEV_ASC_ENVIRONMENT:?set environment}
+      AELEV_ASC_KAFKA_SECURITY_PROTOCOL: ${AELEV_ASC_KAFKA_SECURITY_PROTOCOL:?set Kafka protocol}
+      AELEV_ASC_KAFKA_BOOTSTRAP_SERVERS: ${AELEV_ASC_KAFKA_BOOTSTRAP_SERVERS:?set Kafka bootstrap}
+      AELEV_ASC_KAFKA_ADMIN_CA_FILE: /run/secrets/kafka-admin/ca.crt
+      AELEV_ASC_KAFKA_ADMIN_CLIENT_CERT_FILE: /run/secrets/kafka-admin/client.crt
+      AELEV_ASC_KAFKA_ADMIN_CLIENT_KEY_FILE: /run/secrets/kafka-admin/client.key
+      AELEV_ASC_KAFKA_TOPIC_PARTITIONS: ${AELEV_ASC_KAFKA_TOPIC_PARTITIONS:?set topic partitions}
+      AELEV_ASC_KAFKA_TOPIC_REPLICATION_FACTOR: ${AELEV_ASC_KAFKA_TOPIC_REPLICATION_FACTOR:?set topic replicas}
+      AELEV_ASC_KAFKA_TOPIC_MIN_INSYNC_REPLICAS: ${AELEV_ASC_KAFKA_TOPIC_MIN_INSYNC_REPLICAS:?set topic ISR}
+      AELEV_ASC_KAFKA_TOPIC_MAX_MESSAGE_BYTES: ${AELEV_ASC_KAFKA_TOPIC_MAX_MESSAGE_BYTES:?set topic size}
+    volumes:
+      - type: bind
+        source: ${AELEV_ASC_KAFKA_ADMIN_SECRET_ROOT:?set own deployment Kafka identity}
+        target: /run/secrets/kafka-admin
+        read_only: true
+        bind: {create_host_path: false}
+    networks: [advance-screening-events]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    group_add: ["${AELEV_ASC_SECRET_GID:?set secret group}"]
+    restart: "no"
+
+  advance-screening-trainer:
+    <<: *queue-role
+    extends:
+      file: compose.compute-${AELEV_ASC_COMPUTE_CONNECTION_PROFILE:-local}.yml
+      service: advance-screening-trainer-connection
+    command: [trainer]
+    environment:
+      <<: *environment
+      AELEV_ASC_HEALTH_ROLE: trainer
+      AELEV_ASC_QWEN_ROOT: /run/qwen
+      AELEV_ASC_MODEL_FILE: ${AELEV_ASC_MODEL_FILE:-/run/model/qwen-review.json}
+      AELEV_ASC_MODEL_DIGEST: ${AELEV_ASC_MODEL_DIGEST:?set immutable release digest or UNCONFIGURED}
+      AELEV_ASC_TRAINING_REQUEST_ROOT: /run/training/requests
+      AELEV_ASC_TRAINING_RESULT_ROOT: /run/training/results
+      AELEV_ASC_LORA_VALIDATION_CONFIRMED: ${AELEV_ASC_LORA_VALIDATION_CONFIRMED:-false}
+    volumes:
+      - *database
+      - *telemetry
+      - type: bind
+        source: ${AELEV_ASC_QWEN_CLIENT_ROOT:-./secrets/qwen}
+        target: /run/qwen
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_ASC_MODEL_ROOT:?set own model directory}
+        target: /run/model
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_ASC_TRAINING_REQUEST_SOURCE:-./models/host-runtime/learning/requests}
+        target: /run/training/requests
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_ASC_TRAINING_RESULT_SOURCE:-./models/host-runtime/learning/results}
+        target: /run/training/results
+        read_only: true
+        bind: {create_host_path: false}
+    cpus: 1.0
+    mem_limit: 640m
+    healthcheck:
+      test: [CMD, python, -S, -m, advance_screening.health_signal]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  advance-screening-consumer:
+    <<: *queue-role
+    networks: *queue-networks
+    command: [consumer]
+    environment:
+      <<: *environment
+      AELEV_ASC_HEALTH_ROLE: consumer
+    healthcheck: &role-health
+      test: [CMD, python, -S, -m, advance_screening.health_signal]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  advance-screening-worker:
+    <<: *queue-role
+    extends:
+      file: compose.compute-${AELEV_ASC_COMPUTE_CONNECTION_PROFILE:-local}.yml
+      service: advance-screening-worker-connection
+    command: [worker]
+    environment:
+      <<: *environment
+      AELEV_ASC_HEALTH_ROLE: worker
+      AELEV_ASC_MODEL_FILE: ${AELEV_ASC_MODEL_FILE:-/run/model/qwen-review.json}
+      AELEV_ASC_MODEL_DIGEST: ${AELEV_ASC_MODEL_DIGEST:?set immutable release digest or UNCONFIGURED}
+      AELEV_ASC_QWEN_ROOT: /run/qwen
+      AELEV_ASC_QWEN_SOCKET: /run/qwen-socket/model.sock
+      AELEV_ASC_EGRESS_GATEWAY_URL: ${AELEV_ASC_EGRESS_GATEWAY_URL:-https://public-egress-gateway:8080}
+      AELEV_ASC_EGRESS_CA_FILE: /run/secrets/egress/ca.crt
+      AELEV_ASC_EGRESS_CERT_FILE: /run/secrets/egress/client.crt
+      AELEV_ASC_EGRESS_KEY_FILE: /run/secrets/egress/client.key
+    volumes:
+      - *database
+      - *telemetry
+      - type: bind
+        source: ${AELEV_ASC_QWEN_CLIENT_ROOT:-./secrets/qwen}
+        target: /run/qwen
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_ASC_QWEN_SOCKET_ROOT:-./secrets/qwen}
+        target: /run/qwen-socket
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_ASC_EGRESS_SECRET_ROOT:-./secrets/egress}
+        target: /run/secrets/egress
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_ASC_MODEL_ROOT:?set own model directory}
+        target: /run/model
+        read_only: true
+        bind: {create_host_path: false}
+    healthcheck: *role-health
+
+  advance-screening-outbox:
+    <<: *queue-role
+    networks: *queue-networks
+    command: [outbox]
+    environment:
+      <<: *environment
+      AELEV_ASC_HEALTH_ROLE: outbox
+    healthcheck: *role-health
+
+  advance-screening-durable-delivery:
+    <<: *queue-role
+    networks: *queue-networks
+    command: [durable-delivery]
+    environment:
+      <<: *environment
+      AELEV_ASC_HEALTH_ROLE: durable-delivery
+    healthcheck: *role-health
+
+  advance-screening-migrator:
+    <<: *runtime
+    command: [migrate]
+    restart: "no"
+    volumes: [*database]
+    networks: [advance-screening-data]
+
+  advance-screening-api:
+    <<: *runtime
+    command: [api]
+    restart: "on-failure:3"
+    stop_grace_period: 60s
+    depends_on:
+      advance-screening-migrator: {condition: service_completed_successfully}
+    ports: ["127.0.0.1:${AELEV_ASC_HTTP_PORT:?set API port}:8080"]
+    environment:
+      <<: *environment
+      AELEV_ASC_EGRESS_STATUS_FILE: /run/egress-status/status.json
+      AELEV_ASC_SQL_RENEWAL_STATUS_FILE: /run/sql-renewal/status.json
+      AELEV_ASC_TELEMETRY_RENEWAL_STATUS_FILE: /run/telemetry-renewal/status.json
+      AELEV_ASC_HEALTH_ROLE: api
+    volumes:
+      - *database
+      - *identity
+      - *telemetry
+      - type: bind
+        source: ${AELEV_ASC_EGRESS_STATUS_ROOT:-./observability/egress}
+        target: /run/egress-status
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_ASC_SQL_RENEWAL_STATUS_ROOT:-./observability/sql-renewal}
+        target: /run/sql-renewal
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_ASC_TELEMETRY_RENEWAL_STATUS_ROOT:-./observability/telemetry-renewal}
+        target: /run/telemetry-renewal
+        read_only: true
+        bind: {create_host_path: false}
+    mem_limit: 256m
+    networks:
+      advance-screening-data: {}
+      advance-screening-identity: {}
+      advance-screening-operator:
+        aliases: [advance-screening-api]
+      advance-screening-telemetry:
+        aliases: [api]
+    healthcheck:
+      test: [CMD, python, -S, -m, advance_screening.health_signal]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+
+  advance-screening-ui:
+    image: ${AELEV_ASC_UI_IMAGE:?set UI image}
+    build:
+      context: ./ui
+      args:
+        AELEV_ASC_KEYCLOAK_URL: ${AELEV_ASC_UI_IDENTITY_URL:?set browser identity URL}
+        AELEV_ASC_KEYCLOAK_REALM: ${AELEV_ASC_UI_IDENTITY_REALM:?set browser realm}
+        AELEV_ASC_KEYCLOAK_CLIENT_ID: ${AELEV_ASC_UI_OIDC_CLIENT_ID:?set browser client}
+        AELEV_ASC_KEYCLOAK_ORIGIN: ${AELEV_ASC_UI_IDENTITY_ORIGIN:?set identity origin}
+        AELEV_ASC_PLATFORM_UI_ORIGIN: ${AELEV_ASC_PLATFORM_UI_ORIGIN:?set platform origin}
+    restart: "on-failure:3"
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777", "/var/cache/nginx:size=16m", "/var/run:size=1m"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    ports: ["127.0.0.1:${AELEV_ASC_UI_PUBLIC_PORT:?set UI port}:8080"]
+    depends_on:
+      advance-screening-api: {condition: service_healthy}
+    networks:
+      advance-screening-operator:
+        aliases: [advance-screening-ui]
+    mem_limit: 128m
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:8080/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+
+  advance-screening-status-publisher:
+    <<: *runtime
+    image: ${AELEV_ASC_STATUS_IMAGE:-${AELEV_ASC_IMAGE:?set owner runtime image}}
+    profiles: [ui]
+    entrypoint: [python, -m, advance_screening.status_publisher]
+    command: [run]
+    environment: *presentation
+    restart: "${AELEV_ASC_STATUS_RESTART_POLICY:-on-failure:3}"
+    extra_hosts: ["host.docker.internal:host-gateway", "keycloak:host-gateway"]
+    depends_on:
+      advance-screening-api: {condition: service_healthy}
+      advance-screening-ui: {condition: service_healthy}
+    volumes:
+      - <<: *status-secrets
+        read_only: true
+      - advance-screening-status-data:/var/lib/aelev-status
+    networks: [advance-screening-operator]
+    mem_limit: 128m
+    stop_grace_period: 2m
+    healthcheck:
+      test: [CMD, python, -S, /opt/aelev/publisher-health.py, AELEV_ASC_PRESENTATION_]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+
+  advance-screening-status-provision:
+    <<: *runtime
+    profiles: [provision]
+    entrypoint: [python, -m, advance_screening.status_publisher]
+    command: [provision]
+    environment: *presentation
+    user: "${AELEV_ASC_PRESENTATION_UI_PROVISION_UID:?set provision UID}:${AELEV_ASC_SECRET_GID:?set secret group}"
+    restart: "no"
+    extra_hosts: ["host.docker.internal:host-gateway", "keycloak:host-gateway"]
+    volumes: [*status-secrets, *admin]
+    networks: [advance-screening-operator]
+
+  advance-screening-oidc-provision:
+    <<: *runtime
+    profiles: [provision]
+    entrypoint: [python, -m, advance_screening.oidc_provision]
+    environment:
+      AELEV_ASC_OPERATOR_USER: ${AELEV_ASC_OPERATOR_USER:?set platform operator}
+      AELEV_ASC_OIDC_ADMIN_URL: ${AELEV_ASC_OIDC_ADMIN_URL:?set admin URL}
+      AELEV_ASC_UI_IDENTITY_REALM: ${AELEV_ASC_UI_IDENTITY_REALM:?set realm}
+      AELEV_ASC_OIDC_AUDIENCE: ${AELEV_ASC_OIDC_AUDIENCE:?set audience}
+      AELEV_ASC_OIDC_CLIENT_ID: ${AELEV_ASC_OIDC_CLIENT_ID:?set Swagger client}
+      AELEV_ASC_UI_OIDC_CLIENT_ID: ${AELEV_ASC_UI_OIDC_CLIENT_ID:?set UI client}
+      AELEV_ASC_PRESENTATION_UI_PUBLIC_URL: ${AELEV_ASC_PRESENTATION_UI_PUBLIC_URL:?set public URL}
+      AELEV_ASC_PRESENTATION_UI_SWAGGER_URL: ${AELEV_ASC_PRESENTATION_UI_SWAGGER_URL:?set Swagger URL}
+    user: "${AELEV_ASC_PRESENTATION_UI_PROVISION_UID:?set provision UID}:${AELEV_ASC_SECRET_GID:?set secret group}"
+    restart: "no"
+    volumes:
+      - <<: *status-secrets
+        read_only: true
+      - *admin
+    networks: [advance-screening-identity]
+
+  advance-screening-dashboard-publisher:
+    <<: *image
+    profiles: [provision]
+    entrypoint: [python, -m, advance_screening.dashboard_publisher]
+    environment:
+      AELEV_ASC_GRAFANA_URL: ${AELEV_ASC_GRAFANA_URL:?set Grafana HTTPS origin}
+      AELEV_ASC_GRAFANA_FOLDER_UID: ${AELEV_ASC_GRAFANA_FOLDER_UID:?set own Grafana folder}
+      AELEV_ASC_GRAFANA_INSTALLATION_ID: ${AELEV_ASC_GRAFANA_INSTALLATION_ID:-legacy}
+      AELEV_ASC_GRAFANA_DASHBOARD_FILE: /opt/aelev/observability/dashboard.json
+      AELEV_ASC_GRAFANA_CA_FILE: /run/secrets/grafana/grafana-ca.crt
+      AELEV_ASC_GRAFANA_TOKEN_FILE: /run/secrets/grafana/token
+    user: "10001:10001"
+    group_add: ["${AELEV_ASC_GRAFANA_SECRET_GID:?set publisher secret group}"]
+    read_only: true
+    tmpfs: ["/tmp:size=8m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    extra_hosts: ["grafana:host-gateway"]
+    restart: "no"
+    volumes:
+      - type: bind
+        source: ${AELEV_ASC_GRAFANA_SECRET_ROOT:?set own Grafana publisher secrets}
+        target: /run/secrets/grafana
+        read_only: true
+        bind: {create_host_path: false}
+    networks: [advance-screening-operator]
+
+  advance-screening-telemetry-data-init:
+    image: ${AELEV_ASC_TELEMETRY_SENDER_IMAGE:?set sender image}
+    profiles: [provision]
+    network_mode: none
+    user: "0:0"
+    entrypoint: [python, -c]
+    command: ["import os; os.chown('/journal',10001,10001); os.chmod('/journal',0o700)"]
+    restart: "no"
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER]
+    security_opt: [no-new-privileges:true]
+    volumes: [advance-screening-telemetry-data:/journal]
+
+  advance-screening-telemetry-sender:
+    image: ${AELEV_ASC_TELEMETRY_SENDER_IMAGE:?set sender image}
+    command: [python, /opt/aelev/delivery.py, run, --config, /etc/aelev/sender.local.json]
+    user: "10001:10001"
+    group_add: ["${AELEV_ASC_SECRET_GID:?set secret group}"]
+    restart: "${AELEV_ASC_TELEMETRY_RESTART_POLICY:-on-failure:3}"
+    stop_grace_period: 1m
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    extra_hosts: ["delivery:host-gateway"]
+    mem_limit: ${AELEV_ASC_TELEMETRY_MEMORY_LIMIT:?set sender memory}
+    depends_on:
+      advance-screening-api: {condition: service_healthy}
+    volumes:
+      - type: bind
+        source: ./observability
+        target: /etc/aelev
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_ASC_TELEMETRY_SECRET_ROOT:?set telemetry secret root}/sender
+        target: /run/secrets/telemetry/sender
+        read_only: true
+        bind: {create_host_path: false}
+      - advance-screening-telemetry-data:/var/lib/delivery
+    networks:
+      advance-screening-telemetry:
+        aliases: [advance-screening-telemetry-sender]
+      advance-screening-telemetry-uplink: {}
+    healthcheck:
+      test: [CMD, python, -S, /opt/aelev/delivery_health.py]
+      interval: 10s
+      timeout: 15s
+      retries: 6
+
+networks:
+  advance-screening-compute-access: {}
+  advance-screening-egress:
+    external: true
+    name: ${AELEV_ASC_EGRESS_NETWORK:-aelev-public-egress-access}
+  advance-screening-events:
+    external: true
+    name: ${AELEV_ASC_KAFKA_NETWORK:?set provider Kafka network}
+  advance-screening-data:
+    external: true
+    name: ${AELEV_ASC_DATA_NETWORK:?set PostgreSQL network}
+  advance-screening-identity:
+    external: true
+    name: ${AELEV_ASC_IDENTITY_NETWORK:?set identity network}
+  advance-screening-operator: {}
+  advance-screening-telemetry:
+    internal: true
+    ipam:
+      config: [{subnet: "${AELEV_ASC_TELEMETRY_SUBNET:?set telemetry subnet}"}]
+  advance-screening-telemetry-uplink:
+    ipam:
+      config: [{subnet: "${AELEV_ASC_TELEMETRY_UPLINK_SUBNET:?set uplink subnet}"}]
+
+volumes:
+  advance-screening-status-data:
+    name: ${AELEV_ASC_COMPOSE_PROJECT:?set owner project}_status-data
+    external: ${AELEV_ASC_EXISTING_VOLUMES_EXTERNAL:-false}
+  advance-screening-telemetry-data:
+    name: ${AELEV_ASC_COMPOSE_PROJECT:?set owner project}_telemetry-data
+    external: ${AELEV_ASC_EXISTING_VOLUMES_EXTERNAL:-false}

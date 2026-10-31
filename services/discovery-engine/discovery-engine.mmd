@@ -1,0 +1,16 @@
+flowchart TB
+    group[Discovery Engine: каталог и Compose include]
+    group -.-> zone[Zone Ingestion: собственная поставка]
+    group -.-> base[Base Screening: собственная поставка]
+    group -.-> advance[Advance Screening: собственная поставка]
+    group -.-> expert[Deep Screening: устойчивый конвейер и отдельный вычислительный модуль]
+    zone -->|Kafka| base
+    base -->|Kafka| advance
+    advance -->|Kafka: принятие сайта без адресата| accepted[(Нейтральная публикация)]
+    accepted -->|входящая очередь| expert
+    research[Управление исследованием: физическая группа]
+    research -.-> policy[Policy Management]
+    research -.-> scope[Область исследования]
+    policy -->|Kafka: политика| base
+    scope -->|Kafka: точный target, приоритет только для него| expert
+    expert -->|V4: гипотезы источников и доказанные точки доступа| builder[Connector Builder: граница источника и выбор шаблона]

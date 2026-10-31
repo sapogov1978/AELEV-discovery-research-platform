@@ -1,0 +1,1656 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Discovery Research Platform event contracts",
+    "version": "1.0.0"
+  },
+  "defaultContentType": "application/json",
+  "servers": {
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka-secure",
+      "description": "Environment-local Kafka endpoint; the address is deployment configuration."
+    }
+  },
+  "channels": {
+    "DiscoveryDeliveryRecorded": {
+      "address": "discovery.deliveries.v1",
+      "messages": {
+        "DiscoveryDeliveryRecorded": {
+          "$ref": "#/components/messages/DiscoveryDeliveryRecorded"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "stream_id",
+      "x-owner-context": "DISCOVERY_REGISTRY"
+    },
+    "DiscoveryDeliveryAcknowledged": {
+      "address": "discovery.delivery-acknowledgments.v1",
+      "messages": {
+        "DiscoveryDeliveryAcknowledged": {
+          "$ref": "#/components/messages/DiscoveryDeliveryAcknowledged"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "stream_id",
+      "x-owner-context": "DISCOVERY_REGISTRY"
+    },
+    "DiscoveryDeliveryReplayRequested": {
+      "address": "discovery.delivery-replay-requests.v1",
+      "messages": {
+        "DiscoveryDeliveryReplayRequested": {
+          "$ref": "#/components/messages/DiscoveryDeliveryReplayRequested"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "stream_id",
+      "x-owner-context": "DISCOVERY_REGISTRY"
+    },
+    "DomainDelegationSnapshot": {
+      "address": "discovery.domain-delegation-snapshots.v1",
+      "messages": {
+        "DomainDelegationSnapshot": {
+          "$ref": "#/components/messages/DomainDelegationSnapshot"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "zone_name",
+      "x-owner-context": "ZONE_INGESTION"
+    },
+    "DiscoveryClassifierReplica": {
+      "address": "discovery.classifier-replicas.v1",
+      "messages": {
+        "DiscoveryClassifierReplica": {
+          "$ref": "#/components/messages/DiscoveryClassifierReplica"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "bundle_digest",
+      "x-owner-context": "WEB_DISCOVERY_CRAWLER"
+    },
+    "DiscoveryStageCommand": {
+      "address": "discovery.stage-commands.v1",
+      "messages": {
+        "DiscoveryStageCommand": {
+          "$ref": "#/components/messages/DiscoveryStageCommand"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "frontier_id",
+      "x-owner-context": "WEB_DISCOVERY_CRAWLER"
+    },
+    "DiscoveryStageResult": {
+      "address": "discovery.stage-results.v1",
+      "messages": {
+        "DiscoveryStageResult": {
+          "$ref": "#/components/messages/DiscoveryStageResult"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "frontier_id",
+      "x-owner-context": "WEB_DISCOVERY_CRAWLER"
+    },
+    "DomainDelegationDeltaBatch": {
+      "address": "discovery.domain-delegation-deltas.v1",
+      "messages": {
+        "DomainDelegationDeltaBatch": {
+          "$ref": "#/components/messages/DomainDelegationDeltaBatch"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "zone_name",
+      "x-owner-context": "ZONE_INGESTION"
+    },
+    "DomainDelegationLifecycleChanged": {
+      "address": "discovery.domain-delegation-lifecycle.v1",
+      "messages": {
+        "DomainDelegationLifecycleChanged": {
+          "$ref": "#/components/messages/DomainDelegationLifecycleChanged"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "domain_name",
+      "x-owner-context": "ZONE_INGESTION"
+    },
+    "TemporaryZoneFileSubmitted": {
+      "address": "discovery.temporary-zone-files.v1",
+      "messages": {
+        "TemporaryZoneFileSubmitted": {
+          "$ref": "#/components/messages/TemporaryZoneFileSubmitted"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "zone_name",
+      "x-owner-context": "DEEP_SCREENING"
+    },
+    "RuntimeHealthEvent": {
+      "address": "registry.runtime-health.v1",
+      "messages": {
+        "RuntimeHealthEvent": {
+          "$ref": "#/components/messages/RuntimeHealthEvent"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "component_id",
+      "x-owner-context": "SENSOR_RUNTIME"
+    },
+    "DiscoveryClassifierReplicaChunk": {
+      "address": "discovery.classifier-replicas.v1",
+      "messages": {
+        "DiscoveryClassifierReplicaChunk": {
+          "$ref": "#/components/messages/DiscoveryClassifierReplicaChunk"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "bundle_digest",
+      "x-owner-context": "WEB_DISCOVERY_CRAWLER"
+    },
+    "AdvanceScreeningSiteAccepted": {
+      "address": "discovery.advance-screening.site-accepted.v1",
+      "messages": {
+        "AdvanceScreeningSiteAccepted": {
+          "$ref": "#/components/messages/AdvanceScreeningSiteAccepted"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "site_id",
+      "x-owner-context": "ADVANCE_SCREENING"
+    },
+    "AdvanceScreeningSiteAcceptanceRevoked": {
+      "address": "discovery.advance-screening.site-acceptance-revoked.v1",
+      "messages": {
+        "AdvanceScreeningSiteAcceptanceRevoked": {
+          "$ref": "#/components/messages/AdvanceScreeningSiteAcceptanceRevoked"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "site_id",
+      "x-owner-context": "ADVANCE_SCREENING"
+    },
+    "TranslationRequested": {
+      "address": "translation.requests.v1",
+      "messages": {
+        "TranslationRequested": {
+          "$ref": "#/components/messages/TranslationRequested"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "request_id",
+      "x-owner-context": "TRANSLATOR_SERVICE"
+    },
+    "TranslationRequestedPriority": {
+      "address": "translation.requests.priority.v1",
+      "messages": {
+        "TranslationRequested": {
+          "$ref": "#/components/messages/TranslationRequested"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "request_id",
+      "x-owner-context": "TRANSLATOR_SERVICE"
+    },
+    "TranslationCompleted": {
+      "address": "translation.results.v1",
+      "messages": {
+        "TranslationCompleted": {
+          "$ref": "#/components/messages/TranslationCompleted"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "request_id",
+      "x-owner-context": "TRANSLATOR_SERVICE"
+    },
+    "TranslationRequestedV2": {
+      "address": "translation.requests.v2",
+      "messages": {
+        "TranslationRequestedV2": {
+          "$ref": "#/components/messages/TranslationRequestedV2"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "request_id",
+      "x-owner-context": "TRANSLATOR_SERVICE"
+    },
+    "TranslationRequestedPriorityV2": {
+      "address": "translation.requests.priority.v2",
+      "messages": {
+        "TranslationRequestedV2": {
+          "$ref": "#/components/messages/TranslationRequestedV2"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "request_id",
+      "x-owner-context": "TRANSLATOR_SERVICE"
+    },
+    "TranslationCompletedV2": {
+      "address": "translation.results.v2",
+      "messages": {
+        "TranslationCompletedV2": {
+          "$ref": "#/components/messages/TranslationCompletedV2"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "request_id",
+      "x-owner-context": "TRANSLATOR_SERVICE"
+    },
+    "PolicyPublishedV2": {
+      "address": "policy.published.v2",
+      "messages": {
+        "PolicyPublishedV2": {
+          "$ref": "#/components/messages/PolicyPublishedV2"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "policy_ref",
+      "x-owner-context": "POLICY_MANAGEMENT"
+    },
+    "PolicyLocalizationRequestedV2": {
+      "address": "policy.localization-requests.v2",
+      "messages": {
+        "PolicyLocalizationRequestedV2": {
+          "$ref": "#/components/messages/PolicyLocalizationRequestedV2"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "request_id",
+      "x-owner-context": "POLICY_MANAGEMENT"
+    },
+    "PolicyLocalizationProvidedV2": {
+      "address": "policy.localization-results.v2",
+      "messages": {
+        "PolicyLocalizationProvidedV2": {
+          "$ref": "#/components/messages/PolicyLocalizationProvidedV2"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "request_id",
+      "x-owner-context": "POLICY_MANAGEMENT"
+    },
+    "PolicyPublishedV3": {
+      "address": "policy.published.v3",
+      "messages": {
+        "PolicyPublishedV3": {
+          "$ref": "#/components/messages/PolicyPublishedV3"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "policy_ref",
+      "x-owner-context": "POLICY_MANAGEMENT"
+    },
+    "PolicyLocalizationRequestedV3": {
+      "address": "policy.localization-requests.v3",
+      "messages": {
+        "PolicyLocalizationRequestedV3": {
+          "$ref": "#/components/messages/PolicyLocalizationRequestedV3"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "request_id",
+      "x-owner-context": "POLICY_MANAGEMENT"
+    },
+    "PolicyLocalizationProvidedV3": {
+      "address": "policy.localization-results.v3",
+      "messages": {
+        "PolicyLocalizationProvidedV3": {
+          "$ref": "#/components/messages/PolicyLocalizationProvidedV3"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "request_id",
+      "x-owner-context": "POLICY_MANAGEMENT"
+    },
+    "PolicyPublishedV4": {
+      "address": "policy.published.v4",
+      "messages": {
+        "PolicyPublishedV4": {
+          "$ref": "#/components/messages/PolicyPublishedV4"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "policy_ref",
+      "x-owner-context": "POLICY_MANAGEMENT"
+    },
+    "PolicyLocalizationRequestedV4": {
+      "address": "policy.localization-requests.v4",
+      "messages": {
+        "PolicyLocalizationRequestedV4": {
+          "$ref": "#/components/messages/PolicyLocalizationRequestedV4"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "request_id",
+      "x-owner-context": "POLICY_MANAGEMENT"
+    },
+    "PolicyLocalizationProvidedV4": {
+      "address": "policy.localization-results.v4",
+      "messages": {
+        "PolicyLocalizationProvidedV4": {
+          "$ref": "#/components/messages/PolicyLocalizationProvidedV4"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "request_id",
+      "x-owner-context": "POLICY_MANAGEMENT"
+    }
+  },
+  "operations": {
+    "sendDiscoveryDeliveryRecordedByDiscoveryRegistry": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/DiscoveryDeliveryRecorded"
+      },
+      "summary": "DISCOVERY_REGISTRY publishes DiscoveryDeliveryRecorded.",
+      "x-context": "DISCOVERY_REGISTRY"
+    },
+    "receiveDiscoveryDeliveryRecordedByZoneIngestion": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/DiscoveryDeliveryRecorded"
+      },
+      "summary": "ZONE_INGESTION consumes DiscoveryDeliveryRecorded.",
+      "x-context": "ZONE_INGESTION"
+    },
+    "receiveDiscoveryDeliveryRecordedByWebDiscoveryCrawler": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/DiscoveryDeliveryRecorded"
+      },
+      "summary": "WEB_DISCOVERY_CRAWLER consumes DiscoveryDeliveryRecorded.",
+      "x-context": "WEB_DISCOVERY_CRAWLER"
+    },
+    "receiveDiscoveryDeliveryRecordedByConnectorBuilder": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/DiscoveryDeliveryRecorded"
+      },
+      "summary": "CONNECTOR_BUILDER consumes DiscoveryDeliveryRecorded.",
+      "x-context": "CONNECTOR_BUILDER"
+    },
+    "sendDiscoveryDeliveryAcknowledgedByDiscoveryRegistry": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/DiscoveryDeliveryAcknowledged"
+      },
+      "summary": "DISCOVERY_REGISTRY publishes DiscoveryDeliveryAcknowledged.",
+      "x-context": "DISCOVERY_REGISTRY"
+    },
+    "receiveDiscoveryDeliveryAcknowledgedByZoneIngestion": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/DiscoveryDeliveryAcknowledged"
+      },
+      "summary": "ZONE_INGESTION consumes DiscoveryDeliveryAcknowledged.",
+      "x-context": "ZONE_INGESTION"
+    },
+    "receiveDiscoveryDeliveryAcknowledgedByWebDiscoveryCrawler": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/DiscoveryDeliveryAcknowledged"
+      },
+      "summary": "WEB_DISCOVERY_CRAWLER consumes DiscoveryDeliveryAcknowledged.",
+      "x-context": "WEB_DISCOVERY_CRAWLER"
+    },
+    "sendDiscoveryDeliveryReplayRequestedByDiscoveryRegistry": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/DiscoveryDeliveryReplayRequested"
+      },
+      "summary": "DISCOVERY_REGISTRY publishes DiscoveryDeliveryReplayRequested.",
+      "x-context": "DISCOVERY_REGISTRY"
+    },
+    "receiveDiscoveryDeliveryReplayRequestedByZoneIngestion": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/DiscoveryDeliveryReplayRequested"
+      },
+      "summary": "ZONE_INGESTION consumes DiscoveryDeliveryReplayRequested.",
+      "x-context": "ZONE_INGESTION"
+    },
+    "receiveDiscoveryDeliveryReplayRequestedByWebDiscoveryCrawler": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/DiscoveryDeliveryReplayRequested"
+      },
+      "summary": "WEB_DISCOVERY_CRAWLER consumes DiscoveryDeliveryReplayRequested.",
+      "x-context": "WEB_DISCOVERY_CRAWLER"
+    },
+    "sendDomainDelegationSnapshotByZoneIngestion": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/DomainDelegationSnapshot"
+      },
+      "summary": "ZONE_INGESTION publishes DomainDelegationSnapshot.",
+      "x-context": "ZONE_INGESTION"
+    },
+    "receiveDomainDelegationSnapshotByWebDiscoveryCrawler": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/DomainDelegationSnapshot"
+      },
+      "summary": "WEB_DISCOVERY_CRAWLER consumes DomainDelegationSnapshot.",
+      "x-context": "WEB_DISCOVERY_CRAWLER"
+    },
+    "sendDiscoveryClassifierReplicaByWebDiscoveryCrawler": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/DiscoveryClassifierReplica"
+      },
+      "summary": "WEB_DISCOVERY_CRAWLER publishes DiscoveryClassifierReplica.",
+      "x-context": "WEB_DISCOVERY_CRAWLER"
+    },
+    "receiveDiscoveryClassifierReplicaByWebDiscoveryCrawler": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/DiscoveryClassifierReplica"
+      },
+      "summary": "WEB_DISCOVERY_CRAWLER consumes DiscoveryClassifierReplica.",
+      "x-context": "WEB_DISCOVERY_CRAWLER"
+    },
+    "sendDiscoveryStageCommandByWebDiscoveryCrawler": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/DiscoveryStageCommand"
+      },
+      "summary": "WEB_DISCOVERY_CRAWLER publishes DiscoveryStageCommand.",
+      "x-context": "WEB_DISCOVERY_CRAWLER"
+    },
+    "receiveDiscoveryStageCommandByWebDiscoveryCrawler": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/DiscoveryStageCommand"
+      },
+      "summary": "WEB_DISCOVERY_CRAWLER consumes DiscoveryStageCommand.",
+      "x-context": "WEB_DISCOVERY_CRAWLER"
+    },
+    "sendDiscoveryStageResultByWebDiscoveryCrawler": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/DiscoveryStageResult"
+      },
+      "summary": "WEB_DISCOVERY_CRAWLER publishes DiscoveryStageResult.",
+      "x-context": "WEB_DISCOVERY_CRAWLER"
+    },
+    "receiveDiscoveryStageResultByWebDiscoveryCrawler": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/DiscoveryStageResult"
+      },
+      "summary": "WEB_DISCOVERY_CRAWLER consumes DiscoveryStageResult.",
+      "x-context": "WEB_DISCOVERY_CRAWLER"
+    },
+    "receiveDiscoveryStageResultByConnectorBuilder": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/DiscoveryStageResult"
+      },
+      "summary": "CONNECTOR_BUILDER consumes DiscoveryStageResult.",
+      "x-context": "CONNECTOR_BUILDER"
+    },
+    "sendDomainDelegationDeltaBatchByZoneIngestion": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/DomainDelegationDeltaBatch"
+      },
+      "summary": "ZONE_INGESTION publishes DomainDelegationDeltaBatch.",
+      "x-context": "ZONE_INGESTION"
+    },
+    "receiveDomainDelegationDeltaBatchByWebDiscoveryCrawler": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/DomainDelegationDeltaBatch"
+      },
+      "summary": "WEB_DISCOVERY_CRAWLER consumes DomainDelegationDeltaBatch.",
+      "x-context": "WEB_DISCOVERY_CRAWLER"
+    },
+    "sendDomainDelegationLifecycleChangedByZoneIngestion": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/DomainDelegationLifecycleChanged"
+      },
+      "summary": "ZONE_INGESTION publishes DomainDelegationLifecycleChanged.",
+      "x-context": "ZONE_INGESTION"
+    },
+    "receiveDomainDelegationLifecycleChangedByWebDiscoveryCrawler": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/DomainDelegationLifecycleChanged"
+      },
+      "summary": "WEB_DISCOVERY_CRAWLER consumes DomainDelegationLifecycleChanged.",
+      "x-context": "WEB_DISCOVERY_CRAWLER"
+    },
+    "receiveDomainDelegationLifecycleChangedByAdvanceScreening": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/DomainDelegationLifecycleChanged"
+      },
+      "summary": "ADVANCE_SCREENING consumes DomainDelegationLifecycleChanged.",
+      "x-context": "ADVANCE_SCREENING"
+    },
+    "receiveDomainDelegationLifecycleChangedByDeepScreening": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/DomainDelegationLifecycleChanged"
+      },
+      "summary": "DEEP_SCREENING consumes DomainDelegationLifecycleChanged.",
+      "x-context": "DEEP_SCREENING"
+    },
+    "receiveDomainDelegationLifecycleChangedByConnectorBuilder": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/DomainDelegationLifecycleChanged"
+      },
+      "summary": "CONNECTOR_BUILDER consumes DomainDelegationLifecycleChanged.",
+      "x-context": "CONNECTOR_BUILDER"
+    },
+    "receiveDomainDelegationLifecycleChangedByConnectorReviewCertification": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/DomainDelegationLifecycleChanged"
+      },
+      "summary": "CONNECTOR_REVIEW_CERTIFICATION consumes DomainDelegationLifecycleChanged.",
+      "x-context": "CONNECTOR_REVIEW_CERTIFICATION"
+    },
+    "receiveDomainDelegationLifecycleChangedBySensorRuntime": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/DomainDelegationLifecycleChanged"
+      },
+      "summary": "SENSOR_RUNTIME consumes DomainDelegationLifecycleChanged.",
+      "x-context": "SENSOR_RUNTIME"
+    },
+    "sendTemporaryZoneFileSubmittedByDeepScreening": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/TemporaryZoneFileSubmitted"
+      },
+      "summary": "DEEP_SCREENING publishes TemporaryZoneFileSubmitted.",
+      "x-context": "DEEP_SCREENING"
+    },
+    "receiveTemporaryZoneFileSubmittedByZoneIngestion": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/TemporaryZoneFileSubmitted"
+      },
+      "summary": "ZONE_INGESTION consumes TemporaryZoneFileSubmitted.",
+      "x-context": "ZONE_INGESTION"
+    },
+    "sendRuntimeHealthEventBySensorRuntime": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/RuntimeHealthEvent"
+      },
+      "summary": "SENSOR_RUNTIME publishes RuntimeHealthEvent.",
+      "x-context": "SENSOR_RUNTIME"
+    },
+    "receiveRuntimeHealthEventByConnectorReviewCertification": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/RuntimeHealthEvent"
+      },
+      "summary": "CONNECTOR_REVIEW_CERTIFICATION consumes RuntimeHealthEvent.",
+      "x-context": "CONNECTOR_REVIEW_CERTIFICATION"
+    },
+    "sendDiscoveryClassifierReplicaChunkByWebDiscoveryCrawler": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/DiscoveryClassifierReplicaChunk"
+      },
+      "summary": "WEB_DISCOVERY_CRAWLER publishes DiscoveryClassifierReplicaChunk.",
+      "x-context": "WEB_DISCOVERY_CRAWLER"
+    },
+    "receiveDiscoveryClassifierReplicaChunkByWebDiscoveryCrawler": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/DiscoveryClassifierReplicaChunk"
+      },
+      "summary": "WEB_DISCOVERY_CRAWLER consumes DiscoveryClassifierReplicaChunk.",
+      "x-context": "WEB_DISCOVERY_CRAWLER"
+    },
+    "sendAdvanceScreeningSiteAcceptedByAdvanceScreening": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/AdvanceScreeningSiteAccepted"
+      },
+      "summary": "ADVANCE_SCREENING publishes AdvanceScreeningSiteAccepted.",
+      "x-context": "ADVANCE_SCREENING"
+    },
+    "receiveAdvanceScreeningSiteAcceptedByTechnicalClient": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/AdvanceScreeningSiteAccepted"
+      },
+      "summary": "TECHNICAL_CLIENT consumes AdvanceScreeningSiteAccepted.",
+      "x-context": "TECHNICAL_CLIENT"
+    },
+    "sendAdvanceScreeningSiteAcceptanceRevokedByAdvanceScreening": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/AdvanceScreeningSiteAcceptanceRevoked"
+      },
+      "summary": "ADVANCE_SCREENING publishes AdvanceScreeningSiteAcceptanceRevoked.",
+      "x-context": "ADVANCE_SCREENING"
+    },
+    "receiveAdvanceScreeningSiteAcceptanceRevokedByTechnicalClient": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/AdvanceScreeningSiteAcceptanceRevoked"
+      },
+      "summary": "TECHNICAL_CLIENT consumes AdvanceScreeningSiteAcceptanceRevoked.",
+      "x-context": "TECHNICAL_CLIENT"
+    },
+    "sendTranslationRequestedByTechnicalClient": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/TranslationRequested"
+      },
+      "summary": "TECHNICAL_CLIENT publishes TranslationRequested.",
+      "x-context": "TECHNICAL_CLIENT"
+    },
+    "receiveTranslationRequestedByTranslatorService": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/TranslationRequested"
+      },
+      "summary": "TRANSLATOR_SERVICE consumes TranslationRequested.",
+      "x-context": "TRANSLATOR_SERVICE"
+    },
+    "sendTranslationRequestedPriorityByTechnicalClient": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/TranslationRequestedPriority"
+      },
+      "summary": "TECHNICAL_CLIENT publishes TranslationRequestedPriority.",
+      "x-context": "TECHNICAL_CLIENT"
+    },
+    "receiveTranslationRequestedPriorityByTranslatorService": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/TranslationRequestedPriority"
+      },
+      "summary": "TRANSLATOR_SERVICE consumes TranslationRequestedPriority.",
+      "x-context": "TRANSLATOR_SERVICE"
+    },
+    "sendTranslationCompletedByTranslatorService": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/TranslationCompleted"
+      },
+      "summary": "TRANSLATOR_SERVICE publishes TranslationCompleted.",
+      "x-context": "TRANSLATOR_SERVICE"
+    },
+    "receiveTranslationCompletedByTechnicalClient": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/TranslationCompleted"
+      },
+      "summary": "TECHNICAL_CLIENT consumes TranslationCompleted.",
+      "x-context": "TECHNICAL_CLIENT"
+    },
+    "sendTranslationRequestedV2ByTechnicalClient": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/TranslationRequestedV2"
+      },
+      "summary": "TECHNICAL_CLIENT publishes TranslationRequestedV2.",
+      "x-context": "TECHNICAL_CLIENT"
+    },
+    "receiveTranslationRequestedV2ByTranslatorService": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/TranslationRequestedV2"
+      },
+      "summary": "TRANSLATOR_SERVICE consumes TranslationRequestedV2.",
+      "x-context": "TRANSLATOR_SERVICE"
+    },
+    "sendTranslationRequestedPriorityV2ByTechnicalClient": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/TranslationRequestedPriorityV2"
+      },
+      "summary": "TECHNICAL_CLIENT publishes TranslationRequestedPriorityV2.",
+      "x-context": "TECHNICAL_CLIENT"
+    },
+    "receiveTranslationRequestedPriorityV2ByTranslatorService": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/TranslationRequestedPriorityV2"
+      },
+      "summary": "TRANSLATOR_SERVICE consumes TranslationRequestedPriorityV2.",
+      "x-context": "TRANSLATOR_SERVICE"
+    },
+    "sendTranslationCompletedV2ByTranslatorService": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/TranslationCompletedV2"
+      },
+      "summary": "TRANSLATOR_SERVICE publishes TranslationCompletedV2.",
+      "x-context": "TRANSLATOR_SERVICE"
+    },
+    "receiveTranslationCompletedV2ByTechnicalClient": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/TranslationCompletedV2"
+      },
+      "summary": "TECHNICAL_CLIENT consumes TranslationCompletedV2.",
+      "x-context": "TECHNICAL_CLIENT"
+    },
+    "sendPolicyPublishedV2ByPolicyManagement": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/PolicyPublishedV2"
+      },
+      "summary": "POLICY_MANAGEMENT publishes PolicyPublishedV2.",
+      "x-context": "POLICY_MANAGEMENT"
+    },
+    "receivePolicyPublishedV2ByTechnicalClient": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/PolicyPublishedV2"
+      },
+      "summary": "TECHNICAL_CLIENT consumes PolicyPublishedV2.",
+      "x-context": "TECHNICAL_CLIENT"
+    },
+    "sendPolicyLocalizationRequestedV2ByTechnicalClient": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/PolicyLocalizationRequestedV2"
+      },
+      "summary": "TECHNICAL_CLIENT publishes PolicyLocalizationRequestedV2.",
+      "x-context": "TECHNICAL_CLIENT"
+    },
+    "receivePolicyLocalizationRequestedV2ByPolicyManagement": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/PolicyLocalizationRequestedV2"
+      },
+      "summary": "POLICY_MANAGEMENT consumes PolicyLocalizationRequestedV2.",
+      "x-context": "POLICY_MANAGEMENT"
+    },
+    "sendPolicyLocalizationProvidedV2ByPolicyManagement": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/PolicyLocalizationProvidedV2"
+      },
+      "summary": "POLICY_MANAGEMENT publishes PolicyLocalizationProvidedV2.",
+      "x-context": "POLICY_MANAGEMENT"
+    },
+    "receivePolicyLocalizationProvidedV2ByTechnicalClient": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/PolicyLocalizationProvidedV2"
+      },
+      "summary": "TECHNICAL_CLIENT consumes PolicyLocalizationProvidedV2.",
+      "x-context": "TECHNICAL_CLIENT"
+    },
+    "sendPolicyPublishedV3ByPolicyManagement": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/PolicyPublishedV3"
+      },
+      "summary": "POLICY_MANAGEMENT publishes PolicyPublishedV3.",
+      "x-context": "POLICY_MANAGEMENT"
+    },
+    "receivePolicyPublishedV3ByTechnicalClient": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/PolicyPublishedV3"
+      },
+      "summary": "TECHNICAL_CLIENT consumes PolicyPublishedV3.",
+      "x-context": "TECHNICAL_CLIENT"
+    },
+    "sendPolicyLocalizationRequestedV3ByTechnicalClient": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/PolicyLocalizationRequestedV3"
+      },
+      "summary": "TECHNICAL_CLIENT publishes PolicyLocalizationRequestedV3.",
+      "x-context": "TECHNICAL_CLIENT"
+    },
+    "receivePolicyLocalizationRequestedV3ByPolicyManagement": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/PolicyLocalizationRequestedV3"
+      },
+      "summary": "POLICY_MANAGEMENT consumes PolicyLocalizationRequestedV3.",
+      "x-context": "POLICY_MANAGEMENT"
+    },
+    "sendPolicyLocalizationProvidedV3ByPolicyManagement": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/PolicyLocalizationProvidedV3"
+      },
+      "summary": "POLICY_MANAGEMENT publishes PolicyLocalizationProvidedV3.",
+      "x-context": "POLICY_MANAGEMENT"
+    },
+    "receivePolicyLocalizationProvidedV3ByTechnicalClient": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/PolicyLocalizationProvidedV3"
+      },
+      "summary": "TECHNICAL_CLIENT consumes PolicyLocalizationProvidedV3.",
+      "x-context": "TECHNICAL_CLIENT"
+    },
+    "sendPolicyPublishedV4ByPolicyManagement": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/PolicyPublishedV4"
+      },
+      "summary": "POLICY_MANAGEMENT publishes PolicyPublishedV4.",
+      "x-context": "POLICY_MANAGEMENT"
+    },
+    "receivePolicyPublishedV4ByTechnicalClient": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/PolicyPublishedV4"
+      },
+      "summary": "TECHNICAL_CLIENT consumes PolicyPublishedV4.",
+      "x-context": "TECHNICAL_CLIENT"
+    },
+    "sendPolicyLocalizationRequestedV4ByTechnicalClient": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/PolicyLocalizationRequestedV4"
+      },
+      "summary": "TECHNICAL_CLIENT publishes PolicyLocalizationRequestedV4.",
+      "x-context": "TECHNICAL_CLIENT"
+    },
+    "receivePolicyLocalizationRequestedV4ByPolicyManagement": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/PolicyLocalizationRequestedV4"
+      },
+      "summary": "POLICY_MANAGEMENT consumes PolicyLocalizationRequestedV4.",
+      "x-context": "POLICY_MANAGEMENT"
+    },
+    "sendPolicyLocalizationProvidedV4ByPolicyManagement": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/PolicyLocalizationProvidedV4"
+      },
+      "summary": "POLICY_MANAGEMENT publishes PolicyLocalizationProvidedV4.",
+      "x-context": "POLICY_MANAGEMENT"
+    },
+    "receivePolicyLocalizationProvidedV4ByTechnicalClient": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/PolicyLocalizationProvidedV4"
+      },
+      "summary": "TECHNICAL_CLIENT consumes PolicyLocalizationProvidedV4.",
+      "x-context": "TECHNICAL_CLIENT"
+    }
+  },
+  "components": {
+    "messages": {
+      "DiscoveryDeliveryRecorded": {
+        "name": "DiscoveryDeliveryRecorded",
+        "title": "DiscoveryDeliveryRecorded",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.discovery-delivery-recorded.v1"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/DiscoveryDeliveryRecorded"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "DiscoveryDeliveryAcknowledged": {
+        "name": "DiscoveryDeliveryAcknowledged",
+        "title": "DiscoveryDeliveryAcknowledged",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.discovery-delivery-acknowledged.v1"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/DiscoveryDeliveryAcknowledged"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "DiscoveryDeliveryReplayRequested": {
+        "name": "DiscoveryDeliveryReplayRequested",
+        "title": "DiscoveryDeliveryReplayRequested",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.discovery-delivery-replay-requested.v1"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/DiscoveryDeliveryReplayRequested"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "DomainDelegationSnapshot": {
+        "name": "DomainDelegationSnapshot",
+        "title": "DomainDelegationSnapshot",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.domain-delegation-snapshot.v1"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/DomainDelegationSnapshot"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "DiscoveryClassifierReplica": {
+        "name": "DiscoveryClassifierReplica",
+        "title": "DiscoveryClassifierReplica",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.discovery-classifier-replica.v1"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/DiscoveryClassifierReplica"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "DiscoveryStageCommand": {
+        "name": "DiscoveryStageCommand",
+        "title": "DiscoveryStageCommand",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.discovery-stage-command.v1"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/DiscoveryStageCommand"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "DiscoveryStageResult": {
+        "name": "DiscoveryStageResult",
+        "title": "DiscoveryStageResult",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.discovery-stage-result.v1"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/DiscoveryStageResult"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "DomainDelegationDeltaBatch": {
+        "name": "DomainDelegationDeltaBatch",
+        "title": "DomainDelegationDeltaBatch",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.domain-delegation-delta-batch.v1"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/DomainDelegationDeltaBatch"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "DomainDelegationLifecycleChanged": {
+        "name": "DomainDelegationLifecycleChanged",
+        "title": "DomainDelegationLifecycleChanged",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.domain-delegation-lifecycle-changed.v1"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/DomainDelegationLifecycleChanged"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "TemporaryZoneFileSubmitted": {
+        "name": "TemporaryZoneFileSubmitted",
+        "title": "TemporaryZoneFileSubmitted",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.temporary-zone-file-submitted.v1"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/TemporaryZoneFileSubmitted"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "RuntimeHealthEvent": {
+        "name": "RuntimeHealthEvent",
+        "title": "RuntimeHealthEvent",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.runtime-health-event.v1"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/RuntimeHealthEvent"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "DiscoveryClassifierReplicaChunk": {
+        "name": "DiscoveryClassifierReplicaChunk",
+        "title": "DiscoveryClassifierReplicaChunk",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.discovery-classifier-replica-chunk.v1"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/DiscoveryClassifierReplicaChunk"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "AdvanceScreeningSiteAccepted": {
+        "name": "AdvanceScreeningSiteAccepted",
+        "title": "AdvanceScreeningSiteAccepted",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.advance-screening-site-accepted.v1"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/AdvanceScreeningSiteAccepted"
+                },
+                "source": {
+                  "const": "urn:aelev:advance-screening"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "AdvanceScreeningSiteAcceptanceRevoked": {
+        "name": "AdvanceScreeningSiteAcceptanceRevoked",
+        "title": "AdvanceScreeningSiteAcceptanceRevoked",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.advance-screening-site-acceptance-revoked.v1"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/AdvanceScreeningSiteAcceptanceRevoked"
+                },
+                "source": {
+                  "const": "urn:aelev:advance-screening"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "TranslationRequested": {
+        "name": "TranslationRequested",
+        "title": "TranslationRequested",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.translation-requested.v1"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/TranslationRequested"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "TranslationCompleted": {
+        "name": "TranslationCompleted",
+        "title": "TranslationCompleted",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.translation-completed.v1"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/TranslationCompleted"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "TranslationRequestedV2": {
+        "name": "TranslationRequestedV2",
+        "title": "TranslationRequestedV2",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.translation-requested.v2"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/TranslationRequestedV2"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "TranslationCompletedV2": {
+        "name": "TranslationCompletedV2",
+        "title": "TranslationCompletedV2",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.translation-completed.v2"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/TranslationCompletedV2"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "PolicyPublishedV2": {
+        "name": "PolicyPublishedV2",
+        "title": "PolicyPublishedV2",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.policy-published.v2"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/PolicyPublishedV2"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "PolicyLocalizationRequestedV2": {
+        "name": "PolicyLocalizationRequestedV2",
+        "title": "PolicyLocalizationRequestedV2",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.policy-localization-requested.v2"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/PolicyLocalizationRequestedV2"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "PolicyLocalizationProvidedV2": {
+        "name": "PolicyLocalizationProvidedV2",
+        "title": "PolicyLocalizationProvidedV2",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.policy-localization-provided.v2"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/PolicyLocalizationProvidedV2"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "PolicyPublishedV3": {
+        "name": "PolicyPublishedV3",
+        "title": "PolicyPublishedV3",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.policy-published.v3"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/PolicyPublishedV3"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "PolicyLocalizationRequestedV3": {
+        "name": "PolicyLocalizationRequestedV3",
+        "title": "PolicyLocalizationRequestedV3",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.policy-localization-requested.v3"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/PolicyLocalizationRequestedV3"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "PolicyLocalizationProvidedV3": {
+        "name": "PolicyLocalizationProvidedV3",
+        "title": "PolicyLocalizationProvidedV3",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.policy-localization-provided.v3"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/PolicyLocalizationProvidedV3"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "PolicyPublishedV4": {
+        "name": "PolicyPublishedV4",
+        "title": "PolicyPublishedV4",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.policy-published.v4"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/PolicyPublishedV4"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "PolicyLocalizationRequestedV4": {
+        "name": "PolicyLocalizationRequestedV4",
+        "title": "PolicyLocalizationRequestedV4",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.policy-localization-requested.v4"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/PolicyLocalizationRequestedV4"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "PolicyLocalizationProvidedV4": {
+        "name": "PolicyLocalizationProvidedV4",
+        "title": "PolicyLocalizationProvidedV4",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.policy-localization-provided.v4"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/PolicyLocalizationProvidedV4"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

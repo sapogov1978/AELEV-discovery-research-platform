@@ -1,0 +1,10 @@
+flowchart TB
+    Operator[Operator] --> Compose[Infrastructure composition]
+    Compose --> Kafka[Kafka]
+    Compose --> PostgreSQL[PostgreSQL]
+    Compose --> ObjectStore[Object storage]
+    Compose --> Identity[Identity and workload trust]
+    Compose --> Observability[Observability]
+    Compose --> Egress[Controlled public egress]
+    Compose --> Translation[Translation]
+    Compose --> Shell[Operator shell]

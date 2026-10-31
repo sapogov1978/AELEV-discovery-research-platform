@@ -1,0 +1,16 @@
+name: ${AELEV_DISCOVERY_ENGINE_COMPOSE_PROJECT:?set the Discovery Engine Compose project}
+
+# Runtime, configuration, resources and profiles belong to each included owner.
+# Каждый включённый сервис остаётся самостоятельным владельцем runtime и состояния.
+include:
+  - path: ./zone-ingestion/compose.yml
+    project_directory: ./zone-ingestion
+    env_file: ./zone-ingestion/.env
+  - path: ./base-screening/compose.yml
+    project_directory: ./base-screening
+    env_file: ./base-screening/.env
+  - path: ./advance-screening/compose.yml
+    project_directory: ./advance-screening
+    env_file: ./advance-screening/.env
+  - path: ./deep-screening/compose.yml
+    project_directory: ./deep-screening

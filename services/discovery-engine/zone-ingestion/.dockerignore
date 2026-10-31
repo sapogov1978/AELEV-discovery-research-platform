@@ -1,0 +1,10 @@
+.env
+runtime/
+.venv
+.pytest_cache
+.ruff_cache
+**/__pycache__
+**/*.pyc
+secrets
+ui/node_modules
+ui/dist

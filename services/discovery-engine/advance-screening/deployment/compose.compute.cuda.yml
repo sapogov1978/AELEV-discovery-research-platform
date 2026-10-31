@@ -1,0 +1,17 @@
+services:
+  advance-screening-compute-prepare:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${AELEV_ASC_COMPUTE_GPU:?select one approved GPU UUID}"]
+              capabilities: [gpu]
+  advance-screening-compute-runtime:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${AELEV_ASC_COMPUTE_GPU:?select one approved GPU UUID}"]
+              capabilities: [gpu]

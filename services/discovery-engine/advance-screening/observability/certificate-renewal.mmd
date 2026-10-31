@@ -1,0 +1,23 @@
+flowchart LR
+    subgraph operator["Операторский хост: локальный профиль"]
+        approval["Закрытое одобрение и прежние CA-ключи"]
+        sql["Задача SQL-продления PostgreSQL"]
+        telemetry["Задача TLS-продления Telemetry Delivery"]
+        approval --> sql
+        approval --> telemetry
+    end
+    subgraph advance["Собственная поставка Advance"]
+        leaves["Собственные leaf-сертификаты; ключи и доверие неизменны"]
+        report["Публичные отчёты: сроки, свежесть, коды"]
+        api["API и самостоятельные рабочие роли"]
+        sender["Собственный sender и Prometheus"]
+        leaves -->|"Только чтение; новые соединения"| api
+        leaves -->|"Только чтение; горячая смена leaf"| sender
+        report -->|"Только чтение"| api
+        api -->|"Метрики и OTLP"| sender
+    end
+    sql -->|"Проверенный SQL leaf атомарно"| leaves
+    telemetry -->|"Проверенные TLS leaf атомарно"| leaves
+    sql --> report
+    telemetry --> report
+    sender -->|"mTLS; прежний журнал"| central["Центральная телеметрия и существующая Grafana"]

@@ -1,0 +1,84 @@
+groups:
+  - name: advance-screening
+    rules:
+      - alert: AdvanceScreeningTelemetryCertificateRenewalFailed
+        expr: aelev_asc_telemetry_certificate_renewal_healthy == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Ошибка сопровождения сертификатов телеметрии Advance"
+          description: "Проверьте /telemetry-certificates: срок, свежесть отчёта и код отказа. Живой sender не доказывает доставку."
+      - alert: AdvanceScreeningTelemetryCertificateExpiryNear
+        expr: aelev_asc_telemetry_certificate_expires_at - time() < 604800
+        for: 0m
+        labels:
+          severity: critical
+        annotations:
+          summary: "До истечения удостоверения телеметрии Advance менее семи дней"
+      - alert: AdvanceScreeningTelemetryCAExpiryNear
+        expr: aelev_asc_telemetry_ca_expires_at - time() < 10368000
+        for: 0m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Запланируйте согласованную замену CA телеметрии Advance"
+      - alert: AdvanceScreeningSQLCertificateRenewalFailed
+        expr: aelev_asc_sql_certificate_renewal_healthy == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Ошибка автоматического продления SQL-сертификата Advance"
+          description: "Проверьте /database-certificate: свежесть отчёта, соответствие фактическому сертификату, последнее успешное соединение и безопасный код ошибки. Перезапуск не заменяет продление."
+      - alert: AdvanceScreeningSQLCertificateExpiryNear
+        expr: aelev_asc_sql_certificate_expires_at - time() < 604800
+        for: 0m
+        labels:
+          severity: critical
+        annotations:
+          summary: "До истечения SQL-сертификата Advance менее семи дней"
+      - alert: AdvanceScreeningSQLCertificateCAExpiryNear
+        expr: aelev_asc_sql_certificate_ca_expires_at - time() < 10368000
+        for: 0m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Запланируйте согласованную замену CA SQL-доступа Advance"
+      - alert: AdvanceScreeningEgressRenewalFailed
+        expr: aelev_asc_egress_renewal_healthy == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Сетевой допуск Advance: ошибка продления или устаревшая диагностика"
+          description: "Проверьте /egress-access: текущий код, последний сбой и сроки сертификата/grant/CA. Не включайте прямой выход."
+      - alert: AdvanceScreeningEgressCAReplacementRequired
+        expr: aelev_asc_egress_ca_replacement_required == 1
+        for: 0m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Нужна согласованная замена CA сетевого доступа Advance"
+          description: "До expiry CA осталось не более 10 дней; автоматическая смена корней доверия запрещена."
+      - alert: AdvanceScreeningEgressExpiryNear
+        expr: min(aelev_asc_egress_certificate_expires_at) - time() < 86400 or min(aelev_asc_egress_grant_expires_at) - time() < 86400 or min(aelev_asc_egress_server_certificate_expires_at) - time() < 86400
+        for: 0m
+        labels:
+          severity: critical
+        annotations:
+          summary: "До истечения сетевого удостоверения/разрешения Advance менее суток"
+      - alert: AdvanceScreeningPreviewUnavailable
+        expr: up{job="advance-screening"} == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Недоступен неактивный обзор Advance Screening"
+      - alert: AdvanceScreeningUnexpectedActivation
+        expr: aelev_asc_processing_enabled != 0
+        for: 0m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Обработка Advance Screening включена вне допуска"

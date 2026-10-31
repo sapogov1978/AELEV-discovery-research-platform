@@ -1,0 +1,35 @@
+groups:
+  - name: aelev-base-screening
+    rules:
+      - alert: AelevCrawlerMetricsUnavailable
+        expr: absent(up{job="base-screening"}) or up{job="base-screening"} == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: Base Screening metrics are unavailable
+          runbook: services/discovery-engine/base-screening/deployment/runbook.md
+      - alert: AelevCrawlerInputQuarantined
+        expr: increase(aelev_base_screening_quarantined_events{job="base-screening"}[15m]) > 0
+        for: 0m
+        labels:
+          severity: warning
+        annotations:
+          summary: Base Screening quarantined an input event
+          runbook: services/discovery-engine/base-screening/deployment/runbook.md
+      - alert: AelevCrawlerOutboxPending
+        expr: aelev_base_screening_pending_outbox{job="base-screening"} > 0
+        for: 30m
+        labels:
+          severity: warning
+        annotations:
+          summary: Base Screening has unpublished handoff events
+          runbook: services/discovery-engine/base-screening/deployment/runbook.md
+      - alert: AelevCrawlerLocalizationStalled
+        expr: aelev_base_screening_localization_oldest_open_seconds{job="base-screening"} > 1800 or aelev_base_screening_localizations{job="base-screening",state="FAILED"} > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Base Screening policy localization is stalled or failed
+          runbook: services/discovery-engine/base-screening/deployment/runbook.md

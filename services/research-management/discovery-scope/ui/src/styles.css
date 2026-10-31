@@ -1,0 +1,14 @@
+.scope-summary .metric { display: grid; gap: .5rem; }
+.scope-summary .metric > span { color: #9bb0a8; font-size: .88rem; line-height: 1.35; }
+.scope-summary .metric > strong { font-size: 1.3rem; line-height: 1.2; overflow-wrap: anywhere; }
+.modes { display: grid; gap: .7rem; margin: 0; padding: 0; border: 0; }
+.modes label { display: grid; grid-template-columns: auto 1fr; gap: .7rem; margin: 0; padding: .8rem; border: 1px solid #29463d; border-radius: 10px; background: #091512; cursor: pointer; }
+.modes label:has(input:checked) { border-color: #48d4a4; background: #10261f; }
+.modes label:focus-within { outline: 2px solid #effff7; outline-offset: 2px; }
+.modes input[type="radio"] { width: 1rem; height: 1rem; margin: .15rem 0 0; padding: 0; accent-color: #48d4a4; }
+.modes span, .field { display: grid; gap: .35rem; }
+.modes small { color: #9bb0a8; line-height: 1.45; }
+.field > span { color: #afc7bd; font-weight: 700; }
+.field textarea { min-height: 14rem; font-family: ui-monospace, monospace; }
+.empty { display: grid; min-height: 12rem; place-content: center; }
+footer { color: #9bb0a8; font-size: .8rem; }

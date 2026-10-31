@@ -1,0 +1,32 @@
+{
+  "specversion": "1.0",
+  "id": "00000000-0000-4000-8000-000000000000",
+  "source": "urn:aelev:example:producer",
+  "type": "com.aelev.domain-delegation-delta-batch.v1",
+  "time": "2026-08-05T12:00:00Z",
+  "subject": "example/DomainDelegationDeltaBatch",
+  "datacontenttype": "application/json",
+  "dataschema": "https://schemas.aelev.dev/events/v1#/$defs/DomainDelegationDeltaBatch",
+  "correlationid": "00000000-0000-4000-8000-000000000001",
+  "causationid": "00000000-0000-4000-8000-000000000002",
+  "traceparent": "00-00000000000000000000000000000001-0000000000000001-01",
+  "data": {
+    "recorded_at": "2026-08-05T12:00:00Z",
+    "schema_version": "1.0.0",
+    "provenance": {
+      "owner_context": "ZONE_INGESTION",
+      "producer_id": "example-producer",
+      "producer_version": "1.0.0",
+      "input_refs": []
+    },
+    "delta_batch_id": "example",
+    "zone_name": "example",
+    "previous_revision_id": "example",
+    "revision_id": "example",
+    "previous_revision_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "revision_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "batch_index": 0,
+    "is_last_batch": false,
+    "changes": []
+  }
+}

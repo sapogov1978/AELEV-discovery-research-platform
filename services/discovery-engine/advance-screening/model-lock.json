@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "study_kind": "OFFLINE_DIAGNOSTIC_NOT_ADMISSION",
+  "llama_cpp_revision": "f3363593f457169cdfbdfe22ea399b1cc139ba18",
+  "learning_policy": {
+    "label_owner": "advance-screening",
+    "method": "LORA",
+    "min_new_operator_decisions": 500,
+    "target": "BINARY_SITE_MATCH_V1",
+    "base_repository": "Qwen/Qwen3-8B",
+    "base_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "training_executor_implemented": false
+  },
+  "models": [
+    {
+      "id": "qwen3-8b-q4km",
+      "base_model": "Qwen/Qwen3-8B",
+      "license": "Apache-2.0",
+      "repository": "Qwen/Qwen3-8B-GGUF",
+      "revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+      "file": "Qwen3-8B-Q4_K_M.gguf",
+      "bytes": 5027783488,
+      "sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+      "decision_profile": "BINARY_SITE_MATCH_V1",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0,
+        "seed": 42,
+        "max_tokens": 32
+      }
+    }
+  ]
+}

@@ -1,0 +1,517 @@
+name: ${AELEV_BSS_COMPOSE_PROJECT:?set the Base Screening Compose project}
+
+x-base-screening-environment: &base-screening-environment
+  AELEV_BSS_TRIAGE_ZONE_SCOPE: ${AELEV_BSS_TRIAGE_ZONE_SCOPE:-}
+  AELEV_BSS_ENVIRONMENT: ${AELEV_BSS_ENVIRONMENT:?set the Base Screening environment}
+  AELEV_BSS_HANDOFF_ENABLED: ${AELEV_BSS_HANDOFF_ENABLED:?set handoff enablement}
+  AELEV_BSS_LOG_LEVEL: ${AELEV_BSS_LOG_LEVEL:?set the Base Screening log level}
+  AELEV_BSS_OTLP_HTTP_ENDPOINT: ${AELEV_BSS_OTLP_HTTP_ENDPOINT:?set the local durable telemetry sender}
+  AELEV_BSS_TELEMETRY_CA_FILE: /run/secrets/telemetry/client/sender-ca.crt
+  AELEV_BSS_TELEMETRY_CLIENT_CERT_FILE: /run/secrets/telemetry/client/runtime.crt
+  AELEV_BSS_TELEMETRY_CLIENT_KEY_FILE: /run/secrets/telemetry/client/runtime.key
+  AELEV_BSS_DATABASE_URL_FILE: /run/secrets/database/url
+  AELEV_BSS_KAFKA_BOOTSTRAP_SERVERS: ${AELEV_BSS_KAFKA_BOOTSTRAP_SERVERS:?set the shared Kafka bootstrap servers}
+  AELEV_BSS_KAFKA_SECURITY_PROTOCOL: ${AELEV_BSS_KAFKA_SECURITY_PROTOCOL:?set the Kafka transport}
+  AELEV_BSS_KAFKA_CA_PATH: /run/secrets/kafka/ca.crt
+  AELEV_BSS_KAFKA_CLIENT_CERT_PATH: /run/secrets/kafka/client.crt
+  AELEV_BSS_KAFKA_CLIENT_KEY_PATH: /run/secrets/kafka/client.key
+  AELEV_BSS_KAFKA_GROUP_ID: ${AELEV_BSS_KAFKA_GROUP_ID:?set the Base Screening consumer group}
+  AELEV_BSS_OIDC_ISSUER: ${AELEV_BSS_OIDC_ISSUER:?set the exact OIDC issuer}
+  AELEV_BSS_OIDC_JWKS_URL: ${AELEV_BSS_OIDC_JWKS_URL:?set the internal JWKS URL}
+  AELEV_BSS_OIDC_AUDIENCE: ${AELEV_BSS_OIDC_AUDIENCE:?set the Base Screening audience}
+  AELEV_BSS_OIDC_CLIENT_ID: ${AELEV_BSS_OIDC_CLIENT_ID:?set the Base Screening Swagger client}
+  AELEV_BSS_OPERATOR_UI_ORIGINS: ${AELEV_BSS_OPERATOR_UI_ORIGINS:?set exact Base Screening UI origins}
+  AELEV_BSS_EGRESS_GATEWAY_URL: ${AELEV_BSS_EGRESS_GATEWAY_URL:?set the infrastructure gateway HTTPS endpoint}
+  AELEV_BSS_EGRESS_GATEWAY_CA_PATH: ${AELEV_BSS_EGRESS_GATEWAY_CA_PATH:-/run/secrets/egress/ca.pem}
+  AELEV_BSS_EGRESS_CLIENT_CERT_PATH: ${AELEV_BSS_EGRESS_CLIENT_CERT_PATH:-/run/secrets/egress/client.pem}
+  AELEV_BSS_EGRESS_CLIENT_KEY_PATH: /run/secrets/egress/client.key
+  AELEV_BSS_FRONTIER_TRIAGE_MAX_BYTES: ${AELEV_BSS_FRONTIER_TRIAGE_MAX_BYTES:-196608}
+  AELEV_BSS_FRONTIER_TRIAGE_FALLBACK_MAX_BYTES: ${AELEV_BSS_FRONTIER_TRIAGE_FALLBACK_MAX_BYTES:-1048576}
+  AELEV_BSS_ROBOTS_MAX_BYTES: ${AELEV_BSS_ROBOTS_MAX_BYTES:-1048576}
+  AELEV_BSS_TIMEOUT_SECONDS: ${AELEV_BSS_TIMEOUT_SECONDS:-7}
+  AELEV_BSS_TRIAGE_CONCURRENCY: ${AELEV_BSS_TRIAGE_CONCURRENCY:-1}
+  AELEV_BSS_MAX_REDIRECTS: ${AELEV_BSS_MAX_REDIRECTS:-5}
+  AELEV_BSS_LEASE_SECONDS: ${AELEV_BSS_LEASE_SECONDS:-120}
+  AELEV_BSS_MAX_ATTEMPTS: ${AELEV_BSS_MAX_ATTEMPTS:-3}
+  AELEV_BSS_RETRY_SECONDS: ${AELEV_BSS_RETRY_SECONDS:-300}
+  AELEV_BSS_TECHNICAL_RECHECK_SECONDS: ${AELEV_BSS_TECHNICAL_RECHECK_SECONDS:-31536000}
+  AELEV_BSS_FRONTIER_RECHECK_SECONDS: ${AELEV_BSS_FRONTIER_RECHECK_SECONDS:-604800}
+  AELEV_BSS_WORKER_ID: ${AELEV_BSS_WORKER_ID:-}
+
+x-base-screening-image: &base-screening-image
+  image: ${AELEV_BSS_IMAGE:?set the exact Base Screening image}
+  build:
+    context: .
+    dockerfile: Dockerfile
+    target: runtime
+
+x-local-health: &local-health
+  test: [CMD, python, -S, /opt/aelev/src/base_screening/local_health.py]
+  interval: 10s
+  timeout: 5s
+  retries: 3
+
+x-telemetry-client: &telemetry-client
+  type: bind
+  source: ${AELEV_BSS_TELEMETRY_SECRET_ROOT:?set the telemetry secret root}/client
+  target: /run/secrets/telemetry/client
+  read_only: true
+  bind: {create_host_path: false}
+
+x-kafka-client: &kafka-client
+  type: bind
+  source: ${AELEV_BSS_KAFKA_SECRET_ROOT:?set the Base Screening Kafka identity directory}
+  target: /run/secrets/kafka
+  read_only: true
+  bind: {create_host_path: false}
+
+x-kafka-admin-identity: &kafka-admin-identity
+  type: bind
+  source: ${AELEV_BSS_KAFKA_ADMIN_SECRET_ROOT:?set the Base Screening Kafka deployment identity directory}
+  target: /run/secrets/kafka-admin
+  read_only: true
+  bind: {create_host_path: false}
+
+x-identity-ca: &identity-ca
+  type: bind
+  source: ${AELEV_BSS_OIDC_CA_SOURCE:?set the trusted OIDC CA file}
+  target: /run/secrets/identity/ca.crt
+  read_only: true
+  bind: {create_host_path: false}
+
+x-database-identity: &database-identity
+  type: bind
+  source: ${AELEV_BSS_DATABASE_SECRET_ROOT:?set the owned database identity directory}
+  target: /run/secrets/database
+  read_only: true
+  bind: {create_host_path: false}
+
+x-base-screening-runtime: &base-screening-runtime
+  <<: *base-screening-image
+  volumes: [*database-identity, *telemetry-client]
+  group_add: ["${AELEV_BSS_SECRET_GID:?set the secret-reading group}"]
+
+x-egress-identity: &egress-identity
+  type: bind
+  source: ${AELEV_BSS_EGRESS_SECRET_ROOT:?set the owned egress identity directory}
+  target: /run/secrets/egress
+  read_only: true
+  bind: {create_host_path: false}
+
+x-presentation-environment: &presentation-environment
+  AELEV_BSS_PRESENTATION_UI_URL: ${AELEV_BSS_PRESENTATION_UI_URL:?set the Platform UI URL}
+  AELEV_BSS_PRESENTATION_UI_IDENTITY_URL: ${AELEV_BSS_PRESENTATION_UI_IDENTITY_URL:?set the Platform UI identity URL}
+  AELEV_BSS_PRESENTATION_UI_REALM: ${AELEV_BSS_PRESENTATION_UI_REALM:?set the Platform UI realm}
+  AELEV_BSS_PRESENTATION_UI_CLIENT_ID: ${AELEV_BSS_PRESENTATION_UI_CLIENT_ID:?set the Base Screening publisher client}
+  AELEV_BSS_PRESENTATION_UI_AUDIENCE: ${AELEV_BSS_PRESENTATION_UI_AUDIENCE:?set the Platform UI audience}
+  AELEV_BSS_PRESENTATION_UI_MODULE_ID: ${AELEV_BSS_PRESENTATION_UI_MODULE_ID:?set the stable Base Screening module UUID}
+  AELEV_BSS_PRESENTATION_UI_INTERVAL_SECONDS: ${AELEV_BSS_PRESENTATION_UI_INTERVAL_SECONDS:?set the publication interval}
+  AELEV_BSS_PRESENTATION_UI_TIMEOUT_SECONDS: ${AELEV_BSS_PRESENTATION_UI_TIMEOUT_SECONDS:?set the publication timeout}
+  AELEV_BSS_PRESENTATION_UI_DESCRIPTION_REVISION: ${AELEV_BSS_PRESENTATION_UI_DESCRIPTION_REVISION:?set the description revision}
+  AELEV_BSS_PRESENTATION_UI_PUBLIC_URL: ${AELEV_BSS_PRESENTATION_UI_PUBLIC_URL:?set the browser Base Screening UI URL}
+  AELEV_BSS_PRESENTATION_UI_SWAGGER_URL: ${AELEV_BSS_PRESENTATION_UI_SWAGGER_URL:?set the browser Base Screening Swagger URL}
+
+services:
+  base-screening-topic-provisioner:
+    <<: *base-screening-image
+    image: ${AELEV_BSS_TOPIC_PROVISIONER_IMAGE:-${AELEV_BSS_IMAGE:?set the exact Base Screening image}}
+    command: ["topic-provisioner"]
+    restart: "no"
+    environment:
+      <<: *base-screening-environment
+      AELEV_BSS_KAFKA_ADMIN_CA_PATH: /run/secrets/kafka-admin/ca.crt
+      AELEV_BSS_KAFKA_ADMIN_CLIENT_CERT_PATH: /run/secrets/kafka-admin/client.crt
+      AELEV_BSS_KAFKA_ADMIN_CLIENT_KEY_PATH: /run/secrets/kafka-admin/client.key
+      AELEV_BSS_TOPIC_PARTITIONS: ${AELEV_BSS_TOPIC_PARTITIONS:?set owned topic partitions}
+      AELEV_BSS_TOPIC_REPLICATION_FACTOR: ${AELEV_BSS_TOPIC_REPLICATION_FACTOR:?set owned topic replication}
+      AELEV_BSS_TOPIC_MAX_MESSAGE_BYTES: ${AELEV_BSS_TOPIC_MAX_MESSAGE_BYTES:?set owned topic message bytes}
+      AELEV_BSS_TOPIC_MIN_INSYNC_REPLICAS: ${AELEV_BSS_TOPIC_MIN_INSYNC_REPLICAS:?set owned topic ISR}
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    security_opt: [no-new-privileges:true]
+    volumes: [*kafka-admin-identity, *telemetry-client]
+    group_add: ["${AELEV_BSS_SECRET_GID:?set the secret-reading group}"]
+    networks: [base-screening-events, base-screening-telemetry]
+
+  base-screening-delivery-worker:
+    <<: *base-screening-runtime
+    image: ${AELEV_BSS_DELIVERY_IMAGE:-${AELEV_BSS_IMAGE:?set the exact Base Screening image}}
+    command: ["delivery-worker"]
+    profiles: [active]
+    restart: ${AELEV_BSS_DELIVERY_RESTART_POLICY:-on-failure:3}
+    healthcheck: *local-health
+    environment:
+      <<: *base-screening-environment
+      AELEV_BSS_DELIVERY_RETRY_SECONDS: ${AELEV_BSS_DELIVERY_RETRY_SECONDS:-300}
+      AELEV_BSS_HEALTH_ROLE: delivery-worker
+    depends_on:
+      base-screening-migrator: {condition: service_completed_successfully}
+    read_only: true
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    security_opt: [no-new-privileges:true]
+    volumes: [*database-identity, *kafka-client, *telemetry-client]
+    networks: [base-screening-data, base-screening-events]
+
+  base-screening-snapshot-recovery-worker:
+    <<: *base-screening-runtime
+    image: ${AELEV_BSS_SNAPSHOT_RECOVERY_IMAGE:-${AELEV_BSS_IMAGE:?set the exact Base Screening image}}
+    command: ["snapshot-recovery-worker"]
+    profiles: [active]
+    restart: ${AELEV_BSS_SNAPSHOT_RECOVERY_RESTART_POLICY:-on-failure:3}
+    environment:
+      <<: *base-screening-environment
+      AELEV_BSS_HEALTH_ROLE: snapshot-recovery-worker
+    healthcheck: *local-health
+    depends_on:
+      base-screening-migrator: {condition: service_completed_successfully}
+    read_only: true
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    security_opt: [no-new-privileges:true]
+    networks: [base-screening-data]
+
+  base-screening-migrator:
+    <<: *base-screening-runtime
+    entrypoint: ["python", "-m", "base_screening.schema_release"]
+    command: ["upgrade"]
+    environment: *base-screening-environment
+    restart: "no"
+    networks: [base-screening-data]
+
+  base-screening-api:
+    <<: *base-screening-runtime
+    image: ${AELEV_BSS_API_IMAGE:-${AELEV_BSS_IMAGE:?set the exact Base Screening image}}
+    command: ["api"]
+    restart: ${AELEV_BSS_API_RESTART_POLICY:-on-failure:3}
+    environment:
+      <<: *base-screening-environment
+      SSL_CERT_FILE: /run/secrets/identity/ca.crt
+      AELEV_BSS_HEALTH_ROLE: api
+    depends_on:
+      base-screening-migrator: {condition: service_completed_successfully}
+    ports: ["127.0.0.1:${AELEV_BSS_HTTP_PORT:-18182}:8080"]
+    read_only: true
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - *database-identity
+      - *identity-ca
+      - *telemetry-client
+    group_add: ["${AELEV_BSS_SECRET_GID:?set the secret-reading group}"]
+    healthcheck:
+      test: [CMD, python, -S, /opt/aelev/src/base_screening/local_health.py]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks:
+      base-screening-data: {}
+      base-screening-identity: {}
+      base-screening-operator-access:
+        aliases: [base-screening-api, web-discovery-crawler-api]
+      base-screening-telemetry:
+        aliases: [api]
+
+  base-screening-delta-consumer:
+    <<: *base-screening-runtime
+    image: ${AELEV_BSS_CONSUMER_IMAGE:-${AELEV_BSS_IMAGE:?set the exact Base Screening image}}
+    command: ["consumer"]
+    profiles: [intake, active]
+    restart: ${AELEV_BSS_CONSUMER_RESTART_POLICY:-on-failure:3}
+    environment:
+      <<: *base-screening-environment
+      AELEV_BSS_HEALTH_ROLE: consumer
+    healthcheck: *local-health
+    depends_on:
+      base-screening-migrator: {condition: service_completed_successfully}
+    read_only: true
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    security_opt: [no-new-privileges:true]
+    volumes: [*database-identity, *kafka-client, *telemetry-client]
+    networks:
+      base-screening-data: {}
+      base-screening-events:
+        aliases: [base-screening, web-discovery-crawler]
+      base-screening-telemetry: {}
+
+  base-screening-outbox-publisher:
+    <<: *base-screening-runtime
+    image: ${AELEV_BSS_OUTBOX_IMAGE:-${AELEV_BSS_IMAGE:?set the exact Base Screening image}}
+    command: ["outbox-publisher"]
+    restart: ${AELEV_BSS_OUTBOX_RESTART_POLICY:-on-failure:3}
+    environment:
+      <<: *base-screening-environment
+      AELEV_BSS_HEALTH_ROLE: outbox-publisher
+    healthcheck: *local-health
+    depends_on:
+      base-screening-migrator: {condition: service_completed_successfully}
+      base-screening-topic-provisioner: {condition: service_completed_successfully}
+    read_only: true
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    security_opt: [no-new-privileges:true]
+    volumes: [*database-identity, *kafka-client, *telemetry-client]
+    networks: [base-screening-data, base-screening-events, base-screening-telemetry]
+
+  base-screening-triage-worker:
+    <<: *base-screening-runtime
+    image: ${AELEV_BSS_TRIAGE_IMAGE:-${AELEV_BSS_IMAGE:?set the exact Base Screening image}}
+    command: ["triage-worker"]
+    restart: ${AELEV_BSS_TRIAGE_RESTART_POLICY:-on-failure:3}
+    environment:
+      <<: *base-screening-environment
+      AELEV_BSS_HEALTH_ROLE: triage-worker
+    healthcheck: *local-health
+    depends_on:
+      base-screening-migrator: {condition: service_completed_successfully}
+    read_only: true
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - *database-identity
+      - *egress-identity
+      - *telemetry-client
+    group_add: ["${AELEV_BSS_SECRET_GID:?set the secret-reading group}"]
+    networks: [base-screening-data, base-screening-egress, base-screening-telemetry]
+
+  base-screening-policy-projection-consumer:
+    <<: *base-screening-runtime
+    image: ${AELEV_BSS_POLICY_PROJECTION_IMAGE:-${AELEV_BSS_IMAGE:?set the exact Base Screening image}}
+    command: ["policy-projection-consumer"]
+    profiles: [intake, active]
+    environment:
+      <<: *base-screening-environment
+      AELEV_BSS_HEALTH_ROLE: policy-projection-consumer
+    healthcheck: *local-health
+    restart: ${AELEV_BSS_POLICY_PROJECTION_RESTART_POLICY:-on-failure:3}
+    depends_on:
+      base-screening-migrator: {condition: service_completed_successfully}
+    read_only: true
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    security_opt: [no-new-privileges:true]
+    volumes: [*database-identity, *kafka-client, *telemetry-client]
+    networks: [base-screening-data, base-screening-events, base-screening-telemetry]
+
+  base-screening-ui:
+    image: ${AELEV_BSS_UI_IMAGE:?set the exact Base Screening UI image}
+    build:
+      context: ./ui
+      dockerfile: Dockerfile
+      args:
+        VITE_KEYCLOAK_URL: ${AELEV_BSS_UI_IDENTITY_URL:?set the browser identity URL}
+        VITE_KEYCLOAK_REALM: ${AELEV_BSS_UI_IDENTITY_REALM:?set the browser identity realm}
+        VITE_KEYCLOAK_CLIENT_ID: ${AELEV_BSS_UI_OIDC_CLIENT_ID:?set the Base Screening UI client}
+        VITE_KEYCLOAK_ORIGIN: ${AELEV_BSS_UI_IDENTITY_ORIGIN:?set the browser identity origin}
+        VITE_PLATFORM_UI_ORIGIN: ${AELEV_BSS_PLATFORM_UI_ORIGIN:?set the Platform UI browser origin}
+    ports: ["127.0.0.1:${AELEV_BSS_UI_PUBLIC_PORT:?set the Base Screening UI port}:8080"]
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+      - /var/cache/nginx:size=16m
+      - /var/run:size=1m
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+    restart: ${AELEV_BSS_UI_RESTART_POLICY:-on-failure:3}
+    networks:
+      base-screening-operator-access:
+        aliases: [base-screening-ui]
+
+  base-screening-status-publisher:
+    <<: *base-screening-image
+    image: ${AELEV_BSS_STATUS_IMAGE:-${AELEV_BSS_IMAGE:?set the exact Base Screening image}}
+    profiles: [ui]
+    entrypoint: ["python", "-m", "base_screening.status_publisher"]
+    command: [run]
+    stop_grace_period: 2m
+    user: "10001:10001"
+    environment: *presentation-environment
+    restart: ${AELEV_BSS_STATUS_RESTART_POLICY:-on-failure:3}
+    read_only: true
+    tmpfs: ["/tmp:size=8m,mode=1777"]
+    security_opt: [no-new-privileges:true]
+    extra_hosts: ["host.docker.internal:host-gateway", "keycloak:host-gateway"]
+    mem_limit: ${AELEV_BSS_PRESENTATION_UI_MEMORY_LIMIT:?set the publisher memory limit}
+    volumes:
+      - base-screening-status-data:/var/lib/aelev-status
+      - type: bind
+        source: ${AELEV_BSS_PRESENTATION_UI_SECRET_ROOT:?set the publisher secret root}
+        target: /run/secrets/status
+        read_only: true
+        bind: {create_host_path: false}
+    networks: [base-screening-operator-access]
+    depends_on:
+      base-screening-api: {condition: service_healthy}
+      base-screening-ui: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-S", "/opt/aelev/publisher-health.py", "AELEV_BSS_PRESENTATION_"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+
+  base-screening-status-provision:
+    <<: *base-screening-image
+    profiles: [provision]
+    entrypoint: ["python", "-m", "base_screening.status_publisher"]
+    command: [provision]
+    user: "${AELEV_BSS_PRESENTATION_UI_PROVISION_UID:?set the provision UID}:${AELEV_BSS_SECRET_GID:?set the secret-reading group}"
+    environment: *presentation-environment
+    restart: "no"
+    read_only: true
+    tmpfs: ["/tmp:size=8m,mode=1777"]
+    security_opt: [no-new-privileges:true]
+    extra_hosts: ["host.docker.internal:host-gateway", "keycloak:host-gateway"]
+    volumes:
+      - type: bind
+        source: ${AELEV_BSS_PRESENTATION_UI_SECRET_ROOT:?set the publisher secret root}
+        target: /run/secrets/status
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_BSS_PRESENTATION_UI_ADMIN_ROOT:?set the publisher admin root}
+        target: /run/secrets/status-admin
+        read_only: true
+        bind: {create_host_path: false}
+    networks: [base-screening-operator-access]
+
+  base-screening-oidc-provision:
+    <<: *base-screening-image
+    profiles: [provision]
+    entrypoint: ["python", "-m", "base_screening.oidc_provision"]
+    user: "${AELEV_BSS_PRESENTATION_UI_PROVISION_UID:?set the provision UID}:${AELEV_BSS_SECRET_GID:?set the secret-reading group}"
+    environment:
+      AELEV_BSS_OIDC_ADMIN_URL: ${AELEV_BSS_OIDC_ADMIN_URL:?set the internal Keycloak admin URL}
+      AELEV_BSS_UI_IDENTITY_REALM: ${AELEV_BSS_UI_IDENTITY_REALM:?set the browser identity realm}
+      AELEV_BSS_OIDC_AUDIENCE: ${AELEV_BSS_OIDC_AUDIENCE:?set the Base Screening audience}
+      AELEV_BSS_OIDC_CLIENT_ID: ${AELEV_BSS_OIDC_CLIENT_ID:?set the Base Screening Swagger client}
+      AELEV_BSS_UI_OIDC_CLIENT_ID: ${AELEV_BSS_UI_OIDC_CLIENT_ID:?set the Base Screening UI client}
+      AELEV_BSS_PRESENTATION_UI_PUBLIC_URL: ${AELEV_BSS_PRESENTATION_UI_PUBLIC_URL:?set the browser Base Screening UI URL}
+      AELEV_BSS_PRESENTATION_UI_SWAGGER_URL: ${AELEV_BSS_PRESENTATION_UI_SWAGGER_URL:?set the browser Base Screening Swagger URL}
+      AELEV_BSS_OPERATOR_USER: ${AELEV_BSS_OPERATOR_USER:?set the exact platform operator}
+    restart: "no"
+    read_only: true
+    tmpfs: ["/tmp:size=8m,mode=1777"]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - type: bind
+        source: ${AELEV_BSS_PRESENTATION_UI_SECRET_ROOT:?set the publisher secret root}
+        target: /run/secrets/status
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_BSS_PRESENTATION_UI_ADMIN_ROOT:?set the publisher admin root}
+        target: /run/secrets/status-admin
+        read_only: true
+        bind: {create_host_path: false}
+    networks: [base-screening-identity]
+
+  base-screening-telemetry-sender:
+    image: ${AELEV_BSS_TELEMETRY_SENDER_IMAGE:?set the exact telemetry sender image}
+    stop_grace_period: 1m
+    command: [python, /opt/aelev/delivery.py, run, --config, /etc/aelev/sender.local.json]
+    user: "10001:10001"
+    group_add: ["${AELEV_BSS_SECRET_GID:?set the secret-reading group}"]
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: "${AELEV_BSS_TELEMETRY_RESTART_POLICY:-on-failure:3}"
+    mem_limit: ${AELEV_BSS_TELEMETRY_MEMORY_LIMIT:?set the telemetry sender memory limit}
+    extra_hosts: ["delivery:host-gateway"]
+    volumes:
+      - type: bind
+        source: ./observability
+        target: /etc/aelev
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_BSS_TELEMETRY_SECRET_ROOT:?set the telemetry secret root}/sender
+        target: /run/secrets/telemetry/sender
+        read_only: true
+        bind: {create_host_path: false}
+      - base-screening-telemetry-data:/var/lib/delivery
+    networks:
+      base-screening-telemetry:
+        aliases: [base-screening-telemetry-sender]
+      base-screening-telemetry-uplink: {}
+    depends_on:
+      base-screening-api: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -S, /opt/aelev/delivery_health.py]
+      interval: 10s
+      timeout: 15s
+      retries: 6
+
+  base-screening-telemetry-data-init:
+    image: ${AELEV_BSS_TELEMETRY_SENDER_IMAGE:?set the exact telemetry sender image}
+    profiles: [provision]
+    network_mode: none
+    user: "0:0"
+    entrypoint: [python, -c]
+    command: ["import os; os.chown('/journal',10001,10001); os.chmod('/journal',0o700)"]
+    restart: "no"
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER]
+    security_opt: [no-new-privileges:true]
+    volumes: [base-screening-telemetry-data:/journal]
+
+  base-screening-dashboard-publisher:
+    <<: *base-screening-image
+    profiles: [provision]
+    entrypoint: ["python", "-m", "base_screening.dashboard_publisher"]
+    environment:
+      AELEV_BSS_GRAFANA_URL: ${AELEV_BSS_GRAFANA_URL:?set the Grafana HTTPS origin}
+      AELEV_BSS_GRAFANA_FOLDER_UID: ${AELEV_BSS_GRAFANA_FOLDER_UID:?set the Base Screening Grafana folder}
+      AELEV_BSS_GRAFANA_DASHBOARD_FILE: /opt/aelev/observability/dashboard.json
+      AELEV_BSS_GRAFANA_CA_FILE: /run/secrets/grafana/grafana-ca.crt
+      AELEV_BSS_GRAFANA_TOKEN_FILE: /run/secrets/grafana/token
+    user: "10001:10001"
+    group_add: ["${AELEV_BSS_GRAFANA_SECRET_GID:?set the Grafana publisher secret group}"]
+    read_only: true
+    tmpfs: ["/tmp:size=8m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    extra_hosts: ["grafana:host-gateway"]
+    restart: "no"
+    volumes:
+      - type: bind
+        source: ${AELEV_BSS_GRAFANA_SECRET_ROOT:?set the Grafana publisher secrets}
+        target: /run/secrets/grafana
+        read_only: true
+        bind: {create_host_path: false}
+    networks: [base-screening-operator-access]
+
+networks:
+  base-screening-data:
+    name: ${AELEV_BSS_DATA_NETWORK:-aelev-crawler-data}
+    external: true
+  base-screening-egress:
+    name: ${AELEV_BSS_EGRESS_NETWORK:?set the provider-owned access network}
+    external: ${AELEV_BSS_EGRESS_NETWORK_EXTERNAL:?true for same-host provider access; false for a firewall-restricted owned WAN route}
+  base-screening-identity:
+    name: ${AELEV_BSS_IDENTITY_NETWORK:-aelev-identity}
+    external: true
+  base-screening-operator-access:
+    name: ${AELEV_BSS_OPERATOR_NETWORK:-aelev-operator}
+    external: true
+  base-screening-events:
+    name: ${AELEV_BSS_KAFKA_NETWORK:-aelev-events}
+    external: true
+  base-screening-telemetry:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${AELEV_BSS_TELEMETRY_SUBNET:?set the owner-local telemetry subnet}
+  base-screening-telemetry-uplink:
+    ipam:
+      config:
+        - subnet: ${AELEV_BSS_TELEMETRY_UPLINK_SUBNET:?set the owner-local telemetry uplink subnet}
+
+volumes:
+  base-screening-status-data:
+    name: ${AELEV_BSS_COMPOSE_PROJECT:?set owner project}_status-data
+    external: ${AELEV_BSS_EXISTING_VOLUMES_EXTERNAL:-false}
+  base-screening-telemetry-data:
+    name: ${AELEV_BSS_COMPOSE_PROJECT:?set owner project}_telemetry-data
+    external: ${AELEV_BSS_EXISTING_VOLUMES_EXTERNAL:-false}

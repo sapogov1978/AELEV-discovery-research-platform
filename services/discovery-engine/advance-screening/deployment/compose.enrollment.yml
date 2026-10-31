@@ -1,0 +1,29 @@
+name: ${AELEV_ASC_INSTALLATION_PROJECT:?set control installation project}
+
+services:
+  advance-screening-installation-enrollment:
+    image: ${AELEV_ASC_INSTALLER_IMAGE:?set approved installer image}
+    command: [control, --plan, /run/bootstrap/plan.json, --operator-root, /var/lib/aelev-installation, --client-root, /var/lib/aelev-asc-client]
+    read_only: true
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - advance-screening-installation-operator-state:/var/lib/aelev-installation
+      - advance-screening-installation-client-state:/var/lib/aelev-asc-client
+      - type: bind
+        source: ${AELEV_ASC_INSTALLATION_PLAN:?set initial installation plan}
+        target: /run/bootstrap/plan.json
+        read_only: true
+        bind: {create_host_path: false}
+    ports:
+      - "${AELEV_ASC_INSTALLATION_BIND_ADDRESS:?set enrollment listen address}:${AELEV_ASC_INSTALLATION_PUBLIC_PORT:?set enrollment TLS port}:18191"
+    restart: "on-failure:3"
+    mem_limit: 256m
+    pids_limit: 64
+
+volumes:
+  advance-screening-installation-operator-state:
+    name: ${AELEV_ASC_INSTALLATION_OPERATOR_VOLUME:?set isolated operator volume}
+  advance-screening-installation-client-state:
+    name: ${AELEV_ASC_INSTALLATION_CLIENT_VOLUME:?set control client config volume}

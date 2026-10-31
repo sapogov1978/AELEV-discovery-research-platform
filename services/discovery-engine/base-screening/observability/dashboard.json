@@ -1,0 +1,89 @@
+{
+  "id": null,
+  "uid": "aelev-base-screening",
+  "title": "DRP - Базовый отсев",
+  "schemaVersion": 41,
+  "version": 0,
+  "tags": ["aelev", "base-screening"],
+  "timezone": "utc",
+  "refresh": "15s",
+  "time": {"from": "now-24h", "to": "now"},
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Результат базового отсева",
+      "description": "Текущий маршрут страниц: ещё ожидают решения, выбраны для передачи дальше или отсеяны.",
+      "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "aelev-prometheus"},
+      "targets": [
+        {"refId": "A", "expr": "aelev_base_screening_frontier_route{owner_id=\"base-screening\",route=\"incoming\"}", "legendFormat": "ожидают решения"},
+        {"refId": "B", "expr": "aelev_base_screening_frontier_route{owner_id=\"base-screening\",route=\"forwarded\"}", "legendFormat": "решено передать"},
+        {"refId": "C", "expr": "aelev_base_screening_frontier_route{owner_id=\"base-screening\",route=\"rejected\"}", "legendFormat": "отсеяны"}
+      ],
+      "fieldConfig": {"defaults": {"unit": "short", "min": 0}, "overrides": []},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"], "values": false}, "orientation": "horizontal", "textMode": "auto", "colorMode": "value", "graphMode": "area", "justifyMode": "auto"}
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Исходящий журнал",
+      "description": "Уникальные страницы с действующей передачей, чья команда REQUEST подтверждённо опубликована в Kafka для следующей стадии.",
+      "gridPos": {"x": 12, "y": 8, "w": 12, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "aelev-prometheus"},
+      "targets": [{"refId": "A", "expr": "aelev_base_screening_published_transfers{owner_id=\"base-screening\"}", "legendFormat": "отправлено"}],
+      "fieldConfig": {"defaults": {"unit": "short", "min": 0}, "overrides": []},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"], "values": false}, "orientation": "horizontal", "textMode": "auto", "colorMode": "value", "graphMode": "area", "justifyMode": "auto"}
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Локализации политики",
+      "description": "Общее число локализаций политики во всех внутренних состояниях.",
+      "gridPos": {"x": 0, "y": 16, "w": 12, "h": 9},
+      "datasource": {"type": "prometheus", "uid": "aelev-prometheus"},
+      "targets": [{"refId": "A", "expr": "sum(aelev_base_screening_localizations{owner_id=\"base-screening\"})", "legendFormat": "локализаций"}],
+      "fieldConfig": {"defaults": {"unit": "short", "min": 0}, "overrides": []},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"], "values": false}, "orientation": "horizontal", "textMode": "value_and_name", "colorMode": "value", "graphMode": "none", "justifyMode": "auto"}
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Карантин входных событий",
+      "description": "Неразрешённые входные Kafka-события, не прошедшие проверку контракта. Это не отсеянные страницы; разрешённые записи сохраняются в аудите, но больше не входят в число.",
+      "gridPos": {"x": 12, "y": 16, "w": 12, "h": 9},
+      "datasource": {"type": "prometheus", "uid": "aelev-prometheus"},
+      "targets": [{"refId": "A", "expr": "aelev_base_screening_quarantined_events{owner_id=\"base-screening\"}", "legendFormat": "карантин"}],
+      "fieldConfig": {"defaults": {"unit": "short", "min": 0}, "overrides": []},
+      "options": {"legend": {"displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "multi", "sort": "desc"}}
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Очередь и обработка",
+      "description": "Размер собственной очереди и логическое состояние обработки; состояние включено только при свежем heartbeat triage.",
+      "gridPos": {"x": 0, "y": 25, "w": 12, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "aelev-prometheus"},
+      "targets": [
+        {"refId": "A", "expr": "aelev_base_screening_queue_depth{owner_id=\"base-screening\"}", "legendFormat": "заданий"},
+        {"refId": "B", "expr": "aelev_base_screening_processing_active{owner_id=\"base-screening\"}", "legendFormat": "обработка"}
+      ],
+      "fieldConfig": {"defaults": {"unit": "short", "min": 0}, "overrides": [{"matcher": {"id": "byName", "options": "обработка"}, "properties": [{"id": "mappings", "value": [{"type": "value", "options": {"0": {"text": "выключена", "color": "orange", "index": 0}, "1": {"text": "включена", "color": "green", "index": 1}}}]}]}]},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"], "values": false}, "orientation": "horizontal", "textMode": "value_and_name", "colorMode": "value", "graphMode": "none", "justifyMode": "auto"}
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Скорость обработки",
+      "description": "Отсеянные плюс переданные уникальные страницы за последний час и среднее в час за сутки; включены ручные и технические результаты.",
+      "gridPos": {"x": 0, "y": 0, "w": 24, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "aelev-prometheus"},
+      "targets": [
+        {"refId": "A", "expr": "aelev_base_screening_processed_last_hour{owner_id=\"base-screening\"}", "legendFormat": "за час"},
+        {"refId": "B", "expr": "aelev_base_screening_processed_last_24_hours{owner_id=\"base-screening\"} / 24", "legendFormat": "среднее в час за сутки"}
+      ],
+      "fieldConfig": {"defaults": {"unit": "short", "min": 0}, "overrides": []},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"], "values": false}, "orientation": "horizontal", "textMode": "auto", "colorMode": "value", "graphMode": "area", "justifyMode": "auto"}
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.aelev.dev/document-snapshots/v1",
+  "title": "Document snapshot contracts",
+  "$defs": {
+    "SafeHeader": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "value"],
+      "properties": {
+        "name": { "enum": ["Content-Type", "Content-Encoding", "Content-Length", "ETag", "Last-Modified", "Content-Language", "License"] },
+        "value": { "type": "string", "maxLength": 4096 }
+      }
+    },
+    "DocumentSnapshotManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "snapshot_id", "snapshot_urn", "schema_version", "owner_context",
+        "source_id", "sensor_id", "connector_release_id", "request_id",
+        "session_id", "method", "sanitized_url", "redirect_chain",
+        "status_code", "observed_at", "recorded_at", "content_digest", "manifest_digest",
+        "content_length", "safe_headers", "declared_media_type",
+        "detected_media_type", "format_detector", "format_detector_version",
+        "format_confidence", "completeness", "access_classification",
+        "license", "legal_hold", "security_report_refs", "archive_policy"
+      ],
+      "properties": {
+        "snapshot_id": { "$ref": "common.schema.json#/$defs/UuidV7" },
+        "snapshot_urn": { "$ref": "common.schema.json#/$defs/UuidV7Urn" },
+        "schema_version": { "$ref": "common.schema.json#/$defs/Version" },
+        "owner_context": { "enum": ["SENSOR_RUNTIME", "DISCOVERY_REGISTRY"] },
+        "source_id": { "type": "string", "minLength": 1 },
+        "sensor_id": { "type": "string", "minLength": 1 },
+        "connector_release_id": { "type": "string", "minLength": 1 },
+        "request_id": { "type": "string", "minLength": 1 },
+        "session_id": { "type": "string", "minLength": 1 },
+        "method": { "type": "string", "pattern": "^[A-Z]+$" },
+        "sanitized_url": { "type": "string", "format": "uri", "maxLength": 8192 },
+        "redirect_chain": { "type": "array", "items": { "type": "string", "format": "uri" }, "maxItems": 32 },
+        "status_code": { "type": "integer", "minimum": 100, "maximum": 599 },
+        "observed_at": { "$ref": "common.schema.json#/$defs/Rfc3339" },
+        "recorded_at": { "$ref": "common.schema.json#/$defs/Rfc3339" },
+        "source_time_hints": { "type": "array", "items": { "type": "string", "maxLength": 1024 }, "maxItems": 64 },
+        "content_digest": { "$ref": "common.schema.json#/$defs/Sha256" },
+        "manifest_digest": { "$ref": "common.schema.json#/$defs/Sha256" },
+        "content_length": { "type": "integer", "minimum": 0 },
+        "safe_headers": { "type": "array", "items": { "$ref": "#/$defs/SafeHeader" }, "maxItems": 32 },
+        "declared_media_type": { "type": ["string", "null"], "maxLength": 256 },
+        "detected_media_type": { "type": ["string", "null"], "maxLength": 256 },
+        "declared_encoding": { "type": ["string", "null"], "maxLength": 128 },
+        "detected_encoding": { "type": ["string", "null"], "maxLength": 128 },
+        "format_detector": { "type": "string", "minLength": 1 },
+        "format_detector_version": { "$ref": "common.schema.json#/$defs/Version" },
+        "format_confidence": { "$ref": "common.schema.json#/$defs/Probability" },
+        "completeness": { "enum": ["COMPLETE", "PARTIAL", "UNKNOWN"] },
+        "partial_reason": { "type": ["string", "null"], "maxLength": 1024 },
+        "expected_length": { "type": ["integer", "null"], "minimum": 0 },
+        "access_classification": { "enum": ["PUBLIC", "LICENSED", "RESTRICTED", "LEGAL_HOLD"] },
+        "license": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "access_requirements": { "type": "array", "items": { "type": "string", "maxLength": 512 }, "uniqueItems": true },
+        "legal_hold": { "type": "boolean" },
+        "signature_refs": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/Urn" }, "uniqueItems": true },
+        "certificate_refs": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/Urn" }, "uniqueItems": true },
+        "security_report_refs": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/Urn" }, "uniqueItems": true },
+        "archive_policy": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "parts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["snapshot_urn", "content_digest", "role", "order"],
+            "properties": {
+              "snapshot_urn": { "$ref": "common.schema.json#/$defs/UuidV7Urn" },
+              "content_digest": { "$ref": "common.schema.json#/$defs/Sha256" },
+              "role": { "type": "string", "minLength": 1, "maxLength": 128 },
+              "order": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "DerivedDocumentRepresentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "representation_id", "representation_urn", "source_snapshot_urn",
+        "source_digest", "representation_type", "result_digest",
+        "transformer_id", "transformer_version", "parameters_digest",
+        "processed_at", "access_classification"
+      ],
+      "properties": {
+        "representation_id": { "$ref": "common.schema.json#/$defs/UuidV7" },
+        "representation_urn": { "$ref": "common.schema.json#/$defs/UuidV7Urn" },
+        "source_snapshot_urn": { "$ref": "common.schema.json#/$defs/UuidV7Urn" },
+        "source_digest": { "$ref": "common.schema.json#/$defs/Sha256" },
+        "representation_type": { "enum": ["DECOMPRESSED", "TEXT", "DOM", "OCR", "TRANSCRIPT", "OTHER"] },
+        "result_digest": { "$ref": "common.schema.json#/$defs/Sha256" },
+        "transformer_id": { "type": "string", "minLength": 1 },
+        "transformer_version": { "$ref": "common.schema.json#/$defs/Version" },
+        "parameters_digest": { "$ref": "common.schema.json#/$defs/Sha256" },
+        "processed_at": { "$ref": "common.schema.json#/$defs/Rfc3339" },
+        "access_classification": { "enum": ["PUBLIC", "LICENSED", "RESTRICTED", "LEGAL_HOLD"] }
+      }
+    },
+    "FragmentSelector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["selector_version", "target_urn", "target_digest", "type", "value"],
+      "properties": {
+        "selector_version": { "type": "integer", "const": 1 },
+        "target_urn": { "$ref": "common.schema.json#/$defs/UuidV7Urn" },
+        "target_digest": { "$ref": "common.schema.json#/$defs/Sha256" },
+        "type": {
+          "enum": ["ByteRangeSelector", "JsonPointerSelector", "TextPositionSelector", "TextQuoteSelector", "DomSelector", "PdfRegionSelector", "ImageRegionSelector", "MediaTimeSelector"]
+        },
+        "value": { "type": "object" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "ByteRangeSelector" } } },
+          "then": { "properties": { "value": { "$ref": "#/$defs/ByteRangeValue" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "JsonPointerSelector" } } },
+          "then": { "properties": { "value": { "$ref": "#/$defs/JsonPointerValue" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "TextPositionSelector" } } },
+          "then": { "properties": { "value": { "$ref": "#/$defs/TextPositionValue" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "TextQuoteSelector" } } },
+          "then": { "properties": { "value": { "$ref": "#/$defs/TextQuoteValue" } } }
+        },
+        {
+          "if": { "properties": { "type": { "enum": ["PdfRegionSelector", "ImageRegionSelector"] } } },
+          "then": { "properties": { "value": { "$ref": "#/$defs/RegionValue" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "MediaTimeSelector" } } },
+          "then": { "properties": { "value": { "$ref": "#/$defs/MediaTimeValue" } } }
+        }
+      ]
+    },
+    "ByteRangeValue": {
+      "type": "object", "additionalProperties": false, "required": ["start", "end"],
+      "properties": { "start": { "type": "integer", "minimum": 0 }, "end": { "type": "integer", "minimum": 1 } }
+    },
+    "JsonPointerValue": {
+      "type": "object", "additionalProperties": false, "required": ["pointer"],
+      "properties": { "pointer": { "type": "string", "pattern": "^(?:|/(?:[^~/]|~[01])*)$" } }
+    },
+    "TextPositionValue": {
+      "type": "object", "additionalProperties": false, "required": ["start", "end"],
+      "properties": { "start": { "type": "integer", "minimum": 0 }, "end": { "type": "integer", "minimum": 1 } }
+    },
+    "TextQuoteValue": {
+      "type": "object", "additionalProperties": false, "required": ["exact"],
+      "properties": { "exact": { "type": "string", "minLength": 1 }, "prefix": { "type": "string" }, "suffix": { "type": "string" } }
+    },
+    "RegionValue": {
+      "type": "object", "additionalProperties": false, "required": ["x", "y", "width", "height", "unit"],
+      "properties": {
+        "page": { "type": "integer", "minimum": 1 }, "x": { "type": "number", "minimum": 0 }, "y": { "type": "number", "minimum": 0 },
+        "width": { "type": "number", "exclusiveMinimum": 0 }, "height": { "type": "number", "exclusiveMinimum": 0 }, "unit": { "enum": ["PIXEL", "POINT", "PERCENT"] }
+      }
+    },
+    "MediaTimeValue": {
+      "type": "object", "additionalProperties": false, "required": ["start_seconds", "end_seconds"],
+      "properties": { "start_seconds": { "type": "number", "minimum": 0 }, "end_seconds": { "type": "number", "exclusiveMinimum": 0 } }
+    }
+  }
+}

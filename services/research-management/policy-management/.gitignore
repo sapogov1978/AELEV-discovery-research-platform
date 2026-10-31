@@ -1,0 +1,14 @@
+.env
+runtime/
+secrets/database-password
+secrets/status/
+secrets/status-admin/
+secrets/ui/
+secrets/telemetry/
+secrets/grafana/
+secrets/publisher-heartbeat-*/
+ui/dist/
+ui/node_modules/
+__pycache__/
+.pytest_cache/
+.ruff_cache/

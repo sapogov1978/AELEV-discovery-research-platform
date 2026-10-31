@@ -1,0 +1,2986 @@
+{
+  "artifact_version": "4.0.0",
+  "canonical_source": "service-owned standalone contract snapshot",
+  "schemas": {
+    "PolicyLocalizationProvidedV3": {
+      "allOf": [
+        {
+          "properties": {
+            "causationid": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "correlationid": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "datacontenttype": {
+              "const": "application/json"
+            },
+            "dataschema": {
+              "format": "uri",
+              "type": "string"
+            },
+            "id": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "signature": {
+              "additionalProperties": false,
+              "properties": {
+                "algorithm": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "canonicalization": {
+                  "const": "RFC8785"
+                },
+                "certificate_ref": {
+                  "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+                  "type": "string"
+                },
+                "key_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "protected": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "signature": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "trust_domain": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "protected",
+                "signature",
+                "certificate_ref",
+                "trust_domain",
+                "algorithm",
+                "key_id",
+                "canonicalization"
+              ],
+              "type": "object"
+            },
+            "source": {
+              "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+              "type": "string"
+            },
+            "specversion": {
+              "const": "1.0"
+            },
+            "subject": {
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            },
+            "time": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "traceparent": {
+              "pattern": "^[0-9a-f]{2}-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$",
+              "type": "string"
+            },
+            "type": {
+              "pattern": "^com\\.aelev\\.[a-z0-9.-]+\\.v[1-9][0-9]*$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "time",
+            "subject",
+            "datacontenttype",
+            "dataschema",
+            "correlationid",
+            "causationid",
+            "traceparent",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "data": {
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "properties": {
+                    "provenance": {
+                      "allOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "input_refs": {
+                              "items": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "digest": {
+                                    "pattern": "^sha256:[0-9a-f]{64}$",
+                                    "type": "string"
+                                  },
+                                  "id": {
+                                    "maxLength": 256,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  },
+                                  "version": {
+                                    "maxLength": 128,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "version"
+                                ],
+                                "type": "object"
+                              },
+                              "type": "array",
+                              "uniqueItems": true
+                            },
+                            "manifest_digest": {
+                              "pattern": "^sha256:[0-9a-f]{64}$",
+                              "type": "string"
+                            },
+                            "manifest_urn": {
+                              "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+                              "type": "string"
+                            },
+                            "owner_context": {
+                              "enum": [
+                                "DISCOVERY_REGISTRY",
+                                "SENSOR_CONNECTOR_BUILDER",
+                                "ZONE_INGESTION",
+                                "WEB_DISCOVERY_CRAWLER",
+                                "POLICY_MANAGEMENT",
+                                "TRANSLATOR_SERVICE",
+                                "CONNECTOR_BUILDER",
+                                "CONNECTOR_REVIEW_CERTIFICATION",
+                                "SENSOR_RUNTIME",
+                                "SECURITY_PLATFORM"
+                              ]
+                            },
+                            "producer_id": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "producer_version": {
+                              "maxLength": 128,
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "owner_context",
+                            "producer_id",
+                            "producer_version",
+                            "input_refs"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "properties": {
+                            "owner_context": {
+                              "const": "POLICY_MANAGEMENT"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "status": {
+                        "const": "READY"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "description": {
+                        "minLength": 1
+                      },
+                      "error_code": {
+                        "maxLength": 0
+                      },
+                      "negative_terms": {
+                        "minItems": 1
+                      },
+                      "positive_terms": {
+                        "minItems": 1
+                      },
+                      "title": {
+                        "minLength": 1
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "status": {
+                        "const": "FAILED"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "description": {
+                        "maxLength": 0
+                      },
+                      "error_code": {
+                        "minLength": 1
+                      },
+                      "negative_terms": {
+                        "maxItems": 0
+                      },
+                      "positive_terms": {
+                        "maxItems": 0
+                      },
+                      "title": {
+                        "maxLength": 0
+                      }
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "description": {
+                  "maxLength": 48000,
+                  "type": "string"
+                },
+                "error_code": {
+                  "maxLength": 128,
+                  "type": "string"
+                },
+                "localization_ref": {
+                  "pattern": "^sha256:[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "negative_terms": {
+                  "items": {
+                    "maxLength": 48000,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 499,
+                  "minItems": 0,
+                  "type": "array",
+                  "uniqueItems": false
+                },
+                "policy_ref": {
+                  "pattern": "^sha256:[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "positive_terms": {
+                  "items": {
+                    "maxLength": 48000,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 499,
+                  "minItems": 0,
+                  "type": "array",
+                  "uniqueItems": false
+                },
+                "provenance": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "input_refs": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "digest": {
+                            "pattern": "^sha256:[0-9a-f]{64}$",
+                            "type": "string"
+                          },
+                          "id": {
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "version": {
+                            "maxLength": 128,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "version"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array",
+                      "uniqueItems": true
+                    },
+                    "manifest_digest": {
+                      "pattern": "^sha256:[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "manifest_urn": {
+                      "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+                      "type": "string"
+                    },
+                    "owner_context": {
+                      "enum": [
+                        "DISCOVERY_REGISTRY",
+                        "SENSOR_CONNECTOR_BUILDER",
+                        "ZONE_INGESTION",
+                        "WEB_DISCOVERY_CRAWLER",
+                        "POLICY_MANAGEMENT",
+                        "TRANSLATOR_SERVICE",
+                        "CONNECTOR_BUILDER",
+                        "CONNECTOR_REVIEW_CERTIFICATION",
+                        "SENSOR_RUNTIME",
+                        "SECURITY_PLATFORM"
+                      ]
+                    },
+                    "producer_id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "producer_version": {
+                      "maxLength": 128,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "owner_context",
+                    "producer_id",
+                    "producer_version",
+                    "input_refs"
+                  ],
+                  "type": "object"
+                },
+                "recorded_at": {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                "request_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "schema_version": {
+                  "const": "3.0.0"
+                },
+                "source_language": {
+                  "const": "en"
+                },
+                "status": {
+                  "enum": [
+                    "READY",
+                    "FAILED"
+                  ]
+                },
+                "target_language": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "title": {
+                  "maxLength": 48000,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "recorded_at",
+                "schema_version",
+                "provenance",
+                "request_id",
+                "policy_ref",
+                "source_language",
+                "target_language",
+                "status",
+                "title",
+                "description",
+                "positive_terms",
+                "negative_terms",
+                "localization_ref",
+                "error_code"
+              ],
+              "type": "object"
+            },
+            "type": {
+              "const": "com.aelev.policy-localization-provided.v3"
+            }
+          },
+          "required": [],
+          "type": "object"
+        }
+      ]
+    },
+    "PolicyLocalizationProvidedV4": {
+      "allOf": [
+        {
+          "properties": {
+            "causationid": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "correlationid": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "datacontenttype": {
+              "const": "application/json"
+            },
+            "dataschema": {
+              "format": "uri",
+              "type": "string"
+            },
+            "id": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "signature": {
+              "additionalProperties": false,
+              "properties": {
+                "algorithm": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "canonicalization": {
+                  "const": "RFC8785"
+                },
+                "certificate_ref": {
+                  "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+                  "type": "string"
+                },
+                "key_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "protected": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "signature": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "trust_domain": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "protected",
+                "signature",
+                "certificate_ref",
+                "trust_domain",
+                "algorithm",
+                "key_id",
+                "canonicalization"
+              ],
+              "type": "object"
+            },
+            "source": {
+              "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+              "type": "string"
+            },
+            "specversion": {
+              "const": "1.0"
+            },
+            "subject": {
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            },
+            "time": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "traceparent": {
+              "pattern": "^[0-9a-f]{2}-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$",
+              "type": "string"
+            },
+            "type": {
+              "pattern": "^com\\.aelev\\.[a-z0-9.-]+\\.v[1-9][0-9]*$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "time",
+            "subject",
+            "datacontenttype",
+            "dataschema",
+            "correlationid",
+            "causationid",
+            "traceparent",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "data": {
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "properties": {
+                    "provenance": {
+                      "allOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "input_refs": {
+                              "items": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "digest": {
+                                    "pattern": "^sha256:[0-9a-f]{64}$",
+                                    "type": "string"
+                                  },
+                                  "id": {
+                                    "maxLength": 256,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  },
+                                  "version": {
+                                    "maxLength": 128,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "version"
+                                ],
+                                "type": "object"
+                              },
+                              "type": "array",
+                              "uniqueItems": true
+                            },
+                            "manifest_digest": {
+                              "pattern": "^sha256:[0-9a-f]{64}$",
+                              "type": "string"
+                            },
+                            "manifest_urn": {
+                              "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+                              "type": "string"
+                            },
+                            "owner_context": {
+                              "enum": [
+                                "DISCOVERY_REGISTRY",
+                                "SENSOR_CONNECTOR_BUILDER",
+                                "ZONE_INGESTION",
+                                "WEB_DISCOVERY_CRAWLER",
+                                "POLICY_MANAGEMENT",
+                                "TRANSLATOR_SERVICE",
+                                "CONNECTOR_BUILDER",
+                                "CONNECTOR_REVIEW_CERTIFICATION",
+                                "SENSOR_RUNTIME",
+                                "SECURITY_PLATFORM"
+                              ]
+                            },
+                            "producer_id": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "producer_version": {
+                              "maxLength": 128,
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "owner_context",
+                            "producer_id",
+                            "producer_version",
+                            "input_refs"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "properties": {
+                            "owner_context": {
+                              "const": "POLICY_MANAGEMENT"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "status": {
+                        "const": "READY"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "description": {
+                        "minLength": 1
+                      },
+                      "error_code": {
+                        "maxLength": 0
+                      },
+                      "negative_terms": {
+                        "minItems": 1
+                      },
+                      "positive_terms": {
+                        "minItems": 1
+                      },
+                      "target_actions": {
+                        "minItems": 1
+                      },
+                      "title": {
+                        "minLength": 1
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "status": {
+                        "const": "FAILED"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "description": {
+                        "maxLength": 0
+                      },
+                      "error_code": {
+                        "minLength": 1
+                      },
+                      "negative_terms": {
+                        "maxItems": 0
+                      },
+                      "positive_terms": {
+                        "maxItems": 0
+                      },
+                      "target_actions": {
+                        "maxItems": 0
+                      },
+                      "title": {
+                        "maxLength": 0
+                      }
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "description": {
+                  "maxLength": 48000,
+                  "type": "string"
+                },
+                "error_code": {
+                  "maxLength": 128,
+                  "type": "string"
+                },
+                "localization_ref": {
+                  "pattern": "^sha256:[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "negative_terms": {
+                  "items": {
+                    "maxLength": 48000,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 499,
+                  "minItems": 0,
+                  "type": "array",
+                  "uniqueItems": false
+                },
+                "policy_ref": {
+                  "pattern": "^sha256:[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "positive_terms": {
+                  "items": {
+                    "maxLength": 48000,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 499,
+                  "minItems": 0,
+                  "type": "array",
+                  "uniqueItems": false
+                },
+                "provenance": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "input_refs": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "digest": {
+                            "pattern": "^sha256:[0-9a-f]{64}$",
+                            "type": "string"
+                          },
+                          "id": {
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "version": {
+                            "maxLength": 128,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "version"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array",
+                      "uniqueItems": true
+                    },
+                    "manifest_digest": {
+                      "pattern": "^sha256:[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "manifest_urn": {
+                      "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+                      "type": "string"
+                    },
+                    "owner_context": {
+                      "enum": [
+                        "DISCOVERY_REGISTRY",
+                        "SENSOR_CONNECTOR_BUILDER",
+                        "ZONE_INGESTION",
+                        "WEB_DISCOVERY_CRAWLER",
+                        "POLICY_MANAGEMENT",
+                        "TRANSLATOR_SERVICE",
+                        "CONNECTOR_BUILDER",
+                        "CONNECTOR_REVIEW_CERTIFICATION",
+                        "SENSOR_RUNTIME",
+                        "SECURITY_PLATFORM"
+                      ]
+                    },
+                    "producer_id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "producer_version": {
+                      "maxLength": 128,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "owner_context",
+                    "producer_id",
+                    "producer_version",
+                    "input_refs"
+                  ],
+                  "type": "object"
+                },
+                "recorded_at": {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                "request_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "schema_version": {
+                  "const": "4.0.0"
+                },
+                "source_language": {
+                  "const": "en"
+                },
+                "status": {
+                  "enum": [
+                    "READY",
+                    "FAILED"
+                  ]
+                },
+                "target_actions": {
+                  "items": {
+                    "maxLength": 48000,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 499,
+                  "minItems": 0,
+                  "type": "array",
+                  "uniqueItems": false
+                },
+                "target_language": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "title": {
+                  "maxLength": 48000,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "recorded_at",
+                "schema_version",
+                "provenance",
+                "request_id",
+                "policy_ref",
+                "source_language",
+                "target_language",
+                "status",
+                "title",
+                "description",
+                "positive_terms",
+                "negative_terms",
+                "target_actions",
+                "localization_ref",
+                "error_code"
+              ],
+              "type": "object"
+            },
+            "type": {
+              "const": "com.aelev.policy-localization-provided.v4"
+            }
+          },
+          "required": [],
+          "type": "object"
+        }
+      ]
+    },
+    "PolicyLocalizationRequestedV3": {
+      "allOf": [
+        {
+          "properties": {
+            "causationid": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "correlationid": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "datacontenttype": {
+              "const": "application/json"
+            },
+            "dataschema": {
+              "format": "uri",
+              "type": "string"
+            },
+            "id": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "signature": {
+              "additionalProperties": false,
+              "properties": {
+                "algorithm": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "canonicalization": {
+                  "const": "RFC8785"
+                },
+                "certificate_ref": {
+                  "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+                  "type": "string"
+                },
+                "key_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "protected": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "signature": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "trust_domain": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "protected",
+                "signature",
+                "certificate_ref",
+                "trust_domain",
+                "algorithm",
+                "key_id",
+                "canonicalization"
+              ],
+              "type": "object"
+            },
+            "source": {
+              "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+              "type": "string"
+            },
+            "specversion": {
+              "const": "1.0"
+            },
+            "subject": {
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            },
+            "time": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "traceparent": {
+              "pattern": "^[0-9a-f]{2}-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$",
+              "type": "string"
+            },
+            "type": {
+              "pattern": "^com\\.aelev\\.[a-z0-9.-]+\\.v[1-9][0-9]*$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "time",
+            "subject",
+            "datacontenttype",
+            "dataschema",
+            "correlationid",
+            "causationid",
+            "traceparent",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "data": {
+              "additionalProperties": false,
+              "properties": {
+                "provenance": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "input_refs": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "digest": {
+                            "pattern": "^sha256:[0-9a-f]{64}$",
+                            "type": "string"
+                          },
+                          "id": {
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "version": {
+                            "maxLength": 128,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "version"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array",
+                      "uniqueItems": true
+                    },
+                    "manifest_digest": {
+                      "pattern": "^sha256:[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "manifest_urn": {
+                      "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+                      "type": "string"
+                    },
+                    "owner_context": {
+                      "pattern": "^[A-Z][A-Z0-9_]{1,63}$",
+                      "type": "string"
+                    },
+                    "producer_id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "producer_version": {
+                      "maxLength": 128,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "owner_context",
+                    "producer_id",
+                    "producer_version",
+                    "input_refs"
+                  ],
+                  "type": "object"
+                },
+                "recorded_at": {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                "request_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "requested_by": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "schema_version": {
+                  "const": "3.0.0"
+                },
+                "target_language": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "recorded_at",
+                "schema_version",
+                "provenance",
+                "request_id",
+                "target_language",
+                "requested_by"
+              ],
+              "type": "object"
+            },
+            "type": {
+              "const": "com.aelev.policy-localization-requested.v3"
+            }
+          },
+          "required": [],
+          "type": "object"
+        }
+      ]
+    },
+    "PolicyLocalizationRequestedV4": {
+      "allOf": [
+        {
+          "properties": {
+            "causationid": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "correlationid": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "datacontenttype": {
+              "const": "application/json"
+            },
+            "dataschema": {
+              "format": "uri",
+              "type": "string"
+            },
+            "id": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "signature": {
+              "additionalProperties": false,
+              "properties": {
+                "algorithm": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "canonicalization": {
+                  "const": "RFC8785"
+                },
+                "certificate_ref": {
+                  "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+                  "type": "string"
+                },
+                "key_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "protected": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "signature": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "trust_domain": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "protected",
+                "signature",
+                "certificate_ref",
+                "trust_domain",
+                "algorithm",
+                "key_id",
+                "canonicalization"
+              ],
+              "type": "object"
+            },
+            "source": {
+              "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+              "type": "string"
+            },
+            "specversion": {
+              "const": "1.0"
+            },
+            "subject": {
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            },
+            "time": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "traceparent": {
+              "pattern": "^[0-9a-f]{2}-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$",
+              "type": "string"
+            },
+            "type": {
+              "pattern": "^com\\.aelev\\.[a-z0-9.-]+\\.v[1-9][0-9]*$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "time",
+            "subject",
+            "datacontenttype",
+            "dataschema",
+            "correlationid",
+            "causationid",
+            "traceparent",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "data": {
+              "additionalProperties": false,
+              "properties": {
+                "provenance": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "input_refs": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "digest": {
+                            "pattern": "^sha256:[0-9a-f]{64}$",
+                            "type": "string"
+                          },
+                          "id": {
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "version": {
+                            "maxLength": 128,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "version"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array",
+                      "uniqueItems": true
+                    },
+                    "manifest_digest": {
+                      "pattern": "^sha256:[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "manifest_urn": {
+                      "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+                      "type": "string"
+                    },
+                    "owner_context": {
+                      "pattern": "^[A-Z][A-Z0-9_]{1,63}$",
+                      "type": "string"
+                    },
+                    "producer_id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "producer_version": {
+                      "maxLength": 128,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "owner_context",
+                    "producer_id",
+                    "producer_version",
+                    "input_refs"
+                  ],
+                  "type": "object"
+                },
+                "recorded_at": {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                "request_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "requested_by": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "schema_version": {
+                  "const": "4.0.0"
+                },
+                "target_language": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "recorded_at",
+                "schema_version",
+                "provenance",
+                "request_id",
+                "target_language",
+                "requested_by"
+              ],
+              "type": "object"
+            },
+            "type": {
+              "const": "com.aelev.policy-localization-requested.v4"
+            }
+          },
+          "required": [],
+          "type": "object"
+        }
+      ]
+    },
+    "PolicyPublishedV3": {
+      "allOf": [
+        {
+          "properties": {
+            "causationid": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "correlationid": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "datacontenttype": {
+              "const": "application/json"
+            },
+            "dataschema": {
+              "format": "uri",
+              "type": "string"
+            },
+            "id": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "signature": {
+              "additionalProperties": false,
+              "properties": {
+                "algorithm": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "canonicalization": {
+                  "const": "RFC8785"
+                },
+                "certificate_ref": {
+                  "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+                  "type": "string"
+                },
+                "key_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "protected": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "signature": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "trust_domain": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "protected",
+                "signature",
+                "certificate_ref",
+                "trust_domain",
+                "algorithm",
+                "key_id",
+                "canonicalization"
+              ],
+              "type": "object"
+            },
+            "source": {
+              "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+              "type": "string"
+            },
+            "specversion": {
+              "const": "1.0"
+            },
+            "subject": {
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            },
+            "time": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "traceparent": {
+              "pattern": "^[0-9a-f]{2}-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$",
+              "type": "string"
+            },
+            "type": {
+              "pattern": "^com\\.aelev\\.[a-z0-9.-]+\\.v[1-9][0-9]*$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "time",
+            "subject",
+            "datacontenttype",
+            "dataschema",
+            "correlationid",
+            "causationid",
+            "traceparent",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "data": {
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "properties": {
+                    "provenance": {
+                      "allOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "input_refs": {
+                              "items": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "digest": {
+                                    "pattern": "^sha256:[0-9a-f]{64}$",
+                                    "type": "string"
+                                  },
+                                  "id": {
+                                    "maxLength": 256,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  },
+                                  "version": {
+                                    "maxLength": 128,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "version"
+                                ],
+                                "type": "object"
+                              },
+                              "type": "array",
+                              "uniqueItems": true
+                            },
+                            "manifest_digest": {
+                              "pattern": "^sha256:[0-9a-f]{64}$",
+                              "type": "string"
+                            },
+                            "manifest_urn": {
+                              "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+                              "type": "string"
+                            },
+                            "owner_context": {
+                              "enum": [
+                                "DISCOVERY_REGISTRY",
+                                "SENSOR_CONNECTOR_BUILDER",
+                                "ZONE_INGESTION",
+                                "WEB_DISCOVERY_CRAWLER",
+                                "POLICY_MANAGEMENT",
+                                "TRANSLATOR_SERVICE",
+                                "CONNECTOR_BUILDER",
+                                "CONNECTOR_REVIEW_CERTIFICATION",
+                                "SENSOR_RUNTIME",
+                                "SECURITY_PLATFORM"
+                              ]
+                            },
+                            "producer_id": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "producer_version": {
+                              "maxLength": 128,
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "owner_context",
+                            "producer_id",
+                            "producer_version",
+                            "input_refs"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "properties": {
+                            "owner_context": {
+                              "const": "POLICY_MANAGEMENT"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "activated_at": {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                "description": {
+                  "maxLength": 4000,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "negative_terms": {
+                  "items": {
+                    "maxLength": 12000,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 499,
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "policy_ref": {
+                  "pattern": "^sha256:[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "positive_terms": {
+                  "items": {
+                    "maxLength": 12000,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 499,
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "provenance": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "input_refs": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "digest": {
+                            "pattern": "^sha256:[0-9a-f]{64}$",
+                            "type": "string"
+                          },
+                          "id": {
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "version": {
+                            "maxLength": 128,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "version"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array",
+                      "uniqueItems": true
+                    },
+                    "manifest_digest": {
+                      "pattern": "^sha256:[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "manifest_urn": {
+                      "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+                      "type": "string"
+                    },
+                    "owner_context": {
+                      "enum": [
+                        "DISCOVERY_REGISTRY",
+                        "SENSOR_CONNECTOR_BUILDER",
+                        "ZONE_INGESTION",
+                        "WEB_DISCOVERY_CRAWLER",
+                        "POLICY_MANAGEMENT",
+                        "TRANSLATOR_SERVICE",
+                        "CONNECTOR_BUILDER",
+                        "CONNECTOR_REVIEW_CERTIFICATION",
+                        "SENSOR_RUNTIME",
+                        "SECURITY_PLATFORM"
+                      ]
+                    },
+                    "producer_id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "producer_version": {
+                      "maxLength": 128,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "owner_context",
+                    "producer_id",
+                    "producer_version",
+                    "input_refs"
+                  ],
+                  "type": "object"
+                },
+                "publication_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "recorded_at": {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                "schema_version": {
+                  "const": "3.0.0"
+                },
+                "source_language": {
+                  "const": "en"
+                },
+                "title": {
+                  "maxLength": 300,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "recorded_at",
+                "schema_version",
+                "provenance",
+                "publication_id",
+                "policy_ref",
+                "source_language",
+                "title",
+                "description",
+                "positive_terms",
+                "negative_terms",
+                "activated_at"
+              ],
+              "type": "object"
+            },
+            "type": {
+              "const": "com.aelev.policy-published.v3"
+            }
+          },
+          "required": [],
+          "type": "object"
+        }
+      ]
+    },
+    "PolicyPublishedV4": {
+      "allOf": [
+        {
+          "properties": {
+            "causationid": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "correlationid": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "datacontenttype": {
+              "const": "application/json"
+            },
+            "dataschema": {
+              "format": "uri",
+              "type": "string"
+            },
+            "id": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "signature": {
+              "additionalProperties": false,
+              "properties": {
+                "algorithm": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "canonicalization": {
+                  "const": "RFC8785"
+                },
+                "certificate_ref": {
+                  "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+                  "type": "string"
+                },
+                "key_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "protected": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "signature": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "trust_domain": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "protected",
+                "signature",
+                "certificate_ref",
+                "trust_domain",
+                "algorithm",
+                "key_id",
+                "canonicalization"
+              ],
+              "type": "object"
+            },
+            "source": {
+              "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+              "type": "string"
+            },
+            "specversion": {
+              "const": "1.0"
+            },
+            "subject": {
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            },
+            "time": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "traceparent": {
+              "pattern": "^[0-9a-f]{2}-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$",
+              "type": "string"
+            },
+            "type": {
+              "pattern": "^com\\.aelev\\.[a-z0-9.-]+\\.v[1-9][0-9]*$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "time",
+            "subject",
+            "datacontenttype",
+            "dataschema",
+            "correlationid",
+            "causationid",
+            "traceparent",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "data": {
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "properties": {
+                    "provenance": {
+                      "allOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "input_refs": {
+                              "items": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "digest": {
+                                    "pattern": "^sha256:[0-9a-f]{64}$",
+                                    "type": "string"
+                                  },
+                                  "id": {
+                                    "maxLength": 256,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  },
+                                  "version": {
+                                    "maxLength": 128,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "version"
+                                ],
+                                "type": "object"
+                              },
+                              "type": "array",
+                              "uniqueItems": true
+                            },
+                            "manifest_digest": {
+                              "pattern": "^sha256:[0-9a-f]{64}$",
+                              "type": "string"
+                            },
+                            "manifest_urn": {
+                              "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+                              "type": "string"
+                            },
+                            "owner_context": {
+                              "enum": [
+                                "DISCOVERY_REGISTRY",
+                                "SENSOR_CONNECTOR_BUILDER",
+                                "ZONE_INGESTION",
+                                "WEB_DISCOVERY_CRAWLER",
+                                "POLICY_MANAGEMENT",
+                                "TRANSLATOR_SERVICE",
+                                "CONNECTOR_BUILDER",
+                                "CONNECTOR_REVIEW_CERTIFICATION",
+                                "SENSOR_RUNTIME",
+                                "SECURITY_PLATFORM"
+                              ]
+                            },
+                            "producer_id": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "producer_version": {
+                              "maxLength": 128,
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "owner_context",
+                            "producer_id",
+                            "producer_version",
+                            "input_refs"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "properties": {
+                            "owner_context": {
+                              "const": "POLICY_MANAGEMENT"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "activated_at": {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                "description": {
+                  "maxLength": 4000,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "negative_terms": {
+                  "items": {
+                    "maxLength": 12000,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 499,
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "policy_ref": {
+                  "pattern": "^sha256:[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "positive_terms": {
+                  "items": {
+                    "maxLength": 12000,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 499,
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "provenance": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "input_refs": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "digest": {
+                            "pattern": "^sha256:[0-9a-f]{64}$",
+                            "type": "string"
+                          },
+                          "id": {
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "version": {
+                            "maxLength": 128,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "version"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array",
+                      "uniqueItems": true
+                    },
+                    "manifest_digest": {
+                      "pattern": "^sha256:[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "manifest_urn": {
+                      "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+                      "type": "string"
+                    },
+                    "owner_context": {
+                      "enum": [
+                        "DISCOVERY_REGISTRY",
+                        "SENSOR_CONNECTOR_BUILDER",
+                        "ZONE_INGESTION",
+                        "WEB_DISCOVERY_CRAWLER",
+                        "POLICY_MANAGEMENT",
+                        "TRANSLATOR_SERVICE",
+                        "CONNECTOR_BUILDER",
+                        "CONNECTOR_REVIEW_CERTIFICATION",
+                        "SENSOR_RUNTIME",
+                        "SECURITY_PLATFORM"
+                      ]
+                    },
+                    "producer_id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "producer_version": {
+                      "maxLength": 128,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "owner_context",
+                    "producer_id",
+                    "producer_version",
+                    "input_refs"
+                  ],
+                  "type": "object"
+                },
+                "publication_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "recorded_at": {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                "schema_version": {
+                  "const": "4.0.0"
+                },
+                "source_language": {
+                  "const": "en"
+                },
+                "target_actions": {
+                  "items": {
+                    "maxLength": 12000,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 499,
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "title": {
+                  "maxLength": 300,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "recorded_at",
+                "schema_version",
+                "provenance",
+                "publication_id",
+                "policy_ref",
+                "source_language",
+                "title",
+                "description",
+                "positive_terms",
+                "negative_terms",
+                "target_actions",
+                "activated_at"
+              ],
+              "type": "object"
+            },
+            "type": {
+              "const": "com.aelev.policy-published.v4"
+            }
+          },
+          "required": [],
+          "type": "object"
+        }
+      ]
+    },
+    "TranslationCompleted": {
+      "allOf": [
+        {
+          "properties": {
+            "causationid": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "correlationid": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "datacontenttype": {
+              "const": "application/json"
+            },
+            "dataschema": {
+              "format": "uri",
+              "type": "string"
+            },
+            "id": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "signature": {
+              "additionalProperties": false,
+              "properties": {
+                "algorithm": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "canonicalization": {
+                  "const": "RFC8785"
+                },
+                "certificate_ref": {
+                  "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+                  "type": "string"
+                },
+                "key_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "protected": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "signature": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "trust_domain": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "protected",
+                "signature",
+                "certificate_ref",
+                "trust_domain",
+                "algorithm",
+                "key_id",
+                "canonicalization"
+              ],
+              "type": "object"
+            },
+            "source": {
+              "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+              "type": "string"
+            },
+            "specversion": {
+              "const": "1.0"
+            },
+            "subject": {
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            },
+            "time": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "traceparent": {
+              "pattern": "^[0-9a-f]{2}-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$",
+              "type": "string"
+            },
+            "type": {
+              "pattern": "^com\\.aelev\\.[a-z0-9.-]+\\.v[1-9][0-9]*$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "time",
+            "subject",
+            "datacontenttype",
+            "dataschema",
+            "correlationid",
+            "causationid",
+            "traceparent",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "data": {
+              "additionalProperties": false,
+              "properties": {
+                "error_code": {
+                  "maxLength": 128,
+                  "type": "string"
+                },
+                "provenance": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "input_refs": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "digest": {
+                            "pattern": "^sha256:[0-9a-f]{64}$",
+                            "type": "string"
+                          },
+                          "id": {
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "version": {
+                            "maxLength": 128,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "version"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array",
+                      "uniqueItems": true
+                    },
+                    "manifest_digest": {
+                      "pattern": "^sha256:[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "manifest_urn": {
+                      "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+                      "type": "string"
+                    },
+                    "owner_context": {
+                      "const": "TRANSLATOR_SERVICE"
+                    },
+                    "producer_id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "producer_version": {
+                      "maxLength": 128,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "owner_context",
+                    "producer_id",
+                    "producer_version",
+                    "input_refs"
+                  ],
+                  "type": "object"
+                },
+                "recorded_at": {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                "request_digest": {
+                  "pattern": "^sha256:[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "request_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "schema_version": {
+                  "const": "1.0.0"
+                },
+                "source_digest": {
+                  "pattern": "^sha256:[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "source_language": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "status": {
+                  "enum": [
+                    "SUCCEEDED",
+                    "FAILED"
+                  ]
+                },
+                "target_language": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "translated_text": {
+                  "maxLength": 48000,
+                  "type": "string"
+                },
+                "translator_ref": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "warnings": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "recorded_at",
+                "schema_version",
+                "provenance",
+                "request_id",
+                "request_digest",
+                "translator_ref",
+                "source_language",
+                "target_language",
+                "source_digest",
+                "status",
+                "translated_text",
+                "warnings",
+                "error_code"
+              ],
+              "type": "object"
+            },
+            "type": {
+              "const": "com.aelev.translation-completed.v1"
+            }
+          },
+          "required": [],
+          "type": "object"
+        }
+      ]
+    },
+    "TranslationCompletedV2": {
+      "allOf": [
+        {
+          "properties": {
+            "causationid": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "correlationid": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "datacontenttype": {
+              "const": "application/json"
+            },
+            "dataschema": {
+              "format": "uri",
+              "type": "string"
+            },
+            "id": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "signature": {
+              "additionalProperties": false,
+              "properties": {
+                "algorithm": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "canonicalization": {
+                  "const": "RFC8785"
+                },
+                "certificate_ref": {
+                  "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+                  "type": "string"
+                },
+                "key_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "protected": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "signature": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "trust_domain": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "protected",
+                "signature",
+                "certificate_ref",
+                "trust_domain",
+                "algorithm",
+                "key_id",
+                "canonicalization"
+              ],
+              "type": "object"
+            },
+            "source": {
+              "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+              "type": "string"
+            },
+            "specversion": {
+              "const": "1.0"
+            },
+            "subject": {
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            },
+            "time": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "traceparent": {
+              "pattern": "^[0-9a-f]{2}-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$",
+              "type": "string"
+            },
+            "type": {
+              "pattern": "^com\\.aelev\\.[a-z0-9.-]+\\.v[1-9][0-9]*$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "time",
+            "subject",
+            "datacontenttype",
+            "dataschema",
+            "correlationid",
+            "causationid",
+            "traceparent",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "data": {
+              "additionalProperties": false,
+              "properties": {
+                "error_code": {
+                  "maxLength": 128,
+                  "type": "string"
+                },
+                "execution_duration_ms": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "provenance": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "input_refs": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "digest": {
+                            "pattern": "^sha256:[0-9a-f]{64}$",
+                            "type": "string"
+                          },
+                          "id": {
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "version": {
+                            "maxLength": 128,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "version"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array",
+                      "uniqueItems": true
+                    },
+                    "manifest_digest": {
+                      "pattern": "^sha256:[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "manifest_urn": {
+                      "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+                      "type": "string"
+                    },
+                    "owner_context": {
+                      "const": "TRANSLATOR_SERVICE"
+                    },
+                    "producer_id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "producer_version": {
+                      "maxLength": 128,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "owner_context",
+                    "producer_id",
+                    "producer_version",
+                    "input_refs"
+                  ],
+                  "type": "object"
+                },
+                "recorded_at": {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                "request_digest": {
+                  "pattern": "^sha256:[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "request_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "schema_version": {
+                  "const": "2.0.0"
+                },
+                "source_digest": {
+                  "pattern": "^sha256:[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "source_language": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "status": {
+                  "enum": [
+                    "SUCCEEDED",
+                    "FAILED"
+                  ]
+                },
+                "target_language": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "translated_text": {
+                  "maxLength": 48000,
+                  "type": "string"
+                },
+                "warnings": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "recorded_at",
+                "schema_version",
+                "provenance",
+                "request_id",
+                "request_digest",
+                "source_language",
+                "target_language",
+                "source_digest",
+                "status",
+                "translated_text",
+                "warnings",
+                "error_code"
+              ],
+              "type": "object"
+            },
+            "type": {
+              "const": "com.aelev.translation-completed.v2"
+            }
+          },
+          "required": [],
+          "type": "object"
+        }
+      ]
+    },
+    "TranslationRequested": {
+      "allOf": [
+        {
+          "properties": {
+            "causationid": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "correlationid": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "datacontenttype": {
+              "const": "application/json"
+            },
+            "dataschema": {
+              "format": "uri",
+              "type": "string"
+            },
+            "id": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "signature": {
+              "additionalProperties": false,
+              "properties": {
+                "algorithm": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "canonicalization": {
+                  "const": "RFC8785"
+                },
+                "certificate_ref": {
+                  "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+                  "type": "string"
+                },
+                "key_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "protected": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "signature": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "trust_domain": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "protected",
+                "signature",
+                "certificate_ref",
+                "trust_domain",
+                "algorithm",
+                "key_id",
+                "canonicalization"
+              ],
+              "type": "object"
+            },
+            "source": {
+              "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+              "type": "string"
+            },
+            "specversion": {
+              "const": "1.0"
+            },
+            "subject": {
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            },
+            "time": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "traceparent": {
+              "pattern": "^[0-9a-f]{2}-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$",
+              "type": "string"
+            },
+            "type": {
+              "pattern": "^com\\.aelev\\.[a-z0-9.-]+\\.v[1-9][0-9]*$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "time",
+            "subject",
+            "datacontenttype",
+            "dataschema",
+            "correlationid",
+            "causationid",
+            "traceparent",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "data": {
+              "additionalProperties": false,
+              "properties": {
+                "operation": {
+                  "enum": [
+                    "TRANSLATE_TEXT",
+                    "PROFILE_UNIT",
+                    "OPERATOR_REVIEW"
+                  ]
+                },
+                "provenance": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "input_refs": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "digest": {
+                            "pattern": "^sha256:[0-9a-f]{64}$",
+                            "type": "string"
+                          },
+                          "id": {
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "version": {
+                            "maxLength": 128,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "version"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array",
+                      "uniqueItems": true
+                    },
+                    "manifest_digest": {
+                      "pattern": "^sha256:[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "manifest_urn": {
+                      "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+                      "type": "string"
+                    },
+                    "owner_context": {
+                      "pattern": "^[A-Z][A-Z0-9_]{1,63}$",
+                      "type": "string"
+                    },
+                    "producer_id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "producer_version": {
+                      "maxLength": 128,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "owner_context",
+                    "producer_id",
+                    "producer_version",
+                    "input_refs"
+                  ],
+                  "type": "object"
+                },
+                "recorded_at": {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                "request_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "schema_version": {
+                  "const": "1.0.0"
+                },
+                "source_digest": {
+                  "pattern": "^sha256:[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "source_language": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "target_language": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "text": {
+                  "maxLength": 12000,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "translator_ref": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "recorded_at",
+                "schema_version",
+                "provenance",
+                "request_id",
+                "operation",
+                "translator_ref",
+                "source_language",
+                "target_language",
+                "source_digest",
+                "text"
+              ],
+              "type": "object"
+            },
+            "type": {
+              "const": "com.aelev.translation-requested.v1"
+            }
+          },
+          "required": [],
+          "type": "object"
+        }
+      ]
+    },
+    "TranslationRequestedV2": {
+      "allOf": [
+        {
+          "properties": {
+            "causationid": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "correlationid": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "datacontenttype": {
+              "const": "application/json"
+            },
+            "dataschema": {
+              "format": "uri",
+              "type": "string"
+            },
+            "id": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "signature": {
+              "additionalProperties": false,
+              "properties": {
+                "algorithm": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "canonicalization": {
+                  "const": "RFC8785"
+                },
+                "certificate_ref": {
+                  "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+                  "type": "string"
+                },
+                "key_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "protected": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "signature": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "trust_domain": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "protected",
+                "signature",
+                "certificate_ref",
+                "trust_domain",
+                "algorithm",
+                "key_id",
+                "canonicalization"
+              ],
+              "type": "object"
+            },
+            "source": {
+              "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+              "type": "string"
+            },
+            "specversion": {
+              "const": "1.0"
+            },
+            "subject": {
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            },
+            "time": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "traceparent": {
+              "pattern": "^[0-9a-f]{2}-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$",
+              "type": "string"
+            },
+            "type": {
+              "pattern": "^com\\.aelev\\.[a-z0-9.-]+\\.v[1-9][0-9]*$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "time",
+            "subject",
+            "datacontenttype",
+            "dataschema",
+            "correlationid",
+            "causationid",
+            "traceparent",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "data": {
+              "additionalProperties": false,
+              "properties": {
+                "provenance": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "input_refs": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "digest": {
+                            "pattern": "^sha256:[0-9a-f]{64}$",
+                            "type": "string"
+                          },
+                          "id": {
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "version": {
+                            "maxLength": 128,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "version"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array",
+                      "uniqueItems": true
+                    },
+                    "manifest_digest": {
+                      "pattern": "^sha256:[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "manifest_urn": {
+                      "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$",
+                      "type": "string"
+                    },
+                    "owner_context": {
+                      "pattern": "^[A-Z][A-Z0-9_]{1,63}$",
+                      "type": "string"
+                    },
+                    "producer_id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "producer_version": {
+                      "maxLength": 128,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "owner_context",
+                    "producer_id",
+                    "producer_version",
+                    "input_refs"
+                  ],
+                  "type": "object"
+                },
+                "recorded_at": {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                "request_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "schema_version": {
+                  "const": "2.0.0"
+                },
+                "source_digest": {
+                  "pattern": "^sha256:[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "source_language": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "target_language": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "text": {
+                  "maxLength": 12000,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "recorded_at",
+                "schema_version",
+                "provenance",
+                "request_id",
+                "source_language",
+                "target_language",
+                "source_digest",
+                "text"
+              ],
+              "type": "object"
+            },
+            "type": {
+              "const": "com.aelev.translation-requested.v2"
+            }
+          },
+          "required": [],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "source_digest": "sha256:120164cc5383a59dc1601947504c611f057b0f9355b8a26e37f12b9aadcca403"
+}

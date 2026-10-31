@@ -1,0 +1,26 @@
+# Обзор системы
+
+Discovery Research Platform состоит из общей технической инфраструктуры, двух независимых владельцев постановки исследования и четырёх независимых стадий Discovery.
+
+```mermaid
+flowchart LR
+    OP[Operator] --> PMS[Policy Management]
+    OP --> DS[Discovery Scope]
+    PMS -->|Kafka policy snapshots| BS[Base Screening]
+    DS -->|Kafka exact target admission| DEEP[Deep Screening]
+    ZI[Zone Ingestion] -->|Kafka authoritative frontier| BS
+    BS -->|Kafka admitted material| ADV[Advance Screening]
+    ADV -->|Kafka accepted sites| DEEP
+    DEEP -->|Kafka research package| OUT[Downstream consumer boundary]
+    DEEP -->|verified temporary zone file| ZI
+    INFRA[Infrastructure capabilities] -.-> PMS
+    INFRA -.-> DS
+    INFRA -.-> ZI
+    INFRA -.-> BS
+    INFRA -.-> ADV
+    INFRA -.-> DEEP
+```
+
+Внешний потребитель не входит в продукт и получает только опубликованный контракт Research Package. Он не может читать внутренние базы, управлять стадиями или обходить последовательность каскада.
+
+Инфраструктура предоставляет Kafka, PostgreSQL, MinIO, Keycloak, SPIRE, наблюдаемость, перевод, Platform UI и контролируемый публичный egress. Конкретные политики, идентификаторы функциональных сервисов, их базы, buckets, секреты и жизненный цикл остаются внутри владельческих деревьев.

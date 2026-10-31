@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.aelev.dev/discovery-cascade/v1",
+  "$defs": {
+    "DelegationGuard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["domain_name", "zone_name", "delegation_generation", "zone_revision_id"],
+      "properties": {
+        "domain_name": {"type": "string", "minLength": 1, "maxLength": 253},
+        "zone_name": {"type": "string", "minLength": 1, "maxLength": 253},
+        "delegation_generation": {"type": "integer", "minimum": 1},
+        "zone_revision_id": {"type": "string", "minLength": 1, "maxLength": 160}
+      }
+    },
+    "ModelReplicaFiles": {"type": "object", "additionalProperties": false,
+      "required": ["bundle.json", "release-lock.json", "learned-lexicon.json", "calibrated-release/manifest.json", "calibrated-release/classifier.safetensors"],
+      "properties": {
+        "bundle.json": {"type": "string", "maxLength": 700000},
+        "release-lock.json": {"type": "string", "maxLength": 700000},
+        "learned-lexicon.json": {"type": "string", "maxLength": 700000},
+        "calibrated-release/manifest.json": {"type": "string", "maxLength": 700000},
+        "calibrated-release/classifier.safetensors": {"type": "string", "maxLength": 700000}
+      }
+    },
+    "StageContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision_id", "feature_set_id", "material_digest", "policy_definition", "original_url", "url", "depth", "features", "observed_at"],
+      "anyOf": [
+        {"required": ["policy_ref"]},
+        {"required": ["policy_id", "policy_version"]}
+      ],
+      "properties": {
+        "decision_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "feature_set_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "material_digest": {"$ref": "common.schema.json#/$defs/Sha256"},
+        "policy_ref": {"$ref": "common.schema.json#/$defs/Sha256"},
+        "policy_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "policy_version": {"type": "integer", "minimum": 1},
+        "policy_definition": {"$ref": "common.schema.json#/$defs/StructuredValue"},
+        "original_url": {"type": "string", "format": "uri", "maxLength": 4096},
+        "url": {"type": "string", "format": "uri", "maxLength": 4096},
+        "depth": {"type": "integer", "minimum": 0, "maximum": 32},
+        "features": {"$ref": "common.schema.json#/$defs/StructuredValue"},
+        "observed_at": {"$ref": "common.schema.json#/$defs/Rfc3339"},
+        "delegation_guard": {"$ref": "#/$defs/DelegationGuard"}
+      }
+    }
+  }
+}

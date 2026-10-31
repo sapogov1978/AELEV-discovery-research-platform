@@ -1,0 +1,6 @@
+name: ${AELEV_ASC_COMPOSE_PROJECT:?set owner Compose project}
+
+# One owner entry for standalone and aggregate startup; no runtime is copied here.
+include:
+  - path: ${AELEV_ASC_DEPLOYMENT_COMPOSE_FILE:-./compose.source.yml}
+    project_directory: .

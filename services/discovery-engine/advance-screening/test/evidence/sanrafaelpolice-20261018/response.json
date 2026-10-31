@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-5R8BJwt2aZpmjgMxhjuNe9hEmw2wDAZX",
+  "model": "/Users/ksap/AELEV/services/advance-screening/models/qwen3-8b/weights/Qwen3-8B-Q4_K_M.gguf",
+  "usage": {
+    "total_tokens": 936,
+    "prompt_tokens": 929,
+    "completion_tokens": 7,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"matches_policy\":false}"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1792325000,
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 929,
+    "prompt_ms": 41797.85,
+    "predicted_n": 7,
+    "predicted_ms": 561.397,
+    "prompt_per_second": 22.226023587337625,
+    "prompt_per_token_ms": 44.99230355220667,
+    "predicted_per_second": 10.687623909639703,
+    "predicted_per_token_ms": 93.56616666666667
+  },
+  "system_fingerprint": "b0-unknown"
+}

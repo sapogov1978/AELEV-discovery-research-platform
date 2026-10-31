@@ -1,0 +1,75 @@
+{
+  "schema_version": "3.1.0",
+  "status": "REMOTE_PILOT_IMPLEMENTED_RELEASE_NOT_ADMITTED",
+  "owner": "deep-screening",
+  "provider_contract": {
+    "schema_version": 1,
+    "task": "SENSOR_SURFACE",
+    "required_capabilities": [
+      "INFERENCE",
+      "LORA_ADAPTER"
+    ],
+    "admitted_release_digest": null
+  },
+  "family_selection": {
+    "decision": "ADR-0178",
+    "policy": "QUALITY_FIRST_HEAVYWEIGHT",
+    "primary_model_family": "Qwen3.8-Max",
+    "repository": null,
+    "revision": null,
+    "artifact_digest": null,
+    "automatic_lightweight_fallback": false
+  },
+  "compute_modes": {
+    "decision": "ADR-0179",
+    "default": "LOCAL_RELEASE",
+    "allowed": [
+      "LOCAL_RELEASE",
+      "REMOTE_PILOT"
+    ],
+    "automatic_fallback": false,
+    "requirements": {
+      "LOCAL_RELEASE": [
+        "INFERENCE",
+        "LORA_ADAPTER"
+      ],
+      "REMOTE_PILOT": [
+        "INFERENCE",
+        "REMOTE_PILOT"
+      ]
+    },
+    "remote_pilot": {
+      "provider": "ALIBABA_MODEL_STUDIO",
+      "model_id": "qwen3.8-max-0902",
+      "reasoning_effort": "xhigh",
+      "max_concurrency": 1,
+      "public_material_only": true,
+      "gateway_source": "compute-module/remote-pilot",
+      "gateway_release_digest": null,
+      "live_provider_validation": false
+    }
+  },
+  "execution": {
+    "placement": "SEPARATE_COMPUTE_MODULE",
+    "runtime": "OWNER_CONNECTOR",
+    "shared_with_advance_screening": false
+  },
+  "adaptation": {
+    "method": "LORA",
+    "available_in_modes": [
+      "LOCAL_RELEASE"
+    ],
+    "label_owner": "deep-screening",
+    "adapters": [],
+    "min_new_operator_decisions": null
+  },
+  "limits": {
+    "material_characters": null,
+    "context_tokens": null,
+    "output_tokens": null,
+    "pages": null,
+    "decision_seconds": null
+  },
+  "decision_schema": null,
+  "runtime_connector_implemented": true
+}

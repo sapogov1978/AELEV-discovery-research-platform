@@ -1,0 +1,13 @@
+groups:
+  - name: discovery-scope
+    rules:
+      - alert: DiscoveryScopeUnavailable
+        expr: up{job="discovery-scope"} == 0
+        for: 2m
+        labels: {severity: warning}
+        annotations: {summary: "Недоступен владелец области исследования"}
+      - alert: DiscoveryScopeOutboxBacklog
+        expr: aelev_discovery_scope_outbox_pending > 0
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "Изменение области исследования не доставлено в Kafka"}

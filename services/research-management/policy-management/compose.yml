@@ -1,0 +1,467 @@
+name: ${AELEV_PMS_COMPOSE_PROJECT:?set AELEV_PMS_COMPOSE_PROJECT in the PMS .env file}
+
+x-environment: &environment
+  AELEV_PMS_ENVIRONMENT: ${AELEV_PMS_ENVIRONMENT:?set PMS environment}
+  AELEV_PMS_DATABASE_HOST: ${AELEV_PMS_DATABASE_HOST:?set PMS database host}
+  AELEV_PMS_DATABASE_PORT: ${AELEV_PMS_DATABASE_PORT:?set PMS database port}
+  AELEV_PMS_DATABASE_NAME: ${AELEV_PMS_DATABASE_NAME:?set PMS database name}
+  AELEV_PMS_DATABASE_USER: ${AELEV_PMS_DATABASE_USER:?set PMS database user}
+  AELEV_PMS_DATABASE_PASSWORD_FILE: ${AELEV_PMS_DATABASE_PASSWORD_FILE:?set PMS database password file}
+  AELEV_PMS_DATABASE_SSLMODE: ${AELEV_PMS_DATABASE_SSLMODE:?set PMS database sslmode}
+  AELEV_PMS_DATABASE_CA_FILE: ${AELEV_PMS_DATABASE_CA_FILE:?set PMS database CA file}
+  AELEV_PMS_DATABASE_CLIENT_CERT_FILE: ${AELEV_PMS_DATABASE_CLIENT_CERT_FILE:?set PMS database client certificate file}
+  AELEV_PMS_DATABASE_CLIENT_KEY_FILE: ${AELEV_PMS_DATABASE_CLIENT_KEY_FILE:?set PMS database client key file}
+  AELEV_PMS_KAFKA_BOOTSTRAP_SERVERS: ${AELEV_PMS_KAFKA_BOOTSTRAP_SERVERS:?set PMS Kafka endpoint}
+  AELEV_PMS_KAFKA_SECURITY_PROTOCOL: ${AELEV_PMS_KAFKA_SECURITY_PROTOCOL:?set PMS Kafka transport}
+  AELEV_PMS_KAFKA_CA_FILE: ${AELEV_PMS_KAFKA_CA_FILE:?set PMS Kafka CA file}
+  AELEV_PMS_KAFKA_CLIENT_CERT_FILE: ${AELEV_PMS_KAFKA_CLIENT_CERT_FILE:?set PMS Kafka certificate file}
+  AELEV_PMS_KAFKA_CLIENT_KEY_FILE: ${AELEV_PMS_KAFKA_CLIENT_KEY_FILE:?set PMS Kafka key file}
+  AELEV_PMS_LOCALIZATION_CONSUMER_GROUP: ${AELEV_PMS_LOCALIZATION_CONSUMER_GROUP:?set localization group}
+  AELEV_PMS_TRANSLATION_CONSUMER_GROUP: ${AELEV_PMS_TRANSLATION_CONSUMER_GROUP:?set translation group}
+  AELEV_PMS_LOCALIZATION_RETRY_INTERVAL_SECONDS: ${AELEV_PMS_LOCALIZATION_RETRY_INTERVAL_SECONDS:?set localization retry interval}
+  AELEV_PMS_UNSUPPORTED_LANGUAGE_RECHECK_SECONDS: ${AELEV_PMS_UNSUPPORTED_LANGUAGE_RECHECK_SECONDS:?set unsupported language recheck interval}
+  AELEV_PMS_TOPIC_MAX_MESSAGE_BYTES: ${AELEV_PMS_TOPIC_MAX_MESSAGE_BYTES:?set PMS topic message bytes}
+  AELEV_PMS_OIDC_ISSUER: ${AELEV_PMS_OIDC_ISSUER:?set PMS OIDC issuer}
+  AELEV_PMS_OIDC_JWKS_URL: ${AELEV_PMS_OIDC_JWKS_URL:?set PMS OIDC JWKS URL}
+  AELEV_PMS_OIDC_CA_FILE: ${AELEV_PMS_OIDC_CA_FILE:?set PMS OIDC CA file}
+  AELEV_PMS_OIDC_AUDIENCE: ${AELEV_PMS_OIDC_AUDIENCE:?set PMS OIDC audience}
+  AELEV_PMS_OIDC_CLIENT_ID: ${AELEV_PMS_OIDC_CLIENT_ID:?set PMS Swagger client}
+  AELEV_PMS_UI_ORIGINS: ${AELEV_PMS_UI_ORIGINS:?set exact PMS UI origins}
+  AELEV_PMS_ALEMBIC_CONFIG: ${AELEV_PMS_ALEMBIC_CONFIG:?set PMS Alembic config}
+  AELEV_PMS_CONTRACT_ROOT: ${AELEV_PMS_CONTRACT_ROOT:?set PMS contract root}
+  AELEV_PMS_LOG_LEVEL: ${AELEV_PMS_LOG_LEVEL:?set PMS log level}
+  AELEV_PMS_OTLP_HTTP_ENDPOINT: ${AELEV_PMS_OTLP_HTTP_ENDPOINT:?set PMS local telemetry sender}
+  AELEV_PMS_TELEMETRY_CA_FILE: /run/secrets/telemetry/client/sender-ca.crt
+  AELEV_PMS_TELEMETRY_CLIENT_CERT_FILE: /run/secrets/telemetry/client/runtime.crt
+  AELEV_PMS_TELEMETRY_CLIENT_KEY_FILE: /run/secrets/telemetry/client/runtime.key
+
+x-runtime: &runtime
+  image: ${AELEV_PMS_IMAGE:?set exact PMS image}
+  build:
+    context: .
+    dockerfile: Dockerfile
+  environment: *environment
+  read_only: true
+  tmpfs: ["/tmp:size=32m,mode=1777"]
+  group_add: ["${AELEV_PMS_TELEMETRY_SECRET_GID:?set PMS telemetry secret group}"]
+  volumes:
+    - type: bind
+      source: ${AELEV_PMS_TELEMETRY_SECRET_ROOT:?set PMS telemetry secret root}/client
+      target: /run/secrets/telemetry/client
+      read_only: true
+      bind: {create_host_path: false}
+  security_opt: [no-new-privileges:true]
+  restart: ${AELEV_PMS_RESTART_POLICY:-no}
+  stop_grace_period: 1m
+
+x-local-health: &local-health
+  test: [CMD, python, -S, /opt/aelev/src/policy_management/local_health.py]
+  interval: 10s
+  timeout: 3s
+  retries: 10
+  start_period: 40s
+
+x-presentation-environment: &presentation-environment
+  AELEV_PMS_PRESENTATION_UI_URL: ${AELEV_PMS_PRESENTATION_UI_URL:?set platform UI URL}
+  AELEV_PMS_PRESENTATION_UI_IDENTITY_URL: ${AELEV_PMS_PRESENTATION_UI_IDENTITY_URL:?set platform UI identity URL}
+  AELEV_PMS_PRESENTATION_UI_REALM: ${AELEV_PMS_PRESENTATION_UI_REALM:?set platform UI realm}
+  AELEV_PMS_PRESENTATION_UI_CLIENT_ID: ${AELEV_PMS_PRESENTATION_UI_CLIENT_ID:?set PMS publisher client}
+  AELEV_PMS_PRESENTATION_UI_AUDIENCE: ${AELEV_PMS_PRESENTATION_UI_AUDIENCE:?set platform UI audience}
+  AELEV_PMS_PRESENTATION_UI_MODULE_ID: ${AELEV_PMS_PRESENTATION_UI_MODULE_ID:?set stable PMS module UUID}
+  AELEV_PMS_PRESENTATION_UI_INTERVAL_SECONDS: ${AELEV_PMS_PRESENTATION_UI_INTERVAL_SECONDS:?set publication interval}
+  AELEV_PMS_PRESENTATION_UI_TIMEOUT_SECONDS: ${AELEV_PMS_PRESENTATION_UI_TIMEOUT_SECONDS:?set publication timeout}
+  AELEV_PMS_PRESENTATION_UI_DESCRIPTION_REVISION: ${AELEV_PMS_PRESENTATION_UI_DESCRIPTION_REVISION:?set description revision}
+  AELEV_PMS_PRESENTATION_UI_PUBLIC_URL: ${AELEV_PMS_PRESENTATION_UI_PUBLIC_URL:?set browser PMS UI URL}
+  AELEV_PMS_PRESENTATION_UI_SWAGGER_URL: ${AELEV_PMS_PRESENTATION_UI_SWAGGER_URL:?set browser PMS Swagger URL}
+
+services:
+  policy-management-oidc-provision:
+    image: ${AELEV_PMS_IMAGE:?set exact PMS image}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: [provision]
+    entrypoint: ["python", "-m", "policy_management.oidc_provision"]
+    environment:
+      AELEV_PMS_OIDC_ADMIN_URL: ${AELEV_PMS_OIDC_ADMIN_URL:?set Keycloak admin URL}
+      AELEV_PMS_OIDC_REALM: ${AELEV_PMS_OIDC_REALM:?set Keycloak realm}
+      AELEV_PMS_OIDC_CLIENT_ID: ${AELEV_PMS_OIDC_CLIENT_ID:?set PMS Swagger client}
+      AELEV_PMS_UI_OIDC_CLIENT_ID: ${AELEV_PMS_UI_OIDC_CLIENT_ID:?set PMS UI client}
+      AELEV_PMS_UI_PUBLIC_URL: ${AELEV_PMS_UI_PUBLIC_URL:?set PMS UI public URL}
+      AELEV_PMS_API_PUBLIC_URL: ${AELEV_PMS_API_PUBLIC_URL:?set PMS API public URL}
+      AELEV_PMS_OPERATOR_USER: ${AELEV_PMS_OPERATOR_USER:?set PMS operator user}
+    user: "${AELEV_PMS_PRESENTATION_UI_PROVISION_UID:?set provision UID}:${AELEV_PMS_PRESENTATION_UI_SECRET_GID:?set publisher secret GID}"
+    read_only: true
+    tmpfs: ["/tmp:size=8m,mode=1777"]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - type: bind
+        source: ${AELEV_PMS_PRESENTATION_UI_SECRET_ROOT:?set publisher secret root}
+        target: /run/secrets/status
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_PMS_PRESENTATION_UI_ADMIN_ROOT:?set publisher admin root}
+        target: /run/secrets/status-admin
+        read_only: true
+        bind: {create_host_path: false}
+    networks: [policy-management-identity]
+    restart: "no"
+
+  policy-management-database:
+    image: ${AELEV_PMS_DATABASE_IMAGE:?set exact PMS database image}
+    environment:
+      POSTGRES_DB: ${AELEV_PMS_DATABASE_NAME:?set PMS database name}
+      POSTGRES_USER: ${AELEV_PMS_DATABASE_USER:?set PMS database user}
+      POSTGRES_PASSWORD_FILE: /run/secrets/database-password
+    secrets: [database-password, database-ca, database-client-cert, database-client-key]
+    volumes: [policy-management-database-data:/var/lib/postgresql/data]
+    networks:
+      policy-management-data:
+        aliases: [database]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: ${AELEV_PMS_DATABASE_RESTART_POLICY:-no}
+    labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
+    mem_limit: 512m
+
+  policy-management-migrator:
+    <<: *runtime
+    command: [migrate]
+    secrets: [database-password, database-ca, database-client-cert, database-client-key]
+    restart: "no"
+    networks: [policy-management-data, policy-management-telemetry]
+    depends_on:
+      policy-management-database: {condition: service_healthy}
+
+  policy-management-topic-provisioner:
+    <<: *runtime
+    command: [topic-provisioner]
+    secrets: [kafka-admin-ca, kafka-admin-client-cert, kafka-admin-client-key]
+    restart: "no"
+    environment:
+      <<: *environment
+      AELEV_PMS_TOPIC_PARTITIONS: ${AELEV_PMS_TOPIC_PARTITIONS:?set PMS topic partitions}
+      AELEV_PMS_TOPIC_REPLICATION_FACTOR: ${AELEV_PMS_TOPIC_REPLICATION_FACTOR:?set PMS topic replication}
+      AELEV_PMS_TOPIC_RETENTION_MS: ${AELEV_PMS_TOPIC_RETENTION_MS:?set PMS topic retention}
+      AELEV_PMS_TOPIC_RETENTION_BYTES: ${AELEV_PMS_TOPIC_RETENTION_BYTES:?set PMS topic bytes}
+      AELEV_PMS_TOPIC_MAX_MESSAGE_BYTES: ${AELEV_PMS_TOPIC_MAX_MESSAGE_BYTES:?set PMS topic message bytes}
+      AELEV_PMS_TOPIC_MIN_INSYNC_REPLICAS: ${AELEV_PMS_TOPIC_MIN_INSYNC_REPLICAS:?set PMS topic ISR}
+      AELEV_PMS_KAFKA_ADMIN_CA_FILE: ${AELEV_PMS_KAFKA_ADMIN_CA_FILE:?set PMS Kafka admin CA file}
+      AELEV_PMS_KAFKA_ADMIN_CLIENT_CERT_FILE: ${AELEV_PMS_KAFKA_ADMIN_CLIENT_CERT_FILE:?set PMS Kafka admin certificate file}
+      AELEV_PMS_KAFKA_ADMIN_CLIENT_KEY_FILE: ${AELEV_PMS_KAFKA_ADMIN_CLIENT_KEY_FILE:?set PMS Kafka admin key file}
+    networks: [policy-management-events, policy-management-telemetry]
+
+  policy-management-api:
+    <<: *runtime
+    command: [api]
+    environment:
+      <<: *environment
+      AELEV_PMS_HEALTH_ROLE: api
+    secrets: [database-password, oidc-ca]
+    ports: ["127.0.0.1:${AELEV_PMS_API_PUBLIC_PORT:?set PMS API public port}:8080"]
+    networks:
+      policy-management-data: {}
+      policy-management-identity: {}
+      policy-management-operator:
+        aliases: [policy-management-api]
+      policy-management-telemetry: {}
+    depends_on:
+      policy-management-migrator: {condition: service_completed_successfully}
+      policy-management-topic-provisioner: {condition: service_completed_successfully}
+    healthcheck: *local-health
+    labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
+    mem_limit: 256m
+
+  policy-management-localization-consumer:
+    <<: *runtime
+    command: [localization-consumer]
+    environment:
+      <<: *environment
+      AELEV_PMS_HEALTH_ROLE: localization-consumer
+    healthcheck: *local-health
+    labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
+    secrets: [database-password, database-ca, database-client-cert, database-client-key, kafka-ca, kafka-client-cert, kafka-client-key]
+    networks: [policy-management-data, policy-management-events, policy-management-telemetry]
+    depends_on:
+      policy-management-migrator: {condition: service_completed_successfully}
+      policy-management-topic-provisioner: {condition: service_completed_successfully}
+    mem_limit: 256m
+
+  policy-management-translation-consumer:
+    <<: *runtime
+    command: [translation-consumer]
+    environment:
+      <<: *environment
+      AELEV_PMS_HEALTH_ROLE: translation-consumer
+    healthcheck: *local-health
+    labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
+    secrets: [database-password, database-ca, database-client-cert, database-client-key, kafka-ca, kafka-client-cert, kafka-client-key]
+    networks: [policy-management-data, policy-management-events, policy-management-telemetry]
+    depends_on:
+      policy-management-migrator: {condition: service_completed_successfully}
+      policy-management-topic-provisioner: {condition: service_completed_successfully}
+    mem_limit: 256m
+
+  policy-management-localization-retry:
+    <<: *runtime
+    command: [localization-retry]
+    environment:
+      <<: *environment
+      AELEV_PMS_HEALTH_ROLE: localization-retry
+    healthcheck: *local-health
+    labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
+    secrets: [database-password, database-ca, database-client-cert, database-client-key]
+    networks: [policy-management-data, policy-management-telemetry]
+    depends_on:
+      policy-management-migrator: {condition: service_completed_successfully}
+    mem_limit: 128m
+
+  policy-management-outbox:
+    <<: *runtime
+    command: [outbox]
+    environment:
+      <<: *environment
+      AELEV_PMS_HEALTH_ROLE: outbox
+    healthcheck: *local-health
+    labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
+    secrets: [database-password, database-ca, database-client-cert, database-client-key, kafka-ca, kafka-client-cert, kafka-client-key]
+    networks: [policy-management-data, policy-management-events, policy-management-telemetry]
+    depends_on:
+      policy-management-migrator: {condition: service_completed_successfully}
+      policy-management-topic-provisioner: {condition: service_completed_successfully}
+    mem_limit: 256m
+
+  policy-management-ui:
+    image: ${AELEV_PMS_UI_IMAGE:?set exact PMS UI image}
+    build:
+      context: ui
+      args:
+        VITE_KEYCLOAK_URL: ${AELEV_PMS_OIDC_ISSUER:?set PMS OIDC issuer}
+        VITE_KEYCLOAK_CLIENT_ID: ${AELEV_PMS_UI_OIDC_CLIENT_ID:?set PMS UI client}
+        VITE_KEYCLOAK_ORIGIN: ${AELEV_PMS_UI_IDENTITY_ORIGIN:?set PMS browser identity origin}
+        VITE_PLATFORM_UI_ORIGIN: ${AELEV_PMS_PLATFORM_UI_ORIGIN:?set platform UI browser origin}
+        VITE_SWAGGER_URL: ${AELEV_PMS_API_PUBLIC_URL:?set PMS Swagger public URL}
+    ports: ["127.0.0.1:${AELEV_PMS_UI_PUBLIC_PORT:?set PMS UI public port}:${AELEV_PMS_UI_CONTAINER_PORT:?set PMS UI container port}"]
+    group_add: ["${AELEV_PMS_UI_SECRET_GID:?set PMS UI secret GID}"]
+    volumes:
+      - type: bind
+        source: ${AELEV_PMS_UI_TLS_DIRECTORY_SOURCE:?set PMS UI TLS directory source}
+        target: /run/secrets/ui
+        read_only: true
+        bind: {create_host_path: false}
+    networks:
+      policy-management-operator:
+        aliases: [policy-management-ui]
+      policy-management-identity: {}
+    depends_on:
+      policy-management-api: {condition: service_healthy}
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777", "/var/cache/nginx:size=16m", "/var/run:size=1m"]
+    security_opt: [no-new-privileges:true]
+    restart: ${AELEV_PMS_UI_RESTART_POLICY:-no}
+    mem_limit: 128m
+    labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  policy-management-status-publisher:
+    image: ${AELEV_PMS_STATUS_IMAGE:-${AELEV_PMS_IMAGE:?set exact PMS image}}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: [ui]
+    entrypoint: ["python", "-m", "policy_management.status_publisher"]
+    command: [run]
+    stop_grace_period: 2m
+    user: "10001:10001"
+    group_add: ["${AELEV_PMS_PRESENTATION_UI_SECRET_GID:?set publisher secret GID}"]
+    environment: *presentation-environment
+    restart: ${AELEV_PMS_STATUS_RESTART_POLICY:-no}
+    read_only: true
+    tmpfs: ["/tmp:size=8m,mode=1777"]
+    security_opt: [no-new-privileges:true]
+    extra_hosts: ["host.docker.internal:host-gateway", "keycloak:host-gateway"]
+    mem_limit: ${AELEV_PMS_PRESENTATION_UI_MEMORY_LIMIT:?set publisher memory limit}
+    labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
+    volumes:
+      - policy-management-status-data:/var/lib/aelev-status
+      - type: bind
+        source: ${AELEV_PMS_PRESENTATION_UI_SECRET_ROOT:?set publisher secret root}
+        target: /run/secrets/status
+        read_only: true
+        bind: {create_host_path: false}
+    networks: [policy-management-operator]
+    depends_on:
+      policy-management-api: {condition: service_healthy}
+      policy-management-ui: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-S", "/opt/aelev/publisher-health.py", "AELEV_PMS_PRESENTATION_"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+
+  policy-management-status-provision:
+    image: ${AELEV_PMS_IMAGE:?set exact PMS image}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: [provision]
+    entrypoint: ["python", "-m", "policy_management.status_publisher"]
+    command: [provision]
+    user: "${AELEV_PMS_PRESENTATION_UI_PROVISION_UID:?set provision UID}:${AELEV_PMS_PRESENTATION_UI_SECRET_GID:?set publisher secret GID}"
+    environment: *presentation-environment
+    restart: "no"
+    read_only: true
+    tmpfs: ["/tmp:size=8m,mode=1777"]
+    security_opt: [no-new-privileges:true]
+    extra_hosts: ["host.docker.internal:host-gateway", "keycloak:host-gateway"]
+    volumes:
+      - type: bind
+        source: ${AELEV_PMS_PRESENTATION_UI_SECRET_ROOT:?set publisher secret root}
+        target: /run/secrets/status
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_PMS_PRESENTATION_UI_ADMIN_ROOT:?set publisher admin root}
+        target: /run/secrets/status-admin
+        read_only: true
+        bind: {create_host_path: false}
+    networks: [policy-management-operator]
+
+  policy-management-telemetry-sender:
+    stop_grace_period: 1m
+    image: ${AELEV_PMS_TELEMETRY_SENDER_IMAGE:?set exact PMS telemetry sender image}
+    command: [python, /opt/aelev/delivery.py, run, --config, /etc/aelev/sender.local.json]
+    user: "10001:10001"
+    group_add: ["${AELEV_PMS_TELEMETRY_SECRET_GID:?set PMS telemetry secret group}"]
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: "${AELEV_PMS_TELEMETRY_RESTART_POLICY:-on-failure:3}"
+    mem_limit: ${AELEV_PMS_TELEMETRY_MEMORY_LIMIT:?set sender memory limit}
+    labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
+    extra_hosts: ["delivery:host-gateway"]
+    volumes:
+      - type: bind
+        source: ./observability
+        target: /etc/aelev
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_PMS_TELEMETRY_SECRET_ROOT:?set PMS telemetry secret root}/sender
+        target: /run/secrets/telemetry/sender
+        read_only: true
+        bind: {create_host_path: false}
+      - policy-management-telemetry-data:/var/lib/delivery
+    networks: [policy-management-telemetry, policy-management-operator]
+    healthcheck:
+      test: [CMD, python, -S, /opt/aelev/delivery_health.py]
+      interval: 10s
+      timeout: 15s
+      retries: 6
+
+  policy-management-telemetry-data-init:
+    image: ${AELEV_PMS_TELEMETRY_SENDER_IMAGE:?set exact PMS telemetry sender image}
+    profiles: [provision]
+    network_mode: none
+    user: "0:0"
+    entrypoint: [python, -c]
+    command: ["import os; os.chown('/journal',10001,10001); os.chmod('/journal',0o700)"]
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER]
+    security_opt: [no-new-privileges:true]
+    volumes: [policy-management-telemetry-data:/journal]
+
+  policy-management-dashboard-publisher:
+    image: ${AELEV_PMS_IMAGE:?set exact PMS image}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: [provision]
+    entrypoint: [python, -m, policy_management.dashboard_publisher]
+    environment:
+      AELEV_PMS_GRAFANA_URL: ${AELEV_PMS_GRAFANA_URL:?set Grafana HTTPS origin}
+      AELEV_PMS_GRAFANA_FOLDER_UID: ${AELEV_PMS_GRAFANA_FOLDER_UID:?set PMS Grafana folder}
+      AELEV_PMS_GRAFANA_DASHBOARD_FILE: /opt/aelev/observability/dashboard.json
+      AELEV_PMS_GRAFANA_CA_FILE: /run/secrets/grafana/grafana-ca.crt
+      AELEV_PMS_GRAFANA_TOKEN_FILE: /run/secrets/grafana/token
+    user: "10001:10001"
+    group_add: ["${AELEV_PMS_GRAFANA_SECRET_GID:?set Grafana secret group}"]
+    read_only: true
+    tmpfs: ["/tmp:size=8m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    extra_hosts: ["grafana:host-gateway"]
+    restart: "no"
+    volumes:
+      - type: bind
+        source: ${AELEV_PMS_GRAFANA_SECRET_ROOT:?set Grafana publisher secrets}
+        target: /run/secrets/grafana
+        read_only: true
+        bind: {create_host_path: false}
+    networks: [policy-management-operator]
+
+secrets:
+  database-password:
+    file: ${AELEV_PMS_DATABASE_PASSWORD_SOURCE:?set PMS database password source}
+  database-ca:
+    file: ${AELEV_PMS_DATABASE_CA_SOURCE:?set PMS database CA source}
+  database-client-cert:
+    file: ${AELEV_PMS_DATABASE_CLIENT_CERT_SOURCE:?set PMS database client certificate source}
+  database-client-key:
+    file: ${AELEV_PMS_DATABASE_CLIENT_KEY_SOURCE:?set PMS database client key source}
+  kafka-ca:
+    file: ${AELEV_PMS_KAFKA_CA_SOURCE:?set PMS Kafka CA source}
+  kafka-client-cert:
+    file: ${AELEV_PMS_KAFKA_CLIENT_CERT_SOURCE:?set PMS Kafka certificate source}
+  kafka-client-key:
+    file: ${AELEV_PMS_KAFKA_CLIENT_KEY_SOURCE:?set PMS Kafka key source}
+  kafka-admin-ca:
+    file: ${AELEV_PMS_KAFKA_ADMIN_CA_SOURCE:?set PMS Kafka admin CA source}
+  kafka-admin-client-cert:
+    file: ${AELEV_PMS_KAFKA_ADMIN_CLIENT_CERT_SOURCE:?set PMS Kafka admin certificate source}
+  kafka-admin-client-key:
+    file: ${AELEV_PMS_KAFKA_ADMIN_CLIENT_KEY_SOURCE:?set PMS Kafka admin key source}
+  oidc-ca:
+    file: ${AELEV_PMS_OIDC_CA_SOURCE:?set PMS OIDC CA source}
+
+networks:
+  policy-management-data:
+    name: aelev-policy-management_data
+    external: ${AELEV_PMS_EXISTING_NETWORKS_EXTERNAL:-false}
+    internal: true
+    ipam:
+      config:
+        - subnet: ${AELEV_PMS_DATA_SUBNET:?set PMS data subnet}
+  policy-management-events:
+    external: ${AELEV_PMS_KAFKA_NETWORK_EXTERNAL:?set PMS Kafka network ownership}
+    name: ${AELEV_PMS_KAFKA_NETWORK:?set PMS Kafka network}
+  policy-management-identity:
+    external: true
+    name: ${AELEV_PMS_IDENTITY_NETWORK:?set PMS identity network}
+  policy-management-operator:
+    external: true
+    name: ${AELEV_PMS_OPERATOR_NETWORK:?set PMS operator network}
+  policy-management-telemetry:
+    name: aelev-policy-management_telemetry
+    external: ${AELEV_PMS_EXISTING_NETWORKS_EXTERNAL:-false}
+    internal: true
+
+volumes:
+  policy-management-database-data:
+    name: aelev-policy-management_database-data
+    external: ${AELEV_PMS_EXISTING_VOLUMES_EXTERNAL:-false}
+  policy-management-status-data:
+    name: aelev-policy-management_status-data
+    external: ${AELEV_PMS_EXISTING_VOLUMES_EXTERNAL:-false}
+  policy-management-telemetry-data:
+    name: aelev-policy-management_telemetry-data
+    external: ${AELEV_PMS_EXISTING_VOLUMES_EXTERNAL:-false}

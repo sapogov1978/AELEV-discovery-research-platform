@@ -1,0 +1,26 @@
+groups:
+  - name: policy-management
+    rules:
+      - alert: AelevPmsMetricsMissing
+        expr: absent(up{owner_id="policy-management",job="policy-management"})
+        for: 2m
+        labels: {severity: critical, owner_id: policy-management}
+        annotations:
+          summary: PMS stopped supplying its metrics
+      - alert: AelevPmsOutboxStalled
+        expr: aelev_pms_outbox_oldest_age_seconds{owner_id="policy-management"} > 60
+        for: 1m
+        labels: {severity: critical, owner_id: policy-management}
+        annotations:
+          summary: PMS outbox has remained pending for more than one minute
+      - alert: AelevPmsLocalizationStalled
+        expr: aelev_pms_localization_pending_age_seconds{owner_id="policy-management"} > 300
+        for: 5m
+        labels: {severity: warning, owner_id: policy-management}
+        annotations:
+          summary: A PMS localization has not advanced for five minutes
+      - alert: AelevPmsTranslationFailure
+        expr: increase(aelev_pms_translation_line_failures_total{owner_id="policy-management"}[5m]) > 0
+        labels: {severity: warning, owner_id: policy-management}
+        annotations:
+          summary: PMS recorded a failed translation line

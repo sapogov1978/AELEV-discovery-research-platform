@@ -1,0 +1,54 @@
+name: aelev-asc-readiness
+
+services:
+  database:
+    image: postgres:17.6-bookworm@sha256:f3bd19c606e442c3d7bdfa8002e03fe260a1023351e0ea4598032022b68dd6e3
+    environment:
+      POSTGRES_DB: test_ass
+      POSTGRES_HOST_AUTH_METHOD: trust
+    tmpfs: [/var/lib/postgresql/data:size=256m]
+    mem_limit: 384m
+    cpus: 0.5
+    labels: {aelev.test.owner: advance-screening-readiness}
+    networks: [isolated]
+    healthcheck:
+      test: [CMD, pg_isready, -U, postgres, -d, test_ass]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  kafka:
+    image: apache/kafka:3.9.1@sha256:4ceccc577f03f51f6af8dbfda55194d0d892f4fa7913ffbded567ce3895622ed
+    environment:
+      CLUSTER_ID: QVNDUmVhZHlUZXN0MDAwMQ
+      KAFKA_HEAP_OPTS: -Xms128m -Xmx256m
+      KAFKA_NODE_ID: '1'
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: '1'
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: '1'
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: '1'
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: '0'
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'false'
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+    tmpfs: ["/var/lib/kafka/data:size=256m,mode=1777"]
+    mem_limit: 768m
+    cpus: 1
+    labels: {aelev.test.owner: advance-screening-readiness}
+    networks: [isolated]
+    healthcheck:
+      test: [CMD, /opt/kafka/bin/kafka-broker-api-versions.sh, --bootstrap-server, kafka:9092]
+      interval: 10s
+      timeout: 15s
+      retries: 12
+      start_period: 20s
+
+networks:
+  isolated:
+    internal: true
+    labels: {aelev.test.owner: advance-screening-readiness}

@@ -1,0 +1,13 @@
+{
+  "owner": "discovery-scope",
+  "topics": [
+    "discovery.scope-mode.v2",
+    "discovery.user-research-target-admissions.v2",
+    "discovery.user-research-target-revocations.v2"
+  ],
+  "config": {
+    "cleanup.policy": "delete",
+    "retention.ms": "-1",
+    "retention.bytes": "-1"
+  }
+}

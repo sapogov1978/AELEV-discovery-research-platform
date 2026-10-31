@@ -1,0 +1,1049 @@
+{
+  "$defs": {
+    "DiscoveryStageCommand": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "properties": {
+            "provenance": {
+              "allOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/Provenance"
+                },
+                {
+                  "properties": {
+                    "owner_context": {
+                      "const": "WEB_DISCOVERY_CRAWLER"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "properties": {
+        "action": {
+          "enum": [
+            "REQUEST",
+            "CANCEL"
+          ]
+        },
+        "context": {
+          "$ref": "discovery-cascade.schema.json#/$defs/StageContext"
+        },
+        "frontier_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "generation": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "job_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "common.schema.json#/$defs/Provenance"
+        },
+        "recorded_at": {
+          "$ref": "common.schema.json#/$defs/Rfc3339"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "stage": {
+          "enum": [
+            "SCREENING",
+            "RESEARCH"
+          ]
+        }
+      },
+      "required": [
+        "recorded_at",
+        "schema_version",
+        "provenance",
+        "job_id",
+        "frontier_id",
+        "stage",
+        "generation",
+        "action",
+        "context"
+      ],
+      "type": "object"
+    },
+    "DomainDelegationDeltaBatch": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "properties": {
+            "provenance": {
+              "allOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/Provenance"
+                },
+                {
+                  "properties": {
+                    "owner_context": {
+                      "const": "ZONE_INGESTION"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "properties": {
+        "batch_index": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "changes": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "domain_name": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "nameservers": {
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": "array",
+                "uniqueItems": true
+              },
+              "operation": {
+                "enum": [
+                  "ADDED",
+                  "REMOVED",
+                  "NAMESERVERS_CHANGED",
+                  "REINTRODUCED"
+                ]
+              },
+              "previous_nameservers": {
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": "array",
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "domain_name",
+              "operation",
+              "previous_nameservers",
+              "nameservers"
+            ],
+            "type": "object"
+          },
+          "maxItems": 10000,
+          "type": "array"
+        },
+        "delta_batch_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "is_last_batch": {
+          "type": "boolean"
+        },
+        "previous_revision_digest": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "previous_revision_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "common.schema.json#/$defs/Provenance"
+        },
+        "recorded_at": {
+          "$ref": "common.schema.json#/$defs/Rfc3339"
+        },
+        "revision_digest": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "revision_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "zone_name": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "recorded_at",
+        "schema_version",
+        "provenance",
+        "delta_batch_id",
+        "zone_name",
+        "revision_id",
+        "revision_digest",
+        "batch_index",
+        "is_last_batch",
+        "changes"
+      ],
+      "type": "object"
+    },
+    "DomainDelegationLifecycleChanged": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "properties": {
+            "provenance": {
+              "allOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/Provenance"
+                },
+                {
+                  "properties": {
+                    "owner_context": {
+                      "const": "ZONE_INGESTION"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "REMOVED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "state": {
+                "const": "REMOVED"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "REINTRODUCED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "state": {
+                "const": "ACTIVE"
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "delegation_generation": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "domain_name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "lifecycle_event_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "operation": {
+          "enum": [
+            "REMOVED",
+            "REINTRODUCED"
+          ]
+        },
+        "previous_zone_revision_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "common.schema.json#/$defs/Provenance"
+        },
+        "recorded_at": {
+          "$ref": "common.schema.json#/$defs/Rfc3339"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "state": {
+          "enum": [
+            "REMOVED",
+            "ACTIVE"
+          ]
+        },
+        "zone_name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "zone_revision_digest": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "zone_revision_id": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "recorded_at",
+        "schema_version",
+        "provenance",
+        "lifecycle_event_id",
+        "domain_name",
+        "zone_name",
+        "delegation_generation",
+        "state",
+        "operation",
+        "zone_revision_id",
+        "zone_revision_digest"
+      ],
+      "type": "object"
+    },
+    "DomainDelegationSnapshot": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "properties": {
+            "provenance": {
+              "allOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/Provenance"
+                },
+                {
+                  "properties": {
+                    "owner_context": {
+                      "const": "ZONE_INGESTION"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "properties": {
+        "baseline_only": {
+          "const": true
+        },
+        "batch_index": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "delegation_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "is_last_batch": {
+          "type": "boolean"
+        },
+        "previous_chunk_digest": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "provenance": {
+          "$ref": "common.schema.json#/$defs/Provenance"
+        },
+        "recorded_at": {
+          "$ref": "common.schema.json#/$defs/Rfc3339"
+        },
+        "records": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "domain_name": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "nameservers": {
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": "array",
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "domain_name",
+              "nameservers"
+            ],
+            "type": "object"
+          },
+          "maxItems": 10000,
+          "type": "array"
+        },
+        "records_digest": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "revision_digest": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "revision_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "revision_recorded_at": {
+          "$ref": "common.schema.json#/$defs/Rfc3339"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "snapshot_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "zone_name": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "recorded_at",
+        "schema_version",
+        "provenance",
+        "snapshot_id",
+        "zone_name",
+        "revision_id",
+        "revision_digest",
+        "revision_recorded_at",
+        "delegation_count",
+        "batch_index",
+        "is_last_batch",
+        "records",
+        "records_digest",
+        "previous_chunk_digest",
+        "baseline_only"
+      ],
+      "type": "object"
+    },
+    "PolicyLocalizationProvidedV3": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "properties": {
+            "provenance": {
+              "allOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/Provenance"
+                },
+                {
+                  "properties": {
+                    "owner_context": {
+                      "const": "POLICY_MANAGEMENT"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "READY"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "description": {
+                "minLength": 1
+              },
+              "error_code": {
+                "maxLength": 0
+              },
+              "negative_terms": {
+                "minItems": 1
+              },
+              "positive_terms": {
+                "minItems": 1
+              },
+              "title": {
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "FAILED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "description": {
+                "maxLength": 0
+              },
+              "error_code": {
+                "minLength": 1
+              },
+              "negative_terms": {
+                "maxItems": 0
+              },
+              "positive_terms": {
+                "maxItems": 0
+              },
+              "title": {
+                "maxLength": 0
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "description": {
+          "maxLength": 48000,
+          "type": "string"
+        },
+        "error_code": {
+          "maxLength": 128,
+          "type": "string"
+        },
+        "localization_ref": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "negative_terms": {
+          "items": {
+            "maxLength": 48000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 499,
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": false
+        },
+        "policy_ref": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "positive_terms": {
+          "items": {
+            "maxLength": 48000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 499,
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": false
+        },
+        "provenance": {
+          "$ref": "common.schema.json#/$defs/Provenance"
+        },
+        "recorded_at": {
+          "$ref": "common.schema.json#/$defs/Rfc3339"
+        },
+        "request_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "3.0.0"
+        },
+        "source_language": {
+          "const": "en"
+        },
+        "status": {
+          "enum": [
+            "READY",
+            "FAILED"
+          ]
+        },
+        "target_language": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 48000,
+          "type": "string"
+        }
+      },
+      "required": [
+        "recorded_at",
+        "schema_version",
+        "provenance",
+        "request_id",
+        "policy_ref",
+        "source_language",
+        "target_language",
+        "status",
+        "title",
+        "description",
+        "positive_terms",
+        "negative_terms",
+        "localization_ref",
+        "error_code"
+      ],
+      "type": "object"
+    },
+    "PolicyLocalizationProvidedV4": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "properties": {
+            "provenance": {
+              "allOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/Provenance"
+                },
+                {
+                  "properties": {
+                    "owner_context": {
+                      "const": "POLICY_MANAGEMENT"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "READY"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "description": {
+                "minLength": 1
+              },
+              "error_code": {
+                "maxLength": 0
+              },
+              "negative_terms": {
+                "minItems": 1
+              },
+              "positive_terms": {
+                "minItems": 1
+              },
+              "target_actions": {
+                "minItems": 1
+              },
+              "title": {
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "FAILED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "description": {
+                "maxLength": 0
+              },
+              "error_code": {
+                "minLength": 1
+              },
+              "negative_terms": {
+                "maxItems": 0
+              },
+              "positive_terms": {
+                "maxItems": 0
+              },
+              "target_actions": {
+                "maxItems": 0
+              },
+              "title": {
+                "maxLength": 0
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "description": {
+          "maxLength": 48000,
+          "type": "string"
+        },
+        "error_code": {
+          "maxLength": 128,
+          "type": "string"
+        },
+        "localization_ref": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "negative_terms": {
+          "items": {
+            "maxLength": 48000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 499,
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": false
+        },
+        "policy_ref": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "positive_terms": {
+          "items": {
+            "maxLength": 48000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 499,
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": false
+        },
+        "provenance": {
+          "$ref": "common.schema.json#/$defs/Provenance"
+        },
+        "recorded_at": {
+          "$ref": "common.schema.json#/$defs/Rfc3339"
+        },
+        "request_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "4.0.0"
+        },
+        "source_language": {
+          "const": "en"
+        },
+        "status": {
+          "enum": [
+            "READY",
+            "FAILED"
+          ]
+        },
+        "target_actions": {
+          "items": {
+            "maxLength": 48000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 499,
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": false
+        },
+        "target_language": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 48000,
+          "type": "string"
+        }
+      },
+      "required": [
+        "recorded_at",
+        "schema_version",
+        "provenance",
+        "request_id",
+        "policy_ref",
+        "source_language",
+        "target_language",
+        "status",
+        "title",
+        "description",
+        "positive_terms",
+        "negative_terms",
+        "target_actions",
+        "localization_ref",
+        "error_code"
+      ],
+      "type": "object"
+    },
+    "PolicyLocalizationRequestedV3": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "$ref": "common.schema.json#/$defs/TechnicalRequestProvenance"
+        },
+        "recorded_at": {
+          "$ref": "common.schema.json#/$defs/Rfc3339"
+        },
+        "request_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "requested_by": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "3.0.0"
+        },
+        "target_language": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "recorded_at",
+        "schema_version",
+        "provenance",
+        "request_id",
+        "target_language",
+        "requested_by"
+      ],
+      "type": "object"
+    },
+    "PolicyLocalizationRequestedV4": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "$ref": "common.schema.json#/$defs/TechnicalRequestProvenance"
+        },
+        "recorded_at": {
+          "$ref": "common.schema.json#/$defs/Rfc3339"
+        },
+        "request_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "requested_by": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "4.0.0"
+        },
+        "target_language": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "recorded_at",
+        "schema_version",
+        "provenance",
+        "request_id",
+        "target_language",
+        "requested_by"
+      ],
+      "type": "object"
+    },
+    "PolicyPublishedV3": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "properties": {
+            "provenance": {
+              "allOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/Provenance"
+                },
+                {
+                  "properties": {
+                    "owner_context": {
+                      "const": "POLICY_MANAGEMENT"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "properties": {
+        "activated_at": {
+          "$ref": "common.schema.json#/$defs/Rfc3339"
+        },
+        "description": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "negative_terms": {
+          "items": {
+            "maxLength": 12000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 499,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "policy_ref": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "positive_terms": {
+          "items": {
+            "maxLength": 12000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 499,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "provenance": {
+          "$ref": "common.schema.json#/$defs/Provenance"
+        },
+        "publication_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "recorded_at": {
+          "$ref": "common.schema.json#/$defs/Rfc3339"
+        },
+        "schema_version": {
+          "const": "3.0.0"
+        },
+        "source_language": {
+          "const": "en"
+        },
+        "title": {
+          "maxLength": 300,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "recorded_at",
+        "schema_version",
+        "provenance",
+        "publication_id",
+        "policy_ref",
+        "source_language",
+        "title",
+        "description",
+        "positive_terms",
+        "negative_terms",
+        "activated_at"
+      ],
+      "type": "object"
+    },
+    "PolicyPublishedV4": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "properties": {
+            "provenance": {
+              "allOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/Provenance"
+                },
+                {
+                  "properties": {
+                    "owner_context": {
+                      "const": "POLICY_MANAGEMENT"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "properties": {
+        "activated_at": {
+          "$ref": "common.schema.json#/$defs/Rfc3339"
+        },
+        "description": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "negative_terms": {
+          "items": {
+            "maxLength": 12000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 499,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "policy_ref": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "positive_terms": {
+          "items": {
+            "maxLength": 12000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 499,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "provenance": {
+          "$ref": "common.schema.json#/$defs/Provenance"
+        },
+        "publication_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "recorded_at": {
+          "$ref": "common.schema.json#/$defs/Rfc3339"
+        },
+        "schema_version": {
+          "const": "4.0.0"
+        },
+        "source_language": {
+          "const": "en"
+        },
+        "target_actions": {
+          "items": {
+            "maxLength": 12000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 499,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "title": {
+          "maxLength": 300,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "recorded_at",
+        "schema_version",
+        "provenance",
+        "publication_id",
+        "policy_ref",
+        "source_language",
+        "title",
+        "description",
+        "positive_terms",
+        "negative_terms",
+        "target_actions",
+        "activated_at"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://schemas.aelev.dev/events/v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DRP internal event data contracts"
+}

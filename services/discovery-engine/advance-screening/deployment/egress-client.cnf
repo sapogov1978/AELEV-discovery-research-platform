@@ -1,0 +1,19 @@
+# Owner-local certificate request; issuance belongs to the deployment operator.
+[req]
+prompt = no
+distinguished_name = subject
+req_extensions = client_request
+
+[subject]
+CN = advance-screening-worker-local
+
+[client_request]
+subjectAltName = URI:spiffe://example.test/workload/advance-screening-worker-local
+
+[client_certificate]
+basicConstraints = critical,CA:FALSE
+keyUsage = critical,digitalSignature
+extendedKeyUsage = clientAuth
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid,issuer
+subjectAltName = URI:spiffe://example.test/workload/advance-screening-worker-local

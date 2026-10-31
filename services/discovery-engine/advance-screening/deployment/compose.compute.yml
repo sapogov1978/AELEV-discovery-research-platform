@@ -1,0 +1,62 @@
+name: ${AELEV_ASC_COMPUTE_PROJECT:?set compute installation project}
+
+services:
+  advance-screening-compute-enrollment:
+    image: ${AELEV_ASC_INSTALLER_IMAGE:?set exact approved installer image by digest}
+    command: [compute, --invitation, /run/bootstrap/invitation.json, --root, /var/lib/aelev-compute]
+    read_only: true
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - advance-screening-compute-state:/var/lib/aelev-compute
+      - type: bind
+        source: ${AELEV_ASC_COMPUTE_INVITATION:-./runtime/initial-invitation.json}
+        target: /run/bootstrap/invitation.json
+        read_only: true
+        bind: {create_host_path: false}
+    restart: "no"
+    mem_limit: 256m
+    pids_limit: 64
+  advance-screening-compute-runtime:
+    labels:
+      io.aelev.recovery.registration: unguarded-automatic-v1
+    image: ${AELEV_ASC_COMPUTE_IMAGE:?set exact approved compute image by digest}
+    depends_on:
+      advance-screening-compute-prepare: {condition: service_completed_successfully}
+    read_only: true
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - advance-screening-compute-state:/var/lib/aelev-compute
+    ports:
+      - "${AELEV_ASC_COMPUTE_BIND_ADDRESS:?set compute listen address}:${AELEV_ASC_COMPUTE_PUBLIC_PORT:?set compute TLS port}:18190"
+    restart: "on-failure:3"
+    stop_grace_period: 60s
+    mem_limit: 8g
+    pids_limit: 128
+    healthcheck:
+      test: [CMD, python, -S, /opt/aelev/compute-health.py]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+  advance-screening-compute-prepare:
+    image: ${AELEV_ASC_COMPUTE_IMAGE:?set exact approved compute image by digest}
+    command: [prepare]
+    depends_on:
+      advance-screening-compute-enrollment: {condition: service_completed_successfully}
+    read_only: true
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - advance-screening-compute-state:/var/lib/aelev-compute
+    restart: "no"
+    mem_limit: 1g
+    pids_limit: 64
+
+volumes:
+  advance-screening-compute-state:
+    name: ${AELEV_ASC_COMPUTE_STATE_VOLUME:?set persistent compute volume}

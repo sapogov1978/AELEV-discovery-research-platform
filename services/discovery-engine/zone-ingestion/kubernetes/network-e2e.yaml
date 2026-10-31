@@ -1,0 +1,214 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: zone-ingestion-e2e
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: zone-worker
+  namespace: zone-ingestion-e2e
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zone-egress
+  namespace: zone-ingestion-e2e
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: zone-egress
+  template:
+    metadata:
+      labels:
+        app: zone-egress
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: gateway
+          image: aelev-public-egress-gateway:network-e2e
+          imagePullPolicy: Never
+          env:
+            - name: AELEV_INFRASTRUCTURE_PUBLIC_EGRESS_GATEWAY_LISTEN_HOST
+              value: 0.0.0.0
+            - name: AELEV_INFRASTRUCTURE_PUBLIC_EGRESS_GATEWAY_LISTEN_PORT
+              value: "8080"
+            - name: AELEV_INFRASTRUCTURE_PUBLIC_EGRESS_GATEWAY_MAX_RESPONSE_BYTES
+              value: "5000000"
+            - name: AELEV_INFRASTRUCTURE_PUBLIC_EGRESS_GATEWAY_TIMEOUT_SECONDS
+              value: "30"
+            - name: AELEV_INFRASTRUCTURE_PUBLIC_EGRESS_GATEWAY_MAX_CONCURRENCY
+              value: "2"
+            - name: AELEV_INFRASTRUCTURE_PUBLIC_EGRESS_GATEWAY_PER_HOST_INTERVAL_SECONDS
+              value: "0"
+            - name: AELEV_INFRASTRUCTURE_PUBLIC_EGRESS_GATEWAY_TRUST_DOMAIN
+              value: aelev.local
+            - name: AELEV_INFRASTRUCTURE_PUBLIC_EGRESS_GATEWAY_GRANTS_DIRECTORY
+              value: /grants
+            - name: AELEV_INFRASTRUCTURE_PUBLIC_EGRESS_GATEWAY_LOG_LEVEL
+              value: INFO
+            - name: AELEV_INFRASTRUCTURE_PUBLIC_EGRESS_GATEWAY_DENY_CIDRS
+              value: ""
+            - name: AELEV_INFRASTRUCTURE_PUBLIC_EGRESS_GATEWAY_SERVER_NAME
+              value: zone-egress
+            - name: AELEV_INFRASTRUCTURE_PUBLIC_EGRESS_GATEWAY_SERVER_CA_PATH
+              value: /identity/ca.pem
+            - name: AELEV_INFRASTRUCTURE_PUBLIC_EGRESS_GATEWAY_SERVER_CERT_PATH
+              value: /identity/tls.crt
+            - name: AELEV_INFRASTRUCTURE_PUBLIC_EGRESS_GATEWAY_SERVER_KEY_PATH
+              value: /identity/tls.key
+            - name: AELEV_INFRASTRUCTURE_PUBLIC_EGRESS_GATEWAY_CLIENT_CA_PATH
+              value: /identity/ca.pem
+          ports:
+            - name: https
+              containerPort: 8080
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 10001
+            seccompProfile:
+              type: RuntimeDefault
+          volumeMounts:
+            - name: identity
+              mountPath: /identity
+              readOnly: true
+            - name: grants
+              mountPath: /grants
+              readOnly: true
+      volumes:
+        - name: identity
+          secret:
+            secretName: zone-egress-identity
+        - name: grants
+          configMap:
+            name: zone-egress-grants
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: zone-egress
+  namespace: zone-ingestion-e2e
+spec:
+  selector:
+    app: zone-egress
+  ports:
+    - name: https
+      port: 8080
+      targetPort: https
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zone-worker-probe
+  namespace: zone-ingestion-e2e
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: zone-worker-probe
+  template:
+    metadata:
+      labels:
+        app: zone-worker-probe
+    spec:
+      serviceAccountName: zone-worker
+      automountServiceAccountToken: false
+      containers:
+        - name: probe
+          image: aelev-zone-ingestion:network-e2e
+          imagePullPolicy: Never
+          command: ["sleep", "3600"]
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 10001
+            seccompProfile:
+              type: RuntimeDefault
+          volumeMounts:
+            - name: identity
+              mountPath: /identity
+              readOnly: true
+      volumes:
+        - name: identity
+          secret:
+            secretName: zone-worker-identity
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: zone-ingestion-e2e
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: zone-worker-egress
+  namespace: zone-ingestion-e2e
+spec:
+  podSelector:
+    matchLabels:
+      app: zone-worker-probe
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    - to:
+        - podSelector:
+            matchLabels:
+              app: zone-egress
+      ports:
+        - protocol: TCP
+          port: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: zone-egress-ingress
+  namespace: zone-ingestion-e2e
+spec:
+  podSelector:
+    matchLabels:
+      app: zone-egress
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: zone-worker-probe
+      ports:
+        - protocol: TCP
+          port: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: zone-egress-egress
+  namespace: zone-ingestion-e2e
+spec:
+  podSelector:
+    matchLabels:
+      app: zone-egress
+  policyTypes: [Egress]
+  egress:
+    - {}

@@ -1,0 +1,27 @@
+.coverage-summary.zone-owned-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.service-activity > .overview-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.service-activity > .overview-columns > .panel { overflow-wrap: anywhere; }
+.zone-workspace > aside { padding-left: 3vw; }
+.zone-workspace > aside > .zone-catalog { overflow-y: scroll; scrollbar-gutter: stable; }
+.zone-workspace > article > .summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.zone-workspace > article > .summary > div { overflow-wrap: anywhere; }
+.coverage-summary .zone-transfer-metric { display: flex; flex-direction: column; align-items: flex-start; }
+.zone-transfer-metric .zone-transfer-value { appearance: none; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--aelev-accent, #62e5ba); text-align: left; text-decoration: underline; text-decoration-color: #315d4f; text-underline-offset: .18em; transform: none; }
+.zone-transfer-metric .zone-transfer-value:hover { border: 0; background: transparent; box-shadow: none; color: #a3f7db; text-decoration-color: currentColor; transform: none; }
+.zone-transfer-metric .zone-transfer-details-action { align-self: flex-end; margin-top: auto; padding-top: .75rem; }
+.zone-transfer-details-action button { padding: .25rem 0; border: 0; border-radius: 0; background: transparent; color: #8da99d; font-size: .75rem; font-weight: 500; text-decoration: underline; text-underline-offset: .2em; }
+.zone-transfer-details-action button:hover { color: #62e5ba; }
+.zone-transfer-metric button:focus-visible { outline: 2px solid #62e5ba; outline-offset: 4px; }
+.zone-transfer-dialog { position: fixed; top: 1rem; bottom: auto; left: 0; right: 0; width: min(52rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); margin-block: 0; margin-inline: auto; padding: 0; border: 1px solid #35534a; border-radius: 12px; background: #0a1714; color: #e7eeeb; box-shadow: 0 1.5rem 5rem #0009; overflow: auto; overscroll-behavior: contain; }
+.zone-transfer-dialog::backdrop { background: #020806bb; }
+.zone-transfer-dialog-heading { position: sticky; top: 0; z-index: 1; display: flex; align-items: start; justify-content: space-between; gap: 1rem; padding: 1.25rem; border-bottom: 1px solid #203832; background: #0a1714; }
+.zone-transfer-dialog-heading h2 { min-width: 0; margin: 0; font-size: 1.15rem; line-height: 1.4; }
+.zone-transfer-dialog-heading button { flex: 0 0 auto; }
+.zone-transfer-dialog-content { padding: 1.25rem; }
+.zone-transfer-dialog-content p { margin: 0 0 1rem; color: #a4b9b0; line-height: 1.55; }
+.zone-transfer-dialog-content pre { margin: 0; padding: 1rem; border: 1px solid #203832; border-radius: 8px; background: #06100d; font-size: .75rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.coverage-table.zone-owned-coverage > div { grid-template-columns: minmax(6rem, 1fr) minmax(8rem, 2fr); min-width: 0; }
+@media (max-width: 960px) { .coverage-summary.zone-owned-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 800px) { .service-activity > .overview-columns { grid-template-columns: 1fr; } }
+@media (max-width: 800px) { .zone-workspace > article > .summary { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .coverage-summary.zone-owned-summary { grid-template-columns: 1fr; } }

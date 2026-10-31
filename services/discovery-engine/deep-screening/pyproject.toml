@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aelev-deep-screening"
+version = "0.1.0"
+description = "AELEV Deep Screening clean-start planning scaffold"
+requires-python = ">=3.13"
+dependencies = [
+    "aelev-platform-ui-client==1.1.1",
+    "alembic==1.16.5",
+    "confluent-kafka==2.11.1",
+    "psycopg[binary]==3.2.9",
+    "SQLAlchemy==2.0.43",
+]
+
+[tool.poetry]
+package-mode = false
+
+[tool.poetry.dependencies]
+aelev-platform-ui-client = {path = "vendor/aelev_platform_ui_client-1.1.1-py3-none-any.whl"}
+
+[tool.poetry.group.dev.dependencies]
+httpx2 = "2.13.0"
+pyright = "1.1.414"
+pytest = "9.0.3"
+ruff = "0.12.11"
+
+[tool.pytest.ini_options]
+addopts = "-q"
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pyright]
+include = ["src", "tests"]
+extraPaths = ["src"]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.13"
+typeCheckingMode = "strict"
+stubPath = "typings"
+reportUnusedFunction = false

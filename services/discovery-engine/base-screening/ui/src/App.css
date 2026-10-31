@@ -1,0 +1,290 @@
+.filter-app .queue-summary {
+  grid-template-columns: repeat(3, minmax(160px, 1fr));
+}
+
+.filter-app .throughput-summary {
+  grid-template-columns: repeat(3, minmax(120px, 1fr));
+}
+
+.filter-app .summary > div > label {
+  margin: 0 0 .8rem;
+  font-size: .88rem;
+  line-height: 1.35;
+}
+
+.filter-app .summary > div > strong.metric-value {
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+  line-height: 1.05;
+}
+
+.filter-app .summary .metric-unit {
+  font-size: .7em;
+}
+
+.processing-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .55rem;
+}
+
+.queue-depth-metric .processing-state {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.queue-depth-metric .processing-state-indicator {
+  display: inline-block;
+  flex: 0 0 .55rem;
+  width: .55rem;
+  height: .55rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.queue-depth-metric .processing-on {
+  color: inherit;
+}
+
+.queue-depth-metric .processing-on .processing-state-indicator {
+  background: #65dfb5;
+}
+
+.queue-depth-metric .processing-starting,
+.queue-depth-metric .processing-off,
+.queue-depth-metric .processing-stopping {
+  color: #d8b15a;
+}
+
+.filter-app .processing-toggle {
+  min-height: 1.75rem;
+  padding: .2rem .55rem;
+  border: 1px solid #3bc99b;
+  border-radius: 999px;
+  background: #123a2e;
+  color: #e8fff6;
+  font-size: .8rem;
+  font-weight: 800;
+}
+
+.filter-app .processing-toggle:hover,
+.filter-app .processing-toggle:focus {
+  border-color: #65dfb5;
+  background: #1a4a3b;
+  color: #fff;
+}
+
+.filter-app .processing-toggle:focus-visible {
+  outline: 2px solid #effff7;
+  outline-offset: 3px;
+}
+
+.filter-app .processing-toggle:disabled,
+.filter-app .processing-toggle:disabled:hover,
+.filter-app .processing-toggle:disabled:focus {
+  border-color: #43524d;
+  background: #18211e;
+  color: #83908b;
+  cursor: not-allowed;
+}
+
+.metric-note {
+  margin: -.25rem 0 0;
+  color: #81968f;
+  font-size: .78rem;
+  line-height: 1.5;
+}
+
+.filter-app .processing-breakdown {
+  margin: .6rem 0 0;
+  color: #9bb0a8;
+  font-size: .78rem;
+  line-height: 1.5;
+}
+
+.frontier-search {
+  display: grid;
+  gap: .4rem;
+  margin: 1rem 0;
+  color: #9bb0a8;
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+.frontier-search input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .7rem .85rem;
+  border: 1px solid #29463d;
+  border-radius: .6rem;
+  background: #08130f;
+  color: #e8f2ee;
+  font: inherit;
+}
+
+.frontier-search input:focus {
+  border-color: #48d4a4;
+  outline: 2px solid rgb(72 212 164 / 25%);
+  outline-offset: 1px;
+}
+
+.filter-app .tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem;
+}
+
+.filter-app .tabs > button {
+  min-width: 0;
+  padding-inline: .5rem;
+  white-space: nowrap;
+}
+
+.filter-app .tabs > button[aria-pressed="true"],
+.filter-app .tabs > button[aria-pressed="true"]:hover,
+.filter-app .tabs > button[aria-pressed="true"]:focus {
+  border-color: #3bc99b;
+  background: #3bc99b;
+  color: #07110f;
+}
+
+.filter-app .tabs > button:focus-visible {
+  outline: 2px solid #effff7;
+  outline-offset: 3px;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.pagination span {
+  color: #9bb0a8;
+  font-size: .82rem;
+  text-align: center;
+}
+
+.pagination button:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-top: .45rem;
+}
+
+.filter-app .card-actions > button {
+  border: 1px solid #3bc99b;
+  background: #123a2e;
+  color: #e8fff6;
+}
+
+.filter-app .card-actions > button:hover,
+.filter-app .card-actions > button:focus {
+  border-color: #65dfb5;
+  background: #1a4a3b;
+  color: #fff;
+}
+
+.filter-app .card-actions > button:focus-visible {
+  outline: 2px solid #effff7;
+  outline-offset: 3px;
+}
+
+.filter-app .card-actions > button.danger {
+  border-color: #e07373;
+  background: #4b2024;
+  color: #fff1f1;
+}
+
+.filter-app .card-actions > button.danger:hover,
+.filter-app .card-actions > button.danger:focus {
+  border-color: #ff9b9b;
+  background: #662a30;
+  color: #fff;
+}
+
+.filter-app .card-actions > button:disabled,
+.filter-app .card-actions > button:disabled:hover,
+.filter-app .card-actions > button:disabled:focus {
+  border-color: #43524d;
+  background: #18211e;
+  color: #83908b;
+  cursor: not-allowed;
+  opacity: .75;
+}
+
+.filter-app .queue .card > span,
+.filter-app .queue .card > i {
+  font-size: .95rem;
+  line-height: 1.55;
+}
+
+.operator-decision-state {
+  color: #65dfb5;
+  font-weight: 700;
+}
+
+.route-state {
+  font-weight: 700;
+}
+
+.route-forwarded {
+  color: #65dfb5;
+}
+
+.route-rejected {
+  color: #ff9b9b;
+}
+
+.route-incoming {
+  color: #d8b15a;
+}
+
+.decision-hint {
+  color: #81968f;
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .filter-app .queue-summary {
+    grid-template-columns: repeat(2, minmax(160px, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .filter-app .throughput-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+  }
+
+  .pagination span {
+    order: -1;
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .filter-app .queue-summary {
+    grid-template-columns: 1fr;
+  }
+}

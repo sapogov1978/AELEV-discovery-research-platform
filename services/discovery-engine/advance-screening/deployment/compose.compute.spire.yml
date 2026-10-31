@@ -1,0 +1,19 @@
+# Apply to the canonical compute model instead of its local enrollment job.
+services:
+  advance-screening-compute-enrollment:
+    entrypoint: [python, -m, advance_screening.installation_spire]
+    command: [--plan, /run/bootstrap/plan.json, --root, /var/lib/aelev-compute, --role, compute]
+    volumes: !override
+      - advance-screening-compute-state:/var/lib/aelev-compute
+      - advance-screening-spire-plan:/run/bootstrap:ro
+  advance-screening-compute-runtime:
+    volumes:
+      - advance-screening-spire-compute-svid:/run/svid:ro
+
+volumes:
+  advance-screening-spire-plan:
+    external: true
+    name: ${AELEV_ASC_SPIRE_PLAN_VOLUME:?set approved generated compute plan volume}
+  advance-screening-spire-compute-svid:
+    external: true
+    name: ${AELEV_ASC_SPIRE_COMPUTE_SVID_VOLUME:?set own ephemeral compute SVID volume}

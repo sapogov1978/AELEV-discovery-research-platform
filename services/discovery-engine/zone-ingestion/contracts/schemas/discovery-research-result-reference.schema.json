@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.aelev.dev/discovery-research-result-reference/v1",
+  "title": "Exact DiscoveryStageResult evidence reference",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id", "payload_digest", "job_id"],
+  "properties": {
+    "event_id": {"$ref": "common.schema.json#/$defs/Uuid"},
+    "payload_digest": {"$ref": "common.schema.json#/$defs/Sha256"},
+    "job_id": {"$ref": "common.schema.json#/$defs/Uuid"}
+  }
+}

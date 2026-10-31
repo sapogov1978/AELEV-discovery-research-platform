@@ -1,0 +1,10 @@
+ARG AELEV_ASC_HANDOVER_BASE=python:3.13.7-slim-bookworm@sha256:adafcc17694d715c905b4c7bebd96907a1fd5cf183395f0ebc4d3428bd22d92d
+FROM ${AELEV_ASC_HANDOVER_BASE}
+USER root
+COPY test/installation_handover_fixture.py /opt/aelev/handover-fixture.py
+COPY test/installation_handover_fixture.py /opt/aelev/src/advance_screening/runtime.py
+COPY test/installation_handover_fixture.py /opt/aelev/src/advance_screening/status_publisher.py
+COPY test/installation_handover_fixture.py /opt/aelev/delivery.py
+COPY --chmod=755 test/installation_handover_fixture.sh /docker-entrypoint.sh
+USER 10001:10001
+ENV PYTHONPATH=/opt/aelev/src

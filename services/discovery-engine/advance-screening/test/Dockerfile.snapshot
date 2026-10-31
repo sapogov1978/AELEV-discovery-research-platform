@@ -1,0 +1,8 @@
+ARG AELEV_ASC_BACKUP_IMAGE=aelev/advance-screening-installer:generation-20261022
+ARG AELEV_ASC_RESTORE_IMAGE=aelev/advance-screening-restore:generation-20261022
+FROM ${AELEV_ASC_BACKUP_IMAGE} AS backup
+FROM ${AELEV_ASC_RESTORE_IMAGE}
+COPY --from=backup /opt/aelev/postgresql-client /opt/aelev/postgresql-client
+COPY test/installation_snapshot_native.py /opt/aelev/snapshot-proof.py
+USER 10001:10001
+ENTRYPOINT ["python", "/opt/aelev/snapshot-proof.py"]

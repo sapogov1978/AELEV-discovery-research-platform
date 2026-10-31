@@ -1,0 +1,6 @@
+# Network-only parents, not an executable runtime or a separate service recipe.
+services:
+  advance-screening-worker-connection:
+    networks: [advance-screening-data, advance-screening-telemetry, advance-screening-egress]
+  advance-screening-trainer-connection:
+    networks: [advance-screening-data, advance-screening-telemetry]

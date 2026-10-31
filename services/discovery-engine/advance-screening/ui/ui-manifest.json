@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "module_id": "advance-screening",
+  "release": "0.1.0",
+  "title": {
+    "ru": "Продвинутый отсев",
+    "en": "Advanced screening"
+  },
+  "entry_path": "/",
+  "state_path": "/?view=state"
+}

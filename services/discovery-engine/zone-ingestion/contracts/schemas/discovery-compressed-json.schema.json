@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.aelev.dev/discovery-compressed-json/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["encoding", "data_digest", "payload"],
+  "properties": {
+    "encoding": {"const": "GZIP_BASE64"},
+    "data_digest": {"$ref": "common.schema.json#/$defs/Sha256"},
+    "payload": {"type": "string", "maxLength": 950000}
+  }
+}

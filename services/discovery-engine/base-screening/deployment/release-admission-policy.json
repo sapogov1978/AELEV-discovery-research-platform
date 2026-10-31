@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "policy_id": "base-screening-release-v1",
+  "minimum_scanner_version": "0.74.0",
+  "blocking_severities": [
+    "HIGH",
+    "CRITICAL"
+  ],
+  "platforms": [
+    "linux/arm64"
+  ],
+  "protected_environment": "base-screening-production-release"
+}

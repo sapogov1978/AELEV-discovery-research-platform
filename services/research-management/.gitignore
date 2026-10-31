@@ -1,0 +1,14 @@
+.env
+runtime/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+policy-management/.env
+policy-management/.venv/
+policy-management/ui/node_modules/
+policy-management/ui/dist/
+discovery-scope/.env
+discovery-scope/.venv/
+discovery-scope/secrets/
+discovery-scope/ui/node_modules/
+discovery-scope/ui/dist/

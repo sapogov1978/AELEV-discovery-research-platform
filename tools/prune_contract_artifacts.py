@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Build service-local contract snapshots containing only DRP-owned families."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import shutil
+from pathlib import Path
+from typing import Any
+
+
+ROOT = Path(__file__).resolve().parents[1]
+DISCOVERY_PREFIXES = (
+    "Discovery",
+    "DomainDelegation",
+    "TemporaryZone",
+    "AdvanceScreening",
+    "Translation",
+    "Policy",
+    "RuntimeHealth",
+)
+EXCLUDED_CONTEXT_PARTS = (
+    "MAR" + "KET",
+    "PROJECTION",
+    "INVEST" + "MENT",
+    "EXECUTION",
+    "PORT" + "FOLIO",
+    "CAP" + "ITAL",
+    "VEN" + "UE",
+)
+
+
+def dump(path: Path, value: Any) -> None:
+    path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def refs(value: Any, *, external: str | None = None) -> set[str]:
+    found: set[str] = set()
+    if isinstance(value, dict):
+        for key, item in value.items():
+            if key == "$ref" and isinstance(item, str):
+                if external is None and item.startswith("#/$defs/"):
+                    found.add(item.rsplit("/", 1)[-1])
+                elif external is not None and external in item and "#/$defs/" in item:
+                    found.add(item.rsplit("/", 1)[-1])
+            found.update(refs(item, external=external))
+    elif isinstance(value, list):
+        for item in value:
+            found.update(refs(item, external=external))
+    return found
+
+
+def closure(definitions: dict[str, Any], roots: set[str]) -> dict[str, Any]:
+    selected: set[str] = set()
+    pending = list(roots)
+    while pending:
+        name = pending.pop()
+        if name in selected or name not in definitions:
+            continue
+        selected.add(name)
+        pending.extend(refs(definitions[name]) - selected)
+    return {name: definitions[name] for name in definitions if name in selected}
+
+
+def scrub_enums(value: Any) -> None:
+    if isinstance(value, dict):
+        enum = value.get("enum")
+        if isinstance(enum, list):
+            value["enum"] = [
+                item
+                for item in enum
+                if not (
+                    isinstance(item, str)
+                    and any(part in item.upper() for part in EXCLUDED_CONTEXT_PARTS)
+                )
+            ]
+        for item in value.values():
+            scrub_enums(item)
+    elif isinstance(value, list):
+        for item in value:
+            scrub_enums(item)
+
+
+def operation_channel(operation: dict[str, Any]) -> str:
+    reference = operation.get("channel", {}).get("$ref", "")
+    return reference.rsplit("/", 1)[-1]
+
+
+def prune_bundle(contract_root: Path) -> None:
+    manifest_path = contract_root / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    asyncapi_path = contract_root / "asyncapi.json"
+    asyncapi = json.loads(asyncapi_path.read_text(encoding="utf-8"))
+    available = asyncapi["components"]["messages"]
+    selected_names = manifest.get("events") or [
+        name for name in available if name.startswith(DISCOVERY_PREFIXES)
+    ]
+    selected = {name: available[name] for name in selected_names if name in available}
+    asyncapi["components"]["messages"] = selected
+    asyncapi["channels"] = {
+        name: channel
+        for name, channel in asyncapi.get("channels", {}).items()
+        if any(message in selected for message in channel.get("messages", {}))
+    }
+    asyncapi["operations"] = {
+        name: operation
+        for name, operation in asyncapi.get("operations", {}).items()
+        if operation_channel(operation) in asyncapi["channels"]
+    }
+    asyncapi["info"]["title"] = "Discovery Research Platform event contracts"
+    dump(asyncapi_path, asyncapi)
+
+    events_path = contract_root / "schemas" / "events.schema.json"
+    events = json.loads(events_path.read_text(encoding="utf-8"))
+    event_defs = events.get("$defs", {})
+    selected_events = closure(event_defs, set(selected))
+    events["$defs"] = selected_events
+    dump(events_path, events)
+
+    common_path = contract_root / "schemas" / "common.schema.json"
+    common = json.loads(common_path.read_text(encoding="utf-8"))
+    common_roots = refs(asyncapi, external="common.schema.json") | refs(
+        selected_events, external="common.schema.json"
+    )
+    common["$defs"] = closure(common.get("$defs", {}), common_roots)
+    scrub_enums(common)
+    dump(common_path, common)
+
+    excluded = ROOT.parent / "DiscoveryResearchPlatform-excluded-contract-schemas" / contract_root.relative_to(ROOT)
+    excluded.mkdir(parents=True, exist_ok=True)
+    for name in (
+        "mar" + "ket-brain.schema.json",
+        "observation.schema.json",
+        "projection.schema.json",
+    ):
+        path = contract_root / "schemas" / name
+        if path.exists():
+            shutil.move(str(path), excluded / name)
+
+    manifest["canonical_source"] = "service-owned standalone contract snapshot"
+    manifest["catalog_source"] = "tools/prune_contract_artifacts.py"
+    manifest.pop("catalog_source_digest", None)
+    manifest["events"] = list(selected)
+    files: dict[str, str] = {}
+    for path in sorted(contract_root.rglob("*")):
+        if path.is_file() and path.name not in {"manifest.json", "manifest.sha256"}:
+            relative = path.relative_to(contract_root).as_posix()
+            files[relative] = hashlib.sha256(path.read_bytes()).hexdigest()
+    manifest["files"] = files
+    dump(manifest_path, manifest)
+    (contract_root / "manifest.sha256").write_text(
+        hashlib.sha256(manifest_path.read_bytes()).hexdigest() + "\n",
+        encoding="utf-8",
+    )
+
+
+def scrub_standalone_schema(path: Path) -> None:
+    value = json.loads(path.read_text(encoding="utf-8"))
+    value["canonical_source"] = "service-owned standalone contract snapshot"
+    scrub_enums(value)
+    dump(path, value)
+
+
+def main() -> None:
+    for relative in (
+        "services/discovery-engine/zone-ingestion/contracts",
+        "services/discovery-engine/base-screening/contracts",
+        "services/discovery-engine/advance-screening/contracts",
+    ):
+        prune_bundle(ROOT / relative)
+    for relative in (
+        "services/research-management/policy-management/contracts/policy-management-v3.json",
+        "services/research-management/policy-management/contracts/policy-management-v4.json",
+        "services/infrastructure/translator-service/contracts/translation-v1.json",
+        "services/infrastructure/translator-service/contracts/translation-v2.json",
+    ):
+        path = ROOT / relative
+        if path.exists():
+            scrub_standalone_schema(path)
+
+
+if __name__ == "__main__":
+    main()

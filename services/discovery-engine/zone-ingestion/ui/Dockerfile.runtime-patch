@@ -1,0 +1,5 @@
+# Code-only UI update over the exact deployed, accepted Nginx runtime.
+ARG AELEV_ZIS_UI_RUNTIME_PATCH_BASE
+FROM ${AELEV_ZIS_UI_RUNTIME_PATCH_BASE}
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY dist /usr/share/nginx/html

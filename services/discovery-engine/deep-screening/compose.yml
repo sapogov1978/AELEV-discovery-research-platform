@@ -1,0 +1,391 @@
+name: ${AELEV_DSS_COMPOSE_PROJECT:-aelev_deep_screening}
+
+x-presentation: &presentation
+  AELEV_DSS_PRESENTATION_UI_URL: ${AELEV_DSS_PRESENTATION_UI_URL:?set Platform UI URL}
+  AELEV_DSS_PRESENTATION_UI_IDENTITY_URL: ${AELEV_DSS_PRESENTATION_UI_IDENTITY_URL:?set identity URL}
+  AELEV_DSS_PRESENTATION_UI_REALM: ${AELEV_DSS_PRESENTATION_UI_REALM:?set realm}
+  AELEV_DSS_PRESENTATION_UI_CLIENT_ID: ${AELEV_DSS_PRESENTATION_UI_CLIENT_ID:?set publisher client}
+  AELEV_DSS_PRESENTATION_UI_AUDIENCE: ${AELEV_DSS_PRESENTATION_UI_AUDIENCE:?set Platform UI audience}
+  AELEV_DSS_PRESENTATION_UI_MODULE_ID: ${AELEV_DSS_PRESENTATION_UI_MODULE_ID:?set stable module UUID}
+  AELEV_DSS_PRESENTATION_UI_INTERVAL_SECONDS: ${AELEV_DSS_PRESENTATION_UI_INTERVAL_SECONDS:?set publication interval}
+  AELEV_DSS_PRESENTATION_UI_TIMEOUT_SECONDS: ${AELEV_DSS_PRESENTATION_UI_TIMEOUT_SECONDS:?set publication timeout}
+  AELEV_DSS_PRESENTATION_UI_DESCRIPTION_REVISION: ${AELEV_DSS_PRESENTATION_UI_DESCRIPTION_REVISION:?set description revision}
+  AELEV_DSS_PRESENTATION_UI_PUBLIC_URL: ${AELEV_DSS_PRESENTATION_UI_PUBLIC_URL:?set browser UI URL}
+
+x-status-secrets: &status-secrets
+  type: bind
+  source: ${AELEV_DSS_PRESENTATION_UI_SECRET_ROOT:?set publisher secret root}
+  target: /run/secrets/status
+  bind: {create_host_path: false}
+
+x-database-secret: &database-secret
+  type: bind
+  source: ${AELEV_DSS_DATABASE_SECRET_ROOT:?set database secret root}
+  target: /run/secrets/database
+  read_only: true
+  bind: {create_host_path: false}
+
+x-kafka-secret: &kafka-secret
+  type: bind
+  source: ${AELEV_DSS_KAFKA_SECRET_ROOT:?set Kafka identity root}
+  target: /run/secrets/kafka
+  read_only: true
+  bind: {create_host_path: false}
+
+x-runtime-environment: &runtime-environment
+  AELEV_DSS_ENVIRONMENT: ${AELEV_DSS_ENVIRONMENT:-local}
+  AELEV_DSS_DATABASE_PASSWORD_FILE: /run/secrets/database/password
+  AELEV_DSS_DATABASE_HOST: deep-screening-database
+  AELEV_DSS_DATABASE_USER: deep_screening
+  AELEV_DSS_DATABASE_NAME: deep_screening
+  AELEV_DSS_COMPUTE_MODE: ${AELEV_DSS_COMPUTE_MODE:-LOCAL_RELEASE}
+  AELEV_DSS_MODEL_ENDPOINT: ${AELEV_DSS_MODEL_ENDPOINT:-}
+  AELEV_DSS_MODEL_RELEASE_DIGEST: ${AELEV_DSS_MODEL_RELEASE_DIGEST:-}
+  AELEV_DSS_MODEL_TIMEOUT_SECONDS: ${AELEV_DSS_MODEL_TIMEOUT_SECONDS:-5}
+  AELEV_DSS_MODEL_INFERENCE_TIMEOUT_SECONDS: ${AELEV_DSS_MODEL_INFERENCE_TIMEOUT_SECONDS:-150}
+  AELEV_DSS_MODEL_STATUS_TTL_SECONDS: ${AELEV_DSS_MODEL_STATUS_TTL_SECONDS:-30}
+  AELEV_DSS_MODEL_CLIENT_SECRET_ROOT: /run/secrets/model-client
+  AELEV_DSS_KAFKA_BOOTSTRAP_SERVERS: ${AELEV_DSS_KAFKA_BOOTSTRAP_SERVERS:-kafka:9092}
+  AELEV_DSS_KAFKA_SECURITY_PROTOCOL: ${AELEV_DSS_KAFKA_SECURITY_PROTOCOL:-PLAINTEXT}
+  AELEV_DSS_KAFKA_CA_FILE: /run/secrets/kafka/ca.crt
+  AELEV_DSS_KAFKA_CLIENT_CERT_FILE: /run/secrets/kafka/client.crt
+  AELEV_DSS_KAFKA_CLIENT_KEY_FILE: /run/secrets/kafka/client.key
+
+x-runtime: &runtime
+  image: ${AELEV_DSS_IMAGE:-aelev/deep-screening:local}
+  build: .
+  profiles: [ui]
+  environment: *runtime-environment
+  restart: "no"
+  read_only: true
+  tmpfs: ["/tmp:size=16m,mode=1777"]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  volumes:
+    - *database-secret
+  networks: [deep-screening-data, deep-screening-events]
+  mem_limit: 192m
+  stop_grace_period: 30s
+
+services:
+  deep-screening-topic-provisioner:
+    image: ${AELEV_DSS_TOPIC_PROVISIONER_IMAGE:?set topic provisioner image}
+    build: .
+    profiles: [provisioning]
+    command: [topics]
+    environment:
+      AELEV_DSS_ENVIRONMENT: ${AELEV_DSS_ENVIRONMENT:?set environment}
+      AELEV_DSS_KAFKA_BOOTSTRAP_SERVERS: ${AELEV_DSS_KAFKA_BOOTSTRAP_SERVERS:?set Kafka bootstrap}
+      AELEV_DSS_KAFKA_SECURITY_PROTOCOL: ${AELEV_DSS_KAFKA_SECURITY_PROTOCOL:?set Kafka protocol}
+      AELEV_DSS_KAFKA_ADMIN_CA_FILE: /run/secrets/kafka-admin/ca.crt
+      AELEV_DSS_KAFKA_ADMIN_CLIENT_CERT_FILE: /run/secrets/kafka-admin/client.crt
+      AELEV_DSS_KAFKA_ADMIN_CLIENT_KEY_FILE: /run/secrets/kafka-admin/client.key
+      AELEV_DSS_TOPIC_PARTITIONS: ${AELEV_DSS_TOPIC_PARTITIONS:-3}
+      AELEV_DSS_TOPIC_REPLICATION_FACTOR: ${AELEV_DSS_TOPIC_REPLICATION_FACTOR:-1}
+      AELEV_DSS_TOPIC_MIN_INSYNC_REPLICAS: ${AELEV_DSS_TOPIC_MIN_INSYNC_REPLICAS:-1}
+      AELEV_DSS_TOPIC_MAX_MESSAGE_BYTES: ${AELEV_DSS_TOPIC_MAX_MESSAGE_BYTES:-1048576}
+    volumes:
+      - type: bind
+        source: ${AELEV_DSS_KAFKA_ADMIN_SECRET_ROOT:?set Kafka admin identity root}
+        target: /run/secrets/kafka-admin
+        read_only: true
+        bind: {create_host_path: false}
+    networks: [deep-screening-events]
+    restart: "no"
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+
+  deep-screening-database:
+    image: postgres:17.6-bookworm@sha256:f3bd19c606e442c3d7bdfa8002e03fe260a1023351e0ea4598032022b68dd6e3
+    profiles: [ui]
+    environment:
+      POSTGRES_DB: deep_screening
+      POSTGRES_USER: deep_screening
+      POSTGRES_PASSWORD_FILE: /run/secrets/database/password
+    volumes:
+      - *database-secret
+      - deep-screening-database-data:/var/lib/postgresql/data
+    networks:
+      deep-screening-data:
+        aliases: [deep-screening-database]
+    restart: "no"
+    labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 384m
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U deep_screening -d deep_screening"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  deep-screening-migrator:
+    <<: *runtime
+    entrypoint: [alembic]
+    command: [-c, /opt/aelev/alembic.ini, upgrade, head]
+    restart: "no"
+    depends_on:
+      deep-screening-database: {condition: service_healthy}
+
+  deep-screening-consumer:
+    <<: *runtime
+    command: [consumer]
+    labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
+    environment:
+      <<: *runtime-environment
+      AELEV_DSS_HEALTH_ROLE: consumer
+    volumes: [*database-secret, *kafka-secret]
+    depends_on:
+      deep-screening-migrator: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, python, -S, /opt/aelev/src/deep_screening/local_health.py]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 20s
+
+  deep-screening-worker:
+    <<: *runtime
+    command: [worker]
+    labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
+    environment:
+      <<: *runtime-environment
+      AELEV_DSS_HEALTH_ROLE: worker
+      AELEV_DSS_EGRESS_ENDPOINT: ${AELEV_DSS_EGRESS_ENDPOINT:-https://public-egress-gateway:8080}
+      AELEV_DSS_EGRESS_CLIENT_SECRET_ROOT: /run/secrets/egress
+      AELEV_DSS_EGRESS_TIMEOUT_SECONDS: ${AELEV_DSS_EGRESS_TIMEOUT_SECONDS:-15}
+    depends_on:
+      deep-screening-migrator: {condition: service_completed_successfully}
+    networks:
+      - deep-screening-data
+      - deep-screening-events
+      - deep-screening-egress
+    healthcheck:
+      test: [CMD, python, -S, /opt/aelev/src/deep_screening/local_health.py]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 20s
+
+  deep-screening-outbox:
+    <<: *runtime
+    command: [outbox]
+    labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
+    environment:
+      <<: *runtime-environment
+      AELEV_DSS_HEALTH_ROLE: outbox
+    volumes: [*database-secret, *kafka-secret]
+    depends_on:
+      deep-screening-migrator: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, python, -S, /opt/aelev/src/deep_screening/local_health.py]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 20s
+
+  deep-screening-api:
+    image: ${AELEV_DSS_IMAGE:-aelev/deep-screening:local}
+    build: .
+    container_name: aelev_discovery_engine_deep_screening_api
+    profiles: [ui]
+    command: [api]
+    environment:
+      AELEV_DSS_HTTP_PORT: "8080"
+      AELEV_DSS_OPERATOR_DRY_RUN_JOB_IDS: ${AELEV_DSS_OPERATOR_DRY_RUN_JOB_IDS:-}
+      <<: *runtime-environment
+    restart: "no"
+    labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    ports: ["127.0.0.1:${AELEV_DSS_HTTP_PORT:-18186}:8080"]
+    depends_on:
+      deep-screening-migrator: {condition: service_completed_successfully}
+    volumes:
+      - *database-secret
+    networks:
+      deep-screening-data: {}
+      deep-screening-operator:
+        aliases: [deep-screening-api]
+      deep-screening-telemetry:
+        aliases: [api]
+    mem_limit: 128m
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2).read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+
+  deep-screening-ui:
+    image: ${AELEV_DSS_UI_IMAGE:-aelev/deep-screening-ui:local}
+    build:
+      context: ./ui
+      args:
+        AELEV_DSS_PLATFORM_UI_ORIGIN: ${AELEV_DSS_PLATFORM_UI_ORIGIN:?set Platform UI origin}
+    container_name: aelev_discovery_engine_deep_screening_ui
+    profiles: [ui]
+    restart: "no"
+    labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777", "/var/cache/nginx:size=16m", "/var/run:size=1m"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    ports: ["127.0.0.1:${AELEV_DSS_UI_PUBLIC_PORT:-18086}:8080"]
+    depends_on:
+      deep-screening-api: {condition: service_healthy}
+    networks:
+      deep-screening-operator:
+        aliases: [deep-screening-ui]
+    mem_limit: 128m
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8080/healthz]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+
+  deep-screening-status-publisher:
+    image: ${AELEV_DSS_IMAGE:-aelev/deep-screening:local}
+    build: .
+    profiles: [ui]
+    entrypoint: [python, -m, deep_screening.status_publisher]
+    command: [run]
+    environment: *presentation
+    restart: "no"
+    labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
+    extra_hosts: ["host.docker.internal:host-gateway", "keycloak:host-gateway"]
+    depends_on:
+      deep-screening-api: {condition: service_healthy}
+      deep-screening-ui: {condition: service_healthy}
+    volumes:
+      - <<: *status-secrets
+        read_only: true
+      - deep-screening-status-data:/var/lib/aelev-status
+    networks: [deep-screening-operator]
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 128m
+    stop_grace_period: 2m
+    healthcheck:
+      test: [CMD, python, -S, /opt/aelev/publisher-health.py, AELEV_DSS_PRESENTATION_]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+
+  deep-screening-status-provision:
+    image: ${AELEV_DSS_IMAGE:-aelev/deep-screening:local}
+    build: .
+    profiles: [provision]
+    entrypoint: [python, -m, deep_screening.status_publisher]
+    command: [provision]
+    environment: *presentation
+    user: "${AELEV_DSS_PRESENTATION_UI_PROVISION_UID:?set provision UID}:${AELEV_DSS_SECRET_GID:?set secret group}"
+    restart: "no"
+    extra_hosts: ["host.docker.internal:host-gateway", "keycloak:host-gateway"]
+    volumes:
+      - *status-secrets
+      - type: bind
+        source: ${AELEV_DSS_PRESENTATION_UI_ADMIN_ROOT:?set deployment admin secret root}
+        target: /run/secrets/status-admin
+        read_only: true
+        bind: {create_host_path: false}
+    networks: [deep-screening-operator]
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+
+  deep-screening-telemetry-data-init:
+    image: ${AELEV_DSS_TELEMETRY_SENDER_IMAGE:?set sender image}
+    profiles: [provision]
+    network_mode: none
+    user: "0:0"
+    entrypoint: [python, -c]
+    command: ["import os; os.chown('/journal',10001,10001); os.chmod('/journal',0o700)"]
+    restart: "no"
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER]
+    security_opt: [no-new-privileges:true]
+    volumes: [deep-screening-telemetry-data:/journal]
+
+  deep-screening-telemetry-sender:
+    image: ${AELEV_DSS_TELEMETRY_SENDER_IMAGE:?set sender image}
+    profiles: [ui]
+    command: [python, /opt/aelev/delivery.py, run, --config, /etc/aelev/sender.local.json]
+    user: "10001:10001"
+    group_add: ["${AELEV_DSS_SECRET_GID:?set secret group}"]
+    restart: "no"
+    labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
+    stop_grace_period: 1m
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    extra_hosts: ["delivery:host-gateway"]
+    mem_limit: ${AELEV_DSS_TELEMETRY_MEMORY_LIMIT:?set sender memory}
+    depends_on:
+      deep-screening-api: {condition: service_healthy}
+    volumes:
+      - type: bind
+        source: ./observability
+        target: /etc/aelev
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_DSS_TELEMETRY_SECRET_ROOT:?set telemetry secret root}/sender
+        target: /run/secrets/telemetry/sender
+        read_only: true
+        bind: {create_host_path: false}
+      - deep-screening-telemetry-data:/var/lib/delivery
+    networks:
+      deep-screening-telemetry:
+        aliases: [deep-screening-telemetry-sender]
+      deep-screening-telemetry-uplink: {}
+    healthcheck:
+      test: [CMD, python, -S, /opt/aelev/delivery_health.py]
+      interval: 10s
+      timeout: 15s
+      retries: 6
+
+networks:
+  deep-screening-data:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${AELEV_DSS_DATA_SUBNET:-10.253.44.0/24}
+  deep-screening-events:
+    external: true
+    name: ${AELEV_DSS_KAFKA_NETWORK:-aelev-infrastructure-kafka}
+  deep-screening-operator:
+    name: ${AELEV_DSS_OPERATOR_NETWORK:-aelev-deep-screening-operator}
+    ipam:
+      config:
+        - subnet: ${AELEV_DSS_OPERATOR_SUBNET:-10.253.41.0/24}
+  deep-screening-telemetry:
+    internal: true
+    ipam:
+      config: [{subnet: "${AELEV_DSS_TELEMETRY_SUBNET:?set telemetry subnet}"}]
+  deep-screening-telemetry-uplink:
+    ipam:
+      config: [{subnet: "${AELEV_DSS_TELEMETRY_UPLINK_SUBNET:?set telemetry uplink subnet}"}]
+  deep-screening-egress:
+    external: true
+    name: ${AELEV_DSS_EGRESS_NETWORK:-aelev-infrastructure-public-egress-gateway-access}
+
+volumes:
+  deep-screening-database-data:
+    name: ${AELEV_DSS_COMPOSE_PROJECT:-aelev_deep_screening}_database-data
+    external: ${AELEV_DSS_EXISTING_VOLUMES_EXTERNAL:-false}
+  deep-screening-status-data:
+    name: ${AELEV_DSS_COMPOSE_PROJECT:-aelev_deep_screening}_status-data
+    external: ${AELEV_DSS_EXISTING_VOLUMES_EXTERNAL:-false}
+  deep-screening-telemetry-data:
+    name: ${AELEV_DSS_COMPOSE_PROJECT:-aelev_deep_screening}_telemetry-data
+    external: ${AELEV_DSS_EXISTING_VOLUMES_EXTERNAL:-false}

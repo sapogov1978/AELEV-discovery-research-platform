@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.aelev.dev/common/v1",
+  "title": "DRP common contract types",
+  "$defs": {
+    "Uuid": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "Sha256": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "Rfc3339": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "Version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "Urn": {
+      "type": "string",
+      "pattern": "^urn:[a-z0-9][a-z0-9-]{0,31}:.+$"
+    },
+    "EntityRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "version": {
+          "$ref": "#/$defs/Version"
+        },
+        "digest": {
+          "$ref": "#/$defs/Sha256"
+        }
+      }
+    },
+    "Provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "owner_context",
+        "producer_id",
+        "producer_version",
+        "input_refs"
+      ],
+      "properties": {
+        "owner_context": {
+          "enum": [
+            "DISCOVERY_REGISTRY",
+            "SENSOR_CONNECTOR_BUILDER",
+            "ZONE_INGESTION",
+            "WEB_DISCOVERY_CRAWLER",
+            "ADVANCE_SCREENING",
+            "DEEP_SCREENING",
+            "POLICY_MANAGEMENT",
+            "TRANSLATOR_SERVICE",
+            "CONNECTOR_BUILDER",
+            "CONNECTOR_REVIEW_CERTIFICATION",
+            "SENSOR_RUNTIME",
+            "SECURITY_PLATFORM"
+          ]
+        },
+        "producer_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "producer_version": {
+          "$ref": "#/$defs/Version"
+        },
+        "input_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EntityRef"
+          },
+          "uniqueItems": true
+        },
+        "manifest_urn": {
+          "$ref": "#/$defs/Urn"
+        },
+        "manifest_digest": {
+          "$ref": "#/$defs/Sha256"
+        }
+      }
+    },
+    "TechnicalRequestProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "owner_context",
+        "producer_id",
+        "producer_version",
+        "input_refs"
+      ],
+      "properties": {
+        "owner_context": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{1,63}$"
+        },
+        "producer_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "producer_version": {
+          "$ref": "#/$defs/Version"
+        },
+        "input_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EntityRef"
+          },
+          "uniqueItems": true
+        },
+        "manifest_urn": {
+          "$ref": "#/$defs/Urn"
+        },
+        "manifest_digest": {
+          "$ref": "#/$defs/Sha256"
+        }
+      }
+    },
+    "CloudEventBase": {
+      "type": "object",
+      "required": [
+        "specversion",
+        "id",
+        "source",
+        "type",
+        "time",
+        "subject",
+        "datacontenttype",
+        "dataschema",
+        "correlationid",
+        "causationid",
+        "traceparent",
+        "data"
+      ],
+      "properties": {
+        "specversion": {
+          "const": "1.0"
+        },
+        "id": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "source": {
+          "$ref": "#/$defs/Urn"
+        },
+        "type": {
+          "type": "string",
+          "pattern": "^com\\.aelev\\.[a-z0-9.-]+\\.v[1-9][0-9]*$"
+        },
+        "time": {
+          "$ref": "#/$defs/Rfc3339"
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "datacontenttype": {
+          "const": "application/json"
+        },
+        "dataschema": {
+          "type": "string",
+          "format": "uri"
+        },
+        "correlationid": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "causationid": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "traceparent": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{2}-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$"
+        },
+        "signature": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "protected",
+            "signature",
+            "certificate_ref",
+            "trust_domain",
+            "algorithm",
+            "key_id",
+            "canonicalization"
+          ],
+          "properties": {
+            "protected": {
+              "type": "string",
+              "minLength": 1
+            },
+            "signature": {
+              "type": "string",
+              "minLength": 1
+            },
+            "certificate_ref": {
+              "$ref": "#/$defs/Urn"
+            },
+            "trust_domain": {
+              "type": "string",
+              "minLength": 1
+            },
+            "algorithm": {
+              "type": "string",
+              "minLength": 1
+            },
+            "key_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "canonicalization": {
+              "const": "RFC8785"
+            }
+          }
+        },
+        "data": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

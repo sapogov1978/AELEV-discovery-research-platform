@@ -1,0 +1,9 @@
+.env
+runtime/
+.git
+.pytest_cache
+**/__pycache__
+ui/dist
+ui/node_modules
+secrets/*
+!secrets/README.md

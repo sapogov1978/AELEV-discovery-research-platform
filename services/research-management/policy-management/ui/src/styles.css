@@ -1,0 +1,48 @@
+.aelev-owner-ui.policy-management-ui { padding-inline: 3vw; }
+.embedded-login { width: min(720px, 92vw); padding-top: 12vh; }
+.grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1.25rem; }
+.active { background: linear-gradient(145deg, rgba(24, 65, 48, .9), rgba(10, 29, 22, .92)); }
+.term-groups { display: grid; gap: 1rem; margin: 1.2rem 0; }
+.term-groups section { min-width: 0; }
+.term-groups h3 { display: flex; justify-content: space-between; gap: .8rem; color: #dff5e9; font-size: .95rem; }
+.term-groups h3 span { color: #79e6af; font-variant-numeric: tabular-nums; }
+.term-list { display: flex; flex-wrap: wrap; gap: .45rem; max-height: 14rem; margin: .6rem 0 0; padding: 0 .2rem .2rem 0; overflow: auto; list-style: none; }
+.term-list li { padding: .38rem .62rem; border: 1px solid #3e735c; border-radius: 999px; color: #dff5e9; background: #0b281c; font-size: .82rem; overflow-wrap: anywhere; }
+.term-list.negative li { border-color: #78565a; color: #ffdede; background: #2a1719; }
+.target-actions { margin: 1.2rem 0; padding-top: .2rem; border-top: 1px solid #315446; }
+.target-actions h3 { display: flex; justify-content: space-between; gap: .8rem; color: #dff5e9; font-size: .95rem; }
+.target-actions h3 span { color: #79e6af; font-variant-numeric: tabular-nums; }
+.action-list { display: grid; gap: .5rem; margin: .7rem 0 0; padding-left: 1.5rem; }
+.action-list li { padding: .45rem .65rem; border: 1px solid #6a6da2; border-radius: 10px; color: #eeeeff; background: #17182d; overflow-wrap: anywhere; }
+textarea.lines { min-height: 13rem; font-family: ui-monospace, SFMono-Regular, monospace; }
+.editor-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: .8rem; }
+.card > div { display: flex; gap: .6rem; justify-content: space-between; align-items: center; }
+.card > button { margin: .4rem .5rem 0 0; }
+.card > .localization-actions { display: flex; justify-content: flex-start; flex-wrap: wrap; gap: .6rem; margin-top: .9rem; padding-top: .9rem; border-top: 1px solid #315446; }
+.localization-actions button { margin: 0; box-shadow: 0 5px 16px rgba(0, 0, 0, .24); }
+button.localization-view { border-color: #a6f4ce; color: #04150d; background: #7ce8b3; box-shadow: 0 5px 18px rgba(68, 211, 142, .22); }
+button.localization-retry { border-color: #6fae91; color: #effff7; background: #20523e; }
+.localization-actions button:not(:disabled):hover { transform: translateY(-1px); }
+button.localization-view:not(:disabled):hover { border-color: #d5ffe9; color: #04150d; background: #94f1c3; box-shadow: 0 7px 22px rgba(68, 211, 142, .32); }
+button.localization-retry:not(:disabled):hover { border-color: #90d2b4; background: #2b684f; }
+.localization-actions button:focus-visible { outline: 3px solid #effff7; outline-offset: 2px; }
+.mono, code { font-family: ui-monospace, SFMono-Regular, monospace; overflow-wrap: anywhere; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: .5rem 1rem; } dt { color: #7f9e90; } dd { margin: 0; }
+.inline { display: flex; align-items: flex-end; gap: .8rem; max-width: 520px; } .inline label { flex: 1; margin-bottom: 0; }
+.localization-request { margin-bottom: 1.4rem; }
+.localized-state { color: #9debc3; border-left: 3px solid #62d59a; padding-left: .7rem; }
+.localized-policy > h3 { margin-top: 1.2rem; font-size: 1.35rem; }
+.hint { margin-top: -.4rem; }
+.technical-link { appearance: none; border: 0; border-radius: 0; padding: .15rem 0; color: #86eab8; background: transparent; box-shadow: none; text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .2em; }
+.technical-link:not(:disabled):hover { color: #b7f7d6; background: transparent; }
+.technical-links { display: flex; gap: 1rem; justify-content: flex-end; flex-wrap: wrap; padding-top: .5rem; }
+.technical-list { display: grid; gap: 1rem; }
+.technical-list section { padding-top: .4rem; border-top: 1px solid #294b3e; }
+.technical-list section:first-child { border-top: 0; }
+.modal-backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 1rem; background: rgba(0, 8, 5, .78); }
+.modal { width: min(720px, 96vw); max-height: 88vh; overflow: auto; padding: 1.4rem; }
+.modal > div:first-child { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }
+.modal h2 { margin-top: 0; }
+.modal a { color: #86eab8; }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .inline { align-items: stretch; flex-direction: column; } }

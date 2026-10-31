@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "identity": "SET_EXACT_WORKLOAD_SPIFFE_URI",
+  "expires_at": "SET_APPROVED_UTC_EXPIRY",
+  "mode": "EXPLORATION",
+  "max_response_bytes": 1048576,
+  "timeout_seconds": 5,
+  "max_concurrency": 32,
+  "per_host_interval_seconds": 0.25,
+  "credential_scopes": {},
+  "post_scopes": {}
+}

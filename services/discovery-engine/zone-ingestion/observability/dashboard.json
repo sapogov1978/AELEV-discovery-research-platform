@@ -1,0 +1,88 @@
+{
+  "id": null,
+  "uid": "aelev-zone-ingestion",
+  "title": "DRP - Управление зонами",
+  "schemaVersion": 41,
+  "version": 0,
+  "tags": ["aelev", "zone-ingestion"],
+  "timezone": "utc",
+  "refresh": "15s",
+  "time": {"from": "now-24h", "to": "now"},
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Авторитетные делегации",
+      "description": "Главный результат Zone Ingestion: сумма прямых делегаций в последних успешно обработанных ICANN CZDS zone files. Публикация в Kafka на это число не влияет.",
+      "gridPos": {"x": 0, "y": 0, "w": 8, "h": 7},
+      "datasource": {"type": "prometheus", "uid": "aelev-prometheus"},
+      "targets": [{"refId": "A", "expr": "aelev_zone_ingestion_authoritative_delegations{owner_id=\"zone-ingestion\"}", "legendFormat": "делегации"}],
+      "fieldConfig": {"defaults": {"unit": "short", "min": 0}, "overrides": []},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"], "values": false}, "orientation": "horizontal", "textMode": "auto", "colorMode": "value", "graphMode": "area", "justifyMode": "auto"}
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Покрытие зон",
+      "gridPos": {"x": 8, "y": 0, "w": 8, "h": 7},
+      "datasource": {"type": "prometheus", "uid": "aelev-prometheus"},
+      "targets": [
+        {"refId": "A", "expr": "aelev_zone_ingestion_processed_zones{owner_id=\"zone-ingestion\"}", "legendFormat": "обработано"},
+        {"refId": "B", "expr": "aelev_zone_ingestion_enabled_zones{owner_id=\"zone-ingestion\"}", "legendFormat": "включено"},
+        {"refId": "C", "expr": "aelev_zone_ingestion_active_grants{owner_id=\"zone-ingestion\"}", "legendFormat": "активные разрешения"},
+        {"refId": "D", "expr": "aelev_zone_ingestion_catalog_zones{owner_id=\"zone-ingestion\"}", "legendFormat": "каталог IANA"}
+      ],
+      "fieldConfig": {"defaults": {"unit": "short", "min": 0}, "overrides": []},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"], "values": false}, "orientation": "horizontal", "textMode": "auto", "colorMode": "value", "graphMode": "area", "justifyMode": "auto"}
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Публикация в Kafka",
+      "description": "Число ожидающих порций и возраст самой старой записи собственного outbox. Это не consumer lag и не подтверждение обработки следующим сервисом.",
+      "gridPos": {"x": 16, "y": 0, "w": 8, "h": 7},
+      "datasource": {"type": "prometheus", "uid": "aelev-prometheus"},
+      "targets": [
+        {"refId": "A", "expr": "aelev_zone_ingestion_outbox_pending{owner_id=\"zone-ingestion\"}", "legendFormat": "ожидает порций"},
+        {"refId": "B", "expr": "aelev_zone_ingestion_outbox_oldest_age_seconds{owner_id=\"zone-ingestion\"}", "legendFormat": "возраст ожидания, с"}
+      ],
+      "fieldConfig": {"defaults": {"min": 0}, "overrides": [{"matcher": {"id": "byName", "options": "возраст ожидания, с"}, "properties": [{"id": "unit", "value": "s"}]}]},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"], "values": false}, "orientation": "horizontal", "textMode": "auto", "colorMode": "value", "graphMode": "area", "justifyMode": "auto"}
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Изменения делегаций",
+      "description": "Накопленные сохранённые результаты сравнения ревизий по типу изменения. Это история изменений, а не текущий размер зоны.",
+      "gridPos": {"x": 0, "y": 7, "w": 12, "h": 9},
+      "datasource": {"type": "prometheus", "uid": "aelev-prometheus"},
+      "targets": [{"refId": "A", "expr": "aelev_zone_ingestion_delegation_changes{owner_id=\"zone-ingestion\"}", "legendFormat": "{{change}}"}],
+      "fieldConfig": {"defaults": {"unit": "short", "min": 0}, "overrides": []},
+      "options": {"legend": {"displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "multi", "sort": "desc"}}
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Ревизии по состояниям",
+      "gridPos": {"x": 12, "y": 7, "w": 12, "h": 9},
+      "datasource": {"type": "prometheus", "uid": "aelev-prometheus"},
+      "targets": [{"refId": "A", "expr": "aelev_zone_ingestion_revisions{owner_id=\"zone-ingestion\"}", "legendFormat": "{{state}}"}],
+      "fieldConfig": {"defaults": {"unit": "short", "min": 0}, "overrides": []},
+      "options": {"legend": {"displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "multi", "sort": "desc"}}
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Последняя обработка и публикация",
+      "description": "Время последней успешно обработанной ревизии и последней ревизии, полностью подтверждённой Kafka.",
+      "gridPos": {"x": 0, "y": 16, "w": 24, "h": 7},
+      "datasource": {"type": "prometheus", "uid": "aelev-prometheus"},
+      "targets": [
+        {"refId": "A", "expr": "aelev_zone_ingestion_last_processed_timestamp_seconds{owner_id=\"zone-ingestion\"} * 1000", "legendFormat": "обработана"},
+        {"refId": "B", "expr": "aelev_zone_ingestion_last_published_timestamp_seconds{owner_id=\"zone-ingestion\"} * 1000", "legendFormat": "опубликована"}
+      ],
+      "fieldConfig": {"defaults": {"unit": "dateTimeFromNow"}, "overrides": []},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"], "values": false}, "orientation": "horizontal", "textMode": "auto", "colorMode": "value", "graphMode": "none", "justifyMode": "auto"}
+    }
+  ]
+}

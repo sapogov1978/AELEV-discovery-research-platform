@@ -1,0 +1,12 @@
+{
+  "owner": "advance-screening",
+  "topics": [
+    "discovery.advance-screening.site-accepted.v1",
+    "discovery.advance-screening.site-acceptance-revoked.v1"
+  ],
+  "config": {
+    "cleanup.policy": "delete",
+    "retention.ms": "-1",
+    "retention.bytes": "-1"
+  }
+}

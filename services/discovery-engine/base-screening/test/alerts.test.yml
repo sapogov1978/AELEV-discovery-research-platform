@@ -1,0 +1,105 @@
+# Domain rules and their regression belong to the owning service.
+rule_files:
+  - ../observability/rules.yml
+
+evaluation_interval: 1m
+
+tests:
+  - name: healthy base-screening does not alert
+    interval: 1m
+    input_series:
+      - series: 'up{job="base-screening"}'
+        values: '1+0x40'
+      - series: 'aelev_base_screening_quarantined_events{job="base-screening"}'
+        values: '0+0x40'
+      - series: 'aelev_base_screening_pending_outbox{job="base-screening"}'
+        values: '0+0x40'
+      - series: 'aelev_base_screening_localization_oldest_open_seconds{job="base-screening"}'
+        values: '0+0x40'
+      - series: 'aelev_base_screening_localizations{job="base-screening",state="FAILED"}'
+        values: '0+0x40'
+    alert_rule_test:
+      - eval_time: 40m
+        alertname: AelevCrawlerMetricsUnavailable
+        exp_alerts: []
+      - eval_time: 40m
+        alertname: AelevCrawlerInputQuarantined
+        exp_alerts: []
+      - eval_time: 40m
+        alertname: AelevCrawlerOutboxPending
+        exp_alerts: []
+      - eval_time: 40m
+        alertname: AelevCrawlerLocalizationStalled
+        exp_alerts: []
+
+  - name: missing base-screening metrics alert after five minutes
+    interval: 1m
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: AelevCrawlerMetricsUnavailable
+        exp_alerts:
+          - exp_labels:
+              alertname: AelevCrawlerMetricsUnavailable
+              job: base-screening
+              severity: critical
+            exp_annotations:
+              summary: Base Screening metrics are unavailable
+              runbook: services/discovery-engine/base-screening/deployment/runbook.md
+
+  - name: quarantined input alerts immediately
+    interval: 1m
+    input_series:
+      - series: 'up{job="base-screening"}'
+        values: '1+0x16'
+      - series: 'aelev_base_screening_quarantined_events{job="base-screening"}'
+        values: '0 1+0x15'
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: AelevCrawlerInputQuarantined
+        exp_alerts:
+          - exp_labels:
+              alertname: AelevCrawlerInputQuarantined
+              job: base-screening
+              severity: warning
+            exp_annotations:
+              summary: Base Screening quarantined an input event
+              runbook: services/discovery-engine/base-screening/deployment/runbook.md
+
+  - name: pending outbox alerts after thirty minutes
+    interval: 1m
+    input_series:
+      - series: 'up{job="base-screening"}'
+        values: '1+0x35'
+      - series: 'aelev_base_screening_pending_outbox{job="base-screening"}'
+        values: '1+0x35'
+    alert_rule_test:
+      - eval_time: 30m
+        alertname: AelevCrawlerOutboxPending
+        exp_alerts:
+          - exp_labels:
+              alertname: AelevCrawlerOutboxPending
+              job: base-screening
+              severity: warning
+            exp_annotations:
+              summary: Base Screening has unpublished handoff events
+              runbook: services/discovery-engine/base-screening/deployment/runbook.md
+
+  - name: failed profile localization alerts after five minutes
+    interval: 1m
+    input_series:
+      - series: 'up{job="base-screening"}'
+        values: '1+0x10'
+      - series: 'aelev_base_screening_localizations{job="base-screening",state="FAILED"}'
+        values: '1+0x10'
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: AelevCrawlerLocalizationStalled
+        exp_alerts:
+          - exp_labels:
+              alertname: AelevCrawlerLocalizationStalled
+              job: base-screening
+              state: FAILED
+              severity: warning
+            exp_annotations:
+              summary: Base Screening policy localization is stalled or failed
+              runbook: services/discovery-engine/base-screening/deployment/runbook.md

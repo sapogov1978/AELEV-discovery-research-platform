@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "identity": "SET_EXACT_WORKLOAD_SPIFFE_URI",
+  "expires_at": "SET_APPROVED_UTC_EXPIRY",
+  "mode": "REGULAR",
+  "max_response_bytes": 8000000000,
+  "timeout_seconds": 180,
+  "max_concurrency": 4,
+  "per_host_interval_seconds": 0.25,
+  "credential_scopes": {
+    "authorization": ["account-api.icann.org", "czds-api.icann.org", "czds-download-api.icann.org"]
+  },
+  "post_scopes": {
+    "account-api.icann.org": ["/api/authenticate"],
+    "czds-api.icann.org": ["/czds/requests/all"]
+  }
+}
