@@ -25,4 +25,4 @@ These commands validate configuration and do not start containers. A fresh audit
 
 ## Audit status
 
-This repository is an isolated audit snapshot derived from the current working state of AELEV without modifying or deleting any AELEV file. See [scope](docs/audit/SCOPE.md), [provenance](docs/audit/PROVENANCE.md), and [validation](docs/audit/VALIDATION.md).
+This repository is an isolated audit snapshot derived from the current working state of AELEV without modifying or deleting any AELEV file. The normative architecture contains the [complete ADR registry](docs/adr/INDEX.md), [API contracts](docs/api/index.md), and [executable traceability](docs/audit/TRACEABILITY.md). See [scope](docs/audit/SCOPE.md), [provenance](docs/audit/PROVENANCE.md), and [validation](docs/audit/VALIDATION.md).

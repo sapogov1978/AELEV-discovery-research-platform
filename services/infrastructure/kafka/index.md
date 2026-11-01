@@ -12,4 +12,4 @@
 | Минимальная нативная проба, точный прежний runtime и сборка | `health.c`, `Dockerfile`, [спецификация](SPEC.md#нативная-проба-brokercontroller) |
 | Изолированный жизненный тест, рабочая выкладка и проверка реальной копии | [Результат 21 октября](test/native-health-result-20261021.md), `test/native_health_docker.py`, `test/cold_backup_verify.py` |
 
-Владение topics определяет [ADR-0091](../../../docs/adr/INDEX.md), межсервисный транспорт — [ADR-0001](../../../docs/adr/INDEX.md).
+Владение topics определяет [ADR-0091](../../../docs/adr/20261008-0091-service-owned-kafka-topics.md), межсервисный транспорт — [ADR-0001](../../../docs/adr/20260727-0001-kafka-only.md).

@@ -1,0 +1,2554 @@
+{
+  "schema_version": "1.0.0",
+  "generated_from": "docs/adr",
+  "counts": {
+    "total": 158,
+    "product": 8,
+    "direct": 69,
+    "lineage": 81,
+    "obsolete": 34
+  },
+  "entries": [
+    {
+      "adr": "ADR-0001",
+      "title": "ADR-0001: Kafka как единственный межсервисный транспорт",
+      "path": "docs/adr/20260727-0001-kafka-only.md",
+      "kind": "direct",
+      "status": "Принят",
+      "supersedes": [],
+      "superseded_by": [],
+      "source_path": "docs/adr/20260727-0001-kafka-only.md",
+      "source_sha256": "ac4fdbff6521f5d2fd9656e45fcd4c0f69cb99d64d0725751417fea54af7ca85",
+      "standalone_sha256": "4a1849a6a741b80ee202907925eb4586122b8aeff70808ee8456488024fadaed"
+    },
+    {
+      "adr": "ADR-0003",
+      "title": "ADR-0003: Разделение ограниченных контекстов",
+      "path": "docs/adr/20260727-0003-bounded-context-separation.md",
+      "kind": "lineage",
+      "status": "Принят; прежняя общая терминология частично заменена [ADR-0152](20261019-0152-retire-discovery-registry-umbrella.md), остальные действующие решения сохраняются",
+      "supersedes": [],
+      "superseded_by": [
+        "0152"
+      ],
+      "source_path": "docs/adr/20260727-0003-bounded-context-separation.md",
+      "source_sha256": "2f9ed3e3e3280ae520ba77c252a92e0de20b066b926669d003a38917bdf607b2",
+      "standalone_sha256": "eeb11b7cd77950bc6da194a29a86b32c74e183d0997f4996576728dd6f85886f"
+    },
+    {
+      "adr": "ADR-0005",
+      "title": "ADR-0005: Управление межсервисными контрактами",
+      "path": "docs/adr/20260727-0005-event-contract-governance.md",
+      "kind": "lineage",
+      "status": "Принят",
+      "supersedes": [],
+      "superseded_by": [],
+      "source_path": "docs/adr/20260727-0005-event-contract-governance.md",
+      "source_sha256": "5ea06dabe55232c2b37279b4f0af23e70b4569fee36401270510b0707123b381",
+      "standalone_sha256": "a5e628b4eb29fa2e576635e438cce03fd3f50b3db6c815e99eab2babdff42213"
+    },
+    {
+      "adr": "ADR-0017",
+      "title": "ADR-0017: Нулевое доверие и эксплуатационная безопасность",
+      "path": "docs/adr/20260803-0017-zero-trust-and-operational-security.md",
+      "kind": "direct",
+      "status": "Частично заменён [ADR-0091](20261008-0091-service-owned-kafka-topics.md) только в части владения созданием Kafka topic: издатель владеет декларацией и отдельной задачей развёртывания, а запрет `Create`/`Alter`/`Delete` для рабочего процесса и остальные требования этого ADR действуют",
+      "supersedes": [],
+      "superseded_by": [
+        "0091"
+      ],
+      "source_path": "docs/adr/20260803-0017-zero-trust-and-operational-security.md",
+      "source_sha256": "7ce22f60ffa788dcb1fb9538609e2141d90fa51bc16aeb8d175acfbddff99359",
+      "standalone_sha256": "0e2afded3adba245da2adc13c46826309e6e918bbc5f826b8479f838568814f0"
+    },
+    {
+      "adr": "ADR-0042",
+      "title": "ADR-0042: Выбор хранилища по нагрузке и ограниченному контексту",
+      "path": "docs/adr/20260825-0042-storage-by-workload-and-context.md",
+      "kind": "lineage",
+      "status": "Частично заменён [ADR-0115](20261012-0115-owner-local-embedded-sqlite.md) только в пункте 9 для собственного встроенного технического хранилища SQLite; доменное владение и остальные решения сохраняются; прежняя общая терминология частично заменена [ADR-0152](20261019-0152-retire-discovery-registry-umbrella.md), остальные действующие решения сохраняются",
+      "supersedes": [
+        "0006"
+      ],
+      "superseded_by": [
+        "0115",
+        "0152"
+      ],
+      "source_path": "docs/adr/20260825-0042-storage-by-workload-and-context.md",
+      "source_sha256": "7b816d36bd84a61b25911a68b065de72a523104d18f7cb246d9a27e259e489a3",
+      "standalone_sha256": "16e8bd6f2e9865577276dd23181e3fa8ce3b8c7b974afda41175010ab62d234b"
+    },
+    {
+      "adr": "ADR-0048",
+      "title": "ADR-0048: Авторитетное происхождение доменных адресов Discovery",
+      "path": "docs/adr/20260831-0048-authoritative-domain-address-provenance.md",
+      "kind": "lineage",
+      "status": "Частично заменён [ADR-0136](20261015-0136-base-screening-authoritative-frontier-only.md): Base Screening не расширяет frontier ссылками сам, а экспертная стадия возвращает фактически наблюдённые домены временным zone file через Zone Ingestion; авторитетность первичного входа IANA/CZDS и запрет внешних каталогов сохраняются; прежняя общая терминология частично заменена [ADR-0152](20261019-0152-retire-discovery-registry-umbrella.md), остальные действующие решения сохраняются",
+      "supersedes": [
+        "0038",
+        "0045"
+      ],
+      "superseded_by": [
+        "0136",
+        "0152"
+      ],
+      "source_path": "docs/adr/20260831-0048-authoritative-domain-address-provenance.md",
+      "source_sha256": "dceb15d48b91aadb7b70a59ee66b3c864e2b3890f6630d991d15f1f60acbb7b3",
+      "standalone_sha256": "fc8e6fa0e958f165ae570b8b4f4ed42ce30fc2ad80fac9484649c512781abb58"
+    },
+    {
+      "adr": "ADR-0049",
+      "title": "ADR-0049: Сервисные границы Discovery Registry Engine",
+      "path": "docs/adr/20260901-0049-discovery-registry-engine-service-boundaries.md",
+      "kind": "lineage",
+      "status": "Частично заменён [ADR-0073](20261004-0073-pluggable-platform-ui.md) в части фиксированного состава и владения общим frontend, [ADR-0078](20261005-0078-asynchronous-discovery-cascade.md) в части совмещённого исполнения стадий crawler, [ADR-0079](20261005-0079-base-screening-service-name.md) в части имени первоначальной стадии и [ADR-0136](20261015-0136-base-screening-authoritative-frontier-only.md) в части владения ссылочным обходом первоначальной стадией; остальные решения приняты и продолжают действовать; прежняя общая терминология частично заменена [ADR-0152](20261019-0152-retire-discovery-registry-umbrella.md), остальные действующие решения сохраняются",
+      "supersedes": [
+        "0047"
+      ],
+      "superseded_by": [
+        "0073",
+        "0078",
+        "0079",
+        "0136",
+        "0152"
+      ],
+      "source_path": "docs/adr/20260901-0049-discovery-registry-engine-service-boundaries.md",
+      "source_sha256": "03f3ec2d82b9c7d600bfcec8f59487608c3d82ccb3ae7fbb448429d204ccdf01",
+      "standalone_sha256": "71260bdc6bbc8375e7fd281a9fb8468a90c80979d2ec35475e00c581c990bb9c"
+    },
+    {
+      "adr": "ADR-0051",
+      "title": "ADR-0051: Ограниченное хранение нормализованных ревизий зон",
+      "path": "docs/adr/20260909-0051-zone-revision-retention.md",
+      "kind": "lineage",
+      "status": "Частично заменён [ADR-0081](20261006-0081-durable-discovery-delivery.md) в части календарного удаления единственного воспроизводимого тела outbox; ограничение нормализованных объектов и остальные решения сохраняются; прежняя общая терминология частично заменена [ADR-0152](20261019-0152-retire-discovery-registry-umbrella.md), остальные действующие решения сохраняются",
+      "supersedes": [],
+      "superseded_by": [
+        "0081",
+        "0152"
+      ],
+      "source_path": "docs/adr/20260909-0051-zone-revision-retention.md",
+      "source_sha256": "c95d3ef90096339c7d8f2fa4d566157e25aa025db6821dbac30a2f0005a720c3",
+      "standalone_sha256": "f1c3b7e359789773f1099c3440d3f8600410ac7fc72dba2cd1a3c8c1cae75349"
+    },
+    {
+      "adr": "ADR-0057",
+      "title": "ADR-0057: Только локально исполняемые и дообучаемые модели crawler",
+      "path": "docs/adr/20260921-0057-local-only-crawler-model-eligibility.md",
+      "kind": "lineage",
+      "status": "Частично заменён ADR-0129: модели и перевод исключены из `base-screening`; ограничения локального исполнения сохраняются для последующих модельных стадий; прежняя общая терминология частично заменена [ADR-0152](20261019-0152-retire-discovery-registry-umbrella.md), остальные действующие решения сохраняются",
+      "supersedes": [
+        "0055",
+        "0056"
+      ],
+      "superseded_by": [
+        "0129",
+        "0152"
+      ],
+      "source_path": "docs/adr/20260921-0057-local-only-crawler-model-eligibility.md",
+      "source_sha256": "83e7c24bbb2cfac892319eec09c7f56348a4ab0c42697476c13cf44913529d8d",
+      "standalone_sha256": "72854efb81371e7cb23feaa904b89134cef1ecb2c1408860b670559836efa9fd"
+    },
+    {
+      "adr": "ADR-0063",
+      "title": "ADR-0063: Семейства документов и многометочное разбиение корпуса crawler",
+      "path": "docs/adr/20260928-0063-document-level-classifier-source-families.md",
+      "kind": "lineage",
+      "status": "Частично заменён ADR-0129: корпус и разбиение не принадлежат `base-screening`, но сохраняются у последующих модельных стадий; прежняя общая терминология частично заменена [ADR-0152](20261019-0152-retire-discovery-registry-umbrella.md), остальные действующие решения сохраняются",
+      "supersedes": [],
+      "superseded_by": [
+        "0129",
+        "0152"
+      ],
+      "source_path": "docs/adr/20260928-0063-document-level-classifier-source-families.md",
+      "source_sha256": "1c4df26a921c617e2a76bfbebaaa053296d96f90d9da0674de903ad1d94a5f03",
+      "standalone_sha256": "aefeb1ed01bb6edff6eda675f6c7b62a237dd6511a5da50e919f19bf0708966b"
+    },
+    {
+      "adr": "ADR-0065",
+      "title": "ADR-0065: Первый production-допуск classifier crawler",
+      "path": "docs/adr/20260930-0065-initial-production-classifier-admission.md",
+      "kind": "lineage",
+      "status": "Частично заменён ADR-0129: допуск classifier не применяется и не хранится в `base-screening`, но сохраняется у владельца модельной стадии",
+      "supersedes": [
+        "0062"
+      ],
+      "superseded_by": [
+        "0129"
+      ],
+      "source_path": "docs/adr/20260930-0065-initial-production-classifier-admission.md",
+      "source_sha256": "5331a723af47bc04dfed32aab8dc6836b1feb8b5e92cc886aea952de6c4033ce",
+      "standalone_sha256": "94cfda94c0f72c53a48acb49dda1f14902f2edf75b2ae77c0a0fda3fe3f5a85a"
+    },
+    {
+      "adr": "ADR-0066",
+      "title": "ADR-0066: Допуск classifier только для проверенных предметных профилей",
+      "path": "docs/adr/20260930-0066-profile-scoped-classifier-admission.md",
+      "kind": "lineage",
+      "status": "Частично заменён ADR-0129: профильный допуск не принадлежит `base-screening`, но сохраняется у владельца модельной стадии",
+      "supersedes": [],
+      "superseded_by": [
+        "0129"
+      ],
+      "source_path": "docs/adr/20260930-0066-profile-scoped-classifier-admission.md",
+      "source_sha256": "f560a10ea8db2bb54a098ad86d4517165e81058764fc50d84322d43ced1429da",
+      "standalone_sha256": "8f5bc27144afbfa9f933f11d46b048fc4dd059b5b4b8901975e9e5457351e9d9"
+    },
+    {
+      "adr": "ADR-0068",
+      "title": "ADR-0068: Ограниченный TF-IDF-предфильтр перед MiniLM",
+      "path": "docs/adr/20261002-0068-tfidf-negative-prefilter-admission.md",
+      "kind": "lineage",
+      "status": "Частично заменён ADR-0129: TF-IDF исключён из `base-screening`, но сохраняется в самостоятельной последующей стадии",
+      "supersedes": [],
+      "superseded_by": [
+        "0129"
+      ],
+      "source_path": "docs/adr/20261002-0068-tfidf-negative-prefilter-admission.md",
+      "source_sha256": "da025ebc8016580cbcf4249f05861b6ed208320c5d165e4a0ba93d3dd4710177",
+      "standalone_sha256": "d9d170ffa95b45afdbc88912e3ebf1feb9c4b8ca4d5b8705f5592fbdfeb8702f"
+    },
+    {
+      "adr": "ADR-0069",
+      "title": "ADR-0069: Пересмотр и отзыв положительных и отрицательных решений crawler",
+      "path": "docs/adr/20261002-0069-operator-relevance-correction-and-revocation.md",
+      "kind": "lineage",
+      "status": "Частично заменён ADR-0129: человеческое решение исключено из `base-screening`, но сохраняется у последующей стадии и в общей операторской модели прав; прежняя общая терминология частично заменена [ADR-0152](20261019-0152-retire-discovery-registry-umbrella.md), остальные действующие решения сохраняются",
+      "supersedes": [
+        "0060"
+      ],
+      "superseded_by": [
+        "0129",
+        "0152"
+      ],
+      "source_path": "docs/adr/20261002-0069-operator-relevance-correction-and-revocation.md",
+      "source_sha256": "77f64650851cb263aafaea699a3c6ae6448b612bee55d08b0c2e7c65499a3966",
+      "standalone_sha256": "1a20f3293acefffb8dd405b8eb145bf940bff919cc8ee9056ba4754e298837ae"
+    },
+    {
+      "adr": "ADR-0070",
+      "title": "ADR-0070: Временные бинарные решения crawler под контролем оператора",
+      "path": "docs/adr/20261003-0070-temporary-supervised-crawler-decisions.md",
+      "kind": "lineage",
+      "status": "Частично заменён ADR-0129: временные модельные решения не исполняются в `base-screening`, но их исторические ограничения сохраняются у владельца модельной стадии; прежняя общая терминология частично заменена [ADR-0152](20261019-0152-retire-discovery-registry-umbrella.md), остальные действующие решения сохраняются",
+      "supersedes": [
+        "0065",
+        "0066"
+      ],
+      "superseded_by": [
+        "0129",
+        "0152"
+      ],
+      "source_path": "docs/adr/20261003-0070-temporary-supervised-crawler-decisions.md",
+      "source_sha256": "70120c4f8a906ef2dcec2e32fb9c7eddd2dd1f8be599cd59afc31e3388921861",
+      "standalone_sha256": "ec7a2c1c914167a4ae808418fe1a07225edda432bbffce7d73298add1011fffa"
+    },
+    {
+      "adr": "ADR-0072",
+      "title": "ADR-0072: Устойчивое операторское управление процессами зон и crawler",
+      "path": "docs/adr/20261003-0072-owner-local-process-control.md",
+      "kind": "direct",
+      "status": "Принят по явному выбору оператора; прежняя общая терминология частично заменена [ADR-0152](20261019-0152-retire-discovery-registry-umbrella.md), остальные действующие решения сохраняются",
+      "supersedes": [],
+      "superseded_by": [
+        "0152"
+      ],
+      "source_path": "docs/adr/20261003-0072-owner-local-process-control.md",
+      "source_sha256": "103ecdd42355154b280355aefd651fb7b666db6d830ef28e56746aee34c532b7",
+      "standalone_sha256": "66b0b045e60ac58cb218c9f6179ebafb3e876dda8c2c4af3b4b8b9b2a0920a33"
+    },
+    {
+      "adr": "ADR-0073",
+      "title": "ADR-0073: Инфраструктурная оболочка и подключаемые интерфейсы сервисов",
+      "path": "docs/adr/20261004-0073-pluggable-platform-ui.md",
+      "kind": "lineage",
+      "status": "Частично заменён [ADR-0095](20261009-0095-service-owned-standalone-ui.md) в части инфраструктурного обнаружения, каталога, сервисных вкладок и встраивания; самостоятельные web-приложения в границах владельцев сохраняются",
+      "supersedes": [
+        "0049"
+      ],
+      "superseded_by": [
+        "0095"
+      ],
+      "source_path": "docs/adr/20261004-0073-pluggable-platform-ui.md",
+      "source_sha256": "86430292d1ff24fc490660dd2ded46298cc633c59d2a62d4634960cc69a62ce4",
+      "standalone_sha256": "a4b6bca6d4679e09bf1802677be9c5c0d643d3c6e92c8cb1948e011b7b8569a1"
+    },
+    {
+      "adr": "ADR-0075",
+      "title": "ADR-0075: Сравнение дообученной MiniLM с действующим выпуском и многоязычный TF-IDF",
+      "path": "docs/adr/20261004-0075-minilm-incumbent-learning-and-multilingual-prefilter.md",
+      "kind": "lineage",
+      "status": "Частично заменён ADR-0129: MiniLM, TF-IDF и обучение исключены из `base-screening`, но сохраняются у самостоятельных последующих стадий",
+      "supersedes": [
+        "0059",
+        "0065",
+        "0066",
+        "0068"
+      ],
+      "superseded_by": [
+        "0129"
+      ],
+      "source_path": "docs/adr/20261004-0075-minilm-incumbent-learning-and-multilingual-prefilter.md",
+      "source_sha256": "58a1eb452c28346317e612dba12356fdf48efb6cc43361aa7657a81efb8bd570",
+      "standalone_sha256": "ae6b498a696b017f47e0d2410f2493f089f1ddc3c0d349fe26630c2e3ecce046"
+    },
+    {
+      "adr": "ADR-0076",
+      "title": "ADR-0076: Настраиваемые пакеты новых решений для обучения crawler",
+      "path": "docs/adr/20261005-0076-configurable-classifier-learning-batches.md",
+      "kind": "lineage",
+      "status": "Частично заменён ADR-0129: обучение не принадлежит `base-screening`, но пакетный цикл сохраняется у владельца обучения; [ADR-0143](20261017-0143-advance-qwen3-binary-site-lora.md) устанавливает пакет Advance Screening в 500 новых собственных решений.; прежняя общая терминология частично заменена [ADR-0152](20261019-0152-retire-discovery-registry-umbrella.md), остальные действующие решения сохраняются",
+      "supersedes": [
+        "0065"
+      ],
+      "superseded_by": [
+        "0129",
+        "0143",
+        "0152"
+      ],
+      "source_path": "docs/adr/20261005-0076-configurable-classifier-learning-batches.md",
+      "source_sha256": "254e1c3620db4440508ffbcbb47cf3d4f3abb34d32645a28d1021a434d8c1235",
+      "standalone_sha256": "4e80430bf21ef84bfaa4c5115e67e259c2382c5c381fd7a5849b227dd9ff55ff"
+    },
+    {
+      "adr": "ADR-0077",
+      "title": "ADR-0077: Бинарные решения TF-IDF с независимыми порогами допуска",
+      "path": "docs/adr/20261005-0077-binary-tfidf-scoped-admission.md",
+      "kind": "lineage",
+      "status": "Частично заменён ADR-0129: TF-IDF и его допуск исключены из `base-screening`; [ADR-0143](20261017-0143-advance-qwen3-binary-site-lora.md) заменяет выбор нового рабочего пути Advance Screening на Qwen3-8B. Прежние выпуски и независимость проверки сохраняются.",
+      "supersedes": [
+        "0065",
+        "0068",
+        "0075"
+      ],
+      "superseded_by": [
+        "0129",
+        "0143"
+      ],
+      "source_path": "docs/adr/20261005-0077-binary-tfidf-scoped-admission.md",
+      "source_sha256": "3e093835fa581b09b115c334cf9c44e96e4731e18208c36df5336343e7ed75c0",
+      "standalone_sha256": "f9fba2d6f180191d573e340a1a32786953a254138ad3d1738ff2c037520d03c9"
+    },
+    {
+      "adr": "ADR-0078",
+      "title": "ADR-0078: Асинхронный каскад отбора и исследования источников",
+      "path": "docs/adr/20261005-0078-asynchronous-discovery-cascade.md",
+      "kind": "lineage",
+      "status": "Частично заменён ADR-0129: `base-screening` больше не координирует последующие стадии; прямой возврат наблюдённых ссылок в его frontier заменён [ADR-0136](20261015-0136-base-screening-authoritative-frontier-only.md) временным zone file экспертной стадии через Zone Ingestion; имя второй стадии заменено [ADR-0137](20261016-0137-advance-screening-service-name.md), имя экспертной стадии — [ADR-0156](20261026-0156-deep-screening-service-name.md); независимые очереди и Kafka-границы сохраняются; прежняя общая терминология частично заменена [ADR-0152](20261019-0152-retire-discovery-registry-umbrella.md), остальные действующие решения сохраняются",
+      "supersedes": [
+        "0049",
+        "0067",
+        "0070"
+      ],
+      "superseded_by": [
+        "0129",
+        "0136",
+        "0137",
+        "0152",
+        "0156"
+      ],
+      "source_path": "docs/adr/20261005-0078-asynchronous-discovery-cascade.md",
+      "source_sha256": "6c4f09026d85e4fa01ca52159eed084eb2f4b015ee3228caf6e3b91b630abaa1",
+      "standalone_sha256": "4025b84481ee6b23dad69b1dea8f0d9b24aca30296dd72f46e13de9dec2c3c66"
+    },
+    {
+      "adr": "ADR-0079",
+      "title": "ADR-0079: Имя быстрой стадии Discovery — base-screening",
+      "path": "docs/adr/20261005-0079-base-screening-service-name.md",
+      "kind": "lineage",
+      "status": "Принят; размещение TF-IDF и MiniLM частично заменено [ADR-0080](20261006-0080-filter-only-discovery-cascade.md), а имя второй стадии — [ADR-0137](20261016-0137-advance-screening-service-name.md); имя `base-screening` и его совместимость сохраняются",
+      "supersedes": [
+        "0049",
+        "0078"
+      ],
+      "superseded_by": [
+        "0080",
+        "0137"
+      ],
+      "source_path": "docs/adr/20261005-0079-base-screening-service-name.md",
+      "source_sha256": "5ef9911d0a7b11f9c4fead7b238a12510dbb0a8e1f1a02f15234b57002108ac2",
+      "standalone_sha256": "68ab6f50be53e06b59d97616722dcfa6fa0e15a9d930aa287addff1d0c8b16f4"
+    },
+    {
+      "adr": "ADR-0080",
+      "title": "ADR-0080: Каскад Discovery выполняет только тематическую фильтрацию",
+      "path": "docs/adr/20261006-0080-filter-only-discovery-cascade.md",
+      "kind": "lineage",
+      "status": "Частично заменён ADR-0129: `base-screening` ограничен буквальным фильтром, а модельные роли последующих стадий сохраняются; [ADR-0136](20261015-0136-base-screening-authoritative-frontier-only.md) разрешает экспертной стадии после допуска материала извлекать домены фактических ссылок только для временного zone file, проходящего через Zone Ingestion; имя второй стадии заменено [ADR-0137](20261016-0137-advance-screening-service-name.md); [ADR-0140](20261016-0140-advance-screening-operator-abstention-review.md) заменяет автоматический переход неопределённости TF-IDF операторской очередью Advance Screening; [ADR-0142](20261016-0142-advance-screening-neutral-site-publication.md) заменяет новые запросы Builder нейтральным принятием сайта; [ADR-0144](20261017-0144-expert-qwen3-service-local-lora.md) заменяет выбор нового экспертного модельного пути на Qwen3-8B с отдельными LoRA",
+      "supersedes": [
+        "0067",
+        "0078"
+      ],
+      "superseded_by": [
+        "0129",
+        "0136",
+        "0137",
+        "0140",
+        "0142",
+        "0144"
+      ],
+      "source_path": "docs/adr/20261006-0080-filter-only-discovery-cascade.md",
+      "source_sha256": "54d5e2fff7c24baae0a773efda309bd35940d3c93b2c40372bd7379131a473a8",
+      "standalone_sha256": "23b8d9dbab57994683776164f70673440a378640fc762e5fdabde2232958dbee"
+    },
+    {
+      "adr": "ADR-0081",
+      "title": "ADR-0081: Бессрочный журнал доставки между стадиями Discovery",
+      "path": "docs/adr/20261006-0081-durable-discovery-delivery.md",
+      "kind": "lineage",
+      "status": "Частично заменён [ADR-0125](20261013-0125-recipient-agnostic-zone-publication.md) для обычной публикации Zone Ingestion и [ADR-0142](20261016-0142-advance-screening-neutral-site-publication.md) для новых нейтральных публикаций Advance Screening; сохраняется для других настроенных переходов Discovery и уже записанной исторической доставки",
+      "supersedes": [
+        "0051"
+      ],
+      "superseded_by": [
+        "0125",
+        "0142"
+      ],
+      "source_path": "docs/adr/20261006-0081-durable-discovery-delivery.md",
+      "source_sha256": "c4aa5b31db4cf9dc9c815f645c42a3dd9e7a5486377eff65e9a5b995f37886e1",
+      "standalone_sha256": "5cb61df46f531dc4c406d3db927a68c3ad782aa046e1129a151cc49582dda69d"
+    },
+    {
+      "adr": "ADR-0082",
+      "title": "ADR-0082: Самодостаточная поставка каждого сервиса",
+      "path": "docs/adr/20261007-0082-self-contained-service-delivery.md",
+      "kind": "direct",
+      "status": "Частично заменён [ADR-0087](20261008-0087-infrastructure-translator-service.md) только в классификации translator-service как самостоятельного прикладного сервиса; остальные требования, включая запрет межсервисного socket, действуют",
+      "supersedes": [
+        "0078"
+      ],
+      "superseded_by": [
+        "0087"
+      ],
+      "source_path": "docs/adr/20261007-0082-self-contained-service-delivery.md",
+      "source_sha256": "09cebaa6d3b5ee41e9e97b7ef3ae5a25ddabd7e05d0f9e1be38bd80ab09d80ea",
+      "standalone_sha256": "fe678282870764a0c85a0972c9374ee377424796ff35c68f3be0a4e9e41954ad"
+    },
+    {
+      "adr": "ADR-0083",
+      "title": "ADR-0083: Ограниченный модельный вход и автоматическое восстановление фильтров",
+      "path": "docs/adr/20261007-0083-bounded-filter-input-and-technical-recovery.md",
+      "kind": "lineage",
+      "status": "Частично заменён ADR-0129: модельный вход исключён из `base-screening`, а ограниченный вход и восстановление последующих фильтров сохраняются",
+      "supersedes": [
+        "0080"
+      ],
+      "superseded_by": [
+        "0129"
+      ],
+      "source_path": "docs/adr/20261007-0083-bounded-filter-input-and-technical-recovery.md",
+      "source_sha256": "605b088ff7b3fccbf1107a26af332bf7c912d5d67f47f8f60a075628f24234be",
+      "standalone_sha256": "3cc2c84e2cab9bb06447e6ae5429c0c55763a0286c2fb9ecf7c050aab8111dc4"
+    },
+    {
+      "adr": "ADR-0084",
+      "title": "ADR-0084: Эксперимент обеих моделей на всей операторской разметке",
+      "path": "docs/adr/20261007-0084-operator-approved-classifier-experiment.md",
+      "kind": "lineage",
+      "status": "Частично заменён ADR-0129 и ADR-0141: эксперимент не принадлежит `base-screening`; общий корпус не переносится между модельными сервисами, остальные исторические ограничения сохраняются",
+      "supersedes": [
+        "0076"
+      ],
+      "superseded_by": [
+        "0129",
+        "0141"
+      ],
+      "source_path": "docs/adr/20261007-0084-operator-approved-classifier-experiment.md",
+      "source_sha256": "db3148d238da6b3d90394c0d02bbdb659094106d4c60f51bfb27c18c8cc8c7f0",
+      "standalone_sha256": "be89222ecf858ed048b9b5e5104da833e8124e3e637b1bef49a950081609b566"
+    },
+    {
+      "adr": "ADR-0085",
+      "title": "ADR-0085: Явное операторское включение экспериментального выпуска",
+      "path": "docs/adr/20261007-0085-explicit-experimental-release-exception.md",
+      "kind": "lineage",
+      "status": "Частично заменён ADR-0129 и ADR-0141: экспериментальный выпуск не принадлежит `base-screening`; общий корпус не переносится между модельными сервисами, остальные исторические ограничения сохраняются",
+      "supersedes": [
+        "0084"
+      ],
+      "superseded_by": [
+        "0129",
+        "0141"
+      ],
+      "source_path": "docs/adr/20261007-0085-explicit-experimental-release-exception.md",
+      "source_sha256": "88285a7ffdad2c6f6c193f499dcfab34b19c0e624bb85286653d286a2cf53ead",
+      "standalone_sha256": "09857a0d32347c67df2751199289b4c6bc9882d2063a8333f3c44787331d304e"
+    },
+    {
+      "adr": "ADR-0087",
+      "title": "ADR-0087: Инфраструктурный translator-service",
+      "path": "docs/adr/20261008-0087-infrastructure-translator-service.md",
+      "kind": "direct",
+      "status": "Частично заменён [ADR-0096](20261009-0096-consumer-agnostic-scalable-translator.md) в части единственной копии модели, общей БД и закрепления конкретного заказчика, [ADR-0112](20261011-0112-index-translate-9b.md) в выборе модели и [ADR-0116](obsolete/20261012-0116-policy-management-service.md) в владельце канонической политики/локализации; инфраструктурная классификация и Kafka-only граница сохраняются; прежняя общая терминология частично заменена [ADR-0152](20261019-0152-retire-discovery-registry-umbrella.md), остальные действующие решения сохраняются",
+      "supersedes": [
+        "0082",
+        "0086"
+      ],
+      "superseded_by": [
+        "0096",
+        "0112",
+        "0116",
+        "0152"
+      ],
+      "source_path": "docs/adr/20261008-0087-infrastructure-translator-service.md",
+      "source_sha256": "9ea55168c4b9f5a2cabdcb7ad5a42d2b3cd35ce1ca2fb26582810832acaca14c",
+      "standalone_sha256": "9f242151914dbc4279ad1ae4e9d70541f715e981fba20d4cdabdb74055a6a6e9"
+    },
+    {
+      "adr": "ADR-0088",
+      "title": "ADR-0088: Компонентная поставка и оркестрация инфраструктуры",
+      "path": "docs/adr/20261008-0088-componentized-infrastructure-orchestration.md",
+      "kind": "lineage",
+      "status": "Частично заменён [ADR-0089](20261008-0089-compose-owned-local-networks.md) в части отдельной подготовки локальных сетей, [ADR-0090](20261008-0090-infrastructure-configuration-boundaries.md) в части конфигурационной границы и сведений о потребителях, [ADR-0091](20261008-0091-service-owned-kafka-topics.md) в части подготовки Kafka topics, [ADR-0092](20261008-0092-minio-technical-identity.md) в части сохранения прежних имён MinIO и [ADR-0097](20261009-0097-translator-kafka-dependency.md) в части обязательного внешнего Kafka endpoint при любом самостоятельном запуске translator-service, [ADR-0098](20261009-0098-clustered-infrastructure-postgresql.md) в части одиночной PostgreSQL-роли, её aliases и прежнего подключения тома; компонентная поставка и остальные требования действуют; также частично заменён [ADR-0103](20261010-0103-consumer-agnostic-infrastructure-orchestration.md) в части корневой композиции и знания ресурсов потребителей",
+      "supersedes": [],
+      "superseded_by": [
+        "0089",
+        "0090",
+        "0091",
+        "0092",
+        "0097",
+        "0098",
+        "0103"
+      ],
+      "source_path": "docs/adr/20261008-0088-componentized-infrastructure-orchestration.md",
+      "source_sha256": "30d8a8aeff025e92f5aa23934affe93779ba0b19b284c4915b9bf4ccd64d2aea",
+      "standalone_sha256": "8dc9d81799a5d1885095cfe6192077b178941c48e760ce9f1f2dc181b2555e41"
+    },
+    {
+      "adr": "ADR-0089",
+      "title": "ADR-0089: Владение локальными сетями в Compose",
+      "path": "docs/adr/20261008-0089-compose-owned-local-networks.md",
+      "kind": "direct",
+      "status": "Частично заменён [ADR-0114](20261012-0114-infrastructure-public-egress-gateway.md) только в части экземпляров и выходных сетей gateway внутри потребителей; Compose-владение сетями, отсутствие bootstrap и межузловые endpoints сохраняются",
+      "supersedes": [
+        "0074",
+        "0088"
+      ],
+      "superseded_by": [
+        "0114"
+      ],
+      "source_path": "docs/adr/20261008-0089-compose-owned-local-networks.md",
+      "source_sha256": "bc079055fe3e601b974c2f8d6de75db924122ce07c1e41ed98ab748e32a11e25",
+      "standalone_sha256": "88cd5709a4a423e11676fc00bfe755197c38a2294f967a65ef963b04d1374ffe"
+    },
+    {
+      "adr": "ADR-0090",
+      "title": "ADR-0090: Границы конфигурации инфраструктурных компонентов",
+      "path": "docs/adr/20261008-0090-infrastructure-configuration-boundaries.md",
+      "kind": "lineage",
+      "status": "Частично заменён [ADR-0091](20261008-0091-service-owned-kafka-topics.md) в части универсального Kafka topic provisioner и центрального перечня topics, [ADR-0092](20261008-0092-minio-technical-identity.md) в части технического имени и пространства переменных MinIO, [ADR-0094](20261009-0094-flat-infrastructure-orchestration-files.md) в части отдельного каталога интеграционных артефактов и [ADR-0099](20261009-0099-consumer-owned-observability.md) в части владения конкретными monitoring targets/rules/dashboards; остальные границы конфигурации действуют; также частично заменён [ADR-0103](20261010-0103-consumer-agnostic-infrastructure-orchestration.md) в части корневой композиции и знания ресурсов потребителей",
+      "supersedes": [
+        "0088"
+      ],
+      "superseded_by": [
+        "0091",
+        "0092",
+        "0094",
+        "0099",
+        "0103"
+      ],
+      "source_path": "docs/adr/20261008-0090-infrastructure-configuration-boundaries.md",
+      "source_sha256": "1987f6473fa0351463068b8863637da96c274de59b76f39038bcf873c7b99de8",
+      "standalone_sha256": "aa7db746ea3bc7f0ee94596b7d9e628841f35170d6a59d7ed683c0ae0f90fbed"
+    },
+    {
+      "adr": "ADR-0091",
+      "title": "ADR-0091: Владение Kafka topics издателями контрактов",
+      "path": "docs/adr/20261008-0091-service-owned-kafka-topics.md",
+      "kind": "direct",
+      "status": "Частично заменён [ADR-0096](20261009-0096-consumer-agnostic-scalable-translator.md) для входных command topics translator-service: принимающий владелец API поставляет их контракт и provisioning; правило для доменных событий издателя сохраняется",
+      "supersedes": [
+        "0017",
+        "0088",
+        "0090"
+      ],
+      "superseded_by": [
+        "0096"
+      ],
+      "source_path": "docs/adr/20261008-0091-service-owned-kafka-topics.md",
+      "source_sha256": "dce8927aeab21404ebfc366b3b98672d36ae97ff1c30dad2f6839e7ae0313262",
+      "standalone_sha256": "4d8670a0a363a78cc85c0d53b8f034f8218b22f6bd85f56b670e6921aa1054b5"
+    },
+    {
+      "adr": "ADR-0092",
+      "title": "ADR-0092: Техническая идентичность инфраструктурного MinIO",
+      "path": "docs/adr/20261008-0092-minio-technical-identity.md",
+      "kind": "direct",
+      "status": "Частично заменён ADR-0093 в части одного сервиса и одного тома",
+      "supersedes": [
+        "0088",
+        "0090"
+      ],
+      "superseded_by": [
+        "0093"
+      ],
+      "source_path": "docs/adr/20261008-0092-minio-technical-identity.md",
+      "source_sha256": "e731b695109aa15d530aab6af1addc366977664c4d461b190c669f2c0c188593",
+      "standalone_sha256": "052783827c9f51d51cb3e23544c79fdf55a75e20eb04f7932ce190f5f8ada1ea"
+    },
+    {
+      "adr": "ADR-0093",
+      "title": "ADR-0093: Многоплощадочная топология инфраструктурного MinIO",
+      "path": "docs/adr/20261008-0093-minio-multi-site-topology.md",
+      "kind": "direct",
+      "status": "Принят",
+      "supersedes": [
+        "0092"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261008-0093-minio-multi-site-topology.md",
+      "source_sha256": "3fb906aaf28ca97162dbc5aaae77184b5c4a0baf45efbaa2e03aac9152a89927",
+      "standalone_sha256": "aacd4156b4f1f68c77bdaf56aabb1976008b8b3e5592862671d5d046ea25a75f"
+    },
+    {
+      "adr": "ADR-0094",
+      "title": "ADR-0094: Файлы оркестрации непосредственно в корне инфраструктуры",
+      "path": "docs/adr/20261009-0094-flat-infrastructure-orchestration-files.md",
+      "kind": "lineage",
+      "status": "Частично заменён [ADR-0099](20261009-0099-consumer-owned-observability.md) в части владения конкретными targets/rules/dashboards; размещение верхнеуровневой оркестрации сохраняется; также частично заменён [ADR-0103](20261010-0103-consumer-agnostic-infrastructure-orchestration.md) в части корневой композиции и знания ресурсов потребителей",
+      "supersedes": [
+        "0090"
+      ],
+      "superseded_by": [
+        "0099",
+        "0103"
+      ],
+      "source_path": "docs/adr/20261009-0094-flat-infrastructure-orchestration-files.md",
+      "source_sha256": "043888fd696adedf22106636084b4373ceb1222811f4c2fed5962e6287ffd26d",
+      "standalone_sha256": "ebad867a3551ee83b3c8edc4e7abe99157a293a3e15670a3a82bc8fa1179b13c"
+    },
+    {
+      "adr": "ADR-0095",
+      "title": "ADR-0095: Самостоятельные UI сервисов без инфраструктурного каталога",
+      "path": "docs/adr/20261009-0095-service-owned-standalone-ui.md",
+      "kind": "lineage",
+      "status": "Частично заменён [ADR-0101](20261009-0101-provider-injected-platform-ui.md) в части изолированного встраивания разделов и инъекции названия/состояния; запрет исходного каталога, обнаружения Docker/Kubernetes и передачи чужих токенов сохраняется",
+      "supersedes": [
+        "0073"
+      ],
+      "superseded_by": [
+        "0101"
+      ],
+      "source_path": "docs/adr/20261009-0095-service-owned-standalone-ui.md",
+      "source_sha256": "63c065112fba1ed317545f6b5ed3bb243d20d469d04fede10ca33dd026e886f5",
+      "standalone_sha256": "3a7c51d9df4f87cff8a9a923ee2f44a12c734932bfbb88444ccd576c4cd9162c"
+    },
+    {
+      "adr": "ADR-0096",
+      "title": "ADR-0096: Независимая от потребителей и горизонтально масштабируемая поставка translator-service",
+      "path": "docs/adr/20261009-0096-consumer-agnostic-scalable-translator.md",
+      "kind": "direct",
+      "status": "Частично заменён [ADR-0124](20261013-0124-provider-owned-translation-execution.md) в единственности публичного v1 и независимости потребителя от исполнения; частично заменён [ADR-0109](20261011-0109-operator-translation-through-kafka.md) только в запрете операторского HTTP-входа перевода и [ADR-0112](20261011-0112-index-translate-9b.md) только в выборе MADLAD и его вычислителя",
+      "supersedes": [
+        "0087",
+        "0091"
+      ],
+      "superseded_by": [
+        "0109",
+        "0112",
+        "0124"
+      ],
+      "source_path": "docs/adr/20261009-0096-consumer-agnostic-scalable-translator.md",
+      "source_sha256": "cd530e536b648b786165b2b06f440d2072c321ce79446ed43e9aa89bf9fadcf9",
+      "standalone_sha256": "fbf9072c872b56b5706bc2d1f23562f6aa6947bd8d09db37d0e177879a963a68"
+    },
+    {
+      "adr": "ADR-0097",
+      "title": "ADR-0097: Явная Kafka-зависимость поставки translator-service",
+      "path": "docs/adr/20261009-0097-translator-kafka-dependency.md",
+      "kind": "direct",
+      "status": "Принят по явному архитектурному требованию оператора",
+      "supersedes": [
+        "0088"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261009-0097-translator-kafka-dependency.md",
+      "source_sha256": "a25b0ae95a1a2d35fd7e7dc1d4e1e84931b8485d401fbe1c0b7db1749af102f1",
+      "standalone_sha256": "2481fb316d64005d5cb307157c440914975bc81c1a8d4cf4ceba4cdae98c4d58"
+    },
+    {
+      "adr": "ADR-0098",
+      "title": "ADR-0098: Кластерная инфраструктурная поставка PostgreSQL",
+      "path": "docs/adr/20261009-0098-clustered-infrastructure-postgresql.md",
+      "kind": "direct",
+      "status": "Принят; частично заменён [ADR-0106](20261010-0106-selectable-postgresql-fencing.md) в части обязательного watchdog и тестового отключения ограждения; остальные решения действуют",
+      "supersedes": [
+        "0088"
+      ],
+      "superseded_by": [
+        "0106"
+      ],
+      "source_path": "docs/adr/20261009-0098-clustered-infrastructure-postgresql.md",
+      "source_sha256": "6adc8bbf40d50faf9a8118553173df3e6a534e82d74ef2cff71d8253afaf2d49",
+      "standalone_sha256": "b3fe924245414f4d0a66109755260bab39f7d6bf41aab26c0f2c8085eedf7e6f"
+    },
+    {
+      "adr": "ADR-0099",
+      "title": "ADR-0099: Одноузловое наблюдение без знания потребителей",
+      "path": "docs/adr/20261009-0099-consumer-owned-observability.md",
+      "kind": "direct",
+      "status": "Частично заменён [ADR-0100](20261009-0100-durable-owner-telemetry-delivery.md) в части допустимых пропусков доставки и состава входа и [ADR-0107](20261011-0107-independent-observability-products.md) в части обязательной единой поставки нативных процессов; изоляция, одноузловые продукты, SMTP и остальные решения действуют",
+      "supersedes": [
+        "0090",
+        "0094"
+      ],
+      "superseded_by": [
+        "0100",
+        "0107"
+      ],
+      "source_path": "docs/adr/20261009-0099-consumer-owned-observability.md",
+      "source_sha256": "f410c135c60f5cdd828c08bb302c7915e5dcb575ac32e469f7e7dc7bbd139bb6",
+      "standalone_sha256": "45b98207c9900d92596fdee041b23bef49ec6954641b1abbaa2f4a52b998583a"
+    },
+    {
+      "adr": "ADR-0100",
+      "title": "ADR-0100: Устойчивая доставка телеметрии из границ владельца",
+      "path": "docs/adr/20261009-0100-durable-owner-telemetry-delivery.md",
+      "kind": "direct",
+      "status": "Принят по явному разрешению оператора добавить универсальный механизм устойчивой доставки",
+      "supersedes": [
+        "0099"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261009-0100-durable-owner-telemetry-delivery.md",
+      "source_sha256": "9a86e5862c628df7d91629dbf04aaebfea1093a763991ee0d324dabd73cbd202",
+      "standalone_sha256": "b7abee884eb4416d36b8c4fd3410be191355d1ccec226a446a412a84b7946017"
+    },
+    {
+      "adr": "ADR-0101",
+      "title": "ADR-0101: Универсальная оболочка с разделами и состоянием от владельцев",
+      "path": "docs/adr/20261009-0101-provider-injected-platform-ui.md",
+      "kind": "direct",
+      "status": "Частично заменён [ADR-0102](20261009-0102-owner-controlled-shared-refresh-indicator.md) в ограничении браузерных сообщений оформлением и языком, [ADR-0105](20261010-0105-publisher-presence-and-graceful-withdrawal.md) в присутствии строк и штатной отписке, [ADR-0108](20261011-0108-loopback-operator-http.md) в HTTPS для внешних операторских ссылок на loopback, [ADR-0115](20261012-0115-owner-local-embedded-sqlite.md) только в утверждении о восстановлении всех данных приёмника повторной публикацией, [ADR-0117](20261012-0117-loopback-http-embedded-ui.md) в HTTPS для внедряемого UI на точном loopback и [ADR-0161](20261027-0161-owner-declared-platform-navigation-order.md) в неоговорённом порядке функциональной навигации; остальные требования действуют",
+      "supersedes": [
+        "0095"
+      ],
+      "superseded_by": [
+        "0102",
+        "0105",
+        "0108",
+        "0115",
+        "0117",
+        "0161"
+      ],
+      "source_path": "docs/adr/20261009-0101-provider-injected-platform-ui.md",
+      "source_sha256": "f23aa88230bd268756a5ab09d6a22e133c496cf48bf9c6780c78725258dbaf1e",
+      "standalone_sha256": "f0325d7520a85585336b163db8bbce81e18c38b4d9ecab1504f7f6f29fe9060a"
+    },
+    {
+      "adr": "ADR-0102",
+      "title": "ADR-0102: Единый индикатор получения данных под управлением открытого раздела",
+      "path": "docs/adr/20261009-0102-owner-controlled-shared-refresh-indicator.md",
+      "kind": "direct",
+      "status": "Принят по явному уточнению оператора: индикатор один, любой сервис управляет им через инъекцию",
+      "supersedes": [
+        "0101"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261009-0102-owner-controlled-shared-refresh-indicator.md",
+      "source_sha256": "92f95274747972f0eaf77fbb3bd52c0380318508db7c21f9726d9d14fe949232",
+      "standalone_sha256": "59da4dcb25c9b7081fff45de780bbaa29ac00d9a022f7c36706d7752dcaff4a4"
+    },
+    {
+      "adr": "ADR-0103",
+      "title": "ADR-0103: Инфраструктурная оркестрация без знания потребителей",
+      "path": "docs/adr/20261010-0103-consumer-agnostic-infrastructure-orchestration.md",
+      "kind": "direct",
+      "status": "Принят; частично заменён [ADR-0104](20261010-0104-owner-contained-compose-recipes.md) в части корневых поправок имён и локальных зависимостей и [ADR-0106](20261010-0106-selectable-postgresql-fencing.md) в части обязательного watchdog; остальные требования действуют",
+      "supersedes": [
+        "0088",
+        "0090",
+        "0094"
+      ],
+      "superseded_by": [
+        "0104",
+        "0106"
+      ],
+      "source_path": "docs/adr/20261010-0103-consumer-agnostic-infrastructure-orchestration.md",
+      "source_sha256": "dfba747bdc863e04703740dbb7524ab79566ebde8a2686c72f73d524f2d05465",
+      "standalone_sha256": "26f8e7a1a2bd269db1512b80341850db937d1068420881492df477f88a82caef"
+    },
+    {
+      "adr": "ADR-0104",
+      "title": "ADR-0104: Все режимы Compose принадлежат сервисным поставкам",
+      "path": "docs/adr/20261010-0104-owner-contained-compose-recipes.md",
+      "kind": "direct",
+      "status": "Частично заменён [ADR-0107](20261011-0107-independent-observability-products.md) только в части общего `observability-configuration-init`; владение рецептами и остальные решения действуют",
+      "supersedes": [
+        "0103"
+      ],
+      "superseded_by": [
+        "0107"
+      ],
+      "source_path": "docs/adr/20261010-0104-owner-contained-compose-recipes.md",
+      "source_sha256": "10f470d041f933daab27004b37730ea50ae0ba8622835c9055fc70848205379c",
+      "standalone_sha256": "ef82c8872b140706a1b7ce7fa2a0634bcd0c22691246aadd8ee934aa9a74bc21"
+    },
+    {
+      "adr": "ADR-0105",
+      "title": "ADR-0105: Подтверждаемое присутствие издателя и штатная отписка",
+      "path": "docs/adr/20261010-0105-publisher-presence-and-graceful-withdrawal.md",
+      "kind": "direct",
+      "status": "Принят по явному согласованию оператора: подтверждаемые публикации и отписка без обратного опроса; частично заменён [ADR-0115](20261012-0115-owner-local-embedded-sqlite.md) только в утверждении о восстановлении всех данных приёмника повторной публикацией, правила присутствия и отписки сохраняются",
+      "supersedes": [
+        "0101"
+      ],
+      "superseded_by": [
+        "0115"
+      ],
+      "source_path": "docs/adr/20261010-0105-publisher-presence-and-graceful-withdrawal.md",
+      "source_sha256": "7d2251129544db72bd8863eab56e8b7066ce621bd134144c1d7ea615931ceeeb",
+      "standalone_sha256": "07b44e7d296b7246b8ead14bca3ba1d68ad6857a251b3c81582b8155c3c60fb0"
+    },
+    {
+      "adr": "ADR-0106",
+      "title": "ADR-0106: Выбираемое ограждение экземпляров PostgreSQL",
+      "path": "docs/adr/20261010-0106-selectable-postgresql-fencing.md",
+      "kind": "direct",
+      "status": "Принят по явному требованию оператора поддержать Docker, Kubernetes и watchdog, а локально использовать Docker без перезагрузки",
+      "supersedes": [
+        "0098",
+        "0103"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261010-0106-selectable-postgresql-fencing.md",
+      "source_sha256": "b2921a4c187f6eae79f3799a133dbef156cbe21b1654e7c5e046919ce1484779",
+      "standalone_sha256": "c5da00ed701806c6851762f7897d6294a439268382514ba30997d8276b799d03"
+    },
+    {
+      "adr": "ADR-0107",
+      "title": "ADR-0107: Самостоятельные продукты и слой оркестрации наблюдения",
+      "path": "docs/adr/20261011-0107-independent-observability-products.md",
+      "kind": "direct",
+      "status": "Принят по подтверждению оператора разделить самостоятельные поставки и сохранить слой observability",
+      "supersedes": [
+        "0099",
+        "0104"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261011-0107-independent-observability-products.md",
+      "source_sha256": "f84a0c2184756e297cb1d84d712d30bf6f888a6cafd2a11d3253ab09a518995f",
+      "standalone_sha256": "f689bef7dbcca18efd9ae00303e61cc477f47912e563b14626f56ecb96a05ddd"
+    },
+    {
+      "adr": "ADR-0108",
+      "title": "ADR-0108: Локальный HTTP для операторских интерфейсов с собственной авторизацией",
+      "path": "docs/adr/20261011-0108-loopback-operator-http.md",
+      "kind": "direct",
+      "status": "Принят по явному подтверждению оператора; частично заменён [ADR-0109](20261011-0109-operator-translation-through-kafka.md) только в запрете операторского перевода, [ADR-0111](20261011-0111-owner-operator-access-modes.md) только в запрете дополнительной собственной операторской роли нативного продукта и [ADR-0117](20261012-0117-loopback-http-embedded-ui.md) в запрете HTTP для внедряемого UI на точном loopback; остальные ограничения действуют",
+      "supersedes": [
+        "0101"
+      ],
+      "superseded_by": [
+        "0109",
+        "0111",
+        "0117"
+      ],
+      "source_path": "docs/adr/20261011-0108-loopback-operator-http.md",
+      "source_sha256": "92d22088c5720afdd55594cd641be37ff4e1703165b3c238faa4ffc6ad67761f",
+      "standalone_sha256": "8e8aadf91a67e36cd9aec2714571a7f4b524cd311b36d1fa0c54231b6fbdca78"
+    },
+    {
+      "adr": "ADR-0109",
+      "title": "ADR-0109: Операторский перевод через штатную Kafka-очередь",
+      "path": "docs/adr/20261011-0109-operator-translation-through-kafka.md",
+      "kind": "direct",
+      "status": "Принят по явному подтверждению оператора; частично заменён [ADR-0110](20261011-0110-translator-diagnostic-openapi-groups.md) только в размещении `GET /v1/status` в группе OpenAPI",
+      "supersedes": [
+        "0096",
+        "0108"
+      ],
+      "superseded_by": [
+        "0110"
+      ],
+      "source_path": "docs/adr/20261011-0109-operator-translation-through-kafka.md",
+      "source_sha256": "f6c9aa0412bca18e86a20e0254e243a21617a245b51629c8d5cfa458b569b9b8",
+      "standalone_sha256": "eba9594a061b8a62b88c3d9113577408f90f616e1aea1bc6ae86e7de68217f8f"
+    },
+    {
+      "adr": "ADR-0110",
+      "title": "ADR-0110: Общая диагностика translator-service в группе default",
+      "path": "docs/adr/20261011-0110-translator-diagnostic-openapi-groups.md",
+      "kind": "direct",
+      "status": "Принят по явному требованию оператора",
+      "supersedes": [
+        "0109"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261011-0110-translator-diagnostic-openapi-groups.md",
+      "source_sha256": "0cb891aca886680ea75a936840ec93fee9781086bce66d7c5b068ce0cb01f526",
+      "standalone_sha256": "67819cf430d2c5410a12f7c5fa757354db694d42f0ebcc59c3d1fe95611df8fe"
+    },
+    {
+      "adr": "ADR-0111",
+      "title": "ADR-0111: Отдельный операторский вход и явные режимы запуска",
+      "path": "docs/adr/20261011-0111-owner-operator-access-modes.md",
+      "kind": "direct",
+      "status": "Принят по явному подтверждению оператора",
+      "supersedes": [
+        "0108"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261011-0111-owner-operator-access-modes.md",
+      "source_sha256": "467123a58d7130fab3685330bce54b1d03c2774b3cc1bb0a79edf71eae80c8ac",
+      "standalone_sha256": "6d291de9ce9c5059c93bbd1cd6909f438691e92fc7c3e490c75331f300410afe"
+    },
+    {
+      "adr": "ADR-0112",
+      "title": "ADR-0112: Закреплённая Index-Translate 9B вместо MADLAD",
+      "path": "docs/adr/20261011-0112-index-translate-9b.md",
+      "kind": "direct",
+      "status": "Частично заменён [ADR-0124](20261013-0124-provider-owned-translation-execution.md) в обязанности клиента выбирать `translator_ref`; выбор модели и внутреннее закрепление исполнения сохраняются",
+      "supersedes": [
+        "0087",
+        "0096"
+      ],
+      "superseded_by": [
+        "0124"
+      ],
+      "source_path": "docs/adr/20261011-0112-index-translate-9b.md",
+      "source_sha256": "67a981ae0e6899d066019e1d3406f0539c486d880bd64dbefc7861fdc51d6835",
+      "standalone_sha256": "1ddd58872748788f65bd71be128a8c1343617339c33ef3ba2e81799b0f9727fd"
+    },
+    {
+      "adr": "ADR-0113",
+      "title": "ADR-0113: Неизменяемость плана инфраструктуры и согласование изменений",
+      "path": "docs/adr/20261012-0113-infrastructure-plan-stability.md",
+      "kind": "direct",
+      "status": "Частично заменён [ADR-0114](20261012-0114-infrastructure-public-egress-gateway.md) только явно согласованным добавлением gateway и изменением его владения, [ADR-0115](20261012-0115-owner-local-embedded-sqlite.md) только явно согласованным включением встроенной SQLite в техстек и [ADR-0154](20261020-0154-spire-workload-identity-provider.md) только явно согласованной самостоятельной поставкой SPIRE; строгий режим и все остальные ограничения действуют",
+      "supersedes": [],
+      "superseded_by": [
+        "0114",
+        "0115",
+        "0154"
+      ],
+      "source_path": "docs/adr/20261012-0113-infrastructure-plan-stability.md",
+      "source_sha256": "0dd84f5545d98286ac7851df8b0bd52d3154219971b8066cdcfe7557581d2556",
+      "standalone_sha256": "8662b281e5deb3858b6ae3b1d022055bbb00e9cad73acddc9af8d519aeed2fa0"
+    },
+    {
+      "adr": "ADR-0114",
+      "title": "ADR-0114: Независимая инфраструктурная поставка контролируемого публичного доступа",
+      "path": "docs/adr/20261012-0114-infrastructure-public-egress-gateway.md",
+      "kind": "direct",
+      "status": "Принят по явному согласованию пользователя от 2026-10-12",
+      "supersedes": [
+        "0074",
+        "0089",
+        "0113"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261012-0114-infrastructure-public-egress-gateway.md",
+      "source_sha256": "0823d2adb65523e1e934c39e9bb7083c1a5d2268d76f2c293cca705df546701a",
+      "standalone_sha256": "5c9cee6000882507d82a8d7c82fcf824b73049b42341e9d69b0874eb822a6c05"
+    },
+    {
+      "adr": "ADR-0115",
+      "title": "ADR-0115: SQLite для собственного встроенного технического хранилища",
+      "path": "docs/adr/20261012-0115-owner-local-embedded-sqlite.md",
+      "kind": "direct",
+      "status": "Принят по явному согласованию пользователя включить SQLite в техстек с ограниченной областью применения",
+      "supersedes": [
+        "0042",
+        "0101",
+        "0105",
+        "0113"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261012-0115-owner-local-embedded-sqlite.md",
+      "source_sha256": "1629e39ebe8e5c4d60735c877c8fbe43249533681678ba9f940ff22549ce0386",
+      "standalone_sha256": "7891b097112c48e35f84d04fbd7b3cae1260017db99bb772b8f4eadbe45ac890"
+    },
+    {
+      "adr": "ADR-0117",
+      "title": "ADR-0117: Loopback HTTP для внедряемых локальных UI",
+      "path": "docs/adr/20261012-0117-loopback-http-embedded-ui.md",
+      "kind": "direct",
+      "status": "Принят по явному архитектурному требованию пользователя",
+      "supersedes": [
+        "0101",
+        "0108"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261012-0117-loopback-http-embedded-ui.md",
+      "source_sha256": "0f1412a8351ed47bab1def53d2be5e6a214168a04f8987747b59e3e727df53db",
+      "standalone_sha256": "6e4c0445806ced6e881e0fe3e77ae5b78f069466181d32d4506332e492c32b34"
+    },
+    {
+      "adr": "ADR-0118",
+      "title": "ADR-0118: Английская каноническая политика и повторяемые локализации",
+      "path": "docs/adr/20261012-0118-english-policy-and-localization-retries.md",
+      "kind": "direct",
+      "status": "Частично заменён [ADR-0122](20261013-0122-symmetric-topic-declaration.md) в предметной форме и [ADR-0124](20261013-0124-provider-owned-translation-execution.md) в зависимости от выпуска переводчика и условии планового повтора; сохраняются английский канон, UX локализаций и повтор перевода",
+      "supersedes": [],
+      "superseded_by": [
+        "0122",
+        "0124"
+      ],
+      "source_path": "docs/adr/20261012-0118-english-policy-and-localization-retries.md",
+      "source_sha256": "448a759680154cd6fc1c2ce23958214fec0cbd02c82eb09ec274a20b0d89c419",
+      "standalone_sha256": "ac6ce75480b19ae50f6d97317c8e7f8d05c4c43526829d0289bee64183cdf888"
+    },
+    {
+      "adr": "ADR-0119",
+      "title": "ADR-0119: Единая операторская учётная запись и SSO между интерфейсами",
+      "path": "docs/adr/20261013-0119-unified-platform-operator-sso.md",
+      "kind": "direct",
+      "status": "Принят по явному архитектурному требованию пользователя",
+      "supersedes": [],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261013-0119-unified-platform-operator-sso.md",
+      "source_sha256": "44b0561b08641e632f3a593b188a7ce281aa2427fa9c54d55940ca0e6a4be2e6",
+      "standalone_sha256": "b2f2b9048fdde26da70e582d3cf4875b22d715c21aeca17352b354fdbc6b4726"
+    },
+    {
+      "adr": "ADR-0120",
+      "title": "ADR-0120: CRUD политики с сохранением неизменяемой истории",
+      "path": "docs/adr/20261013-0120-audit-preserving-policy-crud.md",
+      "kind": "lineage",
+      "status": "Частично заменён [ADR-0123](20261013-0123-stable-operator-policy-http.md); сохраняет audit-preserving CRUD, но HTTP выбирает политику по числовой редакции, а не по `policy_id`",
+      "supersedes": [],
+      "superseded_by": [
+        "0123"
+      ],
+      "source_path": "docs/adr/20261013-0120-audit-preserving-policy-crud.md",
+      "source_sha256": "555d9c68933de003dfe77399c0c0b0570bd495e9b23f9f44fcc97b84c0d4abe4",
+      "standalone_sha256": "8c7c754196fc6eac547c180dc8a8695a019a5dc47dada512e8a5dd130a7a6936"
+    },
+    {
+      "adr": "ADR-0121",
+      "title": "ADR-0121: Единственная политика без семейства и ключа",
+      "path": "docs/adr/20261013-0121-singleton-policy-without-key.md",
+      "kind": "direct",
+      "status": "Частично заменён [ADR-0122](20261013-0122-symmetric-topic-declaration.md); сохраняются единственная последовательность версий и отсутствие `policy_key`",
+      "supersedes": [
+        "0116"
+      ],
+      "superseded_by": [
+        "0122"
+      ],
+      "source_path": "docs/adr/20261013-0121-singleton-policy-without-key.md",
+      "source_sha256": "ab5d793c57a712c818b779fa8c34c363a656b7868d2a24fd805110c4d6932e60",
+      "standalone_sha256": "474beabb11935e312c8572ffca81045552c60491b31db5985e409da717ef2461"
+    },
+    {
+      "adr": "ADR-0122",
+      "title": "ADR-0122: Симметричная декларация темы без логики сопоставления",
+      "path": "docs/adr/20261013-0122-symmetric-topic-declaration.md",
+      "kind": "direct",
+      "status": "Частично заменён [ADR-0123](20261013-0123-stable-operator-policy-http.md) в HTTP-префиксе и [ADR-0127](20261014-0127-policy-target-actions.md) в запрете действий и действующей Kafka major-версии; симметричная декларация темы сохраняется",
+      "supersedes": [
+        "0118",
+        "0121"
+      ],
+      "superseded_by": [
+        "0123",
+        "0127"
+      ],
+      "source_path": "docs/adr/20261013-0122-symmetric-topic-declaration.md",
+      "source_sha256": "2bd0a254a61903d09f0d436e434f9380e788d5051bc7da0b09208d9714ff5817",
+      "standalone_sha256": "cff658629cf6e3268bf229dc84f7ca7af627dac757f5d19ecce8488e82e738cb"
+    },
+    {
+      "adr": "ADR-0123",
+      "title": "ADR-0123: Стабильный операторский HTTP API по редакции политики",
+      "path": "docs/adr/20261013-0123-stable-operator-policy-http.md",
+      "kind": "direct",
+      "status": "Принят по явному архитектурному требованию пользователя",
+      "supersedes": [
+        "0120",
+        "0122"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261013-0123-stable-operator-policy-http.md",
+      "source_sha256": "ffc68736b8057ee6ea5ee3be53edd27b3915ecabca53e1a740ebc5da370bc165",
+      "standalone_sha256": "8071d5cfd467df196c6c4c3098cafcd97dda168ee966ceeffe28b2692657044c"
+    },
+    {
+      "adr": "ADR-0124",
+      "title": "ADR-0124: Исполнение перевода полностью принадлежит переводчику",
+      "path": "docs/adr/20261013-0124-provider-owned-translation-execution.md",
+      "kind": "direct",
+      "status": "Принят по явному уточнению пользователя",
+      "supersedes": [
+        "0096",
+        "0112",
+        "0118"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261013-0124-provider-owned-translation-execution.md",
+      "source_sha256": "e616b8dfab5ffdb63abe6fadbe1832492cc0fa6f02dcaee5a7dd7572aa0d8e86",
+      "standalone_sha256": "93989a39076db645df715a10efff6c3b4100439c8e97fdf83cd8a785259264de"
+    },
+    {
+      "adr": "ADR-0125",
+      "title": "ADR-0125: Независимая от получателя публикация Zone Ingestion",
+      "path": "docs/adr/20261013-0125-recipient-agnostic-zone-publication.md",
+      "kind": "lineage",
+      "status": "Принят по явному решению оператора",
+      "supersedes": [
+        "0081"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261013-0125-recipient-agnostic-zone-publication.md",
+      "source_sha256": "39fb8daebc3bbb512f6f567a433f717015b28268e734f772f76290b473a47306",
+      "standalone_sha256": "88b8d3f44d25e04069fcb2baf42686be6bd3aee168d91037c26f947c23b44bce"
+    },
+    {
+      "adr": "ADR-0126",
+      "title": "ADR-0126: Ограждение конвейера поколением авторитетной делегации",
+      "path": "docs/adr/20261013-0126-delegation-generation-guards.md",
+      "kind": "lineage",
+      "status": "Частично заменён [ADR-0136](20261015-0136-base-screening-authoritative-frontier-only.md) в существовании link-only работы Base Screening; ограждение входа Zone Ingestion поколением его записи сохраняется; прежняя общая терминология частично заменена [ADR-0152](20261019-0152-retire-discovery-registry-umbrella.md), остальные действующие решения сохраняются",
+      "supersedes": [
+        "0049",
+        "0078",
+        "0080",
+        "0125"
+      ],
+      "superseded_by": [
+        "0136",
+        "0152"
+      ],
+      "source_path": "docs/adr/20261013-0126-delegation-generation-guards.md",
+      "source_sha256": "8efa3744486284896c891f2095bd1eb26e8e03066146f0c5dab6e0f731cecf40",
+      "standalone_sha256": "ae212855ad7d4aa8944835e23663dec444f8e4aa24df8e38e922fdb10ac0834d"
+    },
+    {
+      "adr": "ADR-0127",
+      "title": "ADR-0127: Независимые целевые действия политики для Connector Builder",
+      "path": "docs/adr/20261014-0127-policy-target-actions.md",
+      "kind": "direct",
+      "status": "Принят по явному архитектурному требованию пользователя",
+      "supersedes": [
+        "0122"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261014-0127-policy-target-actions.md",
+      "source_sha256": "4ecd19b5d33e2a20d04ee979a16b76da287ff4215f1c2fc1f52a9e3d0baee755",
+      "standalone_sha256": "540f09d38454a6d291f3484f3a63c9e9fd76796107cb1bc6a0455c955fcedf5d"
+    },
+    {
+      "adr": "ADR-0128",
+      "title": "ADR-0128: Самостоятельная оболочка и неактивный запуск Base Screening",
+      "path": "docs/adr/20261014-0128-base-screening-service-envelope.md",
+      "kind": "lineage",
+      "status": "Частично заменён [ADR-0132](20261015-0132-base-screening-inline-queue-processing-control.md) в составе обычного Compose и способе включения `triage-worker`, [ADR-0135](20261015-0135-base-screening-publication-independent-processing.md) в постоянной публикации outbox и [ADR-0139](20261016-0139-base-screening-product-readiness-boundary.md) в границе между готовностью продукта и допуском конкретной production-платформы; остальные решения остаются принятыми",
+      "supersedes": [
+        "0079"
+      ],
+      "superseded_by": [
+        "0132",
+        "0135",
+        "0139"
+      ],
+      "source_path": "docs/adr/20261014-0128-base-screening-service-envelope.md",
+      "source_sha256": "0fdadb104aa946678112d16db39396408f5eeb009581de683d4e0bc7e8df1868",
+      "standalone_sha256": "34d360cd5d80458bcd38a207f40a3a789da084a3430bcfccd5d660a105d031fb"
+    },
+    {
+      "adr": "ADR-0129",
+      "title": "ADR-0129: Base Screening является буквальным фильтром политики",
+      "path": "docs/adr/20261014-0129-base-screening-literal-policy-gate.md",
+      "kind": "direct",
+      "status": "Частично заменён [ADR-0131](20261015-0131-base-screening-operator-route-decisions.md) в запрете операторских маршрутных решений, [ADR-0133](20261015-0133-base-screening-technical-skip-rechecks.md) в запрете детерминированного технического распознавания парковки и окончательности `SKIP`, а также [ADR-0136](20261015-0136-base-screening-authoritative-frontier-only.md) в извлечении ссылок; остальные положения действуют",
+      "supersedes": [
+        "0057",
+        "0063",
+        "0064",
+        "0065",
+        "0066",
+        "0067",
+        "0068",
+        "0070",
+        "0071",
+        "0075",
+        "0078",
+        "0080",
+        "0083",
+        "0085",
+        "0128"
+      ],
+      "superseded_by": [
+        "0131",
+        "0133",
+        "0136"
+      ],
+      "source_path": "docs/adr/20261014-0129-base-screening-literal-policy-gate.md",
+      "source_sha256": "11d8c0a58eeb600d94c0b93d561d66ad19030f7d867c9809b66025d067e71f94",
+      "standalone_sha256": "a2959ef0ce44d17681873e2ef9e5aad7ed01cd4a3e6b5f2b7a4840e5b97e5713"
+    },
+    {
+      "adr": "ADR-0130",
+      "title": "ADR-0130: Приём очереди Base Screening отделён от чтения Web",
+      "path": "docs/adr/20261014-0130-base-screening-intake-without-web-processing.md",
+      "kind": "lineage",
+      "status": "Частично заменён [ADR-0132](20261015-0132-base-screening-inline-queue-processing-control.md) в требовании отсутствия `triage-worker` и [ADR-0135](20261015-0135-base-screening-publication-independent-processing.md) в требовании отсутствия `outbox-publisher`; разделение приёма Kafka и Web-обработки остаётся принятым",
+      "supersedes": [],
+      "superseded_by": [
+        "0132",
+        "0135"
+      ],
+      "source_path": "docs/adr/20261014-0130-base-screening-intake-without-web-processing.md",
+      "source_sha256": "4c7dd62dee2029de0e7deae6c8090d7dfe61edbf04a266b47ee01cfca1df0daf",
+      "standalone_sha256": "ef073a23ddb732af459d0b42337a63e33db7a5e641986577ed7ec55bb8c25b74"
+    },
+    {
+      "adr": "ADR-0131",
+      "title": "ADR-0131: Ручные маршрутные решения Base Screening",
+      "path": "docs/adr/20261015-0131-base-screening-operator-route-decisions.md",
+      "kind": "lineage",
+      "status": "Частично заменён [ADR-0133](20261015-0133-base-screening-technical-skip-rechecks.md) в окончательности ручного `REJECT` и [ADR-0138](20261016-0138-base-screening-server-generated-command-identifiers.md) в источнике технического идентификатора команды; остальные положения действуют; прежняя общая терминология частично заменена [ADR-0152](20261019-0152-retire-discovery-registry-umbrella.md), остальные действующие решения сохраняются",
+      "supersedes": [
+        "0129"
+      ],
+      "superseded_by": [
+        "0133",
+        "0138",
+        "0152"
+      ],
+      "source_path": "docs/adr/20261015-0131-base-screening-operator-route-decisions.md",
+      "source_sha256": "be9cc43c2ffee92b0f0af71d3954b3698bd5132db8be673f549bb7df540a2958",
+      "standalone_sha256": "0a06c41ffe77d4936c434f279ee255101d88a84cc9406c8013926ba13caf2f13"
+    },
+    {
+      "adr": "ADR-0132",
+      "title": "ADR-0132: Встроенное управление обработкой очереди Base Screening",
+      "path": "docs/adr/20261015-0132-base-screening-inline-queue-processing-control.md",
+      "kind": "lineage",
+      "status": "Частично заменён [ADR-0135](20261015-0135-base-screening-publication-independent-processing.md) в прежнем профиле `outbox-publisher` и [ADR-0138](20261016-0138-base-screening-server-generated-command-identifiers.md) в источнике технического идентификатора команды; управление ролью `triage` остаётся принятым",
+      "supersedes": [
+        "0128",
+        "0130"
+      ],
+      "superseded_by": [
+        "0135",
+        "0138"
+      ],
+      "source_path": "docs/adr/20261015-0132-base-screening-inline-queue-processing-control.md",
+      "source_sha256": "c4aeb12f49b987c5c5a545cab5d42a735e1d86b3301bc4bfef0f5a20009994fc",
+      "standalone_sha256": "f8fa77629beb20a24d55b28a1011d2cc116e17016d1af73fea66b0d1de78208c"
+    },
+    {
+      "adr": "ADR-0133",
+      "title": "ADR-0133: Технический отсев и последовательные повторные проверки Base Screening",
+      "path": "docs/adr/20261015-0133-base-screening-technical-skip-rechecks.md",
+      "kind": "lineage",
+      "status": "Принят по явному требованию пользователя; прежняя общая терминология частично заменена [ADR-0152](20261019-0152-retire-discovery-registry-umbrella.md), остальные действующие решения сохраняются",
+      "supersedes": [
+        "0129",
+        "0131"
+      ],
+      "superseded_by": [
+        "0152"
+      ],
+      "source_path": "docs/adr/20261015-0133-base-screening-technical-skip-rechecks.md",
+      "source_sha256": "384f59a46d64ac432ffc0d83b4212a6c262138a966b235efad355a10d4fe8f90",
+      "standalone_sha256": "da7100182de9270cbe20324093538e3759687c1b432961d1d0157f51e5040d66"
+    },
+    {
+      "adr": "ADR-0134",
+      "title": "ADR-0134: Единые HTTP-пробы и уникальные сетевые имена владельцев",
+      "path": "docs/adr/20261015-0134-uniform-http-probes-and-owner-unique-aliases.md",
+      "kind": "lineage",
+      "status": "Принят по явному архитектурному требованию пользователя",
+      "supersedes": [],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261015-0134-uniform-http-probes-and-owner-unique-aliases.md",
+      "source_sha256": "79780744bbb13f9d0a9a78edda9e525e185b6c325fa8ed5d6b4b951be7e6c9b7",
+      "standalone_sha256": "41312d890647043be426ba91aa0fdf893087f7b45d008a150b7d1f28d6b644db"
+    },
+    {
+      "adr": "ADR-0135",
+      "title": "ADR-0135: Публикация Base Screening не зависит от Web-обработки",
+      "path": "docs/adr/20261015-0135-base-screening-publication-independent-processing.md",
+      "kind": "lineage",
+      "status": "Принят по явному требованию оператора",
+      "supersedes": [
+        "0128",
+        "0130",
+        "0132"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261015-0135-base-screening-publication-independent-processing.md",
+      "source_sha256": "31f822553de30f613a8b1eaf5201efe8720b6b56d536379ad9ce62696c14fec5",
+      "standalone_sha256": "dda16e0d464428e186ab9bfe838ff8646f4710bc76a797f484b234d8f11f5860"
+    },
+    {
+      "adr": "ADR-0136",
+      "title": "ADR-0136: Base Screening получает адреса только через Zone Ingestion",
+      "path": "docs/adr/20261015-0136-base-screening-authoritative-frontier-only.md",
+      "kind": "lineage",
+      "status": "Принят по явному архитектурному решению пользователя; прежняя общая терминология частично заменена [ADR-0152](20261019-0152-retire-discovery-registry-umbrella.md), остальные действующие решения сохраняются",
+      "supersedes": [
+        "0048",
+        "0049",
+        "0078",
+        "0080",
+        "0126",
+        "0129"
+      ],
+      "superseded_by": [
+        "0152"
+      ],
+      "source_path": "docs/adr/20261015-0136-base-screening-authoritative-frontier-only.md",
+      "source_sha256": "3a024a5d0bf8861ab379754055a8debc20235009eb6b721b02a8621f226365ea",
+      "standalone_sha256": "4e4ffb1e382dfa87d72def0d47b5c7a2d23f257e97b1fdb8bc00c13cf6c1fe58"
+    },
+    {
+      "adr": "ADR-0137",
+      "title": "ADR-0137: Имя второй стадии Discovery — advance-screening",
+      "path": "docs/adr/20261016-0137-advance-screening-service-name.md",
+      "kind": "lineage",
+      "status": "Принят",
+      "supersedes": [
+        "0078",
+        "0079",
+        "0080"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261016-0137-advance-screening-service-name.md",
+      "source_sha256": "d6d31c927d254d8b7caabe4bac1c07d3c254fa43b1fd478857370a59735dbd94",
+      "standalone_sha256": "73bd00f3118b4f4fd1c66aa756481e06c20cef31869b719741016b27cc2af76a"
+    },
+    {
+      "adr": "ADR-0138",
+      "title": "ADR-0138: Технические идентификаторы операторских команд Base Screening создаёт backend",
+      "path": "docs/adr/20261016-0138-base-screening-server-generated-command-identifiers.md",
+      "kind": "direct",
+      "status": "Принят",
+      "supersedes": [
+        "0131",
+        "0132"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261016-0138-base-screening-server-generated-command-identifiers.md",
+      "source_sha256": "84e915f2715c66c40cf6bd2744028763b82b5b33de3a7303b1fab20005033b52",
+      "standalone_sha256": "c0b280201e7c021a7459b606d1fea1a8beddb82de29457d5e6480683d4af9931"
+    },
+    {
+      "adr": "ADR-0139",
+      "title": "ADR-0139: Готовность продукта Base Screening отделена от допуска конкретной production-платформы",
+      "path": "docs/adr/20261016-0139-base-screening-product-readiness-boundary.md",
+      "kind": "direct",
+      "status": "Принят",
+      "supersedes": [
+        "0128"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261016-0139-base-screening-product-readiness-boundary.md",
+      "source_sha256": "ba25d3d51b167c31684396f449aef1bcb88ead4c820d0c51a72d0d0128d07640",
+      "standalone_sha256": "5a4b4394c83253f26a6b549f9ba014e90a68fe589ffed95356d667921ea96ed5"
+    },
+    {
+      "adr": "ADR-0140",
+      "title": "ADR-0140: Очередь неопределённости Advance Screening принадлежит оператору",
+      "path": "docs/adr/20261016-0140-advance-screening-operator-abstention-review.md",
+      "kind": "direct",
+      "status": "Принят по явному уточнению оператора от 2026-10-16; частично заменён [ADR-0142](20261016-0142-advance-screening-neutral-site-publication.md) в исходящем контракте и [ADR-0143](20261017-0143-advance-qwen3-binary-site-lora.md) в представлении неопределённости отдельно от бинарного ответа Qwen; операторское ожидание и история сохраняются",
+      "supersedes": [
+        "0080"
+      ],
+      "superseded_by": [
+        "0142",
+        "0143"
+      ],
+      "source_path": "docs/adr/20261016-0140-advance-screening-operator-abstention-review.md",
+      "source_sha256": "990da416ee0b912de2fcaad06ddb04810dcd45b0358c637a5363e686ddd25617",
+      "standalone_sha256": "01e51eeb5e1e1990fc73465bbfb31e2eb9b27b3343f0b31ab76dfb7fff34a3b0"
+    },
+    {
+      "adr": "ADR-0141",
+      "title": "ADR-0141: Операторская разметка обучает модели только своего сервиса",
+      "path": "docs/adr/20261016-0141-service-local-operator-training-data.md",
+      "kind": "direct",
+      "status": "Принят по явному уточнению оператора от 2026-10-16",
+      "supersedes": [
+        "0084",
+        "0085"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261016-0141-service-local-operator-training-data.md",
+      "source_sha256": "072e5f2652663635b0954f2f60067d6e51827f51ace908a2d8c6de74a84bfb4d",
+      "standalone_sha256": "b155b4b9a4ab08dee6205dc95ae64691a038af4af53aab50963f58eb57da590e"
+    },
+    {
+      "adr": "ADR-0142",
+      "title": "ADR-0142: Advance Screening публикует принятие сайта без выбора получателя",
+      "path": "docs/adr/20261016-0142-advance-screening-neutral-site-publication.md",
+      "kind": "direct",
+      "status": "Принят по явному разрешению оператора от 2026-10-16",
+      "supersedes": [
+        "0080",
+        "0081",
+        "0140"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261016-0142-advance-screening-neutral-site-publication.md",
+      "source_sha256": "a9c091273f314dcd4acf3947e58896060b9e3652a94526cd45aaa827a30cbe09",
+      "standalone_sha256": "5e46dfc3aac5e96fc0b00e52e883efce30412920bcf9197caf9f1b76f26d0752"
+    },
+    {
+      "adr": "ADR-0143",
+      "title": "ADR-0143: Бинарная оценка сайта Qwen3-8B и собственные пакеты LoRA",
+      "path": "docs/adr/20261017-0143-advance-qwen3-binary-site-lora.md",
+      "kind": "direct",
+      "status": "Принят по явным решениям оператора от 2026-10-17; частично заменён [ADR-0146](20261017-0146-owner-host-qwen-runtime-bootstrap.md) в обязательности Linux-контейнера для вычислений, [ADR-0147](20261018-0147-advance-stand-self-assessment-routing.md) в формате самооценки и стендовой эвристической маршрутизации, [ADR-0150](20261019-0150-advance-readiness-deferred-learning-validation.md) в отложенной реальной проверке обучения для статуса продукта и [ADR-0167](20261028-0167-service-owned-replaceable-model-modules.md) в знании семейства модели основным runtime и UI; независимый допуск адаптера сохраняется",
+      "supersedes": [
+        "0076",
+        "0077",
+        "0140"
+      ],
+      "superseded_by": [
+        "0146",
+        "0147",
+        "0150",
+        "0167"
+      ],
+      "source_path": "docs/adr/20261017-0143-advance-qwen3-binary-site-lora.md",
+      "source_sha256": "da9e25c6fe324fdbfe1408130deafa48e7123ed9985368e8f2c5f82f67b46115",
+      "standalone_sha256": "f67e29d2fc3fc66cd0f0cd3f81e37e88d42e21725accbe948101c9393beeec94"
+    },
+    {
+      "adr": "ADR-0144",
+      "title": "ADR-0144: Qwen3-8B для экспертного отсева с отдельными LoRA",
+      "path": "docs/adr/20261017-0144-expert-qwen3-service-local-lora.md",
+      "kind": "lineage",
+      "status": "Частично заменён [ADR-0145](20261017-0145-retire-minilm-execution.md) в сохранении переходного исполнения MiniLM, [ADR-0156](20261026-0156-deep-screening-service-name.md) в имени экспертной стадии, [ADR-0167](20261028-0167-service-owned-replaceable-model-modules.md) в обязательности Qwen3-8B для основного runtime и UI и [ADR-0169](20261028-0169-deep-screening-engine-neutral-compute-release.md) в каноническом выборе семейства модели и движка; независимость LoRA, разметки и владельческого допуска сохраняется",
+      "supersedes": [
+        "0080"
+      ],
+      "superseded_by": [
+        "0145",
+        "0156",
+        "0167",
+        "0169"
+      ],
+      "source_path": "docs/adr/20261017-0144-expert-qwen3-service-local-lora.md",
+      "source_sha256": "4a454807c2e597d29bf3cce3edf7cae5616446e08426dca782280e090582a159",
+      "standalone_sha256": "0053991e500d84c4d318a1d93808a14f4feeaf1a7b14767fc640bdc8b409f4e5"
+    },
+    {
+      "adr": "ADR-0145",
+      "title": "ADR-0145: MiniLM исключён из активного исполнения Discovery",
+      "path": "docs/adr/20261017-0145-retire-minilm-execution.md",
+      "kind": "direct",
+      "status": "Принят по явному решению оператора от 2026-10-17; имя активной экспертной стадии заменено [ADR-0156](20261026-0156-deep-screening-service-name.md), а хранение исполняемого архива частично заменено [ADR-0157](20261026-0157-deep-screening-clean-start.md); запрет MiniLM сохраняется",
+      "supersedes": [
+        "0080",
+        "0144"
+      ],
+      "superseded_by": [
+        "0156",
+        "0157"
+      ],
+      "source_path": "docs/adr/20261017-0145-retire-minilm-execution.md",
+      "source_sha256": "f91f491a644f98d74cf68789c7264084a686ef4c9de0914382ca136a5becd7e0",
+      "standalone_sha256": "6c6ab31e06b1797b3e5029e570ddd783fe2503096a07560c8f6471b0bfca67d1"
+    },
+    {
+      "adr": "ADR-0146",
+      "title": "ADR-0146: Автоматическая установка собственного Qwen runtime на хосте",
+      "path": "docs/adr/20261017-0146-owner-host-qwen-runtime-bootstrap.md",
+      "kind": "direct",
+      "status": "Принят по явному требованию оператора; размещение только на одном хосте частично заменено [ADR-0153](20261020-0153-distributed-advance-installation.md), а обязательность знания Qwen основным runtime и UI частично заменена [ADR-0167](20261028-0167-service-owned-replaceable-model-modules.md); аппаратные ветви допускаются отдельно по результатам проверки",
+      "supersedes": [
+        "0143"
+      ],
+      "superseded_by": [
+        "0153",
+        "0167"
+      ],
+      "source_path": "docs/adr/20261017-0146-owner-host-qwen-runtime-bootstrap.md",
+      "source_sha256": "817f6fd5c9864df227da0ae619ad93df58ef3ff8e9da598d59e79079a297847b",
+      "standalone_sha256": "d74b195fc36801ebe24d9e7b749c7829dc079f3b74f091a2ba2f57a5aabc290f"
+    },
+    {
+      "adr": "ADR-0147",
+      "title": "ADR-0147: Стендовая маршрутизация Qwen по собственной оценке уверенности",
+      "path": "docs/adr/20261018-0147-advance-stand-self-assessment-routing.md",
+      "kind": "direct",
+      "status": "Принят по явному разрешению пользователя от 2026-10-18; частично заменён [ADR-0149](20261019-0149-advance-positive-relevance-score.md) в выбранной шкале и порогах локального стенда; прежний формат сохраняется для совместимости и отката",
+      "supersedes": [
+        "0143"
+      ],
+      "superseded_by": [
+        "0149"
+      ],
+      "source_path": "docs/adr/20261018-0147-advance-stand-self-assessment-routing.md",
+      "source_sha256": "c4de71c93313e9e797865743ccb77cda1ea85767ce35f4e17993866c767ea438",
+      "standalone_sha256": "d0710eece9416cad370701b3b3f93e7547e1059fa5547d25237a683bb4db5271"
+    },
+    {
+      "adr": "ADR-0148",
+      "title": "ADR-0148: Ограниченное локальное восстановление инфраструктуры",
+      "path": "docs/adr/20261018-0148-bounded-local-infrastructure-recovery.md",
+      "kind": "direct",
+      "status": "Частично заменён [ADR-0155](20261023-0155-automatic-recovery-after-cooldown.md) в пожизненном пределе попыток и [ADR-0171](20261028-0171-recovery-resume-and-compose-handoff.md) в передаче Compose-инкарнации, паузе хоста и ожидании зависимостей; остальные барьеры и единственный оператор сохраняются",
+      "supersedes": [],
+      "superseded_by": [
+        "0155",
+        "0171"
+      ],
+      "source_path": "docs/adr/20261018-0148-bounded-local-infrastructure-recovery.md",
+      "source_sha256": "381bc7ea5145b3a2d5983321d39dd09e195f3afccafb2a4233f04cbb4ca611d9",
+      "standalone_sha256": "03e8f965e45f3a7248b83e216e5d8d4932bbe4c150aeeab52fed179b804b07fd"
+    },
+    {
+      "adr": "ADR-0149",
+      "title": "ADR-0149: Единая шкала соответствия сайта политике в Advance Screening",
+      "path": "docs/adr/20261019-0149-advance-positive-relevance-score.md",
+      "kind": "direct",
+      "status": "Принят по явному уточнению пользователя от 2026-10-19",
+      "supersedes": [
+        "0147"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261019-0149-advance-positive-relevance-score.md",
+      "source_sha256": "25a1d76370480743a8bf879bbf00753ddfe7f351e0d33cce5abc43f959e86d95",
+      "standalone_sha256": "4f7eb0eea3950d0fcf5275ddf1f13ea148960a6408c735fd936859aa8d960c7b"
+    },
+    {
+      "adr": "ADR-0150",
+      "title": "ADR-0150: Готовность Advance Screening с отложенной реальной проверкой обучения",
+      "path": "docs/adr/20261019-0150-advance-readiness-deferred-learning-validation.md",
+      "kind": "direct",
+      "status": "Принят по явному решению пользователя от 2026-10-19",
+      "supersedes": [
+        "0143"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261019-0150-advance-readiness-deferred-learning-validation.md",
+      "source_sha256": "95ab8ca71607006189ec5ae16dbe3fa652700c85e9e3b020c7f2b1385c903488",
+      "standalone_sha256": "dd365eaf4beeeb75ee53f6d539f0d906f8a2cd7964429e0b4d1c25db80db4b07"
+    },
+    {
+      "adr": "ADR-0151",
+      "title": "ADR-0151: Физическая группа и совместная композиция Discovery Engine",
+      "path": "docs/adr/20261019-0151-discovery-engine-composition.md",
+      "kind": "direct",
+      "status": "Частично заменён [ADR-0176](20261029-0176-research-management-composition.md) в составе физической группы: `discovery-scope` перенесён к `policy-management`, а Discovery Engine сохраняет только исполняющие стадии; прежняя общая терминология частично заменена [ADR-0152](20261019-0152-retire-discovery-registry-umbrella.md), имя экспертной стадии — [ADR-0156](20261026-0156-deep-screening-service-name.md), остальные действующие решения сохраняются",
+      "supersedes": [],
+      "superseded_by": [
+        "0152",
+        "0156",
+        "0176"
+      ],
+      "source_path": "docs/adr/20261019-0151-discovery-engine-composition.md",
+      "source_sha256": "37229b43ec71acdb633b2a6cdeee1b7b44ff83d1da088bcf03f05e8d9968320e",
+      "standalone_sha256": "e3da01eb229c6995ab200f8a73122731dc51401088223179f053f0afc377560b"
+    },
+    {
+      "adr": "ADR-0152",
+      "title": "ADR-0152: Самостоятельные владельцы вместо общего контура Discovery Registry",
+      "path": "docs/adr/20261019-0152-retire-discovery-registry-umbrella.md",
+      "kind": "direct",
+      "status": "Частично заменён [ADR-0176](20261029-0176-research-management-composition.md) только в актуальном составе физической группы Discovery Engine; имя экспертной стадии частично заменено [ADR-0156](20261026-0156-deep-screening-service-name.md), границы самостоятельных владельцев сохраняются",
+      "supersedes": [
+        "0003",
+        "0049",
+        "0151"
+      ],
+      "superseded_by": [
+        "0156",
+        "0176"
+      ],
+      "source_path": "docs/adr/20261019-0152-retire-discovery-registry-umbrella.md",
+      "source_sha256": "5d3bcefe5b77313f3beaa906b4ab7cbba37effbbf78872868737610c03b61a9e",
+      "standalone_sha256": "61b5a03ed644dfa3c9a4ec083c919767416f1a014726be4c077ac465410213ca"
+    },
+    {
+      "adr": "ADR-0153",
+      "title": "ADR-0153: Согласованная установка двух частей Advance Screening",
+      "path": "docs/adr/20261020-0153-distributed-advance-installation.md",
+      "kind": "direct",
+      "status": "Принят по явному согласованию пользователя от 2026-10-20",
+      "supersedes": [
+        "0146"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261020-0153-distributed-advance-installation.md",
+      "source_sha256": "e177f535c0c5f8a8154bbc52cdf61882cd94cb68c96f1620fac99c2573e122c4",
+      "standalone_sha256": "19ef752c9f58250cfb06db1e2ed068e699b86eb9a97c0dc6546a141ce902ed9a"
+    },
+    {
+      "adr": "ADR-0154",
+      "title": "ADR-0154: Самостоятельная поставка SPIRE и обновление удостоверений",
+      "path": "docs/adr/20261020-0154-spire-workload-identity-provider.md",
+      "kind": "direct",
+      "status": "Принят по явному согласованию пользователя от 2026-10-20",
+      "supersedes": [
+        "0113"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261020-0154-spire-workload-identity-provider.md",
+      "source_sha256": "26ba25f8115aa188d14bcd685eb525cadfda96c9d67b5ed4deb735ec2f5e9986",
+      "standalone_sha256": "cc440ec98bfb2d07af95f6eaee17b70b379ae253e881a2620554b71f13270d48"
+    },
+    {
+      "adr": "ADR-0155",
+      "title": "ADR-0155: Автоматическое восстановление после временной паузы",
+      "path": "docs/adr/20261023-0155-automatic-recovery-after-cooldown.md",
+      "kind": "direct",
+      "status": "Частично заменён [ADR-0171](20261028-0171-recovery-resume-and-compose-handoff.md) только в передаче Compose-инкарнации, паузе хоста и ожидании зависимостей; редкие пожизненные попытки, точная область, история и защитные удержания сохраняются",
+      "supersedes": [
+        "0148"
+      ],
+      "superseded_by": [
+        "0171"
+      ],
+      "source_path": "docs/adr/20261023-0155-automatic-recovery-after-cooldown.md",
+      "source_sha256": "3b8ff05af1a23730f4df55d7161b22ca875408f871c84f51fc2f6a5d28f81616",
+      "standalone_sha256": "e635be1cb65aa32320e8a8d9b3cab773cb0bdbb5b2a4dc4fc27363e7b79be9f9"
+    },
+    {
+      "adr": "ADR-0156",
+      "title": "ADR-0156: Имя экспертной стадии Discovery — deep-screening",
+      "path": "docs/adr/20261026-0156-deep-screening-service-name.md",
+      "kind": "lineage",
+      "status": "Частично заменён [ADR-0157](20261026-0157-deep-screening-clean-start.md) в части наследования данных, миграций и совместимости `source-research`; каноническое имя `deep-screening` сохраняется",
+      "supersedes": [
+        "0078",
+        "0080",
+        "0089",
+        "0136",
+        "0144",
+        "0145",
+        "0151",
+        "0152"
+      ],
+      "superseded_by": [
+        "0157"
+      ],
+      "source_path": "docs/adr/20261026-0156-deep-screening-service-name.md",
+      "source_sha256": "3bde10f2d065ab2c551c53d4854b80c28dd53063e178c52c92d798cfa2482db2",
+      "standalone_sha256": "c0721e8efe8e0dbdd5760fb171a10bacf4bab3ce2d8833cdba8b0fa671f24736"
+    },
+    {
+      "adr": "ADR-0157",
+      "title": "ADR-0157: Deep Screening начинается без наследования Source Research",
+      "path": "docs/adr/20261026-0157-deep-screening-clean-start.md",
+      "kind": "direct",
+      "status": "Принят по явному решению пользователя от 2026-10-26",
+      "supersedes": [
+        "0145",
+        "0156"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261026-0157-deep-screening-clean-start.md",
+      "source_sha256": "b24c59f48c6dd5dd581b8597fdd21aa81d7d37e0aeb0edaa098507a95f0a89c3",
+      "standalone_sha256": "33195e2847bd555744b72384b4590b5d89b91ce4ad41637750484776126acda0"
+    },
+    {
+      "adr": "ADR-0158",
+      "title": "ADR-0158: Deep Screening строит пакет сенсорной поверхности сайта",
+      "path": "docs/adr/20261026-0158-deep-screening-sensor-surface.md",
+      "kind": "direct",
+      "status": "Частично заменён [ADR-0167](20261028-0167-service-owned-replaceable-model-modules.md) в знании конкретного семейства модели основным runtime и UI, [ADR-0168](20261028-0168-deep-screening-durable-sensor-surface-pipeline.md) в точном Kafka-контракте и устойчивом исполнении, [ADR-0172](20261028-0172-discovery-scope-and-deep-operator-admission.md) в исключительности входа Advance Screening, [ADR-0175](20261029-0175-operator-guidance-and-builder-template-ownership.md) в окончательности операторского пакета и [ADR-0177](20261029-0177-exact-research-target-and-logical-source-candidate.md) в доменной области, иерархии и трактовке `SECTION`/`PAGE`; предметный результат Sensor Surface сохраняется как V4-кандидаты логических источников с точками доступа",
+      "supersedes": [
+        "0080"
+      ],
+      "superseded_by": [
+        "0167",
+        "0168",
+        "0172",
+        "0175",
+        "0177"
+      ],
+      "source_path": "docs/adr/20261026-0158-deep-screening-sensor-surface.md",
+      "source_sha256": "4ae3fc806d1fa935fa645c4afd368c2f2a2ede4c316810062da6b30202d056a7",
+      "standalone_sha256": "6be9f2de9f25b04f7f951fcfc6bc9172963981b9a15b64cf4c808aebd962ac49"
+    },
+    {
+      "adr": "ADR-0160",
+      "title": "ADR-0160: Deep Screening самостоятельно инъектирует интерфейс, состояние и метрики",
+      "path": "docs/adr/20261027-0160-deep-screening-owner-injected-presentation.md",
+      "kind": "lineage",
+      "status": "Частично заменён [ADR-0162](20261027-0162-deep-screening-operator-presentation.md) в представлении предметного результата и [ADR-0168](20261028-0168-deep-screening-durable-sensor-surface-pipeline.md) в отсутствии предметного runtime и Process Control; owner-controlled инъекция, состояние компонентов и доставка метрик сохраняются",
+      "supersedes": [
+        "0159",
+        "0168"
+      ],
+      "superseded_by": [
+        "0162"
+      ],
+      "source_path": "docs/adr/20261027-0160-deep-screening-owner-injected-presentation.md",
+      "source_sha256": "17b48b1acd66a1e20f52b12795c9ef74f4ed86c989cfaea02f896d4efe507039",
+      "standalone_sha256": "3471466d6bfeca2fb447be5b3f9b8ed4face067e29b7babf547142097e106c3f"
+    },
+    {
+      "adr": "ADR-0161",
+      "title": "ADR-0161: Порядок функциональной навигации объявляет владелец",
+      "path": "docs/adr/20261027-0161-owner-declared-platform-navigation-order.md",
+      "kind": "lineage",
+      "status": "Принят по явному требованию пользователя от 2026-10-27",
+      "supersedes": [
+        "0101"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261027-0161-owner-declared-platform-navigation-order.md",
+      "source_sha256": "b839e0a2fda24c9edfd7a810f50f52069f226e0f1c33c0d92928bd69887b9804",
+      "standalone_sha256": "cba45bc55669bd6cab2f44517299245f8cab2e02a8956ff1f3c68b81244796e0"
+    },
+    {
+      "adr": "ADR-0162",
+      "title": "ADR-0162: Deep Screening показывает отобранные домены и управление в карточке очереди",
+      "path": "docs/adr/20261027-0162-deep-screening-operator-presentation.md",
+      "kind": "lineage",
+      "status": "Частично заменён [ADR-0164](20261027-0164-deep-screening-literal-advance-layout.md) в составе и расположении операторских блоков и [ADR-0168](20261028-0168-deep-screening-durable-sensor-surface-pipeline.md) в отсутствии очереди и Process Control; название результата, управление внутри карточки очереди и запрет фиктивной паузы сохраняются",
+      "supersedes": [
+        "0159",
+        "0160"
+      ],
+      "superseded_by": [
+        "0164",
+        "0168"
+      ],
+      "source_path": "docs/adr/20261027-0162-deep-screening-operator-presentation.md",
+      "source_sha256": "dd1667177402bcb68d56344cc087ac62fb2e14b296db6df07374d8cc1c61c2d6",
+      "standalone_sha256": "783ef5e72e43558815c814394fa164fb65ff3dfc7c42bdd27f99e51900ba0ef6"
+    },
+    {
+      "adr": "ADR-0164",
+      "title": "ADR-0164: Deep Screening буквально повторяет режимы интерфейса Advance Screening",
+      "path": "docs/adr/20261027-0164-deep-screening-literal-advance-layout.md",
+      "kind": "direct",
+      "status": "Частично заменён [ADR-0168](20261028-0168-deep-screening-durable-sensor-surface-pipeline.md) в отсутствии устойчивых очереди, worker, результатов и outbox; буквальная двухрежимная компоновка сохраняется",
+      "supersedes": [
+        "0163"
+      ],
+      "superseded_by": [
+        "0168"
+      ],
+      "source_path": "docs/adr/20261027-0164-deep-screening-literal-advance-layout.md",
+      "source_sha256": "c1287d74cc410fa21fc853b9ce166ca86cfcbbb6310f36c7d2eb8e51a88989ad",
+      "standalone_sha256": "f6b3ef73f30d8142665f894e60db3e65a0cf4924b27b3731fbcdabe7b47174a7"
+    },
+    {
+      "adr": "ADR-0166",
+      "title": "ADR-0166: Полный владельческий жизненный цикл конечных сертификатов",
+      "path": "docs/adr/20261027-0166-owner-declared-certificate-lifecycle.md",
+      "kind": "direct",
+      "status": "Принят по явному согласованию пользователя от 2026-10-27",
+      "supersedes": [
+        "0165"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261027-0166-owner-declared-certificate-lifecycle.md",
+      "source_sha256": "dea78f2fc448ef910efeedeccdfd65bad2dcdfddd5c8b00511813c08e1fc98d6",
+      "standalone_sha256": "6d68e2ae1f1a3d64a92c862e80f39b3b19a80c0e4049001f3b87290e22963357"
+    },
+    {
+      "adr": "ADR-0167",
+      "title": "ADR-0167: Владельческие заменяемые вычислительные модули моделей",
+      "path": "docs/adr/20261028-0167-service-owned-replaceable-model-modules.md",
+      "kind": "direct",
+      "status": "Частично заменён [ADR-0169](20261028-0169-deep-screening-engine-neutral-compute-release.md) в части поставки адаптера Deep Screening к конкретному протоколу движка и [ADR-0170](20261028-0170-uniform-owner-compute-station-entry.md) в эксплуатационной форме вычислительных поставок; остальные решения сохраняются",
+      "supersedes": [
+        "0143",
+        "0144",
+        "0146",
+        "0158"
+      ],
+      "superseded_by": [
+        "0169",
+        "0170"
+      ],
+      "source_path": "docs/adr/20261028-0167-service-owned-replaceable-model-modules.md",
+      "source_sha256": "682b02b6dad28906a46f5d7b9c62c1f4fbffbf633f672df213958e49dee0b434",
+      "standalone_sha256": "3ae3827fee97b3448db83a6873186c733ae7afb0bb2930db9319e413150023c0"
+    },
+    {
+      "adr": "ADR-0168",
+      "title": "ADR-0168: Устойчивый конвейер пакетов сенсорной поверхности Deep Screening",
+      "path": "docs/adr/20261028-0168-deep-screening-durable-sensor-surface-pipeline.md",
+      "kind": "direct",
+      "status": "Принят по явному требованию пользователя от 2026-10-28; частично заменён [ADR-0172](20261028-0172-discovery-scope-and-deep-operator-admission.md) в исключительности входа Advance Screening, v1 как контракте новых публикаций и обязательности модельного происхождения положительного пакета; owner-local устойчивость и Process Control сохраняются",
+      "supersedes": [
+        "0158",
+        "0159"
+      ],
+      "superseded_by": [
+        "0172"
+      ],
+      "source_path": "docs/adr/20261028-0168-deep-screening-durable-sensor-surface-pipeline.md",
+      "source_sha256": "52c8e2166d73a27eeddcff0929d82c1d44af1c944957e61fbf6f315978e85de8",
+      "standalone_sha256": "8ef74a26fc1a6632c37ad2353e5fe3de95ccc90a1f56c9f796dfadeb6715a183"
+    },
+    {
+      "adr": "ADR-0169",
+      "title": "ADR-0169: Нейтральный к движку вычислительный выпуск Deep Screening",
+      "path": "docs/adr/20261028-0169-deep-screening-engine-neutral-compute-release.md",
+      "kind": "direct",
+      "status": "Частично заменён [ADR-0178](20261029-0178-quality-first-heavyweight-model-cohort.md) в отсутствии выбранного семейства модели Deep Screening; нейтральный owner-local контракт, точный допуск выпуска и запрет универсального engine-адаптера сохраняются",
+      "supersedes": [
+        "0167"
+      ],
+      "superseded_by": [
+        "0178"
+      ],
+      "source_path": "docs/adr/20261028-0169-deep-screening-engine-neutral-compute-release.md",
+      "source_sha256": "2238213094e569b00e2ec2fc9804e049e07d287b308114adbd9bea39b289a8fe",
+      "standalone_sha256": "26605ac2afde6df0e07efee2bac49d8beb7056cf64642bb3e17fbe1f2d11a4ef"
+    },
+    {
+      "adr": "ADR-0170",
+      "title": "ADR-0170: Единый владельческий вход вычислительной станции",
+      "path": "docs/adr/20261028-0170-uniform-owner-compute-station-entry.md",
+      "kind": "direct",
+      "status": "Принят по явному требованию пользователя от 2026-10-28",
+      "supersedes": [
+        "0167"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261028-0170-uniform-owner-compute-station-entry.md",
+      "source_sha256": "bbb242e8ab0275c45399d078f1a827583d2551c0d4038be2593c48767c6868e4",
+      "standalone_sha256": "d686a227da7ec3e7b5617e6efb54d0dbdba914e9418d4d0331d70fc865920859"
+    },
+    {
+      "adr": "ADR-0171",
+      "title": "ADR-0171: Восстановление после паузы хоста и передача Compose-инкарнации",
+      "path": "docs/adr/20261028-0171-recovery-resume-and-compose-handoff.md",
+      "kind": "direct",
+      "status": "Принят по явному указанию пользователя от 2026-10-28",
+      "supersedes": [
+        "0148",
+        "0155"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261028-0171-recovery-resume-and-compose-handoff.md",
+      "source_sha256": "e576febd27e3840856d51b09f51cff3989ac765a146a4c568ec5a9575e0c219a",
+      "standalone_sha256": "9e0606da18a533087a5886391b59d6cd90f986053c7868aba2902cd5fa031a73"
+    },
+    {
+      "adr": "ADR-0172",
+      "title": "ADR-0172: Пользовательская область исследования и операторский пакет Deep Screening",
+      "path": "docs/adr/20261028-0172-discovery-scope-and-deep-operator-admission.md",
+      "kind": "lineage",
+      "status": "Частично заменён [ADR-0176](20261029-0176-research-management-composition.md) в физическом размещении поставки и [ADR-0177](20261029-0177-exact-research-target-and-logical-source-candidate.md) в domain-only списке и приоритете по `site_id`; владение режимом, история и явный приоритет admission сохраняются",
+      "supersedes": [
+        "0158",
+        "0168"
+      ],
+      "superseded_by": [
+        "0176",
+        "0177"
+      ],
+      "source_path": "docs/adr/20261028-0172-discovery-scope-and-deep-operator-admission.md",
+      "source_sha256": "7b763c0b16ba1ffefb29cb67a40bd2aba0619d9963997d67e3640c38eeb68af4",
+      "standalone_sha256": "211d1173b6f42c211e50ba05272e3580dc479963b25b807d0bc35f62b043e7a7"
+    },
+    {
+      "adr": "ADR-0173",
+      "title": "ADR-0173: Оператор указывает место без ручного восстановления иерархии сайта",
+      "path": "docs/adr/20261029-0173-operator-location-without-manual-hierarchy.md",
+      "kind": "lineage",
+      "status": "Частично заменён [ADR-0175](20261029-0175-operator-guidance-and-builder-template-ownership.md) в выборе `SECTION`/`PAGE` оператором и [ADR-0177](20261029-0177-exact-research-target-and-logical-source-candidate.md) в предметной семантике точного адреса; запрет ручного восстановления иерархии сохраняется",
+      "supersedes": [
+        "0172"
+      ],
+      "superseded_by": [
+        "0175",
+        "0177"
+      ],
+      "source_path": "docs/adr/20261029-0173-operator-location-without-manual-hierarchy.md",
+      "source_sha256": "4ea8247444e6e48cd1969a4177a19e62fe5368615e3ccac4767c5c9944792ab6",
+      "standalone_sha256": "29a2928de1dabd56838679e44b353a28915484638668ccab0c33a9f37e1e6310"
+    },
+    {
+      "adr": "ADR-0175",
+      "title": "ADR-0175: Оператор направляет модель, а Connector Builder выбирает шаблон",
+      "path": "docs/adr/20261029-0175-operator-guidance-and-builder-template-ownership.md",
+      "kind": "direct",
+      "status": "Частично заменён [ADR-0177](20261029-0177-exact-research-target-and-logical-source-candidate.md) в трактовке каждого URL как самостоятельного кандидата; человеческая директива, модельное обогащение и владение шаблонами Connector Builder сохраняются",
+      "supersedes": [
+        "0172",
+        "0174"
+      ],
+      "superseded_by": [
+        "0177"
+      ],
+      "source_path": "docs/adr/20261029-0175-operator-guidance-and-builder-template-ownership.md",
+      "source_sha256": "703aab40f2213b23a52a73a9183cda898ccae694e2664864cdc3b4d569650092",
+      "standalone_sha256": "9c74737fe6fec49d14512e4eac835ee612b1700e9add22ba940c8e8a69519d24"
+    },
+    {
+      "adr": "ADR-0176",
+      "title": "ADR-0176: Физическая группа управления исследованием",
+      "path": "docs/adr/20261029-0176-research-management-composition.md",
+      "kind": "direct",
+      "status": "Принят по явному решению пользователя от 2026-10-29",
+      "supersedes": [
+        "0151",
+        "0152",
+        "0172"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261029-0176-research-management-composition.md",
+      "source_sha256": "5331c9cff34e60428917debc3a1ff77c44dec6edac1e36a788d15a65f246a654",
+      "standalone_sha256": "02782e7e8502b60fdaab5c5ba7e611a00a13b5db5b392747026ffcc071b9479f"
+    },
+    {
+      "adr": "ADR-0177",
+      "title": "ADR-0177: Точная цель исследования и кандидат логического источника",
+      "path": "docs/adr/20261029-0177-exact-research-target-and-logical-source-candidate.md",
+      "kind": "direct",
+      "status": "Принят по явному требованию пользователя от 2026-10-29",
+      "supersedes": [
+        "0172",
+        "0174",
+        "0175"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261029-0177-exact-research-target-and-logical-source-candidate.md",
+      "source_sha256": "1ccded7a36caa87d4402ab73c5d5e18837980decc146b4d1da886ce7bd65f685",
+      "standalone_sha256": "e4d0bea8f539af3e11a26a399bc4a7e519fa6d6be60351dd5e6fa446645a62b9"
+    },
+    {
+      "adr": "ADR-0178",
+      "title": "ADR-0178: Тяжеловесная модельная коллегия Deep Screening и Connector Builder",
+      "path": "docs/adr/20261029-0178-quality-first-heavyweight-model-cohort.md",
+      "kind": "direct",
+      "status": "Принят по явному требованию пользователя от 2026-10-29",
+      "supersedes": [
+        "0169"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261029-0178-quality-first-heavyweight-model-cohort.md",
+      "source_sha256": "6c2da5951770234aeab4139b6e87c388842d1c26464fabf378bad4bf1d65f1de",
+      "standalone_sha256": "bffa39192bcb119207622f1f647fe70f80b91df6a68a67a51f221f35de0b21b2"
+    },
+    {
+      "adr": "ADR-0179",
+      "title": "ADR-0179: Явные режимы вычисления Deep Screening",
+      "path": "docs/adr/20261029-0179-deep-screening-explicit-compute-modes.md",
+      "kind": "direct",
+      "status": "Принят по явному требованию пользователя от 2026-10-29",
+      "supersedes": [
+        "0178"
+      ],
+      "superseded_by": [],
+      "source_path": "docs/adr/20261029-0179-deep-screening-explicit-compute-modes.md",
+      "source_sha256": "ccff14ded52aa2f9ea6cd5bf925c6bd171b920de5c0bc033f8ad70a12c4f6ceb",
+      "standalone_sha256": "a22eced4eb7b678eb58191a348adcb3da1c56d92a02f82584fcfa1c158fec8ee"
+    },
+    {
+      "adr": "ADR-0001",
+      "title": "ADR-0001: Граница самостоятельного продукта",
+      "path": "docs/adr/20261101-0001-standalone-product-boundary.md",
+      "kind": "product",
+      "status": "Принят",
+      "supersedes": [],
+      "superseded_by": [],
+      "standalone_sha256": "a238cd6dd8aa6e653f5db4624bfd7cc6edb9e3c1cd42bef7217986b83053ae2a"
+    },
+    {
+      "adr": "ADR-0002",
+      "title": "ADR-0002: Kafka как единственный предметный межсервисный транспорт",
+      "path": "docs/adr/20261101-0002-kafka-only-domain-transport.md",
+      "kind": "product",
+      "status": "Принят",
+      "supersedes": [],
+      "superseded_by": [],
+      "standalone_sha256": "db5faccc222d770bcb726e641da55f944cc4faba1fa0585500daca9ad1ec5b49"
+    },
+    {
+      "adr": "ADR-0003",
+      "title": "ADR-0003: Независимое владение стадиями Discovery",
+      "path": "docs/adr/20261101-0003-independent-discovery-stage-owners.md",
+      "kind": "product",
+      "status": "Принят",
+      "supersedes": [],
+      "superseded_by": [],
+      "standalone_sha256": "eeee4c1a5374fe1a725008226af4ef90bac9c5976cc881c3b61bf30320620f7c"
+    },
+    {
+      "adr": "ADR-0004",
+      "title": "ADR-0004: Авторитетное происхождение доменных адресов",
+      "path": "docs/adr/20261101-0004-authoritative-domain-provenance.md",
+      "kind": "product",
+      "status": "Принят",
+      "supersedes": [],
+      "superseded_by": [],
+      "standalone_sha256": "57e0a6ca99b181116a43bb877987866674c66a7facb995ebe610316d95cab2b9"
+    },
+    {
+      "adr": "ADR-0005",
+      "title": "ADR-0005: Физическая группа Research Management",
+      "path": "docs/adr/20261101-0005-research-management-composition.md",
+      "kind": "product",
+      "status": "Принят",
+      "supersedes": [],
+      "superseded_by": [],
+      "standalone_sha256": "9a2b84d2a9ee803cb1c37d33d8e82ec9471413b1805df7a2f52277124cad3444"
+    },
+    {
+      "adr": "ADR-0006",
+      "title": "ADR-0006: Владельческие хранилища и устойчивая доставка",
+      "path": "docs/adr/20261101-0006-owner-storage-and-durable-delivery.md",
+      "kind": "product",
+      "status": "Принят",
+      "supersedes": [],
+      "superseded_by": [],
+      "standalone_sha256": "759d18eb28c58083b58470f13e34d8de6bf0a8212f9b000b99d8512c0a3729b7"
+    },
+    {
+      "adr": "ADR-0007",
+      "title": "ADR-0007: Инъекция владельческого UI и идентичность",
+      "path": "docs/adr/20261101-0007-owner-ui-and-identity.md",
+      "kind": "product",
+      "status": "Принят",
+      "supersedes": [],
+      "superseded_by": [],
+      "standalone_sha256": "843ac0decce48e9475dfeec6ec964ebd285655ffea7f5ef34b380bad7e58d904"
+    },
+    {
+      "adr": "ADR-0008",
+      "title": "ADR-0008: Заменяемые владельческие вычислительные модули",
+      "path": "docs/adr/20261101-0008-owner-compute-modules.md",
+      "kind": "product",
+      "status": "Принят",
+      "supersedes": [],
+      "superseded_by": [],
+      "standalone_sha256": "0fe094b16b320c6547d479a9569e23196d33b1436675fdc9802f77f76613a638"
+    },
+    {
+      "adr": "ADR-0006",
+      "title": "ADR-0006: Владение данными и производные проекции",
+      "path": "docs/adr/obsolete/20260727-0006-data-ownership-and-projections.md",
+      "kind": "lineage",
+      "status": "Заменён [ADR-0042](../20260825-0042-storage-by-workload-and-context.md)",
+      "supersedes": [],
+      "superseded_by": [
+        "0042"
+      ],
+      "source_path": "docs/adr/obsolete/20260727-0006-data-ownership-and-projections.md",
+      "source_sha256": "b8ce96645e03afcf0dc845a16b0b0db76e5caf8ac68b0160b88b68806d36eab1",
+      "standalone_sha256": "f94e10319cfac4ee2ab701839c664518f117f32f29c2874e0deadd22d636ef9f"
+    },
+    {
+      "adr": "ADR-0010",
+      "title": "ADR-0010: Жизненный цикл сенсорного коннектора",
+      "path": "docs/adr/obsolete/20260729-0010-connector-lifecycle.md",
+      "kind": "lineage",
+      "status": "Заменён [ADR-0047](20260831-0047-separate-sensor-connector-pipeline.md)",
+      "supersedes": [],
+      "superseded_by": [
+        "0047"
+      ],
+      "source_path": "docs/adr/obsolete/20260729-0010-connector-lifecycle.md",
+      "source_sha256": "4b2339803b430d5140e99fd207905c563c4594b948124c18c2a42017213e7ff4",
+      "standalone_sha256": "4bdacc95ff4636233edf43aca70f52264c49d2661058f95f95db6ef6b146a2ad"
+    },
+    {
+      "adr": "ADR-0036",
+      "title": "ADR-0036: Допуск внешних источников и операторская проверка",
+      "path": "docs/adr/obsolete/20260812-0036-source-admission-and-operator-review.md",
+      "kind": "lineage",
+      "status": "Заменён ADR-0037",
+      "supersedes": [],
+      "superseded_by": [
+        "0037"
+      ],
+      "source_path": "docs/adr/obsolete/20260812-0036-source-admission-and-operator-review.md",
+      "source_sha256": "7bff5d7087a3baae206338ed60132f6b15d7b6d26421a36871658326b992371d",
+      "standalone_sha256": "0e808dac81f13c4f72471a07e1395877f5221a48675a4af8ccd77b907d702225"
+    },
+    {
+      "adr": "ADR-0037",
+      "title": "ADR-0037: Открытое исследование публичного Web и ограниченный исходящий доступ",
+      "path": "docs/adr/obsolete/20260818-0037-open-public-web-discovery-and-bounded-egress.md",
+      "kind": "lineage",
+      "status": "Заменён [ADR-0039](20260824-0039-system-discovery-inputs-and-evidence-review.md)",
+      "supersedes": [
+        "0036"
+      ],
+      "superseded_by": [
+        "0039"
+      ],
+      "source_path": "docs/adr/obsolete/20260818-0037-open-public-web-discovery-and-bounded-egress.md",
+      "source_sha256": "9602484b74e678e20942831ef1d1a00c83afdc7e90616c4f776bac7f30f54907",
+      "standalone_sha256": "2e16724c90c145757f9564337bb813f2dce8be469e320adfd315e38f3cd2cd65"
+    },
+    {
+      "adr": "ADR-0038",
+      "title": "ADR-0038: Независимое глобальное заполнение фронтира",
+      "path": "docs/adr/obsolete/20260818-0038-independent-global-frontier-seeding.md",
+      "kind": "lineage",
+      "status": "Заменён [ADR-0039](20260824-0039-system-discovery-inputs-and-evidence-review.md)",
+      "supersedes": [],
+      "superseded_by": [
+        "0039"
+      ],
+      "source_path": "docs/adr/obsolete/20260818-0038-independent-global-frontier-seeding.md",
+      "source_sha256": "887220ef7482b5e3fc80cd08a07415c96ded8a2b9a2886b8fdc3fb504ef5f09f",
+      "standalone_sha256": "0b35717657e7a512fa7e2ab07962baa38e7ae97ca38be40c20e1e54251abd2d8"
+    },
+    {
+      "adr": "ADR-0039",
+      "title": "ADR-0039: Служебные входы исследования и доказательная очередь оператора",
+      "path": "docs/adr/obsolete/20260824-0039-system-discovery-inputs-and-evidence-review.md",
+      "kind": "lineage",
+      "status": "Заменён ADR-0044",
+      "supersedes": [
+        "0037",
+        "0038"
+      ],
+      "superseded_by": [
+        "0044"
+      ],
+      "source_path": "docs/adr/obsolete/20260824-0039-system-discovery-inputs-and-evidence-review.md",
+      "source_sha256": "3cf3a8753ece6062cad143a2db2e595c2fba2049f707f62c767cdcc2c5497c71",
+      "standalone_sha256": "ba75b9a0708671cb5ce0ff7136f55e6d720dbfecaa186130857ec7f745c769f5"
+    },
+    {
+      "adr": "ADR-0040",
+      "title": "ADR-0040: Независимые снимки доменных зон и реестр порций",
+      "path": "docs/adr/obsolete/20260824-0040-independent-zone-snapshots-and-batch-ledger.md",
+      "kind": "lineage",
+      "status": "Заменён ADR-0041",
+      "supersedes": [],
+      "superseded_by": [
+        "0041"
+      ],
+      "source_path": "docs/adr/obsolete/20260824-0040-independent-zone-snapshots-and-batch-ledger.md",
+      "source_sha256": "7a374d91c8a99c7923a6bbe5d7406f048685b4aa3d932e2b9eec52ba4e216863",
+      "standalone_sha256": "1d53f682ded7db58761998abbf50209865bc3032bb1cf11dcf6c608dedc75490"
+    },
+    {
+      "adr": "ADR-0041",
+      "title": "ADR-0041: Управляемый каталог зон и техническое состояние в PostgreSQL",
+      "path": "docs/adr/obsolete/20260824-0041-postgresql-zone-catalog-and-operator-control.md",
+      "kind": "lineage",
+      "status": "Заменён ADR-0045",
+      "supersedes": [
+        "0040"
+      ],
+      "superseded_by": [
+        "0045"
+      ],
+      "source_path": "docs/adr/obsolete/20260824-0041-postgresql-zone-catalog-and-operator-control.md",
+      "source_sha256": "a18f9b22d55bbe025f14a3db75d993df42ac78e2aeb513d35aac4ec83703a9a6",
+      "standalone_sha256": "bb062f061091b35853ec148934e7b5c89fbf37a0018e585b0d909f703a0b0885"
+    },
+    {
+      "adr": "ADR-0043",
+      "title": "ADR-0043: Граница Discovery Engine и первичная оценка домена",
+      "path": "docs/adr/obsolete/20260825-0043-discovery-engine-boundary-and-domain-triage.md",
+      "kind": "lineage",
+      "status": "Заменён [ADR-0046](20260828-0046-contextual-source-value-and-role-first-triage.md)",
+      "supersedes": [],
+      "superseded_by": [
+        "0046"
+      ],
+      "source_path": "docs/adr/obsolete/20260825-0043-discovery-engine-boundary-and-domain-triage.md",
+      "source_sha256": "41932409371ac2ad620c77639d1d064c9c5fe0d8b1d156fc89cc85bd336f3fcb",
+      "standalone_sha256": "d8610766ea7e51e6f90be5bb24dfdf69331bcabd07ee06652c1e656b70b82480"
+    },
+    {
+      "adr": "ADR-0044",
+      "title": "ADR-0044: Точные разрешения для закрытых служебных входов исследования",
+      "path": "docs/adr/obsolete/20260828-0044-exact-grants-for-credentialed-system-discovery.md",
+      "kind": "lineage",
+      "status": "Заменён ADR-0045",
+      "supersedes": [
+        "0039"
+      ],
+      "superseded_by": [
+        "0045"
+      ],
+      "source_path": "docs/adr/obsolete/20260828-0044-exact-grants-for-credentialed-system-discovery.md",
+      "source_sha256": "8b3fbc39db9ce164722f1d759bad38aa55340d8f0f7a5b5d1b1274c987e6def2",
+      "standalone_sha256": "7a61e1fb7b07eb6d06296085e93801209af3da965ec852d8065343db79ed5cef"
+    },
+    {
+      "adr": "ADR-0045",
+      "title": "ADR-0045: Только авторитетные данные IANA и ICANN для каталога и содержимого зон",
+      "path": "docs/adr/obsolete/20260828-0045-authoritative-zone-data-only.md",
+      "kind": "lineage",
+      "status": "Заменён [ADR-0048](../20260831-0048-authoritative-domain-address-provenance.md)",
+      "supersedes": [
+        "0041",
+        "0044"
+      ],
+      "superseded_by": [
+        "0048"
+      ],
+      "source_path": "docs/adr/obsolete/20260828-0045-authoritative-zone-data-only.md",
+      "source_sha256": "2204e9519f4f68cd3a9ca75195140fe89808ab14f11f6952087e30efd5fb2ea4",
+      "standalone_sha256": "7592a4a9de29ed495004842125ad74e10127e6108f39cdfe3bce8d59ceb539b0"
+    },
+    {
+      "adr": "ADR-0046",
+      "title": "ADR-0046: Контекстная ценность источника и первичная оценка по роли",
+      "path": "docs/adr/obsolete/20260828-0046-contextual-source-value-and-role-first-triage.md",
+      "kind": "lineage",
+      "status": "Заменён [ADR-0050](20260909-0050-adaptive-web-discovery-ranking.md)",
+      "supersedes": [
+        "0043"
+      ],
+      "superseded_by": [
+        "0050"
+      ],
+      "source_path": "docs/adr/obsolete/20260828-0046-contextual-source-value-and-role-first-triage.md",
+      "source_sha256": "22a5144f1ad94c436768a3b179987495d4e9e5a76a0b44e6159387d36a06e614",
+      "standalone_sha256": "e6105a2155d1275170a8aa2369f56e4fcf6e95db3e4e538a43a636728992e478"
+    },
+    {
+      "adr": "ADR-0047",
+      "title": "ADR-0047: Раздельный конвейер сенсорных коннекторов",
+      "path": "docs/adr/obsolete/20260831-0047-separate-sensor-connector-pipeline.md",
+      "kind": "lineage",
+      "status": "Заменён [ADR-0049](../20260901-0049-discovery-registry-engine-service-boundaries.md)",
+      "supersedes": [
+        "0010"
+      ],
+      "superseded_by": [
+        "0049"
+      ],
+      "source_path": "docs/adr/obsolete/20260831-0047-separate-sensor-connector-pipeline.md",
+      "source_sha256": "699c6e8242eca59e81592fa69da86ff2b3111065cfdab1208709307bf73f010d",
+      "standalone_sha256": "51165676de70c1fd3b6ae96e93480fe205c079bd2eca4a7b6771ccb25efff1ff"
+    },
+    {
+      "adr": "ADR-0050",
+      "title": "ADR-0050: Адаптивная политика исследования Web",
+      "path": "docs/adr/obsolete/20260909-0050-adaptive-web-discovery-ranking.md",
+      "kind": "lineage",
+      "status": "Заменён ADR-0052",
+      "supersedes": [
+        "0046"
+      ],
+      "superseded_by": [
+        "0052"
+      ],
+      "source_path": "docs/adr/obsolete/20260909-0050-adaptive-web-discovery-ranking.md",
+      "source_sha256": "371b4b7671cd369acba1b58ff64bff156068c4a6561f08e49d8c1185cc5f30d1",
+      "standalone_sha256": "b5b97e667bac40cc751be12efb0f0be1e3d7aa88de99b7a6ac57f9e069028de9"
+    },
+    {
+      "adr": "ADR-0052",
+      "title": "ADR-0052: Предметно-нейтральная политика исследования Web",
+      "path": "docs/adr/obsolete/20260910-0052-domain-neutral-web-exploration-policy.md",
+      "kind": "lineage",
+      "status": "Заменён [ADR-0053](20260911-0053-operator-subject-profile.md)",
+      "supersedes": [
+        "0050"
+      ],
+      "superseded_by": [
+        "0053"
+      ],
+      "source_path": "docs/adr/obsolete/20260910-0052-domain-neutral-web-exploration-policy.md",
+      "source_sha256": "cfb5ed99e73f8118d3ffbe0305f9822cb1c7a0acacd2b9f80d3c65a9113acefa",
+      "standalone_sha256": "e8f3cfa214e75ef26164f6dc79e46663c687e0e4095ed8e4594b4fecf15d15c5"
+    },
+    {
+      "adr": "ADR-0053",
+      "title": "ADR-0053: Операторский предметный профиль исследования Web",
+      "path": "docs/adr/obsolete/20260911-0053-operator-subject-profile.md",
+      "kind": "lineage",
+      "status": "Заменён [ADR-0054](20260920-0054-contextual-web-exclusions.md)",
+      "supersedes": [
+        "0052"
+      ],
+      "superseded_by": [
+        "0054"
+      ],
+      "source_path": "docs/adr/obsolete/20260911-0053-operator-subject-profile.md",
+      "source_sha256": "f7dcc0ba26009059fb115ea314f0191bec3d480bfdbf4fb59571c1165c8f6d2d",
+      "standalone_sha256": "b33d838cd369c97298c45d3e693e41273aed65d3d3eaf4b30a8bf047428e3627"
+    },
+    {
+      "adr": "ADR-0054",
+      "title": "ADR-0054: Контекстная проверка предметных и исключающих признаков Web",
+      "path": "docs/adr/obsolete/20260920-0054-contextual-web-exclusions.md",
+      "kind": "lineage",
+      "status": "Заменён [ADR-0056](20260921-0056-localized-cascade-web-classification.md)",
+      "supersedes": [
+        "0053"
+      ],
+      "superseded_by": [
+        "0056"
+      ],
+      "source_path": "docs/adr/obsolete/20260920-0054-contextual-web-exclusions.md",
+      "source_sha256": "ee531f0bb35dc27b9a69f3bf55b6ead57b370d4fb867462c6b3fa57663cc3204",
+      "standalone_sha256": "d62a71352a555b623a4938b8343287e3157dabd49f2e38620c0bfc838422d07d"
+    },
+    {
+      "adr": "ADR-0055",
+      "title": "ADR-0055: Локальная адаптивная классификация Web",
+      "path": "docs/adr/obsolete/20260921-0055-self-hosted-adaptive-web-classification.md",
+      "kind": "lineage",
+      "status": "Заменён",
+      "supersedes": [],
+      "superseded_by": [
+        "0057"
+      ],
+      "source_path": "docs/adr/obsolete/20260921-0055-self-hosted-adaptive-web-classification.md",
+      "source_sha256": "1225b8c7fcfe6b85dccb74a02561ab062b6753a99e788eba3932c5159b1f5aa3",
+      "standalone_sha256": "505edc5d20692ca70d0570e4576d7107008448e985e335fc4215ab7a4d8c19cc"
+    },
+    {
+      "adr": "ADR-0056",
+      "title": "ADR-0056: Локализованный каскад классификации Web",
+      "path": "docs/adr/obsolete/20260921-0056-localized-cascade-web-classification.md",
+      "kind": "lineage",
+      "status": "Заменён",
+      "supersedes": [
+        "0054"
+      ],
+      "superseded_by": [
+        "0057"
+      ],
+      "source_path": "docs/adr/obsolete/20260921-0056-localized-cascade-web-classification.md",
+      "source_sha256": "30b67846a1f426f9b551ba12319882b3345a2be8fc31a411495d17972abff52a",
+      "standalone_sha256": "01729501066dec7ae48eaad0a0752174ece0e148545b1d71db2e9283d7fe551f"
+    },
+    {
+      "adr": "ADR-0058",
+      "title": "ADR-0058: Автоматический цикл обучения classifier и производный дешёвый словарь",
+      "path": "docs/adr/obsolete/20260926-0058-automatic-crawler-learning-cycle.md",
+      "kind": "lineage",
+      "status": "Заменён ADR-0059",
+      "supersedes": [],
+      "superseded_by": [
+        "0059"
+      ],
+      "source_path": "docs/adr/obsolete/20260926-0058-automatic-crawler-learning-cycle.md",
+      "source_sha256": "65d5710aeb6caac2f11428833d7cbec3a17e97955a7a1502de1a4bed13394975",
+      "standalone_sha256": "632271ee4b4790e57afb3331fd8bef9e201bb43a3fc3e4e07d123d2283692ba2"
+    },
+    {
+      "adr": "ADR-0059",
+      "title": "ADR-0059: Автоматическое обучение и сравнительный выбор classifier с безопасным воздержанием",
+      "path": "docs/adr/obsolete/20260926-0059-automatic-learning-and-comparative-classifier-selection.md",
+      "kind": "lineage",
+      "status": "Заменён ADR-0060",
+      "supersedes": [
+        "0058"
+      ],
+      "superseded_by": [
+        "0060"
+      ],
+      "source_path": "docs/adr/obsolete/20260926-0059-automatic-learning-and-comparative-classifier-selection.md",
+      "source_sha256": "cee5d59677375afb3d2cb669f781ddd02aac9022cc165ad3ea8d6d30a7b0ec52",
+      "standalone_sha256": "ee1c8165d18813d14b39d8f84777251705e0e8859e35c1314960bafc47ca6f18"
+    },
+    {
+      "adr": "ADR-0060",
+      "title": "ADR-0060: Единое бинарное решение о предметной релевантности Web",
+      "path": "docs/adr/obsolete/20260927-0060-unified-binary-relevance-review.md",
+      "kind": "lineage",
+      "status": "Заменён ADR-0061; ограничение отзыва только `ACCEPT` заменено [ADR-0069](../20261002-0069-operator-relevance-correction-and-revocation.md)",
+      "supersedes": [
+        "0059"
+      ],
+      "superseded_by": [
+        "0061",
+        "0069"
+      ],
+      "source_path": "docs/adr/obsolete/20260927-0060-unified-binary-relevance-review.md",
+      "source_sha256": "33539efdc793aa6365a4b8a1181aa86ea1be24b7dcc0768dde4e3e0b3798f5da",
+      "standalone_sha256": "8e76cd599bbb64ca8dbc70e30645434c6050c3401415a52a444829660ddc5687"
+    },
+    {
+      "adr": "ADR-0061",
+      "title": "ADR-0061: Естественный поток операторских решений и адаптивная готовность корпуса crawler",
+      "path": "docs/adr/obsolete/20260928-0061-natural-operator-stream-and-adaptive-corpus-readiness.md",
+      "kind": "lineage",
+      "status": "Заменён ADR-0062",
+      "supersedes": [
+        "0060"
+      ],
+      "superseded_by": [
+        "0062"
+      ],
+      "source_path": "docs/adr/obsolete/20260928-0061-natural-operator-stream-and-adaptive-corpus-readiness.md",
+      "source_sha256": "7e1e4dabe68ede6255c6042bbf31350cc11bb4b2e36eadb5a205895c4fb3de83",
+      "standalone_sha256": "1a06fb3d0bc96fbca9ba94e79e46a5dd8679fdd98d4b7c29476a4add05349ce5"
+    },
+    {
+      "adr": "ADR-0062",
+      "title": "ADR-0062: Асимметричный classifier безопасного отсева отрицательных Web-источников",
+      "path": "docs/adr/obsolete/20260928-0062-asymmetric-negative-screening-classifier.md",
+      "kind": "lineage",
+      "status": "Заменён ADR-0065",
+      "supersedes": [
+        "0061"
+      ],
+      "superseded_by": [
+        "0065"
+      ],
+      "source_path": "docs/adr/obsolete/20260928-0062-asymmetric-negative-screening-classifier.md",
+      "source_sha256": "6c36e61345064adafd8c22312688b957e4d672b293f26680353ff5595e78ddf7",
+      "standalone_sha256": "7a130ebc554d3b7ab0219f6ae3ee360efa123a9acbe87cef8441b53f53723070"
+    },
+    {
+      "adr": "ADR-0064",
+      "title": "ADR-0064: Операторские подсказки разделов и изменяемые публичные Web-поверхности",
+      "path": "docs/adr/obsolete/20260928-0064-operator-suggested-sections-and-public-web-surfaces.md",
+      "kind": "lineage",
+      "status": "Заменён ADR-0129",
+      "supersedes": [],
+      "superseded_by": [
+        "0129"
+      ],
+      "source_path": "docs/adr/obsolete/20260928-0064-operator-suggested-sections-and-public-web-surfaces.md",
+      "source_sha256": "3f25bc899d0822f58c6b2839c72216068b60f1a0c4b4ce5693cf88956faf4aa6",
+      "standalone_sha256": "71dce3cff6541d31557e8716536e8c8f862d1309d1215ee0843761ec1fdc6196"
+    },
+    {
+      "adr": "ADR-0067",
+      "title": "ADR-0067: Содержательный допуск endpoint перед Connector Builder",
+      "path": "docs/adr/obsolete/20261001-0067-source-candidate-content-gate.md",
+      "kind": "lineage",
+      "status": "Заменён ADR-0129",
+      "supersedes": [
+        "0049",
+        "0060"
+      ],
+      "superseded_by": [
+        "0129"
+      ],
+      "source_path": "docs/adr/obsolete/20261001-0067-source-candidate-content-gate.md",
+      "source_sha256": "629f5bc8f02414ca5fbfb059f1496475655567a92e9bbe6543692f4ed63ce3cd",
+      "standalone_sha256": "2463bfd43719f26d24a94749860a1631811cf0c304a8a9ca9ce5ecc0c34b544e"
+    },
+    {
+      "adr": "ADR-0071",
+      "title": "ADR-0071: Постепенное применение локализации предметной политики",
+      "path": "docs/adr/obsolete/20261003-0071-progressive-policy-localization.md",
+      "kind": "lineage",
+      "status": "Заменён ADR-0129",
+      "supersedes": [
+        "0057",
+        "0070"
+      ],
+      "superseded_by": [
+        "0129"
+      ],
+      "source_path": "docs/adr/obsolete/20261003-0071-progressive-policy-localization.md",
+      "source_sha256": "0191bf258f6d43ca9372fe43edd94b3e19680e892c4f575e2ae49db2ce64072b",
+      "standalone_sha256": "1b094758e98ae4700a41360314ef9d01b3c7ae70adf42dab8de3cf01425c4990"
+    },
+    {
+      "adr": "ADR-0074",
+      "title": "ADR-0074: Принадлежащие сервисам зависимости исходящего доступа",
+      "path": "docs/adr/obsolete/20261004-0074-service-owned-egress-dependencies.md",
+      "kind": "lineage",
+      "status": "Заменён [ADR-0114](../20261012-0114-infrastructure-public-egress-gateway.md); сетевые запреты и индивидуальные права сохраняются, владение поставкой и экземплярами изменено",
+      "supersedes": [],
+      "superseded_by": [
+        "0114"
+      ],
+      "source_path": "docs/adr/obsolete/20261004-0074-service-owned-egress-dependencies.md",
+      "source_sha256": "05f890cdb414418df303c08155a5b29e54d9b8a558e2ad12d2b9c9f20ef3df98",
+      "standalone_sha256": "017b08723d86bb9ae450f30617974612d431d795ff01a848ca4a7e1f5dba5ac1"
+    },
+    {
+      "adr": "ADR-0086",
+      "title": "ADR-0086: Самостоятельный translator-service и устойчивый Kafka-обмен",
+      "path": "docs/adr/obsolete/20261007-0086-independent-kafka-translator-service.md",
+      "kind": "lineage",
+      "status": "Заменён [ADR-0087](../20261008-0087-infrastructure-translator-service.md); сохранён как история выделения Kafka-границы и устойчивой обработки",
+      "supersedes": [
+        "0057",
+        "0071"
+      ],
+      "superseded_by": [
+        "0087"
+      ],
+      "source_path": "docs/adr/obsolete/20261007-0086-independent-kafka-translator-service.md",
+      "source_sha256": "e124c78add75229c6457012651bea8c228a6398e69581c821bfa922a0f980c17",
+      "standalone_sha256": "b596ddb8502423d078227727ff17c06a7289fc4c92359dd464638bb459374c3c"
+    },
+    {
+      "adr": "ADR-0116",
+      "title": "ADR-0116: Отдельный владелец версий и локализаций политики",
+      "path": "docs/adr/obsolete/20261012-0116-policy-management-service.md",
+      "kind": "lineage",
+      "status": "Заменён [ADR-0121](../20261013-0121-singleton-policy-without-key.md)",
+      "supersedes": [
+        "0071",
+        "0087"
+      ],
+      "superseded_by": [
+        "0121"
+      ],
+      "source_path": "docs/adr/obsolete/20261012-0116-policy-management-service.md",
+      "source_sha256": "3f90ff8d69bf01563315012d598d16e6c7a23b3f0e9e4497b247931aff3a3716",
+      "standalone_sha256": "88af4e073f53e10876ce72c6da6c374ade25523703ce7340c0db9ab3d56c222c"
+    },
+    {
+      "adr": "ADR-0159",
+      "title": "ADR-0159: Видимый read-only срез Deep Screening до предметного runtime",
+      "path": "docs/adr/obsolete/20261027-0159-deep-screening-visible-read-only-slice.md",
+      "kind": "lineage",
+      "status": "Заменён [ADR-0160](../20261027-0160-deep-screening-owner-injected-presentation.md) в владельческой инъекции интерфейса, состояния и метрик, [ADR-0162](../20261027-0162-deep-screening-operator-presentation.md) и [ADR-0164](../20261027-0164-deep-screening-literal-advance-layout.md) в операторском представлении и [ADR-0168](../20261028-0168-deep-screening-durable-sensor-surface-pipeline.md) в устойчивом приёме, обработке, Process Control и публикации; первый read-only срез сохраняется только как история",
+      "supersedes": [
+        "0158"
+      ],
+      "superseded_by": [
+        "0160",
+        "0162",
+        "0164",
+        "0168"
+      ],
+      "source_path": "docs/adr/obsolete/20261027-0159-deep-screening-visible-read-only-slice.md",
+      "source_sha256": "e474df78c76ec543bbc3c9b60146390c69605a35a629953dca698bebb95bfd75",
+      "standalone_sha256": "287381fbfe04df8b47b8945ff448081bcefe65ed98f063f8caf42967edeab4a4"
+    },
+    {
+      "adr": "ADR-0163",
+      "title": "ADR-0163: Deep Screening повторяет смысловую структуру Advance Screening",
+      "path": "docs/adr/obsolete/20261027-0163-deep-screening-advance-presentation.md",
+      "kind": "lineage",
+      "status": "Заменён [ADR-0164](../20261027-0164-deep-screening-literal-advance-layout.md), потому что ошибочно размещал эксплуатационные панели одновременно с очередью",
+      "supersedes": [
+        "0162"
+      ],
+      "superseded_by": [
+        "0164"
+      ],
+      "source_path": "docs/adr/obsolete/20261027-0163-deep-screening-advance-presentation.md",
+      "source_sha256": "5e0c8b90a4b803b4b76954a54187dd367a11a9f52480990cd1a458e8ecdc676c",
+      "standalone_sha256": "8aa9ef44a0786a342383cc8be6a9a262f1bede5cf26fc3df890e814a1148f889"
+    },
+    {
+      "adr": "ADR-0165",
+      "title": "ADR-0165: Автоматическое сопровождение локальных сертификатов наблюдения",
+      "path": "docs/adr/obsolete/20261027-0165-local-observation-certificate-lifecycle.md",
+      "kind": "lineage",
+      "status": "Заменён [ADR-0166](../20261027-0166-owner-declared-certificate-lifecycle.md)",
+      "supersedes": [
+        "0017",
+        "0154"
+      ],
+      "superseded_by": [
+        "0166"
+      ],
+      "source_path": "docs/adr/obsolete/20261027-0165-local-observation-certificate-lifecycle.md",
+      "source_sha256": "995924407107982c7bc57d8171cae5dad817cd4ac3bdb20e0b9daf465ad016ec",
+      "standalone_sha256": "e86bfe616eb8b4e1ff2be75732f83e151d6ecd6fee0190daeb4c2e970c89a8d5"
+    },
+    {
+      "adr": "ADR-0174",
+      "title": "ADR-0174: Точный адрес является самостоятельной кандидатной точкой наблюдения",
+      "path": "docs/adr/obsolete/20261029-0174-exact-location-is-the-sensor-candidate.md",
+      "kind": "lineage",
+      "status": "Заменён [ADR-0177](../20261029-0177-exact-research-target-and-logical-source-candidate.md)",
+      "supersedes": [
+        "0158",
+        "0168",
+        "0172",
+        "0173"
+      ],
+      "superseded_by": [
+        "0177"
+      ],
+      "source_path": "docs/adr/obsolete/20261029-0174-exact-location-is-the-sensor-candidate.md",
+      "source_sha256": "fa2d3dd3de155f2511a0339859138cbe950fd84a6e2c085c30952b33e79915ac",
+      "standalone_sha256": "6f2ba347ed48d9ea921eadb952b6e8391a11520be62800465bed5b8ba46de409"
+    }
+  ]
+}

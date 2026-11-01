@@ -21,3 +21,13 @@ The repository-local commands are `python tools/audit_boundary.py .`, `python to
 The complete Python suites were not installed into a new repository-local virtual environment during extraction; only dependency-compatible narrow suites were run against existing local tool environments. Compose rendering and container builds require owner-local `.env` files, secret mounts, and in some cases network-fetched digest-pinned build inputs. Database, Kafka, object storage, identity, browser, Kubernetes, model-weight, hardware, remote-provider, recovery, and end-to-end checks were not run. GitHub Actions was authored but cannot be reported as remote-passing until the repository exists on GitHub.
 
 Checks requiring production credentials, external providers, running Docker infrastructure, model weights, hardware acceptance, registry access, or remote CI remain explicit external gates.
+
+## Result for the architecture-lineage correction
+
+- Boundary scan: passed for 2,259 text files after restoration and standalone adaptation.
+- Markdown links: passed for 3,643 local targets; service documentation contains no ADR link to the generic index.
+- JSON parsing: passed for 108 files, including ADR lineage and architecture traceability.
+- Architecture traceability: passed for 158 ADRs, 69 concrete service ADR targets, 14 normative contracts and 12 executable behavior chains.
+- Python syntax compilation: passed for `services` and `tools` with `PYTHONPYCACHEPREFIX` outside the repository.
+- Code and runtime behavior were not changed by this correction; the initial 83 Python tests, 340 UI tests and seven UI builds remain the most recent runtime validation evidence.
+- Remote workflow status for the corrective commit is recorded only after the normal `main` push; the initial snapshot workflow run passed before this correction.

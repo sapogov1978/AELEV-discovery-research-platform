@@ -1,6 +1,6 @@
 # Observability: спецификация слоя оркестрации
 
-Нормативные источники: [ADR-0107](../../../docs/adr/INDEX.md), [ADR-0082](../../../docs/adr/INDEX.md), [ADR-0100](../../../docs/adr/INDEX.md), [контракт телеметрии](../../../docs/api/telemetry.md). Команды — в [README](README.md).
+Нормативные источники: [ADR-0107](../../../docs/adr/20261011-0107-independent-observability-products.md), [ADR-0082](../../../docs/adr/20261007-0082-self-contained-service-delivery.md), [ADR-0100](../../../docs/adr/20261009-0100-durable-owner-telemetry-delivery.md), [контракт телеметрии](../../../docs/api/telemetry.md). Команды — в [README](README.md).
 
 Слой — композиция семи самостоятельных технических продуктов, не общий runtime. Процессы, env, шаблоны, секреты, тома, миграции/инициализация, Poetry lock, метрики, панели и тесты принадлежат продуктам. Агрегатор содержит только include канонических Compose, имя группы, имя включаемого env и последовательный вызов команд подготовки. Функциональные потребители неизвестны инфраструктуре.
 

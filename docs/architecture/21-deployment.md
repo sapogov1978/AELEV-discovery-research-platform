@@ -7,3 +7,47 @@
 Новые инкарнации не получают неограниченный restart budget. Восстановление сохраняет историю попыток, не запускает или не сбрасывает цель во время импорта истории и требует явного владельческого разрешения для снятия защитной блокировки.
 
 Вычислительные модули моделей отделены от API, UI и очередей. Их выпуск выбирается владельцем по digest и подключается через documented station entry; отсутствие или неоднозначность модуля закрыто блокирует только зависящую работу.
+
+## Композиции
+
+`services/infrastructure/compose.yml`, `services/research-management/compose.yml` и `services/discovery-engine/compose.yml` являются независимыми входами. Групповой Compose использует owner files без копирования их service definitions; корень группы задаёт только собственное имя композиции и include wiring.
+
+Самостоятельный и групповой запуск одной поставки должны разрешаться в одинаковые image, command, healthcheck, networks, volumes, secrets и limits. Различие автоматически создаваемого project name не переименовывает постоянные owner volumes или domain identities.
+
+## Конфигурация и секреты
+
+Каждый owner prefix, `.env.example`, secret directory и certificate lifecycle остаются внутри его дерева. `.env`, private keys, provider credentials, runtime databases и model weights не входят в Git или audit snapshot.
+
+Файл секрета монтируется read-only с проверкой owner/mode. Для атомарно обновляемых certificates и service configuration монтируется каталог, а не отдельный файл, чтобы replacement не оставлял runtime на отсоединённом inode.
+
+## Профили запуска
+
+Render `docker compose config` только проверяет структуру и не запускает контейнеры. Migration, topic provisioning, identity preparation и runtime являются разными ролями с разными credentials. Preparation profile не включается целиком в постоянный runtime.
+
+Process Control state принадлежит сервису и не выводится из состояния контейнера. Healthy container может иметь предметную роль `PAUSED`; restart policy не заменяет owner command и не даёт `RESUME`.
+
+## Обновление
+
+Обновление закрепляет immutable image digest, schema/migration head, service-local contract compatibility, backup point и rollback artifact. Consumer совместимой новой major-версии развёртывается раньше publisher; старый путь удаляется только после подтверждённого drain.
+
+Перед заменой durable SQLite owner создаёт остановленную проверенную копию и доказывает restore. PostgreSQL migration выполняется отдельной ролью и проверяется readiness. Volume не удаляется, не переименовывается и не создаётся заново ради исправления release.
+
+## Recovery handoff
+
+Recovery controller регистрирует точную target incarnation, ожидаемый hash/owner и remaining budget. Перед заменой он переводит target в pause, ждёт нулевых active leases и сохраняет историю попыток. Import history выполняется без запуска или reset target.
+
+Новая Compose incarnation получает управление только после проверки owner guard, dependencies и explicit handoff. Длительная host pause не расходует retry budget как серия быстрых отказов. Неизвестный результат stop/start сначала согласуется с фактическим эффектом.
+
+## Средовые gates
+
+Local render и unit tests не доказывают production admission. Production требует exact SPIFFE identities, PKI, registry digests, Kafka ACL/topics, database/object-store credentials, backup/restore, gateway grants, model hardware admission и bounded live tests.
+
+Отсутствующий внешний gate оставляет зависимую роль недоступной, но не требует останавливать API, UI, inbox consumer или outbox, если их собственные dependencies готовы.
+
+## Нормативные ссылки
+
+- [ADR-0082](../adr/20261007-0082-self-contained-service-delivery.md)
+- [ADR-0104](../adr/20261010-0104-owner-contained-compose-recipes.md)
+- [ADR-0148](../adr/20261018-0148-bounded-local-infrastructure-recovery.md)
+- [ADR-0170](../adr/20261028-0170-uniform-owner-compute-station-entry.md)
+- [ADR-0171](../adr/20261028-0171-recovery-resume-and-compose-handoff.md)

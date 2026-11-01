@@ -15,4 +15,4 @@
 | Журналы и трассы | [loki/index.md](loki/index.md), [tempo/index.md](tempo/index.md) |
 | Панели и уведомления | [grafana/index.md](grafana/index.md) |
 
-Общая модель наблюдаемости определена [ADR-0099](../../../docs/adr/INDEX.md), устойчивая доставка — [ADR-0100](../../../docs/adr/INDEX.md).
+Общая модель наблюдаемости определена [ADR-0099](../../../docs/adr/20261009-0099-consumer-owned-observability.md), устойчивая доставка — [ADR-0100](../../../docs/adr/20261009-0100-durable-owner-telemetry-delivery.md).

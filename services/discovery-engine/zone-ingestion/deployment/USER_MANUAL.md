@@ -6,7 +6,7 @@
 
 ## Внешние зависимости
 
-По [ADR-0114](../../../../docs/adr/INDEX.md) REGULAR egress предоставляет самостоятельный инфраструктурный gateway. Zone Ingestion хранит свою декларацию exact ICANN hosts/POST paths, workload identity и внешние credentials; провайдер не содержит ICANN или имени потребителя в исходниках/default config. Platform default-deny разрешает worker только HTTPS endpoint gateway и нужные зависимости; общий сетевой namespace с worker и direct fallback запрещены. Миграция и одобрение прав — в [руководстве владельца](../USER_MANUAL.md#подключение-инфраструктурного-gateway).
+По [ADR-0114](../../../../docs/adr/20261012-0114-infrastructure-public-egress-gateway.md) REGULAR egress предоставляет самостоятельный инфраструктурный gateway. Zone Ingestion хранит свою декларацию exact ICANN hosts/POST paths, workload identity и внешние credentials; провайдер не содержит ICANN или имени потребителя в исходниках/default config. Platform default-deny разрешает worker только HTTPS endpoint gateway и нужные зависимости; общий сетевой namespace с worker и direct fallback запрещены. Миграция и одобрение прав — в [руководстве владельца](../USER_MANUAL.md#подключение-инфраструктурного-gateway).
 
 - отдельная база PostgreSQL 17, принадлежащая только сервису;
 - отдельный S3 bucket для единственной текущей нормализованной ревизии каждой

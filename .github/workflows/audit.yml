@@ -15,4 +15,5 @@ jobs:
       - run: python tools/audit_boundary.py .
       - run: python tools/check_markdown_links.py .
       - run: python tools/check_json.py .
+      - run: python tools/check_architecture_traceability.py .
       - run: python -m compileall -q services tools

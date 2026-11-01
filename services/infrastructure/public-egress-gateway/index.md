@@ -14,4 +14,4 @@
 | Телеметрия владельца | `telemetry.py`, `observability/` |
 | Проверки и результаты | [актуальная готовность](test/production-readiness-result.md), [test](test/README.md) |
 
-Архитектурное решение находится в [ADR-0114](../../../docs/adr/INDEX.md); разрешённые технические исключения из Kafka-only — в [docs/api/grpc.md](../../../docs/api/grpc.md).
+Архитектурное решение находится в [ADR-0114](../../../docs/adr/20261012-0114-infrastructure-public-egress-gateway.md); разрешённые технические исключения из Kafka-only — в [docs/api/grpc.md](../../../docs/api/grpc.md).

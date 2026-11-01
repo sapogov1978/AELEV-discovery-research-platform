@@ -16,4 +16,4 @@
 | Проверки исправления формы и результат выкладки | [test/login-recovery-result.md](test/login-recovery-result.md) |
 | Проверки и результаты | `test/` |
 
-Общая человеческая identity и разделение клиентских ролей определены [ADR-0119](../../../docs/adr/INDEX.md).
+Общая человеческая identity и разделение клиентских ролей определены [ADR-0119](../../../docs/adr/20261013-0119-unified-platform-operator-sso.md).

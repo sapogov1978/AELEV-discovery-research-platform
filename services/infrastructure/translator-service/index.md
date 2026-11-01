@@ -18,4 +18,4 @@
 | Закреплённая модель | `translator.lock.json`, `download-model.py` |
 | Проверки и сравнение моделей | [актуальная проверка готовности](test/production-readiness-result.md), `test/` |
 
-Kafka-контракт находится в [docs/api/translation.md](../../../docs/api/translation.md), инфраструктурная классификация — в [ADR-0087](../../../docs/adr/INDEX.md).
+Kafka-контракт находится в [docs/api/translation.md](../../../docs/api/translation.md), инфраструктурная классификация — в [ADR-0087](../../../docs/adr/20261008-0087-infrastructure-translator-service.md).

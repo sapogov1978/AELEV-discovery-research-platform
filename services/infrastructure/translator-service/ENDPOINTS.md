@@ -1,6 +1,6 @@
 # HTTP endpoints translator-service
 
-Этот документ описывает операторский и диагностический HTTP API translator-service. Swagger доступен на `/docs`, схема OpenAPI — на `/openapi.json`. Межсервисный перевод остаётся Kafka-only; HTTP-перевод является отдельным операторским действием по [ADR-0109](../../../docs/adr/INDEX.md), а не интерфейсом прикладных потребителей.
+Этот документ описывает операторский и диагностический HTTP API translator-service. Swagger доступен на `/docs`, схема OpenAPI — на `/openapi.json`. Межсервисный перевод остаётся Kafka-only; HTTP-перевод является отдельным операторским действием по [ADR-0109](../../../docs/adr/20261011-0109-operator-translation-through-kafka.md), а не интерфейсом прикладных потребителей.
 
 ## Listener и авторизация
 
