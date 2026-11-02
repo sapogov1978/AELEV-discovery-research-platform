@@ -1,0 +1,20 @@
+flowchart LR
+    Operator["Оператор исследования"] -->|OIDC / HTTPS| Research["Управление исследованием"]
+    Operator -->|OIDC / HTTPS| UI["Platform UI"]
+    Research -->|Kafka: policy and exact targets| Discovery["Discovery Engine: группа независимых владельцев"]
+    Discovery -->|Kafka: research package| Consumer["Внешний потребитель"]
+    Discovery -->|bounded HTTP(S)| Egress["Public Egress Gateway"]
+    Egress --> Public["Публичные ресурсы"]
+    Infrastructure["Общие технические возможности"] -.-> Research
+    Infrastructure -.-> Discovery
+    Observability["Observability"] -.-> Research
+    Observability -.-> Discovery
+    UI -.->|owner-published projections| Research
+    UI -.->|owner-published projections| Discovery
+
+    click Research "../../../services/research-management/research-management.mmd" "Композиция управления исследованием"
+    click Discovery "../../../services/discovery-engine/discovery-engine.mmd" "Композиция Discovery Engine"
+    click Infrastructure "../../../services/infrastructure/infrastructure.mmd" "Композиция инфраструктуры"
+    click Observability "../../../services/infrastructure/observability/observability.mmd" "Композиция наблюдаемости"
+    click UI "../../../services/infrastructure/platform-ui/architecture.mmd" "Подробная диаграмма Platform UI"
+    click Egress "../../../services/infrastructure/public-egress-gateway/architecture.mmd" "Подробная диаграмма Public Egress Gateway"

@@ -103,7 +103,7 @@ def apply(config: dict[str, str], secret_root: Path) -> None:
                 json={
                     "username": username,
                     "enabled": True,
-                    "firstName": "AELEV",
+                    "firstName": "DRP",
                     "lastName": "Operator",
                     "email": username + "@bootstrap.invalid",
                     "attributes": {"aelev.owner": ["platform-ui"]},

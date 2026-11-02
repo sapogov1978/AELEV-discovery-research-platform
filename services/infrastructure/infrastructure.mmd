@@ -27,3 +27,20 @@ flowchart TB
 
     NOTE["Сплошные стрелки: Compose include, не сетевой транспорт.<br/>У каждого владельца свой издатель состояния и журнал.<br/>UI-публикации: HTTPS, JWT/mTLS, подтверждение и отписка.<br/>Между машинами: маршрутизируемые endpoints, не общий bridge.<br/>Функциональные потребители в состав не входят."]
     OBS ~~~ NOTE
+
+    click KAFKA "kafka/architecture.mmd" "Подробная диаграмма Kafka"
+    click EGRESS "public-egress-gateway/architecture.mmd" "Подробная диаграмма Public Egress Gateway"
+    click IDP "keycloak/architecture.mmd" "Подробная диаграмма Keycloak"
+    click SPIRE "spire/architecture.mmd" "Подробная диаграмма SPIRE"
+    click MINIO "minio/architecture.mmd" "Подробная диаграмма MinIO"
+    click PG "postgresql/architecture.mmd" "Подробная диаграмма PostgreSQL"
+    click TR "translator-service/architecture.mmd" "Подробная диаграмма Translator Service"
+    click UI "platform-ui/architecture.mmd" "Подробная диаграмма Platform UI"
+    click OBS "observability/observability.mmd" "Композиция Observability"
+    click DELIVERY "observability/delivery/architecture.mmd" "Подробная диаграмма Telemetry Delivery"
+    click OTEL "observability/otel-collector/architecture.mmd" "Подробная диаграмма OpenTelemetry Collector"
+    click PROM "observability/prometheus/architecture.mmd" "Подробная диаграмма Prometheus"
+    click BLACKBOX "observability/blackbox-exporter/architecture.mmd" "Подробная диаграмма Blackbox Exporter"
+    click LOKI "observability/loki/architecture.mmd" "Подробная диаграмма Loki"
+    click TEMPO "observability/tempo/architecture.mmd" "Подробная диаграмма Tempo"
+    click GRAFANA "observability/grafana/architecture.mmd" "Подробная диаграмма Grafana"

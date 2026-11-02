@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from unittest.mock import patch
 
+import pytest
 from aelev_platform_ui_client import Settings
 
 from advance_screening import status_publisher
@@ -36,6 +37,21 @@ class Response(io.BytesIO):
 
     def __exit__(self, *_args: object) -> None:
         self.close()
+
+
+def test_description_declares_navigation_order(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("AELEV_ASC_PRESENTATION_UI_DESCRIPTION_REVISION", "10")
+    monkeypatch.setenv("AELEV_ASC_PRESENTATION_UI_PUBLIC_URL", "http://127.0.0.1:18085")
+    monkeypatch.setenv(
+        "AELEV_ASC_PRESENTATION_UI_SWAGGER_URL", "http://127.0.0.1:18183/docs"
+    )
+
+    value = json.loads(status_publisher.description(settings()))
+
+    assert value["service_kind"] == "FUNCTIONAL"
+    assert value["navigation_order"] == 500
 
 
 def test_model_component_state_distinguishes_stopped_from_unknown() -> None:

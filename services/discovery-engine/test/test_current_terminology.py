@@ -69,25 +69,26 @@ class CurrentTerminologyTest(unittest.TestCase):
     ) -> None:
         architecture = REPOSITORY / "docs/architecture"
         self.assertFalse((architecture / "05-discovery-registry.md").exists())
-        self.assertTrue((architecture / "obsolete/05-discovery-registry.md").is_file())
         self.assertTrue((architecture / "05-discovery-services.md").is_file())
-        for diagram in ("system-context.mmd", "architecture.mmd"):
-            source = (architecture / "diagrams" / diagram).read_text()
-            match = re.search(
-                r"subgraph discovery(?:_group)?\[.+?\n(.*?)\n    end", source, re.S
-            )
-            self.assertIsNotNone(match)
-            assert match
-            block = match.group(1)
-            for owner in (
-                "Zone Ingestion",
-                "Base Screening",
-                "Advance Screening",
-                "Deep Screening",
-            ):
-                self.assertIn(owner, block)
-            self.assertNotIn("Connector Builder", block)
-            self.assertNotIn("Connector Review", block)
+        context = (architecture / "diagrams/system-context.mmd").read_text()
+        self.assertIn("Discovery Engine", context)
+        self.assertIn("services/discovery-engine/discovery-engine.mmd", context)
+        source = (architecture / "diagrams/architecture.mmd").read_text()
+        match = re.search(
+            r'subgraph discovery\[".+?"\]\n(.*?)\n    end', source, re.S
+        )
+        self.assertIsNotNone(match)
+        assert match
+        block = match.group(1)
+        for owner in (
+            "Zone Ingestion",
+            "Base Screening",
+            "Advance Screening",
+            "Deep Screening",
+        ):
+            self.assertIn(owner, block)
+        self.assertNotIn("Connector Builder", source)
+        self.assertNotIn("Connector Review", source)
 
 
 if __name__ == "__main__":

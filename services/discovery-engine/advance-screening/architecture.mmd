@@ -1,0 +1,14 @@
+flowchart LR
+    Base["Base Screening"] -->|Kafka accepted material| Consumer["Material consumer"]
+    Consumer --> Queue[("Owner PostgreSQL: queue and decisions")]
+    Queue --> Worker["Advance worker"]
+    Worker -->|bounded related pages| Egress["Public Egress Gateway"]
+    Worker --> Compute["Pinned Qwen3-8B compute release"]
+    Compute --> Worker
+    Worker --> Outbox[("Transactional outbox")]
+    Outbox -->|AdvanceScreeningSiteAccepted| Deep["Deep Screening"]
+    API["Operator API and UI"] --> Queue
+    API --> Training["Owner LoRA training and admission"]
+    Training --> Compute
+    Queue --> Status["Platform UI status publisher"]
+    Worker --> Telemetry["Telemetry sender"]

@@ -15,6 +15,9 @@ def test_no_settings_fallback() -> None:
     assert "docker.sock" not in compose
     assert "VITE_" not in (ROOT / "Dockerfile").read_text()
     assert "file:../../../" not in (ROOT / "package.json").read_text()
+    assert "AELEV_INFRASTRUCTURE_PLATFORM_UI_BACKEND_SUBNET" in compose
+    assert "AELEV_INFRASTRUCTURE_PLATFORM_UI_EGRESS_SUBNET" in compose
+    assert compose.count("ipam:") == 2
 
 
 def test_required_settings(tmp_path: Path) -> None:

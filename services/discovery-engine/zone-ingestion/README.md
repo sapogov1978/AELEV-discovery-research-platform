@@ -21,10 +21,13 @@ docker compose --env-file .env --profile ui up -d --build \
   zone-ingestion-ui zone-ingestion-operator-ingress zone-ingestion-status-publisher
 ```
 
+Новая standalone-установка по умолчанию использует `AELEV_ZIS_COMPOSE_PROJECT=drp-zone-ingestion` и `AELEV_ZIS_EXISTING_VOLUMES_EXTERNAL=false`; подключение прежних томов допускается только как отдельная подтверждённая миграция.
+
 Worker включается отдельно после проверки CZDS-допуска по руководству. Ручной выбор зон сохраняется. Общий запуск стадий — в [Discovery Engine](../README.md#запуск).
 
 ## Навигация
 
+- [architecture.mmd](architecture.mmd) — диаграмма границы, компонентов и основных потоков владельца.
 - [src/](src/), [ui/](ui/README.md) — backend и интерфейс.
 - [deployment/](deployment/README.md), [secrets/](secrets/README.md) — развёртывание и описание секретов.
 - [USER_MANUAL.md](USER_MANUAL.md), [SPEC.md](SPEC.md), [ENDPOINTS.md](ENDPOINTS.md) — эксплуатация, правила и HTTP API.

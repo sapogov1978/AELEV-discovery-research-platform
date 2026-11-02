@@ -177,7 +177,7 @@ _HOSTING = (
 _NEGATIVES = (
     (
         "ordinary-site",
-        "<h1>Ministry of Science</h1><p>Economic reports and statistics.</p>",
+        "<h1>Ministry of Science</h1><p>Scientific reports and datasets.</p>",
     ),
     (
         "sale-article",
@@ -251,7 +251,7 @@ _NEGATIVES = (
     (
         "cpanel-route-with-content",
         '<meta http-equiv="refresh" content="0;URL=/cgi-sys/defaultwebpage.cgi">'
-        "<h1>Economic reports</h1>",
+        "<h1>Scientific reports</h1>",
     ),
     ("unmarked-guide", "<h1>How to buy this domain</h1><a>Buy now</a>"),
     ("unmarked-expiry-guide", "<h1>Why this domain has expired</h1><a>Renew now</a>"),

@@ -20,6 +20,7 @@ docker compose --env-file .env --profile ui up -d --no-build --pull never
 
 ## Навигация
 
+- [research-management.mmd](research-management.mmd) — кликабельная композиционная диаграмма группы.
 - [SPEC.md](SPEC.md) — нормативные границы группы;
 - [research-management.mmd](research-management.mmd) — физическая группа и независимые Kafka-выходы владельцев;
 - [USER_MANUAL.md](USER_MANUAL.md) — подготовка, запуск, переход и откат;

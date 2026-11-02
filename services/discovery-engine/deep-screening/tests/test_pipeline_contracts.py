@@ -282,20 +282,20 @@ def test_exact_target_rejects_sibling_tenant_and_groups_access_points() -> None:
             "unknown_scope": "Only the selected channel was inspected.",
             "candidates": [
                 {
-                    "seed_url": "https://t.me/world_economics_news",
-                    "description": "Economics channel",
+                    "seed_url": "https://t.me/world_science_news",
+                    "description": "Science channel",
                     "access_points": [
                         {
-                            "url": "https://t.me/world_economics_news/42",
+                            "url": "https://t.me/world_science_news/42",
                             "description": "Channel post",
-                            "evidence_url": "https://t.me/world_economics_news/42",
+                            "evidence_url": "https://t.me/world_science_news/42",
                             "evidence_digest": evidence,
                         }
                     ],
                 }
             ],
         },
-        site_url="https://t.me/world_economics_news",
+        site_url="https://t.me/world_science_news",
     )
     assert len(cast(list[dict[str, object]], result["candidates"])) == 1
     with pytest.raises(ValueError, match="DSS_LOCATION_OUTSIDE_TARGET"):
@@ -312,5 +312,5 @@ def test_exact_target_rejects_sibling_tenant_and_groups_access_points() -> None:
                     }
                 ],
             },
-            site_url="https://t.me/world_economics_news",
+            site_url="https://t.me/world_science_news",
         )

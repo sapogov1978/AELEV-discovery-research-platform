@@ -55,10 +55,10 @@ def _reset() -> None:
 
 def _definition() -> dict[str, object]:
     return {
-        "title": "Economically significant information",
+        "title": "Public research information",
         "description": "Public information relevant to the declared research scope.",
         "source_language": "en",
-        "positive_terms": ["central bank", "monetary policy"],
+        "positive_terms": ["climate observatory", "biodiversity monitoring"],
         "negative_terms": ["casino", "celebrity news"],
         "target_actions": ["read a public agency API", "subscribe to public data"],
     }

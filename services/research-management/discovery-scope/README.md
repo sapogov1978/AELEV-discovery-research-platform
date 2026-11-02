@@ -20,3 +20,8 @@
 Нормативное поведение задано в [SPEC.md](SPEC.md), эксплуатация — в [USER_MANUAL.md](USER_MANUAL.md), точная цель и её отличие от origin — в [ADR-0177](../../../docs/adr/20261029-0177-exact-research-target-and-logical-source-candidate.md), физическая композиция — в [ADR-0176](../../../docs/adr/20261029-0176-research-management-composition.md).
 
 Открытый операторский интерфейс обновляет снимок раз в час, как Policy Management; первое чтение и перечитывание после сохранения выполняются сразу.
+
+## Навигация
+
+- [architecture.mmd](architecture.mmd) — диаграмма границы, компонентов и основных потоков владельца.
+- [SPEC.md](SPEC.md), [USER_MANUAL.md](USER_MANUAL.md) — нормативное поведение и эксплуатация.

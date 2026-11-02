@@ -133,7 +133,7 @@ def configure(
             b'<a href="/about">About</a>'
             if url.endswith("/")
             else b"<p>"
-            + b"Independent public economic publication data and indicators. " * 30
+            + b"Independent public scientific publication data and indicators. " * 30
             + b"</p>"
         )
         return Response(200, {"content-type": "text/html"}, html)

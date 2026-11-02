@@ -1,0 +1,41 @@
+flowchart TB
+    subgraph research["Управление исследованием — физическая группа"]
+        Policy["Policy Management"]
+        Scope["Discovery Scope"]
+    end
+    subgraph discovery["Discovery Engine — каталог независимых владельцев"]
+        Zone["Zone Ingestion"]
+        Base["Base Screening"]
+        Advance["Advance Screening"]
+        Deep["Deep Screening"]
+    end
+    Policy -->|Kafka policy| Base
+    Scope -->|Kafka exact target| Deep
+    Zone -->|Kafka domain frontier| Base
+    Base -->|Kafka admitted material| Advance
+    Advance -->|Kafka admitted site| Deep
+    Deep -->|Kafka temporary zone file| Zone
+    Deep -->|Kafka research package| External["Внешняя граница потребителя"]
+    Kafka["Kafka"] -. transport .-> research
+    Kafka -. transport .-> discovery
+    Egress["Public Egress Gateway"] -. bounded fetch .-> Base
+    Egress -. bounded fetch .-> Advance
+    Egress -. bounded fetch .-> Deep
+    Identity["SPIRE + Keycloak"] -. identity .-> research
+    Identity -. identity .-> discovery
+    UI["Platform UI"] -. owner projections .-> research
+    UI -. owner projections .-> discovery
+    Telemetry["Observability"] -. technical telemetry .-> research
+    Telemetry -. technical telemetry .-> discovery
+
+    click Policy "../../../services/research-management/policy-management/architecture.mmd" "Policy Management"
+    click Scope "../../../services/research-management/discovery-scope/architecture.mmd" "Discovery Scope"
+    click Zone "../../../services/discovery-engine/zone-ingestion/architecture.mmd" "Zone Ingestion"
+    click Base "../../../services/discovery-engine/base-screening/architecture.mmd" "Base Screening"
+    click Advance "../../../services/discovery-engine/advance-screening/architecture.mmd" "Advance Screening"
+    click Deep "../../../services/discovery-engine/deep-screening/architecture.mmd" "Deep Screening"
+    click Kafka "../../../services/infrastructure/kafka/architecture.mmd" "Kafka"
+    click Egress "../../../services/infrastructure/public-egress-gateway/architecture.mmd" "Public Egress Gateway"
+    click Identity "security-trust-boundaries.mmd" "Границы доверия"
+    click UI "platform-ui-flow.mmd" "Поток Platform UI"
+    click Telemetry "infrastructure-observability.mmd" "Поток наблюдаемости"

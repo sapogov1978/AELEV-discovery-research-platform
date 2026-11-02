@@ -31,10 +31,13 @@ API и UI используют точные канонические `/healthz` 
 docker compose --profile ui up -d --build
 ```
 
+Новая standalone-установка по умолчанию использует `AELEV_DSS_COMPOSE_PROJECT=drp-deep-screening` и создаёт чистые owner-local тома; контейнеры и тома прежнего AELEV-стенда не подключаются и не удаляются.
+
 По умолчанию UI доступен на `http://127.0.0.1:18086`, API и исходные метрики — на `http://127.0.0.1:18186`; Platform UI получает раздел и состояние от собственного status publisher, а центральная наблюдаемость получает метрики через owner-local telemetry sender. По ADR-0157 сервис не наследует данные, сообщения, схему или runtime прежнего эксперимента. Подготовка identities, PostgreSQL и порядок запуска описаны в [руководстве](USER_MANUAL.md).
 
 ## Навигация
 
+- [architecture.mmd](architecture.mmd) — диаграмма границы, компонентов и основных потоков владельца.
 - [model-selection.json](model-selection.json) — допуск заменяемого вычислительного выпуска.
 - [compute-runtime/](compute-runtime/README.md), [compute-module/remote-pilot/](compute-module/remote-pilot/README.md), [deployment/](deployment/README.md) — одинаковый для macOS/Linux/Windows запуск точного вычислительного выпуска, исходники удалённого шлюза и защищённое подключение.
 - [src/](src/) — consumer, worker, outbox, API, предметные контракты и безопасный модельный соединитель.

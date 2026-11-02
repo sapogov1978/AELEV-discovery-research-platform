@@ -24,6 +24,7 @@ docker compose --env-file .env up --build -d --wait --wait-timeout 900
 
 ## Навигация
 
+- [architecture.mmd](architecture.mmd) — диаграмма границы, компонентов и основных потоков владельца.
 - [src/](src/), [alembic/](alembic/) — реализация и миграции.
 - [translator.lock.json](translator.lock.json) — выбранная модель.
 - [compute-runtime/](compute-runtime/README.md) — единый запуск отдельной вычислительной станции.

@@ -31,6 +31,7 @@ def description(cfg: Settings) -> bytes:
             "module_id": cfg.module_id,
             "revision": revision,
             "service_kind": "FUNCTIONAL",
+            "navigation_order": 400,
             "title": {"ru": "Базовый отсев", "en": "Base screening"},
             "sections": [
                 {

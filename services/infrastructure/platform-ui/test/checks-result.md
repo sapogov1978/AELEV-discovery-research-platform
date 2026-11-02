@@ -1,6 +1,6 @@
 # Platform UI — проверки поставки
 
-Дата: 2026-10-29T00:04:10.530844+00:00. Итог: PASS. Длительность: 28.2 с.
+Дата: 2026-11-01T23:18:51.022585+00:00. Итог: PASS. Длительность: 28.5 с.
 
 Python-проверки выполнены на Python 3.13 в собственном образе без Docker socket, сервер API использует те же закреплённые версии. Frontend проверен собственными Vitest/TypeScript/Vite.
 
@@ -16,8 +16,8 @@ Python-проверки выполнены на Python 3.13 в собствен�
 
  Test Files  4 passed (4)
       Tests  105 passed (105)
-   Start at  01:03:43
-   Duration  262ms (transform 203ms, setup 0ms, import 313ms, tests 78ms, environment 0ms)
+   Start at  00:18:25
+   Duration  437ms (transform 437ms, setup 0ms, import 614ms, tests 146ms, environment 0ms)
 ```
 
 ## PASS: `npm run build`
@@ -31,10 +31,10 @@ transforming...
 ✓ 35 modules transformed.
 rendering chunks...
 computing gzip size...
-dist/index.html                   0.54 kB │ gzip:  0.35 kB
+dist/index.html                   0.53 kB │ gzip:  0.33 kB
 dist/assets/index-b7LoOYl3.css   11.06 kB │ gzip:  3.00 kB
-dist/assets/index-B3tDYGGj.js   228.52 kB │ gzip: 72.10 kB
-✓ built in 606ms
+dist/assets/index-BT8_aXX6.js   228.52 kB │ gzip: 72.11 kB
+✓ built in 607ms
 ```
 
 ## PASS: `docker compose --env-file .env config --quiet`
@@ -67,8 +67,8 @@ Success: no issues found in 5 source files
 ```text
 ........................................................................ [ 30%]
 ........................................................................ [ 60%]
-........................................................................ [ 91%]
-.....................                                                    [100%]
+........................................................................ [ 90%]
+......................                                                   [100%]
 =============================== warnings summary ===============================
 ../opt/venv/lib/python3.13/site-packages/fastapi/testclient.py:1
   /opt/venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
@@ -79,7 +79,7 @@ Success: no issues found in 5 source files
     _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-237 passed, 2 warnings in 3.83s
+238 passed, 2 warnings in 3.78s
 ```
 
 Проверка конфигурации не является запуском общей оркестрации. Настоящий вход, TLS/mTLS, изоляция и очистка проверяются отдельно в [жизненном цикле](lifecycle-result.md).

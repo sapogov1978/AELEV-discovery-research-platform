@@ -66,8 +66,8 @@ export function ScopeEditor({ initial, onSaved }: { initial: Scope; onSaved: () 
       <input type="radio" name="mode" checked={mode === value} onChange={() => setMode(value)} />
       <span><strong>{labels[value].title}</strong><small>{labels[value].detail}</small></span></label>)}</fieldset>
     <label className="field"><span>Цели исследования, по одной в строке</span><textarea value={domains} disabled={busy}
-      placeholder={"example.com\nhttps://t.me/world_economics_news"} onChange={event => setDomains(event.target.value)} /></label>
-    <p className="hint">Можно указать весь сайт или точный адрес пространства внутри общей платформы. Путь сохраняется: t.me и t.me/world_economics_news — разные цели. Адрес без схемы получает HTTPS; параметры запроса, фрагменты, credentials и IP-адреса отклоняются.</p>
+      placeholder={"example.com\nhttps://t.me/world_science_news"} onChange={event => setDomains(event.target.value)} /></label>
+    <p className="hint">Можно указать весь сайт или точный адрес пространства внутри общей платформы. Путь сохраняется: t.me и t.me/world_science_news — разные цели. Адрес без схемы получает HTTPS; параметры запроса, фрагменты, credentials и IP-адреса отклоняются.</p>
     <label className="field"><span>Основание изменения</span><input required maxLength={1000} value={rationale} disabled={busy} onChange={event => setRationale(event.target.value)} /></label>
     {error && <p className="error" role="alert">{error}</p>}
     <button type="button" disabled={busy || !rationale.trim()} onClick={() => void submit()}>{busy ? "Сохранение…" : "Сохранить настройку"}</button>

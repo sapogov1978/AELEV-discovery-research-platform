@@ -330,7 +330,7 @@ keytool -list -v -keystore secrets/admin-truststore.p12
 
 | Переменная | Значение шаблона | Назначение и влияние |
 |---|---|---|
-| `AELEV_INFRASTRUCTURE_KEYCLOAK_COMPOSE_PROJECT` | `aelev-infrastructure-keycloak` | Имя проекта Docker Compose. Изолирует контейнеры и служебные ресурсы этой установки. |
+| `AELEV_INFRASTRUCTURE_KEYCLOAK_COMPOSE_PROJECT` | `drp-infrastructure-keycloak` | Имя проекта Docker Compose. Изолирует контейнеры и служебные ресурсы этой установки. |
 | `AELEV_INFRASTRUCTURE_KEYCLOAK_IMAGE` | `aelev/keycloak:26.3.2-production` | Имя локально собираемого оптимизированного образа Keycloak. Версию исходного образа закрепляет Dockerfile. |
 | `AELEV_INFRASTRUCTURE_KEYCLOAK_DATABASE_IMAGE` | `postgres:17.6-alpine` | Точная версия выделенного PostgreSQL. Это хранилище принадлежит только Keycloak и не публикуется другим сервисам. |
 | `AELEV_INFRASTRUCTURE_KEYCLOAK_ADMIN_USER` | `admin` | Имя bootstrap-администратора, создаваемого только при первой инициализации пустой базы. Изменение после инициализации не переименовывает существующую учётную запись. |
@@ -342,9 +342,11 @@ keytool -list -v -keystore secrets/admin-truststore.p12
 | `AELEV_INFRASTRUCTURE_KEYCLOAK_HTTPS_PORT` | `8443` | Порт узла, перенаправляемый на HTTPS-порт `8443` контейнера. Он должен совпадать с портом в публичном URL, если используется не стандартный `443`. |
 | `AELEV_INFRASTRUCTURE_KEYCLOAK_PUBLIC_URL` | `https://identity.example.com:8443` | Канонический внешний URL Keycloak. Из него формируются OIDC issuer, discovery metadata и redirect-ссылки; потребители должны использовать `${PUBLIC_URL}/realms/aelev`. |
 | `AELEV_INFRASTRUCTURE_KEYCLOAK_ADMIN_ENDPOINT` | `https://identity.example.com:8443` | HTTPS endpoint собственной задачи keycloak-status-provision. Для сертификата публичного CA используется публичное имя; внутреннее имя допустимо только при наличии соответствующего SAN и доверенного частного CA. |
-| `AELEV_INFRASTRUCTURE_KEYCLOAK_DATABASE_VOLUME` | `aelev-infrastructure-keycloak-database` | Именованный volume PostgreSQL. Изменение имени подключает новую пустую базу; штатные `stop` и `down` данные не удаляют. |
-| `AELEV_INFRASTRUCTURE_KEYCLOAK_NETWORK` | `aelev-infrastructure-keycloak` | Закрытая сеть только для Keycloak, его PostgreSQL и одноразового provisioner. PostgreSQL не имеет host-порта. |
-| `AELEV_INFRASTRUCTURE_KEYCLOAK_INGRESS_NETWORK` | `aelev-infrastructure-keycloak-ingress` | Сеть публикации HTTPS и исходящего соединения собственного издателя. PostgreSQL и административная задача в неё не входят; без неё Docker не публикует порт контейнера, подключённого только к закрытой `internal` сети. |
+| `AELEV_INFRASTRUCTURE_KEYCLOAK_DATABASE_VOLUME` | `drp-infrastructure-keycloak-database` | Именованный volume PostgreSQL. Изменение имени подключает новую пустую базу; штатные `stop` и `down` данные не удаляют. |
+| `AELEV_INFRASTRUCTURE_KEYCLOAK_NETWORK` | `drp-infrastructure-keycloak` | Закрытая сеть только для Keycloak, его PostgreSQL и одноразового provisioner. PostgreSQL не имеет host-порта. |
+| `AELEV_INFRASTRUCTURE_KEYCLOAK_NETWORK_SUBNET` | `10.254.80.0/28` | Явная непересекающаяся подсеть локальной закрытой сети; предотвращает неуправляемый выбор исчерпанного Docker address pool. |
+| `AELEV_INFRASTRUCTURE_KEYCLOAK_INGRESS_NETWORK` | `drp-infrastructure-keycloak-ingress` | Сеть публикации HTTPS и исходящего соединения собственного издателя. PostgreSQL и административная задача в неё не входят; без неё Docker не публикует порт контейнера, подключённого только к закрытой `internal` сети. |
+| `AELEV_INFRASTRUCTURE_KEYCLOAK_INGRESS_NETWORK_SUBNET` | `10.254.80.16/28` | Явная непересекающаяся подсеть локальной ingress-сети; перед установкой оператор проверяет отсутствие маршрута и Docker-сети с тем же CIDR. |
 | `AELEV_INFRASTRUCTURE_KEYCLOAK_MEMORY_LIMIT` | `2g` | Жёсткий предел памяти Keycloak. Java heap рассчитывается как доля этого предела; изменение требует проверки реальной нагрузки и отсутствия OOM. |
 | `AELEV_INFRASTRUCTURE_KEYCLOAK_DATABASE_MEMORY_LIMIT` | `1g` | Жёсткий предел памяти выделенного PostgreSQL. Он ограничивает влияние БД на узел и одновременно задаёт верхнюю границу доступного ей cache. |
 

@@ -35,6 +35,7 @@ def test_description_is_functional_and_owner_controlled(
     value = json.loads(status_publisher.description(_settings()))
 
     assert value["service_kind"] == "FUNCTIONAL"
+    assert value["navigation_order"] == 400
     assert value["title"] == {"en": "Base screening", "ru": "Базовый отсев"}
     assert value["sections"] == [
         {

@@ -34,9 +34,9 @@ def test_pending_localization_age_tracks_current_attempt_not_record_updates() ->
                     "title": "Pending age regression",
                     "description": "Measure the current attempt only",
                     "source_language": "en",
-                    "positive_terms": ["central bank"],
+                    "positive_terms": ["climate observatory"],
                     "negative_terms": ["casino"],
-                    "target_actions": ["read a central bank release"],
+                    "target_actions": ["read a climate observatory report"],
                 },
             }
         ),
@@ -147,9 +147,9 @@ def test_policy_activation_and_line_localization_are_transactional(
                 "title": "Integration policy",
                 "description": "Transaction path",
                 "source_language": "en",
-                "positive_terms": ["public company"],
-                "negative_terms": ["central bank"],
-                "target_actions": ["read an issuer filing"],
+                "positive_terms": ["research institute"],
+                "negative_terms": ["climate observatory"],
+                "target_actions": ["read a research report"],
             },
         }
     )
@@ -258,9 +258,9 @@ def test_policy_activation_and_line_localization_are_transactional(
     assert len(results) == 1
     assert results[0]["data"]["request_id"] == request_id
     assert results[0]["data"]["title"] == "перевод: Integration policy"
-    assert results[0]["data"]["positive_terms"] == ["перевод: public company"]
-    assert results[0]["data"]["negative_terms"] == ["перевод: central bank"]
-    assert results[0]["data"]["target_actions"] == ["перевод: read an issuer filing"]
+    assert results[0]["data"]["positive_terms"] == ["перевод: research institute"]
+    assert results[0]["data"]["negative_terms"] == ["перевод: climate observatory"]
+    assert results[0]["data"]["target_actions"] == ["перевод: read a research report"]
 
 
 def test_policy_crud_preserves_replaced_and_withdrawn_versions() -> None:
@@ -329,7 +329,7 @@ def test_legacy_import_is_idempotent_and_restore_verifiable(tmp_path: Path) -> N
         "subject_profile": {
             "source_language": "en",
             "subject_area": "Migrated policy",
-            "positive_terms": ["central bank"],
+            "positive_terms": ["climate observatory"],
             "excluded_terms": ["casino"],
             "excluded_topics": [],
         },
@@ -355,14 +355,14 @@ def test_legacy_import_is_idempotent_and_restore_verifiable(tmp_path: Path) -> N
             "/subject_profile/positive_terms/0",
             "/subject_profile/excluded_terms/0",
         ],
-        "lines": ["Migrated policy", "Offline transfer", "central bank", "casino"],
+        "lines": ["Migrated policy", "Offline transfer", "climate observatory", "casino"],
         "localizations": [
             {
                 "target_language": "de",
                 "lines": [
                     "Migrierte Richtlinie",
                     "Offline-Transfer",
-                    "Zentralbank",
+                    "Klimaobservatorium",
                     "Kasino",
                 ],
             }
@@ -471,9 +471,9 @@ def test_retry_uses_a_new_attempt_and_ignores_a_late_old_result() -> None:
                     "title": "Retry policy",
                     "description": "Retry every declaration string",
                     "source_language": "en",
-                    "positive_terms": ["central bank"],
+                    "positive_terms": ["climate observatory"],
                     "negative_terms": ["casino"],
-                    "target_actions": ["read a central bank release"],
+                    "target_actions": ["read a climate observatory report"],
                 },
             }
         ),
@@ -583,9 +583,9 @@ def test_scheduler_rechecks_unsupported_language_after_waiting_period() -> None:
                     "title": "Unsupported language",
                     "description": "Unsupported translation target",
                     "source_language": "en",
-                    "positive_terms": ["central bank"],
+                    "positive_terms": ["climate observatory"],
                     "negative_terms": ["casino"],
-                    "target_actions": ["read a central bank release"],
+                    "target_actions": ["read a climate observatory report"],
                 },
             }
         ),

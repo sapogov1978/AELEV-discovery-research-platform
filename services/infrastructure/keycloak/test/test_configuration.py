@@ -126,6 +126,9 @@ class KeycloakConfigurationTest(unittest.TestCase):
             compose,
         )
         self.assertNotIn("AELEV_INFRASTRUCTURE_KEYCLOAK_CONFIGURATION_", compose)
+        self.assertIn("AELEV_INFRASTRUCTURE_KEYCLOAK_NETWORK_SUBNET", compose)
+        self.assertIn("AELEV_INFRASTRUCTURE_KEYCLOAK_INGRESS_NETWORK_SUBNET", compose)
+        self.assertEqual(compose.count("ipam:"), 2)
         self.assertRegex(
             dockerfile, r"FROM quay\.io/keycloak/keycloak:26\.3\.2 AS builder"
         )

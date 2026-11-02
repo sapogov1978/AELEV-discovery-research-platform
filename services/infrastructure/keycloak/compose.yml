@@ -159,8 +159,14 @@ networks:
   keycloak:
     name: ${AELEV_INFRASTRUCTURE_KEYCLOAK_NETWORK:?set AELEV_INFRASTRUCTURE_KEYCLOAK_NETWORK in the Keycloak .env file}
     internal: true
+    ipam:
+      config:
+        - subnet: ${AELEV_INFRASTRUCTURE_KEYCLOAK_NETWORK_SUBNET:?set AELEV_INFRASTRUCTURE_KEYCLOAK_NETWORK_SUBNET in the Keycloak .env file}
   keycloak-ingress:
     name: ${AELEV_INFRASTRUCTURE_KEYCLOAK_INGRESS_NETWORK:?set AELEV_INFRASTRUCTURE_KEYCLOAK_INGRESS_NETWORK in the Keycloak .env file}
+    ipam:
+      config:
+        - subnet: ${AELEV_INFRASTRUCTURE_KEYCLOAK_INGRESS_NETWORK_SUBNET:?set AELEV_INFRASTRUCTURE_KEYCLOAK_INGRESS_NETWORK_SUBNET in the Keycloak .env file}
 
 secrets:
   keycloak-admin-password:

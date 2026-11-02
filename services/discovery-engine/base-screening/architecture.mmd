@@ -1,0 +1,12 @@
+flowchart LR
+    Zone["Zone Ingestion"] -->|Kafka frontier| Consumer["Frontier consumer"]
+    Policy["Policy Management"] -->|Kafka policy/localization| Consumer
+    Consumer --> Queue[("Owner PostgreSQL: frontier and decisions")]
+    Queue --> Worker["Bounded first-read worker"]
+    Worker -->|mTLS exact grant| Egress["Public Egress Gateway"]
+    Worker --> Snapshots[("Owner immutable material")]
+    Worker --> Outbox[("Transactional outbox")]
+    Outbox -->|accepted material| Advance["Advance Screening"]
+    API["Operator API and UI"] --> Queue
+    Queue --> Status["Platform UI status publisher"]
+    Worker --> Telemetry["Telemetry sender"]

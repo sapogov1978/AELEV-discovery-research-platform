@@ -1,9 +1,21 @@
 flowchart LR
-    Owner[Service owner] --> Sender[Durable telemetry sender]
-    Sender --> Delivery[Telemetry delivery]
-    Delivery --> Metrics[Metrics]
-    Delivery --> Logs[Logs]
-    Delivery --> Traces[Traces]
-    Metrics --> UI[Operator UI]
-    Logs --> UI
-    Traces --> UI
+    Owners["Owner telemetry senders"] -->|durable mTLS batches| Delivery["Telemetry Delivery"]
+    Delivery -->|OTLP| OTel["OpenTelemetry Collector"]
+    OTel --> Prometheus["Prometheus"]
+    OTel --> Loki["Loki"]
+    OTel --> Tempo["Tempo"]
+    Prometheus --> Blackbox["Blackbox Exporter"]
+    Blackbox --> Targets["Declared technical endpoints"]
+    Grafana["Grafana"] --> Prometheus
+    Grafana --> Loki
+    Grafana --> Tempo
+    Delivery --> Archive[("Durable delivery journals")]
+    OTel --> Queue[("Persistent exporter queue")]
+
+    click Delivery "../../../services/infrastructure/observability/delivery/architecture.mmd" "Telemetry Delivery"
+    click OTel "../../../services/infrastructure/observability/otel-collector/architecture.mmd" "OpenTelemetry Collector"
+    click Prometheus "../../../services/infrastructure/observability/prometheus/architecture.mmd" "Prometheus"
+    click Blackbox "../../../services/infrastructure/observability/blackbox-exporter/architecture.mmd" "Blackbox Exporter"
+    click Loki "../../../services/infrastructure/observability/loki/architecture.mmd" "Loki"
+    click Tempo "../../../services/infrastructure/observability/tempo/architecture.mmd" "Tempo"
+    click Grafana "../../../services/infrastructure/observability/grafana/architecture.mmd" "Grafana"

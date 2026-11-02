@@ -52,7 +52,7 @@ def _subject_definition() -> dict[str, object]:
         "subject_profile": {
             "source_language": "en",
             "subject_area": "research",
-            "positive_terms": ["central bank", "monetary policy"],
+            "positive_terms": ["climate observatory", "biodiversity monitoring"],
             "excluded_terms": ["adult content"],
             "excluded_topics": ["gambling"],
             "minimum_subject_similarity_bps": 8_000,
@@ -173,10 +173,10 @@ def test_localized_literal_exclusion_is_rejected() -> None:
 
 def test_non_negative_site_is_forwarded_to_the_next_stage() -> None:
     features = replace(
-        _features("Central bank publication"),
+        _features("Climate observatory publication"),
         localization_status="READY",
         subject_cascade_status="LITERAL_SUBJECT_MATCH",
-        literal_subject_matches=("central bank",),
+        literal_subject_matches=("climate observatory",),
     )
     decision = evaluate_policy(
         ExplorationPolicy("subject", 2, _subject_definition()),
@@ -190,7 +190,7 @@ def test_handoff_contains_policy_and_document_but_no_model_reference() -> None:
     profile = semantic_profile_from_definition(_subject_definition())
     assert profile is not None
     evidence = ScreeningHandoffBuilder().prepare(
-        "Central bank publication",
+        "Climate observatory publication",
         languages=("en",),
         profile=profile,
     )

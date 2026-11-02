@@ -1,16 +1,25 @@
 flowchart TB
-    group[Discovery Engine: каталог и Compose include]
-    group -.-> zone[Zone Ingestion: собственная поставка]
-    group -.-> base[Base Screening: собственная поставка]
-    group -.-> advance[Advance Screening: собственная поставка]
-    group -.-> expert[Deep Screening: устойчивый конвейер и отдельный вычислительный модуль]
+    subgraph discovery_group["Discovery Engine: каталог и Compose include"]
+        zone["Zone Ingestion: собственная поставка"]
+        base["Base Screening: собственная поставка"]
+        advance["Advance Screening: собственная поставка"]
+        deep["Deep Screening: собственная поставка и вычислительный модуль"]
+    end
     zone -->|Kafka| base
     base -->|Kafka| advance
-    advance -->|Kafka: принятие сайта без адресата| accepted[(Нейтральная публикация)]
-    accepted -->|входящая очередь| expert
-    research[Управление исследованием: физическая группа]
-    research -.-> policy[Policy Management]
-    research -.-> scope[Область исследования]
+    advance -->|Kafka: нейтральное принятие сайта| deep
+    subgraph research_group["Управление исследованием: физическая Compose-группа"]
+        policy["Policy Management"]
+        scope["Discovery Scope"]
+    end
     policy -->|Kafka: политика| base
-    scope -->|Kafka: точный target, приоритет только для него| expert
-    expert -->|V4: гипотезы источников и доказанные точки доступа| builder[Connector Builder: граница источника и выбор шаблона]
+    scope -->|Kafka: точная цель| deep
+    deep -->|Kafka: исследовательский пакет| consumer["Внешняя граница потребителя"]
+    deep -->|Kafka: проверенный временный zone file| zone
+
+    click zone "zone-ingestion/architecture.mmd" "Подробная диаграмма Zone Ingestion"
+    click base "base-screening/architecture.mmd" "Подробная диаграмма Base Screening"
+    click advance "advance-screening/architecture.mmd" "Подробная диаграмма Advance Screening"
+    click deep "deep-screening/architecture.mmd" "Подробная диаграмма Deep Screening"
+    click policy "../research-management/policy-management/architecture.mmd" "Подробная диаграмма Policy Management"
+    click scope "../research-management/discovery-scope/architecture.mmd" "Подробная диаграмма Discovery Scope"

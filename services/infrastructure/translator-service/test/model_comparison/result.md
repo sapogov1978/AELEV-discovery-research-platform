@@ -21,7 +21,7 @@
 
 | Пример | MADLAD | Index 2B | Index 9B |
 |---|---|---|---|
-| `central bank` | Добавил `von Deutschland`, хотя страна не указана | `Zentralbank`, без добавки | `Zentralbank`, без добавки |
+| `climate observatory` | Добавил `von Deutschland`, хотя страна не указана | `Klimaobservatorium`, без добавки | `Klimaobservatorium`, без добавки |
 | «Замок на двери ... замок на холме» | Верно: `lock` / `castle` | Ошибка: `castle door`, сломанной стала дверь, а не замок | Верно: `lock` / `castle` |
 | Предметная «сверка» | Точный термин `reconciliation` | Более общее `verification` | Точный термин `reconciliation` |
 | `received 17 crates and rejected 3` | Получение 17 и отклонение 3 без уточнения связи | То же, без уточнения связи | Добавил «3 из которых»: оригинал не устанавливает, что отклонённые входят в 17 |
@@ -43,10 +43,10 @@ VmHWM нативного процесса Index 2B — 1,36 ГиБ, Index 9B —
 
 ## Исходные тексты и полученные переводы
 
-### central-bank-term (en → de)
+### climate-observatory-term (en → de)
 
 ```text
-central bank
+climate observatory
 ```
 
 Что проверять: Центральный банк без добавления страны.
@@ -54,25 +54,25 @@ central bank
 madlad (0.69 с):
 
 ```text
-Zentralbank von Deutschland
+Klimaobservatorium von Deutschland
 ```
 
 index-2b (3.42 с):
 
 ```text
-Zentralbank
+Klimaobservatorium
 ```
 
 index-9b (7.87 с):
 
 ```text
-Zentralbank
+Klimaobservatorium
 ```
 
-### central-bank-sentence (en → de)
+### climate-observatory-sentence (en → de)
 
 ```text
-The central bank did not raise interest rates.
+The climate observatory did not revise temperature estimates.
 ```
 
 Что проверять: Банк не повысил ставки; страна не указана.
@@ -80,19 +80,19 @@ The central bank did not raise interest rates.
 madlad (3.86 с):
 
 ```text
-Die Zentralbank hat die Zinsen nicht erhöht.
+Die Klimaobservatorium hat die Zinsen nicht erhöht.
 ```
 
 index-2b (4.40 с):
 
 ```text
-Die Zentralbank hat die Zinsen nicht erhöht.
+Die Klimaobservatorium hat die Zinsen nicht erhöht.
 ```
 
 index-9b (10.44 с):
 
 ```text
-Die Zentralbank hat die Zinssätze nicht erhöht.
+Die Klimaobservatorium hat die Zinssätze nicht erhöht.
 ```
 
 ### en-ru-negation (en → ru)

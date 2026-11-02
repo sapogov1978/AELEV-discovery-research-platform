@@ -9,3 +9,9 @@ __pycache__/
 node_modules/
 dist/
 runtime/
+
+# Graphify local caches and machine-specific build state.
+graphify-out/cache/
+graphify-out/.graphify_build_state.json
+graphify-out/.graphify_labels.pending.json
+graphify-out/.graphify_labels.json.sig

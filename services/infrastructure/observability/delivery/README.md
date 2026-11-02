@@ -23,6 +23,7 @@ docker compose up -d --no-build --pull never
 
 ## Навигация
 
+- [architecture.mmd](architecture.mmd) — диаграмма границы, компонентов и основных потоков владельца.
 - [USER_MANUAL.md](USER_MANUAL.md), [SPEC.md](SPEC.md) — подключение, диагностика и правила.
 - [test/](test/) — проверки и датированные отчёты.
 - [Доставка сертификатов](../../CERTIFICATE_DELIVERY.md) — сопровождение Docker volumes.

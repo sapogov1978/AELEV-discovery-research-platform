@@ -32,6 +32,7 @@ def test_description_declares_every_published_component(
     value = json.loads(status_publisher.description(settings))
 
     assert value["revision"] == 2
+    assert value["navigation_order"] == 200
     assert [component["id"] for component in value["components"]] == [
         "api",
         "outbox",

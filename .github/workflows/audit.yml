@@ -16,4 +16,6 @@ jobs:
       - run: python tools/check_markdown_links.py .
       - run: python tools/check_json.py .
       - run: python tools/check_architecture_traceability.py .
+      - run: python tools/check_mermaid_diagrams.py
+      - run: sh -n .githooks/pre-commit tools/install_git_hooks.sh
       - run: python -m compileall -q services tools

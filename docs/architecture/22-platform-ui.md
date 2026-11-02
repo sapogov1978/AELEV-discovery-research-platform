@@ -12,6 +12,8 @@ Owner status publisher сохраняет declaration и heartbeat в собст
 
 `service_kind`, sections и `navigation_order` являются presentation metadata. Они не разрешают shell вызывать owner commands, читать owner database или публиковать события от имени сервиса.
 
+По [ADR-0009](../adr/20261102-0009-functional-navigation-sequence.md) владельцы публикуют согласованный порядок левого меню: Policy Management (`100`), Discovery Scope (`200`), Zone Ingestion (`300`), Base Screening (`400`), Advance Screening (`500`), Deep Screening (`2147483647`). Platform UI не знает этот перечень и применяет только общий алгоритм сортировки из контракта; каждое значение остаётся частью декларации соответствующего владельца.
+
 ## Browser boundary
 
 Owner UI использует собственный origin, OIDC client, roles и browser session. Shell не получает его token. `postMessage` проверяет exact origin, iframe window, protocol version, type и bounded payload.
@@ -31,6 +33,7 @@ Presentation SDK и stylesheet версионируются отдельно о�
 - [Контракт инъекции](../api/platform-ui-injection.md)
 - [Контракт модулей](../api/platform-ui-modules.md)
 - [ADR-0073](../adr/20261004-0073-pluggable-platform-ui.md)
+- [ADR-0009](../adr/20261102-0009-functional-navigation-sequence.md)
 - [ADR-0101](../adr/20261009-0101-provider-injected-platform-ui.md)
 - [ADR-0105](../adr/20261010-0105-publisher-presence-and-graceful-withdrawal.md)
 - [ADR-0161](../adr/20261027-0161-owner-declared-platform-navigation-order.md)

@@ -15,3 +15,5 @@ The standalone architecture includes every ADR directly referenced by in-scope s
 The API layer contains fourteen complete product contracts. Service-local AsyncAPI, JSON Schema, exported bundles and Python contract implementations remain the executable sources. The documentation links to them through the traceability matrix and does not recreate a global cross-domain contract catalog.
 
 The boundary excludes source documents, schemas and services that are used only by unrelated bounded contexts. A historical ADR can remain in `obsolete` only when it is part of the supersedence chain of an included decision; historical placement does not make it normative.
+
+The executable boundary is purpose-neutral. It contains no trading, investment, financial-market, market-data, portfolio, capital-allocation, brokerage, or order-execution service, contract, runtime role, data model, example profile, or operational workflow. The repository audit rejects those application-domain terms while allowing protocol-specific technical uses such as a Kafka broker or a message exchange.

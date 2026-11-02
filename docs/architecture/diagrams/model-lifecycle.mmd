@@ -1,0 +1,14 @@
+stateDiagram-v2
+    [*] --> Candidate
+    Candidate --> IsolatedValidation: pinned artifacts and manifest
+    IsolatedValidation --> Rejected: incompatible or failed evaluation
+    IsolatedValidation --> AdmittedRelease: owner acceptance criteria passed
+    AdmittedRelease --> Installed: sealed installation generation
+    Installed --> Ready: identity, digest, capability and heartbeat verified
+    Ready --> Active: explicit owner RESUME
+    Active --> Paused: operator PAUSE or safety gate
+    Paused --> Active: re-attestation and explicit RESUME
+    Active --> Superseded: newer admitted release activated
+    Superseded --> RollbackCandidate: retained exact artifacts
+    RollbackCandidate --> Installed: owner-approved rollback generation
+    Rejected --> [*]

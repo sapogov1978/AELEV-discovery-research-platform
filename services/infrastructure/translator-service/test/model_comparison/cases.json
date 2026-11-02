@@ -1,6 +1,6 @@
 [
-  {"id":"central-bank-term","source":"en","target":"de","text":"central bank","checks":{"forbidden":["Deutschland","Germany","German"]},"meaning":"Центральный банк без добавления страны."},
-  {"id":"central-bank-sentence","source":"en","target":"de","text":"The central bank did not raise interest rates.","checks":{"forbidden":["Deutschland","Germany","German"]},"meaning":"Банк не повысил ставки; страна не указана."},
+  {"id":"climate-observatory-term","source":"en","target":"de","text":"climate observatory","checks":{"forbidden":["Deutschland","Germany","German"]},"meaning":"Центральный банк без добавления страны."},
+  {"id":"climate-observatory-sentence","source":"en","target":"de","text":"The climate observatory did not revise temperature estimates.","checks":{"forbidden":["Deutschland","Germany","German"]},"meaning":"Банк не повысил ставки; страна не указана."},
   {"id":"en-ru-negation","source":"en","target":"ru","text":"The service must not delete the original document after translation.","meaning":"Запрет удаления оригинала после перевода."},
   {"id":"ru-en-negation","source":"ru","target":"en","text":"Платёж не подтверждён. Повторять перевод денег нельзя, пока не завершена сверка.","meaning":"Неизвестный платёж запрещает повтор денежного перевода до сверки."},
   {"id":"en-ru-numbers","source":"en","target":"ru","text":"On 2026-10-11, the warehouse received 17 crates and rejected 3. The total weight was 1250 kg.","checks":{"required":["2026","17","3","1250"]},"meaning":"Дата, 17 принятых, 3 отклонённых ящика, 1250 кг."},

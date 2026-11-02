@@ -8,12 +8,12 @@ from policy_management.domain import PolicyDefinition, PolicyDraft, sha256
 
 def definition(**overrides: object) -> dict[str, object]:
     return {
-        "title": "Economically significant information",
+        "title": "Public research information",
         "description": "Public information relevant to the declared research scope.",
         "source_language": "en",
-        "positive_terms": ["central bank", "public company"],
+        "positive_terms": ["climate observatory", "research institute"],
         "negative_terms": ["casino", "religious congregation"],
-        "target_actions": ["review a public document", "read an issuer filing"],
+        "target_actions": ["review a public document", "read a research report"],
         **overrides,
     }
 
@@ -33,12 +33,12 @@ def test_policy_identity_is_stable_and_translation_units_are_derived() -> None:
         "/target_actions/1",
     ]
     assert policy.lines[2:] == [
-        "central bank",
-        "public company",
+        "climate observatory",
+        "research institute",
         "casino",
         "religious congregation",
         "review a public document",
-        "read an issuer filing",
+        "read a research report",
     ]
     raw = policy.canonical_bytes()
     for removed in (
@@ -58,8 +58,8 @@ def test_policy_definition_requires_symmetric_disjoint_terms() -> None:
     overrides: tuple[dict[str, object], ...] = (
         {"positive_terms": []},
         {"negative_terms": []},
-        {"negative_terms": ["central bank"]},
-        {"positive_terms": ["central bank", "central bank"]},
+        {"negative_terms": ["climate observatory"]},
+        {"positive_terms": ["climate observatory", "climate observatory"]},
         {"target_actions": []},
         {"target_actions": ["read an API", "read an API"]},
     )

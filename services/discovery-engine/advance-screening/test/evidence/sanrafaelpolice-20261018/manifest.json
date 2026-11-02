@@ -1,5 +1,6 @@
 {
-  "export_kind": "SAVED_MACHINE_EVIDENCE_NOT_HUMAN_LABEL",
+  "export_kind": "STANDALONE_NEUTRALIZED_TEST_FIXTURE_NOT_HUMAN_LABEL",
+  "standalone_adaptation": "The public page material and model response are preserved; the source product's application-specific policy example was replaced with a purpose-neutral research policy. The source_request_digest is provenance only and is not the digest of the adapted request.json file.",
   "canonical_sources": [
     "stage_job.result",
     "stage_site_snapshot"
@@ -9,7 +10,7 @@
   "attempt": 1,
   "request_id": "5f9e9651-1c19-4a11-a63c-21af82e191d1",
   "site_url": "http://sanrafaelpolice.gov/cgi-sys/defaultwebpage.cgi",
-  "request_digest_in_assessment": "sha256:757d6c382a250287cbb31ffabf566e1c3d0a256f72c775a99e673448ae5423f0",
+  "source_request_digest": "sha256:757d6c382a250287cbb31ffabf566e1c3d0a256f72c775a99e673448ae5423f0",
   "state": "OPERATOR_REVIEW",
   "outcome": "REVIEW",
   "reason_codes": [
@@ -22,7 +23,7 @@
   "base_characters": 934,
   "additional_characters": 0,
   "files": {
-    "request": "Saved request object, JSON formatting only; authentication transport headers are not part of the saved payload.",
+    "request": "Standalone test request with a purpose-neutral policy example; authentication transport headers are not part of the saved payload.",
     "response": "Saved server response object; not a generated explanation or a new inference.",
     "material": "Saved Base material and immutable Advance HTTP snapshot; no human training label.",
     "root": "Exact root response decoded as UTF-8, text extension prevents executing meta refresh."

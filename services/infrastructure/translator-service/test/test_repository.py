@@ -16,7 +16,7 @@ from translator_service.repository import Repository
 from translator_service.restore import verify
 
 
-def request(*, value: str = "central bank", identity: str | None = None) -> bytes:
+def request(*, value: str = "climate observatory", identity: str | None = None) -> bytes:
     identity = identity or str(uuid.uuid4())
     timestamp = datetime.now(UTC).isoformat()
     event: dict[str, object] = {
@@ -77,7 +77,7 @@ def repo() -> Iterator[Repository]:
 def success() -> dict[str, Any]:
     return {
         "status": "SUCCEEDED",
-        "translated_text": "Zentralbank",
+        "translated_text": "Klimaobservatorium",
         "warnings": [],
         "error_code": "",
     }
@@ -96,7 +96,7 @@ def opaque_request() -> bytes:
 
 def test_v2_never_accepts_customer_execution_configuration() -> None:
     raw = opaque_request()
-    assert parse(raw, "TranslationRequestedV2")["data"]["text"] == "central bank"
+    assert parse(raw, "TranslationRequestedV2")["data"]["text"] == "climate observatory"
     for key in ("translator_ref", "model", "execution_ref", "operation"):
         event = json.loads(raw)
         event["data"][key] = "customer-choice"
@@ -178,7 +178,7 @@ def test_new_v2_attempt_can_use_updated_execution_and_change_translation(
     newer = repo.lease()
     assert newer is not None
     assert newer["execution_ref"] == "owner-execution-b"
-    response = {**success(), "translated_text": "Zentralbank, aktualisiert"}
+    response = {**success(), "translated_text": "Klimaobservatorium, aktualisiert"}
     assert repo.complete(newer, response)
     assert verify(repo) == {"status": "VERIFIED", "jobs": 2}
 
@@ -240,7 +240,7 @@ def test_segment_checkpoints_resume_and_are_fenced_by_execution(
 
 def test_request_contract_and_digest_are_checked() -> None:
     raw = request()
-    assert parse(raw, "TranslationRequested")["data"]["text"] == "central bank"
+    assert parse(raw, "TranslationRequested")["data"]["text"] == "climate observatory"
     event = json.loads(raw)
     event["data"]["text"] = "changed"
     with pytest.raises(ValueError, match="DIGEST"):
@@ -280,8 +280,8 @@ def test_request_id_collision_preserves_original(repo: Repository) -> None:
     raw = request()
     repo.accept(raw)
     event = json.loads(raw)
-    event["data"]["text"] = "monetary policy"
-    event["data"]["source_digest"] = digest(b"monetary policy")
+    event["data"]["text"] = "biodiversity monitoring"
+    event["data"]["source_digest"] = digest(b"biodiversity monitoring")
     with pytest.raises(ValueError, match="ID_CONFLICT"):
         repo.accept(json.dumps(event).encode())
     lease = repo.lease()
@@ -303,7 +303,7 @@ def test_operator_result_requires_exact_request_and_outbox_ack(
     assert result is not None
     assert (
         parse(result, "TranslationCompleted")["data"]["translated_text"]
-        == "Zentralbank"
+        == "Klimaobservatorium"
     )
     assert repo.delivered_result(identity, digest(b"foreign")) is None
 
@@ -314,7 +314,7 @@ def test_retry_cooldown_does_not_block_ready_work(repo: Repository) -> None:
     first = repo.lease()
     assert first is not None
     repo.retry(first)
-    repo.accept(request(identity=second_id, value="monetary policy"))
+    repo.accept(request(identity=second_id, value="biodiversity monitoring"))
     second = repo.lease()
     assert second is not None and second["request_id"] == second_id
     assert repo.lease() is None

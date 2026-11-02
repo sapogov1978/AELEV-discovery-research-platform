@@ -23,7 +23,7 @@ def description(cfg: Settings) -> bytes:
             "module_id": cfg.module_id,
             "revision": revision,
             "service_kind": "FUNCTIONAL",
-            "navigation_order": 500,
+            "navigation_order": 200,
             "title": {"ru": "Область исследования", "en": "Research scope"},
             "sections": [
                 {

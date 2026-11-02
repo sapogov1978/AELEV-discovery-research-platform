@@ -2,7 +2,9 @@
 
 Validation is recorded after neutralization and includes repository-boundary scanning, forbidden-domain vocabulary scanning, JSON parsing, Python syntax compilation, Compose rendering where environment-free rendering is possible, service-local contract artifact verification, Markdown link checks, whitespace/conflict-marker checks, and selected service tests.
 
-The repository-local commands are `python tools/audit_boundary.py .`, `python tools/check_markdown_links.py .`, `python tools/check_json.py .`, and `python -m compileall -q services tools`. The same dependency-free checks run in `.github/workflows/audit.yml`.
+The repository-local commands are `python tools/audit_boundary.py .`, `python tools/check_markdown_links.py .`, `python tools/check_json.py .`, `python tools/check_architecture_traceability.py .`, `python tools/check_mermaid_diagrams.py`, and `python -m compileall -q services tools`. The same dependency-free checks run in `.github/workflows/audit.yml`.
+
+The Git hook scripts are syntax-checked with `sh -n .githooks/pre-commit tools/install_git_hooks.sh`. A local clone activates them with `tools/install_git_hooks.sh`; the installer sets only that clone's `core.hooksPath` to `.githooks`.
 
 ## Result for the initial snapshot
 
@@ -31,3 +33,10 @@ Checks requiring production credentials, external providers, running Docker infr
 - Python syntax compilation: passed for `services` and `tools` with `PYTHONPYCACHEPREFIX` outside the repository.
 - Code and runtime behavior were not changed by this correction; the initial 83 Python tests, 340 UI tests and seven UI builds remain the most recent runtime validation evidence.
 - Remote workflow status for the corrective commit is recorded only after the normal `main` push; the initial snapshot workflow run passed before this correction.
+
+## Result for the diagram-completeness correction
+
+- Mermaid completeness: 21 owner diagrams, four clickable composition diagrams, and nine upper-level architecture views passed the repository-local validator.
+- Every local Mermaid `click` target resolves inside the repository; active diagrams contain no out-of-scope downstream owner.
+- Markdown links, architecture traceability, product-boundary scanning, and the current-terminology tests pass with the expanded diagram set.
+- Diagram rendering with Mermaid CLI remains an external tooling gate when `mmdc` is not installed; structural headers and local navigation are validated without external dependencies.

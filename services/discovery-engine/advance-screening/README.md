@@ -29,6 +29,7 @@ docker compose --env-file .env --profile ui --profile runtime up -d
 
 ## Навигация
 
+- [architecture.mmd](architecture.mmd) — диаграмма границы, компонентов и основных потоков владельца.
 - [src/](src/), [ui/](ui/README.md) — backend и интерфейс.
 - [deployment/](deployment/README.md), [host-runtime/](host-runtime/README.md), [models/](models/README.md) — развёртывание и модель.
 - [training-runtime/](training-runtime/README.md), [cuda-training-runtime/](cuda-training-runtime/README.md) — обучение на Mac и NVIDIA.

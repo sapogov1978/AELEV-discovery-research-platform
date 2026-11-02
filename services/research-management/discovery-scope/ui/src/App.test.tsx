@@ -6,7 +6,7 @@ import styles from "./styles.css?raw";
 describe("Discovery Scope editor", () => {
   it("preserves an exact path as the research target", () => {
     expect(normalizeDomainLine("https://www.bybit.com/en/", 1)).toBe("https://www.bybit.com/en/");
-    expect(normalizeDomainLine("https://t.me/world_economics_news", 2)).toBe("https://t.me/world_economics_news");
+    expect(normalizeDomainLine("https://t.me/world_science_news", 2)).toBe("https://t.me/world_science_news");
   });
 
   it("identifies the invalid input line", () => {

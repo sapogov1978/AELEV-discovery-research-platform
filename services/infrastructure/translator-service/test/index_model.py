@@ -273,7 +273,7 @@ def main() -> int:
             "Настоящие Kafka/БД пусты, установленная 9B healthy; "
             "отдельные компоненты не создаются"
         )
-        identity = send("normal", "The central bank did not raise the interest rate.")
+        identity = send("normal", "The climate observatory did not revise the temperature estimate.")
         normal = wait_result(identity)
         assert normal["priority"] == 100 and "translator_ref" not in normal["result"]
         assert "Deutschland" not in normal["result"]["translated_text"]

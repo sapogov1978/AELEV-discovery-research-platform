@@ -1,0 +1,22 @@
+flowchart TB
+    Kafka["Kafka: межсервисный журнал"]
+    subgraph ownerA["Владелец A"]
+        ServiceA["Service runtime"] --> PgA[("Owner PostgreSQL")]
+        ServiceA --> ObjA[("Owner object namespace")]
+        ServiceA --> SqliteA[("Owner-local technical SQLite")]
+        ServiceA --> OutboxA[("Transactional outbox")]
+    end
+    subgraph ownerB["Владелец B"]
+        ServiceB["Service runtime"] --> PgB[("Owner PostgreSQL")]
+        ServiceB --> ObjB[("Owner object namespace")]
+        ServiceB --> InboxB[("Idempotent inbox")]
+    end
+    OutboxA --> Kafka
+    Kafka --> InboxB
+    PgA -. "прямой доступ запрещён" .-> PgB
+    ObjA -. "общего канонического владельца нет" .-> ObjB
+    Backup["Owner backup / restore"] --> PgA
+    Backup --> ObjA
+
+    click Kafka "../../../services/infrastructure/kafka/architecture.mmd" "Диаграмма Kafka"
+    click Backup "../20-storage.md" "Архитектура хранения"

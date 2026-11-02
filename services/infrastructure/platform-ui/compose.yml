@@ -179,5 +179,11 @@ networks:
   platform-ui-backend:
     name: ${AELEV_INFRASTRUCTURE_PLATFORM_UI_BACKEND_NETWORK:?set in .env}
     internal: true
+    ipam:
+      config:
+        - subnet: ${AELEV_INFRASTRUCTURE_PLATFORM_UI_BACKEND_SUBNET:?set in .env}
   platform-ui-egress:
     name: ${AELEV_INFRASTRUCTURE_PLATFORM_UI_EGRESS_NETWORK:?set in .env}
+    ipam:
+      config:
+        - subnet: ${AELEV_INFRASTRUCTURE_PLATFORM_UI_EGRESS_SUBNET:?set in .env}

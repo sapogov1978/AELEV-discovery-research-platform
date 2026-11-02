@@ -17,7 +17,7 @@ from discovery_scope.domain import (
         ("Example.COM", "https://example.com/"),
         ("https://Example.COM:443/", "https://example.com/"),
         ("http://пример.рф/", "http://xn--e1afmkfd.xn--p1ai/"),
-        ("https://T.ME/world_economics_news", "https://t.me/world_economics_news"),
+        ("https://T.ME/world_science_news", "https://t.me/world_science_news"),
     ],
 )
 def test_normalizes_public_origins(raw: str, expected: str) -> None:
@@ -48,6 +48,6 @@ def test_list_is_deduplicated_sorted_and_digest_is_stable() -> None:
 
 def test_exact_targets_on_shared_origin_have_distinct_identity() -> None:
     first = normalize_site("https://t.me/students_drunk_parties")
-    second = normalize_site("https://t.me/world_economics_news")
+    second = normalize_site("https://t.me/world_science_news")
     assert origin_url(first) == origin_url(second) == "https://t.me/"
     assert target_id(first) != target_id(second)

@@ -24,6 +24,7 @@ SPIRE выбирается профилем `workload-identity`. Переход 
 
 ## Навигация
 
+- [infrastructure.mmd](infrastructure.mmd) — кликабельная композиционная диаграмма инфраструктуры.
 - [kafka/](kafka/README.md), [postgresql/](postgresql/README.md), [minio/](minio/README.md) — транспорт и хранение.
 - [keycloak/](keycloak/README.md), [spire/](spire/README.md) — идентификация.
 - [public-egress-gateway/](public-egress-gateway/README.md), [translator-service/](translator-service/README.md) — сетевой доступ и перевод.

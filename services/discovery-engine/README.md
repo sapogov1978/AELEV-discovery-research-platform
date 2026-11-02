@@ -24,6 +24,7 @@ docker compose up -d --no-build --pull never
 
 ## Навигация
 
+- [discovery-engine.mmd](discovery-engine.mmd) — кликабельная композиционная диаграмма стадий.
 - [compose.yml](compose.yml) — общая композиция.
 - [USER_MANUAL.md](USER_MANUAL.md), [SPEC.md](SPEC.md) — запуск и границы группы.
 - [test/](test/README.md) — проверки.

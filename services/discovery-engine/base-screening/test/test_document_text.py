@@ -51,7 +51,7 @@ def test_non_html_decode_still_detects_language_once(
         return "en", 9_800
 
     monkeypatch.setattr(document_text, "_detect_language", detect)
-    text = "Public information about public services and economic research. " * 5
+    text = "Public information about public services and scientific research. " * 5
     content = f"<document>{text}</document>" if content_type.endswith("xml") else text
 
     document = decode_document(content.encode(), content_type=content_type)

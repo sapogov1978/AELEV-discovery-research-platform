@@ -1,7 +1,22 @@
 # Changelog
 
+## 2026-11-02
+
+- Добавлена единая команда `./drp up` для воспроизводимого запуска продукта после чистого clone: она создаёт локальную исключённую из Git конфигурацию и PKI, собирает образы, выполняет владельческие миграции и provision-задачи, запускает интерфейсы и API и проверяет их доступность; LLM-модели, модельные workers и Translator API/очереди/worker в профиль не входят.
+- Добавлены команды `./drp init`, `build`, `status`, `down` и `plan`, инструкция первого входа и ADR-0010; существующие credentials и volumes не перезаписываются и не удаляются.
+- Зафиксирована и реализована владельческая последовательность левого меню Platform UI: «Управление политикой», «Область исследования», «Загрузка зон», «Базовый отсев», «Продвинутый отсев», «Глубокий скрининг»; оболочка остаётся универсальной и сортирует опубликованные декларации без встроенного каталога сервисов.
+- Изолированы локальные identity-state Keycloak и техническое состояние Platform UI: новые установки используют собственные DRP volumes и сети, первоначальный оператор получает профиль `DRP Operator`, а прежние тома и секреты AELEV не изменяются.
+- Исправлен проверочный образ Platform UI: он включает проекцию `operator-ui-kit`, поэтому штатная проверка подтверждает исходники целиком, а отчёт не сохраняет абсолютный путь рабочей станции.
+- Zone Ingestion, Base Screening и Deep Screening используют отдельные Compose projects `drp-*`, поэтому чистая DRP-установка не подключает status/data volumes и остановленные контейнеры исходного AELEV-стенда.
+
 ## 2026-11-01
 
+- Made the standalone product boundary explicitly purpose-neutral in the vision, axioms, system overview, audit scope, executable prompt, examples, and fixtures; added a fail-closed audit gate for trading and financial-market semantics without treating Kafka broker/exchange terminology as an application domain.
+- Isolated the Deep Screening local operator and telemetry CIDRs from the retained AELEV Docker networks so the standalone inspection stack cannot replace an inactive source-stack network by name.
+- Added 21 owner-level Mermaid architecture diagrams, four clickable composition diagrams, and nine upper-level architecture views covering context, ownership, deployment, storage, trust, UI publication, recovery, model lifecycle, and observability.
+- Added a dependency-free Mermaid completeness and click-target validator to the local and GitHub audit workflow, corrected standalone terminology coverage, and linked diagrams from architecture and service documentation.
+- Added repository-local Graphify instructions and skill assets, and configured an isolated RMS Memory project under the `DRP` key without changing AELEV.
+- Added and locally installed a repository-owned pre-commit hook that updates and stages Graphify artifacts before each commit while failing closed on update errors or unstaged structural sources.
 - Replaced the rejected summarized architecture snapshot with 158 individually identified ADRs: eight standalone product decisions, 69 decisions referenced directly by service documentation, and 81 supersedence/dependency records, including 34 historical files under `obsolete`.
 - Restored every service ADR link to its exact target and added machine-readable ADR provenance, source/standalone SHA-256 values, statuses, supersedence relationships, and a generated complete index.
 - Restored twelve source contract documents to their normative detail, authored product-specific complete Internal Events and Platform UI Modules contracts, and retained the Model Compute contract as the fourteenth normative API document.

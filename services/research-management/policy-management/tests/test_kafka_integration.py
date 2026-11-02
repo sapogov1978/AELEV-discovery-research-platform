@@ -100,9 +100,9 @@ def test_priority_translation_survives_consumer_and_outbox_replay() -> None:
                     "title": "Kafka lifecycle",
                     "description": "Kafka replay path",
                     "source_language": "en",
-                    "positive_terms": ["central bank"],
+                    "positive_terms": ["climate observatory"],
                     "negative_terms": ["public issuer"],
-                    "target_actions": ["read an issuer filing"],
+                    "target_actions": ["read a research report"],
                 },
             }
         ),

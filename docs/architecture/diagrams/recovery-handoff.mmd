@@ -1,0 +1,13 @@
+stateDiagram-v2
+    [*] --> Running
+    Running --> Paused: owner PAUSE command
+    Paused --> Draining: stop new claims
+    Draining --> Quiescent: active leases = 0
+    Quiescent --> BackedUp: owner backup and checkpoint
+    BackedUp --> Restoring: exact owner recovery task
+    Restoring --> Attesting: schema, journal and artifact verification
+    Attesting --> Smoke: bounded read-only smoke
+    Smoke --> Paused: recovery complete; no implicit RESUME
+    Paused --> Running: explicit owner RESUME
+    Restoring --> Blocked: unknown state or failed verification
+    Blocked --> Restoring: operator-approved narrow retry

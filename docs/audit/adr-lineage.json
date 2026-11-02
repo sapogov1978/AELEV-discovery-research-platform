@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "generated_from": "docs/adr",
   "counts": {
-    "total": 158,
-    "product": 8,
+    "total": 160,
+    "product": 10,
     "direct": 69,
     "lineage": 81,
     "obsolete": 34
@@ -1902,7 +1902,7 @@
       "superseded_by": [],
       "source_path": "docs/adr/20261029-0177-exact-research-target-and-logical-source-candidate.md",
       "source_sha256": "1ccded7a36caa87d4402ab73c5d5e18837980decc146b4d1da886ce7bd65f685",
-      "standalone_sha256": "e4d0bea8f539af3e11a26a399bc4a7e519fa6d6be60351dd5e6fa446645a62b9"
+      "standalone_sha256": "0a257cab478c0ec5bbf73fafb2149441399f3232a2bd903093e80a2d75a22fe5"
     },
     {
       "adr": "ADR-0178",
@@ -2011,6 +2011,26 @@
       "supersedes": [],
       "superseded_by": [],
       "standalone_sha256": "0fe094b16b320c6547d479a9569e23196d33b1436675fdc9802f77f76613a638"
+    },
+    {
+      "adr": "ADR-0009",
+      "title": "ADR-0009: Последовательность функциональной навигации",
+      "path": "docs/adr/20261102-0009-functional-navigation-sequence.md",
+      "kind": "product",
+      "status": "Принят",
+      "supersedes": [],
+      "superseded_by": [],
+      "standalone_sha256": "75f244a43ccc5d058b7ffd3549b4cd15e8e87fcf2fc2fdee9c6181549d6d6470"
+    },
+    {
+      "adr": "ADR-0010",
+      "title": "ADR-0010: Воспроизводимый локальный запуск продукта",
+      "path": "docs/adr/20261102-0010-local-product-quickstart.md",
+      "kind": "product",
+      "status": "Принят",
+      "supersedes": [],
+      "superseded_by": [],
+      "standalone_sha256": "01d09c7c056dc18c5a67b192e9107b863c7ef7267bdb6258d9650adaf2074b32"
     },
     {
       "adr": "ADR-0006",

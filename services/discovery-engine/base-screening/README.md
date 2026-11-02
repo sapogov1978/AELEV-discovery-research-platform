@@ -22,10 +22,13 @@ docker compose config --quiet
 docker compose up -d
 ```
 
+Новая standalone-установка по умолчанию использует `AELEV_BSS_COMPOSE_PROJECT=drp-base-screening` и `AELEV_BSS_EXISTING_VOLUMES_EXTERNAL=false`; прежние тома не подключаются без отдельной подтверждённой миграции.
+
 Обработка сайтов первоначально выключена и включается оператором отдельно. Приём входов, профили и обновление — в [руководстве](USER_MANUAL.md). Общий запуск — в [Discovery Engine](../README.md#запуск).
 
 ## Навигация
 
+- [architecture.mmd](architecture.mmd) — диаграмма границы, компонентов и основных потоков владельца.
 - [src/](src/), [ui/](ui/README.md) — backend и интерфейс.
 - [deployment/](deployment/README.md) — конфигурация и развёртывание.
 - [observability/](observability/README.md), [test/](test/) — наблюдение и проверки.

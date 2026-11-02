@@ -5,3 +5,8 @@ flowchart LR
     policy -->|Kafka: активный снимок политики| base[Base Screening и другие владельческие потребители]
     scope -->|Kafka: режим V2 и admissions точных целей| deep[Deep Screening]
     policy ~~~ scope
+
+    click policy "policy-management/architecture.mmd" "Подробная диаграмма Policy Management"
+    click scope "discovery-scope/architecture.mmd" "Подробная диаграмма Discovery Scope"
+    click base "../discovery-engine/base-screening/architecture.mmd" "Подробная диаграмма Base Screening"
+    click deep "../discovery-engine/deep-screening/architecture.mmd" "Подробная диаграмма Deep Screening"

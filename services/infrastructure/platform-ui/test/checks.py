@@ -73,7 +73,10 @@ def main() -> None:
         result = subprocess.run(check, cwd=ROOT, capture_output=True, text=True)
         passed = result.returncode == 0
         failed = failed or not passed
-        rows.append((check, passed, result.stdout + result.stderr))
+        output = (result.stdout + result.stderr).replace(
+            str(ROOT), "<source-repository>/services/infrastructure/platform-ui"
+        )
+        rows.append((check, passed, output))
         print(("PASS: " if passed else "FAIL: ") + " ".join(check), flush=True)
     report = (
         "# Platform UI — проверки поставки\n\n"

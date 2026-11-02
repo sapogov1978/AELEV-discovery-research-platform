@@ -1,0 +1,10 @@
+flowchart LR
+    Operator["Оператор исследования"] -->|OIDC HTTPS| UI["Owner UI"]
+    UI --> API["Discovery Scope API"]
+    API --> Scope[("Versioned research targets")]
+    Scope --> Outbox[("Transactional outbox")]
+    Outbox -->|UserResearchTargetAdmittedV2| Kafka["Kafka"]
+    Kafka --> Deep["Deep Screening"]
+    API --> Process["Process Control"]
+    Scope --> Status["Platform UI status publisher"]
+    API --> Telemetry["Telemetry sender"]

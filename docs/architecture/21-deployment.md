@@ -8,6 +8,12 @@
 
 Вычислительные модули моделей отделены от API, UI и очередей. Их выпуск выбирается владельцем по digest и подключается через documented station entry; отсутствие или неоднозначность модуля закрыто блокирует только зависящую работу.
 
+## Локальный quickstart
+
+Команда `./drp up` является локальным координатором существующих владельческих Compose-рецептов: она создаёт только отсутствующую исключённую из Git конфигурацию, собирает образы, выполняет отдельные миграции и provision-задачи, поднимает API, UI и издателей состояния и затем проверяет все продуктовые экраны. Она не становится владельцем предметных данных или контрактов, не перезаписывает существующие credentials и не удаляет volumes при `./drp down`.
+
+Локальный профиль намеренно не запускает LLM-модели, worker-роли модельных стадий и Translator API/очереди/worker. Это позволяет после clone проверить управление и интерфейсы продукта без весов моделей; зависимая обработка остаётся недоступной до отдельного владельческого подключения вычислительной станции. Нормативные ограничения зафиксированы в [ADR-0010](../adr/20261102-0010-local-product-quickstart.md).
+
 ## Композиции
 
 `services/infrastructure/compose.yml`, `services/research-management/compose.yml` и `services/discovery-engine/compose.yml` являются независимыми входами. Групповой Compose использует owner files без копирования их service definitions; корень группы задаёт только собственное имя композиции и include wiring.
@@ -51,3 +57,4 @@ Local render и unit tests не доказывают production admission. Produ
 - [ADR-0148](../adr/20261018-0148-bounded-local-infrastructure-recovery.md)
 - [ADR-0170](../adr/20261028-0170-uniform-owner-compute-station-entry.md)
 - [ADR-0171](../adr/20261028-0171-recovery-resume-and-compose-handoff.md)
+- [ADR-0010 продукта](../adr/20261102-0010-local-product-quickstart.md)

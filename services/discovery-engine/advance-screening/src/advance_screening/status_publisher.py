@@ -33,6 +33,7 @@ def description(cfg: Settings) -> bytes:
             "module_id": cfg.module_id,
             "revision": revision,
             "service_kind": "FUNCTIONAL",
+            "navigation_order": 500,
             "title": {"ru": "Продвинутый отсев", "en": "Advanced screening"},
             "sections": [
                 {

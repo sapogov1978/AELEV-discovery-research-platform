@@ -51,7 +51,7 @@ def legacy(version: int, subject: str) -> dict[str, object]:
             "subject_profile": {
                 "source_language": "en",
                 "subject_area": subject,
-                "positive_terms": ["central bank"],
+                "positive_terms": ["climate observatory"],
                 "excluded_terms": ["casino"],
                 "excluded_topics": ["gambling"],
             },
@@ -62,7 +62,7 @@ def legacy(version: int, subject: str) -> dict[str, object]:
 def test_recovers_highest_evidenced_version_in_english(tmp_path: Path) -> None:
     evidence = tmp_path / "evidence.json"
     evidence.write_text(
-        json.dumps({"older": legacy(6, "old"), "last": legacy(7, "economy")}),
+        json.dumps({"older": legacy(6, "old"), "last": legacy(7, "public research")}),
         encoding="utf-8",
     )
     fake = EvidenceRepository()
@@ -81,5 +81,5 @@ def test_recovers_highest_evidenced_version_in_english(tmp_path: Path) -> None:
     assert fake.draft.definition.source_language == "en"
     assert fake.draft.definition.title == "Старое название"
     assert fake.draft.definition.description == "Старое описание"
-    assert fake.draft.definition.positive_terms == ["central bank"]
+    assert fake.draft.definition.positive_terms == ["climate observatory"]
     assert fake.draft.definition.negative_terms == ["casino", "gambling"]

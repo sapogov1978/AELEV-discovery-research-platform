@@ -31,6 +31,7 @@ def description(cfg: Settings) -> bytes:
             "module_id": cfg.module_id,
             "revision": revision,
             "service_kind": "FUNCTIONAL",
+            "navigation_order": 300,
             "title": {"ru": "Загрузка зон", "en": "Zone ingestion"},
             "sections": [
                 {

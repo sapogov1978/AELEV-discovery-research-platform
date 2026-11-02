@@ -14,7 +14,7 @@ const policy = {
     title: "Research",
     description: "English description",
     source_language: "en",
-    positive_terms: ["central bank", "public company"],
+    positive_terms: ["climate observatory", "research institute"],
     negative_terms: ["casino", "sports betting"],
     target_actions: ["read a public agency API", "subscribe to public data"],
   },
@@ -118,7 +118,7 @@ describe("policy-management UI contract", () => {
       fallback_language: "en",
     })).toMatchObject({
       title: "Research",
-      positive: ["central bank", "public company"],
+      positive: ["climate observatory", "research institute"],
       negative: ["casino", "sports betting"],
       targetActions: ["read a public agency API", "subscribe to public data"],
       localized: false,

@@ -1,0 +1,14 @@
+flowchart LR
+    Advance["Advance Screening"] -->|Kafka admitted site| Inbox["Durable inbox"]
+    Scope["Discovery Scope"] -->|Kafka exact target| Inbox
+    Inbox --> Queue[("Owner PostgreSQL: jobs and evidence")]
+    Queue --> Worker["Deep worker"]
+    Worker -->|target-bounded fetch| Egress["Public Egress Gateway"]
+    Worker --> Compute["Pinned compute module"]
+    Compute --> Worker
+    Worker --> Outbox[("Transactional outbox")]
+    Outbox -->|research package| Consumer["External consumer boundary"]
+    Outbox -->|verified temporary zone file| Zone["Zone Ingestion"]
+    API["Operator API and UI"] --> Queue
+    Queue --> Status["Platform UI status publisher"]
+    Worker --> Telemetry["Telemetry sender"]

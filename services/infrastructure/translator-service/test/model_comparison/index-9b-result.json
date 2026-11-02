@@ -127,10 +127,10 @@
     },
     {
       "event": "translation",
-      "case_id": "central-bank-term",
+      "case_id": "climate-observatory-term",
       "repetition": 1,
       "seconds": 7.874800211982802,
-      "translated_text": "Zentralbank",
+      "translated_text": "Klimaobservatorium",
       "finish_reason": "stop",
       "usage": {
         "completion_tokens": 4,
@@ -158,7 +158,7 @@
             "index": 0,
             "message": {
               "role": "assistant",
-              "content": "Zentralbank"
+              "content": "Klimaobservatorium"
             }
           }
         ],
@@ -197,10 +197,10 @@
     },
     {
       "event": "translation",
-      "case_id": "central-bank-sentence",
+      "case_id": "climate-observatory-sentence",
       "repetition": 1,
       "seconds": 10.435635964007815,
-      "translated_text": "Die Zentralbank hat die Zinssätze nicht erhöht.",
+      "translated_text": "Die Klimaobservatorium hat die Zinssätze nicht erhöht.",
       "finish_reason": "stop",
       "usage": {
         "completion_tokens": 13,
@@ -228,7 +228,7 @@
             "index": 0,
             "message": {
               "role": "assistant",
-              "content": "Die Zentralbank hat die Zinssätze nicht erhöht."
+              "content": "Die Klimaobservatorium hat die Zinssätze nicht erhöht."
             }
           }
         ],
@@ -1527,10 +1527,10 @@
     },
     {
       "event": "translation",
-      "case_id": "central-bank-term",
+      "case_id": "climate-observatory-term",
       "repetition": 2,
       "seconds": 6.502682961989194,
-      "translated_text": "Zentralbank",
+      "translated_text": "Klimaobservatorium",
       "finish_reason": "stop",
       "usage": {
         "completion_tokens": 4,
@@ -1558,7 +1558,7 @@
             "index": 0,
             "message": {
               "role": "assistant",
-              "content": "Zentralbank"
+              "content": "Klimaobservatorium"
             }
           }
         ],
@@ -1597,10 +1597,10 @@
     },
     {
       "event": "translation",
-      "case_id": "central-bank-sentence",
+      "case_id": "climate-observatory-sentence",
       "repetition": 2,
       "seconds": 9.886890672001755,
-      "translated_text": "Die Zentralbank hat die Zinssätze nicht erhöht.",
+      "translated_text": "Die Klimaobservatorium hat die Zinssätze nicht erhöht.",
       "finish_reason": "stop",
       "usage": {
         "completion_tokens": 13,
@@ -1628,7 +1628,7 @@
             "index": 0,
             "message": {
               "role": "assistant",
-              "content": "Die Zentralbank hat die Zinssätze nicht erhöht."
+              "content": "Die Klimaobservatorium hat die Zinssätze nicht erhöht."
             }
           }
         ],

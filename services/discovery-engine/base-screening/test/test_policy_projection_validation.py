@@ -10,10 +10,10 @@ from base_screening.policy_projection import (
 
 def _source_declaration() -> dict[str, object]:
     return {
-        "title": "Economically significant information",
+        "title": "Public research information",
         "description": "Public information relevant to the declared research scope.",
         "source_language": "en",
-        "positive_terms": ["ministry of science", "treasury department"],
+        "positive_terms": ["ministry of science", "environmental agency"],
         "negative_terms": ["porn", "pornography"],
     }
 
@@ -52,7 +52,7 @@ def test_localization_still_requires_exact_source_cardinality() -> None:
 
 def test_source_declaration_still_requires_unique_terms() -> None:
     source = _source_declaration()
-    source["positive_terms"] = ["central bank", "central bank"]
+    source["positive_terms"] = ["climate observatory", "climate observatory"]
 
     with pytest.raises(ValueError, match="POLICY_DECLARATION_TERMS_INVALID"):
         translation_units(source)

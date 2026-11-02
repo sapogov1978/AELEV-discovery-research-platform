@@ -359,15 +359,15 @@ networks:
     internal: true
     ipam:
       config:
-        - subnet: ${AELEV_DSS_DATA_SUBNET:-10.253.44.0/24}
+        - subnet: ${AELEV_DSS_DATA_SUBNET:-10.253.49.0/24}
   deep-screening-events:
     external: true
     name: ${AELEV_DSS_KAFKA_NETWORK:-aelev-infrastructure-kafka}
   deep-screening-operator:
-    name: ${AELEV_DSS_OPERATOR_NETWORK:-aelev-deep-screening-operator}
+    name: ${AELEV_DSS_OPERATOR_NETWORK:-drp-deep-screening-operator}
     ipam:
       config:
-        - subnet: ${AELEV_DSS_OPERATOR_SUBNET:-10.253.41.0/24}
+        - subnet: ${AELEV_DSS_OPERATOR_SUBNET:-10.253.50.0/24}
   deep-screening-telemetry:
     internal: true
     ipam:

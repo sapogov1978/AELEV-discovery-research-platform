@@ -25,6 +25,7 @@ docker compose --env-file .env --profile ui up -d
 
 ## Навигация
 
+- [architecture.mmd](architecture.mmd) — диаграмма границы, компонентов и основных потоков владельца.
 - [src/](src/), [ui/](ui/) — backend и интерфейс.
 - [USER_MANUAL.md](USER_MANUAL.md) — действия оператора.
 - [SPEC.md](SPEC.md), [ENDPOINTS.md](ENDPOINTS.md) — правила и HTTP API.

@@ -1,10 +1,33 @@
 flowchart TB
-    Operator[Operator] --> Compose[Infrastructure composition]
-    Compose --> Kafka[Kafka]
-    Compose --> PostgreSQL[PostgreSQL]
-    Compose --> ObjectStore[Object storage]
-    Compose --> Identity[Identity and workload trust]
-    Compose --> Observability[Observability]
-    Compose --> Egress[Controlled public egress]
-    Compose --> Translation[Translation]
-    Compose --> Shell[Operator shell]
+    Host["Docker host / deployment boundary"] --> Root["Infrastructure root Compose"]
+    Root --> Kafka["Kafka owner Compose"]
+    Root --> Gateway["Public Egress Gateway owner Compose"]
+    Root --> PostgreSQL["PostgreSQL owner Compose"]
+    Root --> MinIO["MinIO owner Compose"]
+    Root --> Keycloak["Keycloak owner Compose"]
+    Root --> SPIRE["SPIRE owner Compose"]
+    Root --> Translator["Translator Service owner Compose"]
+    Root --> UI["Platform UI owner Compose"]
+    Root --> Observability["Observability composition"]
+    Recovery["Host recovery controller"] -. exact registered owner tasks .-> Root
+    Config["Owner env, secrets, volumes and networks"] -.-> Kafka
+    Config -.-> Gateway
+    Config -.-> PostgreSQL
+    Config -.-> MinIO
+    Config -.-> Keycloak
+    Config -.-> SPIRE
+    Config -.-> Translator
+    Config -.-> UI
+    Config -.-> Observability
+    Remote["Remote compute / owner nodes"] -. routable endpoints only .-> Translator
+
+    click Kafka "../../../services/infrastructure/kafka/architecture.mmd" "Kafka"
+    click Gateway "../../../services/infrastructure/public-egress-gateway/architecture.mmd" "Public Egress Gateway"
+    click PostgreSQL "../../../services/infrastructure/postgresql/architecture.mmd" "PostgreSQL"
+    click MinIO "../../../services/infrastructure/minio/architecture.mmd" "MinIO"
+    click Keycloak "../../../services/infrastructure/keycloak/architecture.mmd" "Keycloak"
+    click SPIRE "../../../services/infrastructure/spire/architecture.mmd" "SPIRE"
+    click Translator "../../../services/infrastructure/translator-service/architecture.mmd" "Translator Service"
+    click UI "../../../services/infrastructure/platform-ui/architecture.mmd" "Platform UI"
+    click Observability "../../../services/infrastructure/observability/observability.mmd" "Observability"
+    click Recovery "recovery-handoff.mmd" "Recovery handoff"

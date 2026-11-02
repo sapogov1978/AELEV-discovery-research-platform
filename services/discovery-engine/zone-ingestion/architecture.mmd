@@ -1,0 +1,12 @@
+flowchart LR
+    IANA["IANA TLD catalogue"] --> Worker["Zone ingestion worker"]
+    CZDS["ICANN CZDS zone files"] --> Worker
+    Temp["Verified temporary zone file"] -->|Kafka command| TempConsumer["Temporary-zone consumer"]
+    TempConsumer --> Worker
+    Worker --> ZoneStore[("Owner PostgreSQL: revisions and domains")]
+    ZoneStore --> Publisher["Transactional publisher"]
+    Publisher -->|zone domain events| Kafka["Kafka"]
+    Kafka --> Base["Base Screening"]
+    API["Operator API and UI"] --> ZoneStore
+    ZoneStore --> Status["Platform UI status publisher"]
+    Worker --> Telemetry["Telemetry sender"]

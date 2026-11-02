@@ -28,6 +28,7 @@ RUN poetry install --with dev --no-interaction --no-ansi
 COPY api.py prepare.py provision.py health.py publisher_authority.py .env.example nginx.conf compose.yml *.md ./
 COPY status_publisher.py ./
 COPY public ./public
+COPY operator-ui-kit ./operator-ui-kit
 COPY --from=tests / ./test/
 COPY Dockerfile .dockerignore package.json package-lock.json ./
 COPY src ./src

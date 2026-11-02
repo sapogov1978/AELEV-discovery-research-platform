@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant Owner as Owner service
+    participant Publisher as Owner status publisher
+    participant Shell as Platform UI
+    participant Browser as Operator browser
+    participant OwnerUI as Owner UI origin
+    Owner->>Publisher: versioned owner state
+    Publisher->>Shell: authenticated publication
+    Shell-->>Publisher: durable acknowledgement
+    Browser->>Shell: OIDC session and navigation
+    Shell-->>Browser: owner-declared section
+    Browser->>OwnerUI: isolated iframe request
+    OwnerUI-->>Browser: owner application
+    Shell->>OwnerUI: exact postMessage request
+    OwnerUI-->>Shell: exact postMessage response
+    Note over Shell,OwnerUI: Shell does not own domain data or owner behavior

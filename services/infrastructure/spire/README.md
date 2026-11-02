@@ -17,6 +17,7 @@
 
 ## Навигация
 
+- [architecture.mmd](architecture.mmd) — диаграмма границы, компонентов и основных потоков владельца.
 - [USER_MANUAL.md](USER_MANUAL.md) — установка, регистрация, отзыв и восстановление.
 - [SPEC.md](SPEC.md), [ENDPOINTS.md](ENDPOINTS.md) — правила и технические интерфейсы.
 - [src/](src/), [test/](test/) — реализация и проверки.
