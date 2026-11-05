@@ -4,6 +4,12 @@ stateDiagram-v2
     IsolatedValidation --> Rejected: incompatible or failed evaluation
     IsolatedValidation --> AdmittedRelease: owner acceptance criteria passed
     AdmittedRelease --> Installed: sealed installation generation
+    AdmittedRelease --> StationInstaller: issuer-bound Windows folder
+    StationInstaller --> InstallationPreparation: single entry; owner doctor and prepare
+    InstallationPreparation --> Installed: canonical owner start
+    StationInstaller --> InstallationBlocked: connection or prerequisite missing
+    InstallationBlocked --> StationInstaller: complete owner-issued package
+    Installed --> Installed: repeated entry observes; no automatic restart
     Installed --> Ready: identity, digest, capability and heartbeat verified
     Ready --> Active: explicit owner RESUME
     Active --> Paused: operator PAUSE or safety gate

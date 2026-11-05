@@ -21,6 +21,8 @@ def main() -> int:
     missing: list[str] = []
     checked = 0
     for document in sorted(root.rglob("*.md")):
+        if document.relative_to(root).parts[0] == "dist":
+            continue  # Generated distributions are not repository documentation.
         if any(part in EXCLUDED for part in document.parts):
             continue
         text = FENCED.sub("", document.read_text(encoding="utf-8"))

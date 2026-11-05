@@ -1,8 +1,8 @@
 {
   ".github/workflows/audit.yml": {
-    "mtime": 1793840283.0923636,
-    "seen": 1793840443.0375,
-    "ast_hash": "d8048c45df39923b710d2cf1f4c9cff5",
+    "mtime": 1793877504.0952482,
+    "seen": 1793877978.734756,
+    "ast_hash": "0794962d03027d86787cbdb2d8d153a5",
     "semantic_hash": ""
   },
   "docs/audit/adr-lineage.json": {
@@ -8259,10 +8259,10 @@
     "semantic_hash": "fa73dd888c50e13a504717c495d6e794"
   },
   "tools/check_markdown_links.py": {
-    "mtime": 1793490471.1119006,
-    "seen": 1793569141.220563,
-    "ast_hash": "e7fc5d92e778cace6d5eef7f445e9272",
-    "semantic_hash": "e7fc5d92e778cace6d5eef7f445e9272"
+    "mtime": 1793877856.3833046,
+    "seen": 1793877978.757772,
+    "ast_hash": "b4238940e8850daaa23649cf19973d78",
+    "semantic_hash": ""
   },
   "tools/check_mermaid_diagrams.py": {
     "mtime": 1793569041.904303,
@@ -8295,9 +8295,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1793840283.092709,
-    "seen": 1793840443.0563579,
-    "ast_hash": "fe91e4fc2dff0c4d7481b529793779bb",
+    "mtime": 1793877728.7717645,
+    "seen": 1793877978.757962,
+    "ast_hash": "2d35b0b8e6c55e34e2ee3c15348a16e6",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -8307,9 +8307,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1793834781.1638598,
-    "seen": 1793838028.3378382,
-    "ast_hash": "86d181ae3bb9586cfd7fa27ae4b7012e",
+    "mtime": 1793877728.7704175,
+    "seen": 1793877978.757973,
+    "ast_hash": "1f5dec71494e4ef2e2b88c44cc2c034f",
     "semantic_hash": ""
   },
   "docs/00-vision.md": {
@@ -9399,9 +9399,9 @@
     "semantic_hash": ""
   },
   "docs/architecture/21-deployment.md": {
-    "mtime": 1793840037.793908,
-    "seen": 1793840214.0411038,
-    "ast_hash": "1e1fa95ecffb4a686f342ed1c3d9ff43",
+    "mtime": 1793877728.7710164,
+    "seen": 1793877978.760211,
+    "ast_hash": "7a420b5c322634d4e9556b3f2be6fcfd",
     "semantic_hash": ""
   },
   "docs/architecture/22-platform-ui.md": {
@@ -13272,6 +13272,54 @@
     "mtime": 1793840283.0921454,
     "seen": 1793840443.0563369,
     "ast_hash": "0dce7c40938472dd07195576abd0bb71",
+    "semantic_hash": ""
+  },
+  "tools/package_model_stations.py": {
+    "mtime": 1793875208.6769376,
+    "seen": 1793875276.598989,
+    "ast_hash": "4dadee37ecafd2350f0a69cc600d2dd1",
+    "semantic_hash": ""
+  },
+  "tools/test_model_station_packages.py": {
+    "mtime": 1793875208.6773617,
+    "seen": 1793875276.59904,
+    "ast_hash": "86140c9e6e5f823ba92019e775a9abf5",
+    "semantic_hash": ""
+  },
+  "docs/audit/MODEL-STATIONS-READINESS.md": {
+    "mtime": 1793877913.251878,
+    "seen": 1793877978.7603168,
+    "ast_hash": "00419fee65f4eed6acfae8682518a7b5",
+    "semantic_hash": ""
+  },
+  "docs/operations/model-stations.md": {
+    "mtime": 1793877728.763993,
+    "seen": 1793877978.7604082,
+    "ast_hash": "cc8c3527d81fc46305f5d2d933c09b8f",
+    "semantic_hash": ""
+  },
+  "tools/build_windows_model_installers.py": {
+    "mtime": 1793877460.938975,
+    "seen": 1793877978.757712,
+    "ast_hash": "4e3cbbb7882dc081dad5363543dbf386",
+    "semantic_hash": ""
+  },
+  "tools/model_station_installer/installer.py": {
+    "mtime": 1793877823.0226297,
+    "seen": 1793877978.7578702,
+    "ast_hash": "4c7dd025839683129003be89cf012746",
+    "semantic_hash": ""
+  },
+  "tools/model_station_installer/python-windows-lock.json": {
+    "mtime": 1793877040.119735,
+    "seen": 1793877978.757874,
+    "ast_hash": "54ae74cf619c03c625cbc4b96327537f",
+    "semantic_hash": ""
+  },
+  "tools/test_windows_model_installers.py": {
+    "mtime": 1793877913.2514443,
+    "seen": 1793877978.757951,
+    "ast_hash": "51e7d8885489728a36960661bbbfa04c",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {
