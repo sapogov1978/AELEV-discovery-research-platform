@@ -291,7 +291,7 @@ def serve(root: Path) -> None:
                 if installed.get("identity_source") == "spire-file-v1"
                 else None
             ),
-            trust_domain=installed.get("trust_domain", "aelev"),
+            trust_domain=installed.get("trust_domain", "drp.local"),
         ) as server,
     ):
         atomic(
@@ -427,7 +427,7 @@ def serve_native(root: Path) -> None:
                 if installed.get("identity_source") == "spire-file-v1"
                 else None
             ),
-            trust_domain=installed.get("trust_domain", "aelev"),
+            trust_domain=installed.get("trust_domain", "drp.local"),
         ) as facade,
         NativeBridgeServer(("0.0.0.0", 18192), native) as bridge,
     ):

@@ -30,7 +30,7 @@ RESPONSE_BYTES = 1048576
 
 
 def peer_allowed(
-    certificate: dict[str, Any], installation_id: str, trust_domain: str = "aelev"
+    certificate: dict[str, Any], installation_id: str, trust_domain: str = "drp.local"
 ) -> bool:
     """A valid unrelated certificate from the same CA is still unauthorized."""
     identities = [
@@ -65,7 +65,7 @@ class ComputeServer(http.server.ThreadingHTTPServer):
         credentials: Path,
         training_profile: TrainingProfile | None = None,
         spire_environment: str | None = None,
-        trust_domain: str = "aelev",
+        trust_domain: str = "drp.local",
         native: NativeComputeState | None = None,
     ) -> None:
         if not re.fullmatch(r"[a-zA-Z0-9._-]{1,128}", installation_id):

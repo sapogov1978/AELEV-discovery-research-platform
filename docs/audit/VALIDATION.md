@@ -6,6 +6,24 @@ The repository-local commands are `python tools/audit_boundary.py .`, `python to
 
 The Git hook scripts are syntax-checked with `sh -n .githooks/pre-commit tools/install_git_hooks.sh`. A local clone activates them with `tools/install_git_hooks.sh`; the installer sets only that clone's `core.hooksPath` to `.githooks`.
 
+## Continuous audit controls after the architect review
+
+The workflow now validates an exhaustive inventory of 28 Poetry projects and seven UI packages. Every declared Python test suite and UI test/build runs in a matrix; lock-only hardware/client projects still require `poetry check --lock` and their platform-specific binary audit remains part of target hardware admission. Dependencies of executable Python suites are exported from the exact lock and checked by `pip-audit`; UI dependencies run `npm audit`.
+
+Repository gates additionally run Bandit 1.8.6 against canonical non-test Python with an explicit no-regression baseline, local Semgrep rules, a tracked/untracked non-ignored secret scan, container final-user classification, an offline supply-chain check for pinned GitHub Action revisions and the exact active Platform UI client, quickstart unit tests, `./drp init`, and `./drp plan`.
+
+These controls do not record a passing remote run until GitHub executes the workflow. Image vulnerability scan, SBOM/signature evidence, clean-machine full cascade, restore drills, load/chaos results and measured RPO/RTO remain external gates listed in [REMEDIATION.md](REMEDIATION.md).
+
+## Local remediation validation on 2026-11-05
+
+- Boundary scan passed for 2,622 text files; Markdown links passed for 3,767 local targets; JSON parsing passed for 2,296 files.
+- Architecture traceability passed for 160 ADRs, 69 concrete service ADR targets, 14 normative contracts and 12 behavior chains; Mermaid completeness remained 21 owner diagrams, four compositions and nine upper-level views.
+- CI inventory passed for all 28 Poetry projects and seven UI packages; container classification passed for 48 Dockerfiles with 38 explicit non-root final users and ten reviewed exact exceptions.
+- Secret scan passed with two explicit synthetic malformed-key fixtures; supply-chain reference check passed for 12 full-SHA workflow uses and exact active Platform UI client 1.1.1.
+- Bandit 1.8.6 scanned 518 canonical non-test Python files with no High finding and unchanged bounded Medium counts; Semgrep 1.136.0 ran four local rules over 596 Python targets including new untracked tools and returned zero findings.
+- Full SPIRE and Advance Screening Python suites exited successfully outside the restricted sandbox; the sandbox-only first SPIRE attempt failed solely because loopback bind was denied. Four quickstart unit tests, seven `npm audit` checks and `./drp plan` passed.
+- Poetry export and `pip-audit` were smoke-tested against the Platform UI client lock with no known vulnerability. The CUDA lock cannot be resolved on macOS because its exact wheel is Linux x86-64; the workflow therefore checks its lock integrity and leaves binary vulnerability admission to the matching target platform.
+
 ## Result for the initial snapshot
 
 - Boundary scan: passed for 2,105 text files; no excluded application-domain term or path was found.

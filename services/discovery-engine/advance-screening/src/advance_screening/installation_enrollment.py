@@ -131,14 +131,14 @@ class Enrollment:
                     server_csr,
                     self.root / "issuer",
                     common_name="advance-screening-compute",
-                    uri="spiffe://aelev/advance-screening/compute/" + install,
+                    uri="spiffe://drp.local/advance-screening/compute/" + install,
                     server_name=origin({**state, "url": state["compute_url"]})[0],
                 ).decode(),
                 "agent_certificate": sign_request(
                     agent_csr,
                     self.root / "issuer",
                     common_name="advance-screening-enrollment-agent",
-                    uri="spiffe://aelev/advance-screening/compute/" + install,
+                    uri="spiffe://drp.local/advance-screening/compute/" + install,
                 ).decode(),
                 "ca_certificate": (self.root / "issuer/ca.crt").read_text(),
             }

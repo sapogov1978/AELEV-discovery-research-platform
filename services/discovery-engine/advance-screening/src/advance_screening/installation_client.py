@@ -210,7 +210,7 @@ def join(invitation_path: Path, root: Path) -> dict[str, Any]:
             raw,
             key,
             parent,
-            "spiffe://aelev/advance-screening/compute/" + installation,
+            "spiffe://drp.local/advance-screening/compute/" + installation,
             server=field == "server_certificate",
         )
         validated.append((output, raw))

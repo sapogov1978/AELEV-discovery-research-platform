@@ -47,7 +47,7 @@ def control(plan: dict[str, Any], operator_root: Path, client_root: Path) -> Non
         client / "qwen",
         root / "issuer",
         name="client",
-        uri="spiffe://aelev/advance-screening/control/" + plan["installation_id"],
+        uri="spiffe://drp.local/advance-screening/control/" + plan["installation_id"],
     )
     atomic(client / "qwen/ca.crt", (root / "issuer/ca.crt").read_bytes(), 0o644)
     source = object_value(json.loads((SERVICE / "model-lock.json").read_bytes()))

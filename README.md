@@ -36,7 +36,7 @@ LLM-модели, модельные worker-роли Advance/Deep Screening и T
 
 ## Архитектура и аудит
 
-Нормативная архитектура содержит [полный реестр ADR](docs/adr/INDEX.md), [API-контракты](docs/api/index.md), [исполняемую трассируемость](docs/audit/TRACEABILITY.md) и [решение о локальном quickstart](docs/adr/20261102-0010-local-product-quickstart.md). См. также [границу продукта](docs/audit/SCOPE.md), [происхождение](docs/audit/PROVENANCE.md) и [проверки](docs/audit/VALIDATION.md).
+Нормативная архитектура содержит [канонический маршрут ADR](docs/adr/CANONICAL.md), [полный реестр ADR](docs/adr/INDEX.md), [API-контракты](docs/api/index.md), [исполняемую трассируемость](docs/audit/TRACEABILITY.md), [модель угроз](docs/security/threat-model.md) и [решение о локальном quickstart](docs/adr/20261102-0010-local-product-quickstart.md). См. также [границу продукта](docs/audit/SCOPE.md), [происхождение](docs/audit/PROVENANCE.md), [проверки](docs/audit/VALIDATION.md) и [состояние устранения замечаний аудита](docs/audit/REMEDIATION.md).
 
 ## Локальный pre-commit
 

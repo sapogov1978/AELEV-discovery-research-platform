@@ -124,7 +124,7 @@ def prove(
             tls,
             issuer,
             name="server",
-            uri="spiffe://aelev/advance-screening/compute/native-docker-proof",
+            uri="spiffe://drp.local/advance-screening/compute/native-docker-proof",
             server_name="127.0.0.1",
         )
         atomic(tls / "client-ca.crt", (issuer / "ca.crt").read_bytes())
@@ -311,7 +311,7 @@ def prove(
             control,
             issuer,
             name="client",
-            uri="spiffe://aelev/advance-screening/control/native-docker-proof",
+            uri="spiffe://drp.local/advance-screening/control/native-docker-proof",
         )
         atomic(control / "ca.crt", (issuer / "ca.crt").read_bytes())
         atomic(

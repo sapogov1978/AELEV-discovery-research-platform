@@ -43,7 +43,7 @@ def test_enrollment_is_scoped_and_idempotent(
     names = server.extensions.get_extension_for_class(x509.SubjectAlternativeName).value
     assert names.get_values_for_type(x509.DNSName) == ["gpu.test"]
     assert names.get_values_for_type(x509.UniformResourceIdentifier) == [
-        "spiffe://aelev/advance-screening/compute/own-installation"
+        "spiffe://drp.local/advance-screening/compute/own-installation"
     ]
     assert list(
         server.extensions.get_extension_for_class(x509.ExtendedKeyUsage).value

@@ -20,7 +20,7 @@ from advance_screening import installation_egress_delivery as delivery
 from advance_screening import installation_material as material
 
 INSTALLATION = "75c2e784-dccd-47af-aeb7-cf5f8c627f65"
-IDENTITY = "spiffe://aelev.local/advance-screening"
+IDENTITY = "spiffe://drp.local/advance-screening"
 
 
 def leaf(

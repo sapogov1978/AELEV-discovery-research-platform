@@ -3,6 +3,7 @@ param(
     [Parameter(Mandatory=$true)][string]$ExportOperatorImage
 )
 $ErrorActionPreference = 'Stop'
+if ($env:DRP_SPIRE_DOCKER_SOCKET_APPROVAL -ne 'operator-root-equivalent-v1') { throw 'SPIRE_EXPORT_DOCKER_SOCKET_APPROVAL_REQUIRED' }
 if ($env:OS -ne 'Windows_NT') { throw 'SPIRE_EXPORT_USE_SHELL_ENTRY' }
 $spireEndpoint = if ($env:DOCKER_HOST) { $env:DOCKER_HOST } else { docker context inspect --format '{{.Endpoints.docker.Host}}' }
 if ($spireEndpoint -notmatch '^(npipe|unix)://') { throw 'SPIRE_EXPORT_LOCAL_DAEMON_REQUIRED' }
@@ -27,7 +28,7 @@ if (Test-Path -LiteralPath $spireEnv) {
 $spireOutput = Join-Path $PSScriptRoot 'runtime/installed-composition'
 New-Item -ItemType Directory -Force -Path $spireOutput | Out-Null
 $spireHelper = $Project + '-composition-' + [Guid]::NewGuid().ToString('N')
-docker run --rm --name $spireHelper --user 0:0 --read-only --network none --cap-drop ALL --security-opt no-new-privileges:true `
+docker run --rm --name $spireHelper --user 0:0 --read-only --network none --pids-limit 128 --cap-drop ALL --security-opt no-new-privileges:true `
     --label io.aelev.owner=infrastructure-spire --label io.aelev.role=operator-composition-export `
     --label "io.aelev.installation=$Project" --memory 256m --tmpfs /tmp:mode=1777,size=16m `
     --mount type=bind,source=/var/run/docker.sock,target=/var/run/docker.sock `

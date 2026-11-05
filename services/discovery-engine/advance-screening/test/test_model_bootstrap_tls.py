@@ -91,7 +91,7 @@ def test_other_installation_cannot_read_bootstrap(
         other,
         issuer,
         name="client",
-        uri="spiffe://aelev/advance-screening/control/other",
+        uri="spiffe://drp.local/advance-screening/control/other",
     )
     for name in ("client.crt", "client.key"):
         atomic(client.root / name, (other / name).read_bytes())

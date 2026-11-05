@@ -29,7 +29,7 @@ class EnrollmentServer(http.server.ThreadingHTTPServer):
             root / "listener",
             root / "issuer",
             name="server",
-            uri="spiffe://aelev/advance-screening/enrollment/" + installation,
+            uri="spiffe://drp.local/advance-screening/enrollment/" + installation,
             server_name=origin({**state, "url": state["enrollment_url"]})[0],
         )
         self.context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)

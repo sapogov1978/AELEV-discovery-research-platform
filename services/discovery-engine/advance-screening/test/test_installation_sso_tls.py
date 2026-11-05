@@ -29,7 +29,7 @@ def test_sealed_inputs_https_journal_repeat_and_revocation(
         credentials,
         issuer,
         name="server",
-        uri="spiffe://aelev/fixture/sso",
+        uri="spiffe://drp.local/fixture/sso",
         server_name="127.0.0.1",
     )
     api: IdentityAPI

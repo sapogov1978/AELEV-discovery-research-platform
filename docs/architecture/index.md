@@ -8,6 +8,11 @@
 - [Каскад Discovery](23-discovery-cascade.md)
 - [Оценка моделей](24-discovery-model-evaluation.md)
 - [Policy Management](25-policy-management.md)
+- [Модель изоляции владельца](26-tenancy.md)
+- [Модель угроз](../security/threat-model.md)
+- [Показатели и цели эксплуатации](../operations/service-objectives.md)
+- [Ёмкость и испытания устойчивости](../operations/capacity-and-resilience.md)
+- [Сквозная проверка и restore-drill](../operations/end-to-end-and-restore.md)
 
 ## Диаграммы
 

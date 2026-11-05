@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-11-05
+
+- Преобразованы замечания архитектурного аудита F-01…F-10 и ворота G0…G3 в явную remediation matrix без изменения исходного заключения и без ложного объявления внешних проверок пройденными.
+- GitHub audit расширен до исчерпывающей matrix из 28 Python-проектов и семи UI-пакетов с тестами, сборками, lock/dependency audit, Bandit, локальным Semgrep, secret scan, container-user gate и проверкой quickstart; внешние Actions закреплены полными commit SHA.
+- Добавлены модель угроз и trust DFD, обязательная форма SLI/SLO, capacity/chaos model, single-owner tenancy, supply-chain policy и runbook полного cascade/restore с измеряемыми RPO/RTO.
+- Standalone SPIFFE defaults и сетевые E2E переведены на `drp.local`; совместимые `AELEV_*` identifiers явно отделены от identity продукта.
+- UI и Keycloak runtime фиксируют непривилегированные UID, а остальные Dockerfile без final `USER` классифицированы исполняемым точным реестром исключений.
+- SPIRE operator helpers закрыто требуют одноразовое подтверждение root-equivalent Docker socket, запускаются без сети и с пределом процессов; постоянные роли socket не получают.
+- Устранена неоднозначность одинаковых ADR numbers через namespace `DRP-ADR-NNNN` и основной маршрут из 24 канонических решений без переписывания принятых ADR.
+
 ## 2026-11-02
 
 - Добавлена единая команда `./drp up` для воспроизводимого запуска продукта после чистого clone: она создаёт локальную исключённую из Git конфигурацию и PKI, собирает образы, выполняет владельческие миграции и provision-задачи, запускает интерфейсы и API и проверяет их доступность; LLM-модели, модельные workers и Translator API/очереди/worker в профиль не входят.

@@ -37,4 +37,4 @@ Compose render для owner trees требует локальных `.env`, secr
 
 ## Evidence
 
-Полный список архитектурных связей находится в [трассируемости](../audit/TRACEABILITY.md), а выполненные и внешние проверки — в [validation record](../audit/VALIDATION.md). Состояние конкретного сервиса уточняется только его `README.md`, `SPEC.md`, `USER_MANUAL.md` и test evidence.
+Полный список архитектурных связей находится в [трассируемости](../audit/TRACEABILITY.md), выполненные и внешние проверки — в [validation record](../audit/VALIDATION.md), а устранение замечаний независимого review — в [remediation matrix](../audit/REMEDIATION.md). Состояние конкретного сервиса уточняется только его `README.md`, `SPEC.md`, `USER_MANUAL.md` и test evidence.

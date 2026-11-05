@@ -10,6 +10,10 @@ spire_project=$2
 spire_runtime_image=$3
 spire_installer_image=$4
 shift 4
+if [ "${DRP_SPIRE_DOCKER_SOCKET_APPROVAL:-}" != 'operator-root-equivalent-v1' ]; then
+  echo 'SPIRE_INSTALL_DOCKER_SOCKET_APPROVAL_REQUIRED' >&2
+  exit 77
+fi
 case "$spire_role" in server|agent|authorize|revoke|inspect|observation|export-bootstrap) ;; *) exit 64 ;; esac
 case "$spire_project" in ''|*[!a-z0-9_-]*) exit 64 ;; esac
 case $(uname -s) in Darwin) spire_host_os=Darwin ;; Linux) spire_host_os=Linux ;; *) echo 'USE_INSTALL_PS1' >&2; exit 78 ;; esac
@@ -48,7 +52,7 @@ if [ -z "$spire_authority" ]; then
 fi
 spire_authority=${spire_authority:-$spire_empty_input}
 exec_status=0
-docker run --rm --user 0:0 --read-only --cap-drop ALL --security-opt no-new-privileges:true \
+docker run --rm --user 0:0 --read-only --network none --pids-limit 128 --memory 512m --cap-drop ALL --security-opt no-new-privileges:true \
   --label io.aelev.owner=infrastructure-spire --label io.aelev.role=operator-installer --label "io.aelev.installation=$spire_project" \
   --tmpfs /tmp:size=16m,mode=1777 \
   --mount type=bind,source=/var/run/docker.sock,target=/var/run/docker.sock \

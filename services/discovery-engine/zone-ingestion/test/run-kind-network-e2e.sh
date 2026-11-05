@@ -83,11 +83,11 @@ import json,sys
 from datetime import datetime,timedelta,timezone
 from pathlib import Path
 value=json.loads(Path(sys.argv[1]).read_text())
-value['identity']='spiffe://aelev.local/ns/zone-ingestion-e2e/sa/zone-worker'
+value['identity']='spiffe://drp.local/ns/zone-ingestion-e2e/sa/zone-worker'
 value['expires_at']=(datetime.now(timezone.utc)+timedelta(hours=1)).isoformat()
 Path(sys.argv[2]).write_text(json.dumps(value))
 PY
-GRANT_KEY=$(python3 -c "import hashlib; print(hashlib.sha256(b'spiffe://aelev.local/ns/zone-ingestion-e2e/sa/zone-worker').hexdigest()+'.json')")
+GRANT_KEY=$(python3 -c "import hashlib; print(hashlib.sha256(b'spiffe://drp.local/ns/zone-ingestion-e2e/sa/zone-worker').hexdigest()+'.json')")
 docker build \
     --target runtime \
     --tag aelev-zone-ingestion:network-e2e \
@@ -133,7 +133,7 @@ openssl x509 -req -days 1 \
     -out "$TEMP_ROOT/server.pem" >/dev/null 2>&1
 
 cat >"$TEMP_ROOT/client.ext" <<'EOF'
-subjectAltName=URI:spiffe://aelev.local/ns/zone-ingestion-e2e/sa/zone-worker
+subjectAltName=URI:spiffe://drp.local/ns/zone-ingestion-e2e/sa/zone-worker
 extendedKeyUsage=clientAuth
 EOF
 openssl req -newkey rsa:2048 -nodes \

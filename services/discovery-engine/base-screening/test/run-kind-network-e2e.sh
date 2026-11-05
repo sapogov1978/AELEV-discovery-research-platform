@@ -57,11 +57,11 @@ import json,sys
 from datetime import datetime,timedelta,timezone
 from pathlib import Path
 value=json.loads(Path(sys.argv[1]).read_text())
-value['identity']='spiffe://aelev.local/ns/base-screening-e2e/sa/base-screening-worker'
+value['identity']='spiffe://drp.local/ns/base-screening-e2e/sa/base-screening-worker'
 value['expires_at']=(datetime.now(timezone.utc)+timedelta(hours=1)).isoformat()
 Path(sys.argv[2]).write_text(json.dumps(value))
 PY
-GRANT_KEY=$(python3 -c "import hashlib; print(hashlib.sha256(b'spiffe://aelev.local/ns/base-screening-e2e/sa/base-screening-worker').hexdigest()+'.json')")
+GRANT_KEY=$(python3 -c "import hashlib; print(hashlib.sha256(b'spiffe://drp.local/ns/base-screening-e2e/sa/base-screening-worker').hexdigest()+'.json')")
 docker build --target runtime --tag aelev-base-screening:network-e2e --file "$SERVICE_ROOT/Dockerfile" "$SERVICE_ROOT"
 "$KIND_BIN" load docker-image --name "$CLUSTER_NAME" "$GATEWAY_IMAGE" aelev-base-screening:network-e2e
 
@@ -94,8 +94,8 @@ issue_client() {
     openssl req -newkey rsa:2048 -nodes -subj "/CN=$NAME" -keyout "$TEMP_ROOT/$NAME.key" -out "$TEMP_ROOT/$NAME.csr" >/dev/null 2>&1
     openssl x509 -req -days 1 -in "$TEMP_ROOT/$NAME.csr" -CA "$TEMP_ROOT/ca.pem" -CAkey "$TEMP_ROOT/ca.key" -CAcreateserial -extfile "$TEMP_ROOT/$NAME.ext" -out "$TEMP_ROOT/$NAME.pem" >/dev/null 2>&1
 }
-issue_client base-screening-worker spiffe://aelev.local/ns/base-screening-e2e/sa/base-screening-worker
-issue_client rejected-worker spiffe://aelev.local/ns/base-screening-e2e/sa/revoked-worker
+issue_client base-screening-worker spiffe://drp.local/ns/base-screening-e2e/sa/base-screening-worker
+issue_client rejected-worker spiffe://drp.local/ns/base-screening-e2e/sa/revoked-worker
 
 "$KUBECTL_BIN" --context "kind-$CLUSTER_NAME" create namespace base-screening-e2e --save-config
 "$KUBECTL_BIN" --context "kind-$CLUSTER_NAME" --namespace base-screening-e2e create secret generic base-screening-egress-identity --from-file=tls.crt="$TEMP_ROOT/server.pem" --from-file=tls.key="$TEMP_ROOT/server.key" --from-file=ca.pem="$TEMP_ROOT/ca.pem"

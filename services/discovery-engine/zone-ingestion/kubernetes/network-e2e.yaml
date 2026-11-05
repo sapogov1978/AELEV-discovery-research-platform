@@ -44,7 +44,7 @@ spec:
             - name: AELEV_INFRASTRUCTURE_PUBLIC_EGRESS_GATEWAY_PER_HOST_INTERVAL_SECONDS
               value: "0"
             - name: AELEV_INFRASTRUCTURE_PUBLIC_EGRESS_GATEWAY_TRUST_DOMAIN
-              value: aelev.local
+              value: drp.local
             - name: AELEV_INFRASTRUCTURE_PUBLIC_EGRESS_GATEWAY_GRANTS_DIRECTORY
               value: /grants
             - name: AELEV_INFRASTRUCTURE_PUBLIC_EGRESS_GATEWAY_LOG_LEVEL

@@ -317,7 +317,7 @@ def test_real_https_never_follows_redirect_with_credentials(
         credentials,
         issuer,
         name="server",
-        uri="spiffe://aelev/fixture/oidc",
+        uri="spiffe://drp.local/fixture/oidc",
         server_name="127.0.0.1",
     )
     observed: list[tuple[str, str, str | None, bytes]] = []

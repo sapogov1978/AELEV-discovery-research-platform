@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "bandit_version": "1.8.6",
+  "scope": "canonical non-test Python; generated runtime copies and test fixtures excluded",
+  "maximum_medium_findings": {
+    "B104": {"count": 22, "disposition": "Explicit network listeners; admission is controlled by TLS, exact identity and deployment policy, not loopback-only binding."},
+    "B108": {"count": 17, "disposition": "Private temporary paths are used inside isolated containers or are combined with owner and permission checks."},
+    "B310": {"count": 20, "disposition": "URL inputs are validated against exact scheme, host, redirect and destination rules before retrieval."},
+    "B314": {"count": 4, "disposition": "XML input is bounded and used for platform-owned launch metadata; no entity expansion or network resolution is admitted."},
+    "B608": {"count": 28, "disposition": "Dynamic SQL fragments come only from fixed owner tables, inspected-and-quoted identifiers or closed internal enum fragments; values remain bound parameters."},
+    "B615": {"count": 1, "disposition": "The model acquisition path verifies the immutable owner source lock and artifact digests before activation; model runtime remains outside the default product profile."}
+  }
+}

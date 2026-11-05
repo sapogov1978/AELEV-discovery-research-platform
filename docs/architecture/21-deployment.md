@@ -24,6 +24,8 @@
 
 Каждый owner prefix, `.env.example`, secret directory и certificate lifecycle остаются внутри его дерева. `.env`, private keys, provider credentials, runtime databases и model weights не входят в Git или audit snapshot.
 
+Самостоятельный trust domain локального профиля — `drp.local`. Префикс `AELEV_*` в части совместимых env/schema identifiers не является SPIFFE trust domain, product identity или общей областью данных; новые identity defaults не используют исходное имя.
+
 Файл секрета монтируется read-only с проверкой owner/mode. Для атомарно обновляемых certificates и service configuration монтируется каталог, а не отдельный файл, чтобы replacement не оставлял runtime на отсоединённом inode.
 
 ## Профили запуска
@@ -58,3 +60,4 @@ Local render и unit tests не доказывают production admission. Produ
 - [ADR-0170](../adr/20261028-0170-uniform-owner-compute-station-entry.md)
 - [ADR-0171](../adr/20261028-0171-recovery-resume-and-compose-handoff.md)
 - [ADR-0010 продукта](../adr/20261102-0010-local-product-quickstart.md)
+- [Канонические aliases ADR](../adr/CANONICAL.md)

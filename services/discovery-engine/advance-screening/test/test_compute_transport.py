@@ -77,7 +77,7 @@ def test_missing_credentials_do_not_fall_back_to_plaintext(tmp_path: Path) -> No
 
 
 def test_same_issuer_does_not_authorize_a_different_installation() -> None:
-    own = "spiffe://aelev/advance-screening/control/own-installation"
+    own = "spiffe://drp.local/advance-screening/control/own-installation"
     assert peer_allowed({"subjectAltName": [("URI", own)]}, "own-installation")
     assert not peer_allowed({"subjectAltName": [("URI", own)]}, "different")
     assert not peer_allowed({"subjectAltName": [("DNS", own)]}, "own-installation")

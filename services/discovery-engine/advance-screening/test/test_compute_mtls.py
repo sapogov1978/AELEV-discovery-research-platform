@@ -31,7 +31,7 @@ def remote(tmp_path: Path) -> Iterator[tuple[ModelClient, ComputeServer, Path]]:
         credentials,
         issuer,
         name="server",
-        uri="spiffe://aelev/advance-screening/compute/own-installation",
+        uri="spiffe://drp.local/advance-screening/compute/own-installation",
         server_name="127.0.0.1",
     )
     atomic(credentials / "client-ca.crt", (issuer / "ca.crt").read_bytes())
@@ -83,7 +83,7 @@ def remote(tmp_path: Path) -> Iterator[tuple[ModelClient, ComputeServer, Path]]:
         client_root,
         issuer,
         name="client",
-        uri="spiffe://aelev/advance-screening/control/own-installation",
+        uri="spiffe://drp.local/advance-screening/control/own-installation",
     )
     atomic(client_root / "ca.crt", (issuer / "ca.crt").read_bytes())
     atomic(
@@ -207,7 +207,7 @@ def test_valid_certificate_for_another_installation_is_rejected(
         other,
         issuer,
         name="client",
-        uri="spiffe://aelev/advance-screening/control/different-installation",
+        uri="spiffe://drp.local/advance-screening/control/different-installation",
     )
     for name in ("client.crt", "client.key"):
         atomic(client.root / name, (other / name).read_bytes())

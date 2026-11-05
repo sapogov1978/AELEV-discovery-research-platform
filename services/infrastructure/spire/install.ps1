@@ -6,6 +6,7 @@ param(
     [Parameter(ValueFromRemainingArguments=$true)][string[]]$ServerOptions
 )
 $ErrorActionPreference = 'Stop'
+if ($env:DRP_SPIRE_DOCKER_SOCKET_APPROVAL -ne 'operator-root-equivalent-v1') { throw 'SPIRE_INSTALL_DOCKER_SOCKET_APPROVAL_REQUIRED' }
 if ($env:OS -ne 'Windows_NT') { throw 'SPIRE_INSTALL_USE_SHELL_ENTRY' }
 $spireEndpoint = if ($env:DOCKER_HOST) { $env:DOCKER_HOST } else { docker context inspect --format '{{.Endpoints.docker.Host}}' }
 if ($spireEndpoint -notmatch '^(npipe|unix)://') { throw 'SPIRE_INSTALL_LOCAL_DAEMON_REQUIRED' }
@@ -42,7 +43,7 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'SPIRE_INSTALL_STATE_UNAVAILABLE' }
     }
     if (-not $spireAuthority) { $spireAuthority = $spireEmpty }
-    docker run --rm --user 0:0 --read-only --cap-drop ALL --security-opt no-new-privileges:true `
+    docker run --rm --user 0:0 --read-only --network none --pids-limit 128 --memory 512m --cap-drop ALL --security-opt no-new-privileges:true `
         --label io.aelev.owner=infrastructure-spire --label io.aelev.role=operator-installer --label "io.aelev.installation=$Project" `
         --tmpfs /tmp:size=16m,mode=1777 `
         --mount type=bind,source=/var/run/docker.sock,target=/var/run/docker.sock `

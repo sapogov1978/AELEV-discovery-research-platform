@@ -87,7 +87,7 @@ def main() -> int:
     actual_adrs = {
         path.relative_to(root).as_posix()
         for path in (root / "docs/adr").rglob("*.md")
-        if path.name != "INDEX.md"
+        if path.name not in {"INDEX.md", "CANONICAL.md"}
     }
     if actual_adrs != set(by_path):
         for path in sorted(actual_adrs - set(by_path)):

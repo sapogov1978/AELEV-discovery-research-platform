@@ -18,3 +18,4 @@ RUN platform_authority="${AELEV_DSC_PLATFORM_UI_ORIGIN#https://}" \
     && sed -i "s|__PLATFORM_UI_ORIGIN__|${AELEV_DSC_PLATFORM_UI_ORIGIN}|g" /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 8080
+USER 101:101

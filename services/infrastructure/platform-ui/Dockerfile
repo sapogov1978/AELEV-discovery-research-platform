@@ -54,3 +54,4 @@ USER 101:101
 FROM ${NGINX_IMAGE} AS ui
 COPY --from=frontend-build /work/dist /usr/share/nginx/html
 EXPOSE 8443
+USER 101:101
