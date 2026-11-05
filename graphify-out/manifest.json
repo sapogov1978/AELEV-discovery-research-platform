@@ -8295,9 +8295,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1793878531.2585378,
-    "seen": 1793878558.088588,
-    "ast_hash": "01bc21f48847579c83a9ef73a5217833",
+    "mtime": 1793878738.419829,
+    "seen": 1793878761.780492,
+    "ast_hash": "427f8efb39b94e0f8add729da65566f7",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -13305,9 +13305,9 @@
     "semantic_hash": ""
   },
   "tools/model_station_installer/installer.py": {
-    "mtime": 1793878531.2576,
-    "seen": 1793878558.08847,
-    "ast_hash": "e9487b7a2c5dcc45f3940cf7968e8949",
+    "mtime": 1793878738.6110694,
+    "seen": 1793878761.780392,
+    "ast_hash": "e2456d770e22c9bbf9fe08e1ba7c40ed",
     "semantic_hash": ""
   },
   "tools/model_station_installer/python-windows-lock.json": {

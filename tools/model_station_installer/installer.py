@@ -67,7 +67,11 @@ foreach ($root in $roots) {
 }
 """
     environment = {
-        **os.environ,
+        **{
+            key: value
+            for key, value in os.environ.items()
+            if key.upper() != "PSMODULEPATH"
+        },
         "DRP_INSTALL_PRIVATE_ROOT": str(root / "_files"),
         "DRP_INSTALL_PRIVATE_CREATE": "1" if initialize else "0",
     }
