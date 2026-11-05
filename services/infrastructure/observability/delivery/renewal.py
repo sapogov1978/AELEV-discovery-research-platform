@@ -855,68 +855,43 @@ def rotate(
                     0o600,
                 )
                 os.close(descriptor)
-                if (
-                    item.get("previous_issuer_active") is True
-                    or item.get("legacy_profile_active") is True
-                ):
-                    request = certificate.parent / (
-                        ".telemetry-renewal-" + secrets.token_hex(16) + ".csr"
-                    )
-                    extension = certificate.parent / (
-                        ".telemetry-renewal-" + secrets.token_hex(16) + ".cnf"
-                    )
-                    try:
-                        extra: tuple[str, ...] = ()
-                        if item.get("legacy_profile_active") is True:
-                            atomic(
-                                extension,
-                                b"basicConstraints=critical,CA:FALSE\n",
-                                0o600,
-                            )
-                            extra = ("-extfile", str(extension))
-                        openssl(
-                            config,
-                            "x509",
-                            "-x509toreq",
-                            "-in",
-                            str(certificate),
-                            "-signkey",
-                            entry["key"],
-                            "-copy_extensions",
-                            "copyall",
-                            "-out",
-                            str(request),
+                # A CA-signed leaf is not a self-signed input to `x509 -CA`.
+                # Rebuild a CSR with the existing key on every supported OpenSSL.
+                # The candidate still passes the exact scope checks below.
+                request = certificate.parent / (
+                    ".telemetry-renewal-" + secrets.token_hex(16) + ".csr"
+                )
+                extension = certificate.parent / (
+                    ".telemetry-renewal-" + secrets.token_hex(16) + ".cnf"
+                )
+                try:
+                    extra: tuple[str, ...] = ()
+                    if item.get("legacy_profile_active") is True:
+                        atomic(
+                            extension,
+                            b"basicConstraints=critical,CA:FALSE\n",
+                            0o600,
                         )
-                        openssl(
-                            config,
-                            "x509",
-                            "-req",
-                            "-in",
-                            str(request),
-                            "-CA",
-                            entry["issuer_certificate"],
-                            "-CAkey",
-                            entry["issuer_key"],
-                            "-set_serial",
-                            str(secrets.randbits(128) | 1),
-                            "-days",
-                            str(DAYS),
-                            "-sha256",
-                            "-copy_extensions",
-                            "copyall",
-                            *extra,
-                            "-out",
-                            str(candidate),
-                        )
-                    finally:
-                        request.unlink(missing_ok=True)
-                        extension.unlink(missing_ok=True)
-                else:
+                        extra = ("-extfile", str(extension))
                     openssl(
                         config,
                         "x509",
+                        "-x509toreq",
                         "-in",
                         str(certificate),
+                        "-signkey",
+                        entry["key"],
+                        "-copy_extensions",
+                        "copyall",
+                        "-out",
+                        str(request),
+                    )
+                    openssl(
+                        config,
+                        "x509",
+                        "-req",
+                        "-in",
+                        str(request),
                         "-CA",
                         entry["issuer_certificate"],
                         "-CAkey",
@@ -926,9 +901,15 @@ def rotate(
                         "-days",
                         str(DAYS),
                         "-sha256",
+                        "-copy_extensions",
+                        "copyall",
+                        *extra,
                         "-out",
                         str(candidate),
                     )
+                finally:
+                    request.unlink(missing_ok=True)
+                    extension.unlink(missing_ok=True)
                 metadata = certificate.stat()
                 os.chown(candidate, metadata.st_uid, metadata.st_gid)
                 os.chmod(candidate, stat.S_IMODE(metadata.st_mode))

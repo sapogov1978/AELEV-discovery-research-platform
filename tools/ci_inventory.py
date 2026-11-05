@@ -8,7 +8,7 @@ import json
 import sys
 from pathlib import Path
 
-MODES = {"pytest", "unittest", "lock-only"}
+MODES = {"pytest", "lock-only"}
 
 
 def load(root: Path) -> dict[str, object]:
@@ -49,8 +49,15 @@ def validate(root: Path, value: dict[str, object]) -> list[str]:
             for candidate in directory.glob(pattern)
         ):
             errors.append(f"pytest suite has no local tests: {path}")
-        if mode == "unittest" and not (directory / "test_experiment.py").is_file():
-            errors.append(f"unittest suite lacks test_experiment.py: {path}")
+        if "test_owner" in entry:
+            owner = entry["test_owner"]
+            parents = {parent.as_posix() for parent in Path(path).parents}
+            if owner not in parents or not any(
+                candidate.get("path") == owner and candidate.get("mode") == "pytest"
+                for candidate in python
+                if isinstance(candidate, dict)
+            ):
+                errors.append(f"invalid parent test owner: {path}: {owner}")
 
     actual_python = {
         path.parent.relative_to(root).as_posix()

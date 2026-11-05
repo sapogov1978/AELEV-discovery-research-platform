@@ -2,6 +2,11 @@
 
 ## 2026-11-05
 
+- После первого удалённого CI исправлены пути импорта Python и дочерних health-проб, загрузка Swagger assets из канонических checksum-pinned Dockerfile, классификация тестов модельного эксперимента и устаревшие ожидания бесконечного restart в проверках Kafka/MinIO; opt-in SPIRE E2E явно передаёт операторское подтверждение socket.
+- Для привилегированных `recovery.py`, `recovery_cli.py` и `recovery_host.py` измерено покрытие строк и ветвей; отдельный CI gate сохраняет JUnit/JSON и проверяет пороги каждого модуля, пропавший или пустой модуль блокирует результат.
+- Исправлен устаревший SHA-256 standalone-контракта Translator: генератор нейтрализации теперь обновляет существующий checksum; публичная схема не изменена. Производные Swagger assets проверяются по каноническим build-checksums и не попадают в Git.
+- Реальный Linux CI выявил несовместимость повторной подписи leaf с OpenSSL 3.0: Telemetry Delivery теперь всегда создаёт CSR прежним ключом и сохраняет прежние проверки scope, цепочки и намерений перед публикацией.
+
 - Преобразованы замечания архитектурного аудита F-01…F-10 и ворота G0…G3 в явную remediation matrix без изменения исходного заключения и без ложного объявления внешних проверок пройденными.
 - GitHub audit расширен до исчерпывающей matrix из 28 Python-проектов и семи UI-пакетов с тестами, сборками, lock/dependency audit, Bandit, локальным Semgrep, secret scan, container-user gate и проверкой quickstart; внешние Actions закреплены полными commit SHA.
 - Добавлены модель угроз и trust DFD, обязательная форма SLI/SLO, capacity/chaos model, single-owner tenancy, supply-chain policy и runbook полного cascade/restore с измеряемыми RPO/RTO.

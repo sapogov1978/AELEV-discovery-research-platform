@@ -16,6 +16,8 @@ These controls do not record a passing remote run until GitHub executes the work
 
 ## Local remediation validation on 2026-11-05
 
+Первый удалённый запуск [41943279367](https://github.com/sapogov1978/discovery-research-platform/actions/runs/41943279367) прошёл архитектурные/security gates, quickstart и все семь UI tests/build/dependency audits, но выявил дефекты Python test entrypoints, устаревшие restart assertions и checksum Translator. Эти дефекты исправлены последующим изменением; результат повторного workflow фиксируется после его завершения. Локально подтверждены Platform UI 238 passed, Kafka 70 passed, MinIO 15 passed, PostgreSQL 174 passed, Public Egress Gateway 101 passed и Translator 322 passed / 17 skipped. Все 27 закреплённых contract artifacts теперь проверяет отдельный checksum gate.
+
 - Boundary scan passed for 2,622 text files; Markdown links passed for 3,767 local targets; JSON parsing passed for 2,296 files.
 - Architecture traceability passed for 160 ADRs, 69 concrete service ADR targets, 14 normative contracts and 12 behavior chains; Mermaid completeness remained 21 owner diagrams, four compositions and nine upper-level views.
 - CI inventory passed for all 28 Poetry projects and seven UI packages; container classification passed for 48 Dockerfiles with 38 explicit non-root final users and ten reviewed exact exceptions.

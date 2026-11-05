@@ -160,6 +160,11 @@ def scrub_standalone_schema(path: Path) -> None:
     value["canonical_source"] = "service-owned standalone contract snapshot"
     scrub_enums(value)
     dump(path, value)
+    checksum = path.with_suffix(".sha256")
+    if checksum.exists():
+        checksum.write_text(
+            hashlib.sha256(path.read_bytes()).hexdigest() + "\n", encoding="utf-8"
+        )
 
 
 def main() -> None:

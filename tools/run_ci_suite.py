@@ -4,15 +4,22 @@
 from __future__ import annotations
 
 import argparse
-import json
+import os
 import subprocess
 from pathlib import Path
 
 from ci_inventory import load, validate
+from prepare_ci_assets import prepare
 
 
 def run(command: list[str], directory: Path) -> None:
-    subprocess.run(command, cwd=directory, check=True)
+    environment = dict(os.environ)
+    environment["PYTHONPATH"] = os.pathsep.join(
+        str(path) for path in (directory, directory / "src")
+    )
+    if directory.name == "translator-service":
+        environment["AELEV_TRANSLATION_CONTRACT_ROOT"] = str(directory / "contracts")
+    subprocess.run(command, cwd=directory, env=environment, check=True)
 
 
 def main() -> int:
@@ -47,15 +54,11 @@ def main() -> int:
         run(["poetry", "check", "--lock"], directory)
         return 0
     run(["poetry", "install", "--no-interaction", "--no-ansi"], directory)
+    prepare(directory)
     if mode == "pytest":
-        run(["poetry", "run", "pytest"], directory)
-    elif mode == "unittest":
-        run(
-            ["poetry", "run", "python", "-m", "unittest", "-v", "test_experiment.py"],
-            directory,
-        )
+        run(["poetry", "run", "python", "-m", "pytest"], directory)
     else:
-        raise SystemExit(f"CI_PYTHON_MODE_UNSUPPORTED: {json.dumps(mode)}")
+        raise SystemExit(f"CI_PYTHON_MODE_UNSUPPORTED: {mode!r}")
     return 0
 
 

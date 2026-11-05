@@ -40,12 +40,25 @@ from aelev_observability_tools import certificate, generate_tls, read_env
 
 def renewed(tls: Path, certificate: Path, destination: Path) -> None:
     """Reissue an isolated fixture with the same key, signer and SAN."""
+    request = destination.with_suffix(".csr")
+    subprocess.run(
+        [
+            "openssl", "x509", "-x509toreq", "-in", str(certificate),
+            "-signkey", str(certificate.with_suffix(".key")),
+            "-copy_extensions", "copyall", "-out", str(request),
+        ],
+        capture_output=True,
+        check=True,
+    )
     subprocess.run(
         [
             "openssl",
             "x509",
+            "-req",
             "-in",
-            str(certificate),
+            str(request),
+            "-copy_extensions",
+            "copyall",
             "-CA",
             str(tls.parent / "issuer/internal-ca.crt"),
             "-CAkey",

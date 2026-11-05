@@ -179,7 +179,7 @@ class MinioConfigurationTest(unittest.TestCase):
         ):
             self.assertTrue((COMPONENT_ROOT / name).is_file(), name)
 
-    def test_restart_policy_distinguishes_persistent_and_one_shot_roles(self) -> None:
+    def test_no_role_receives_an_unbounded_native_restart_budget(self) -> None:
         services = _resolved_compose()["services"]
         one_shot = {
             "site-replication-applier",
@@ -188,8 +188,7 @@ class MinioConfigurationTest(unittest.TestCase):
         }
         self.assertTrue(one_shot.issubset(services))
         for name, service in services.items():
-            expected = "no" if name in one_shot else "unless-stopped"
-            self.assertEqual(service.get("restart"), expected, name)
+            self.assertEqual(service.get("restart"), "no", name)
 
     def test_component_contains_no_consumer_identities(self) -> None:
         consumer = re.compile(

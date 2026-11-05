@@ -62,6 +62,7 @@ def test_shell_install_repeat_register_and_revoke(
             env.pop(key, None)
         if request:
             env["AELEV_INFRASTRUCTURE_SPIRE_INITIAL_INPUT"] = str(initial or tmp_path)
+        env["DRP_SPIRE_DOCKER_SOCKET_APPROVAL"] = "operator-root-equivalent-v1"
         result = subprocess.run(
             [
                 "sh",

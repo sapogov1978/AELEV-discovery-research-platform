@@ -154,9 +154,10 @@ class KafkaConfigurationTest(unittest.TestCase):
                 continue
             self.assertNotRegex(path.read_text(encoding="utf-8"), consumer, str(path))
 
-    def test_persistent_process_restarts(self) -> None:
+    def test_persistent_process_waits_for_recovery_budget_registration(self) -> None:
         compose = COMPOSE_PATH.read_text(encoding="utf-8")
-        self.assertIn("restart: unless-stopped", compose)
+        self.assertNotIn("restart: unless-stopped", compose)
+        self.assertNotIn("restart: always", compose)
         self.assertIn("profiles: [ui]", compose)
         self.assertIn("command: [provision]", compose)
         self.assertIn('restart: "no"', compose)

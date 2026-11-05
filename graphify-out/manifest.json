@@ -1,8 +1,8 @@
 {
   ".github/workflows/audit.yml": {
-    "mtime": 1793839104.079034,
-    "seen": 1793839152.943074,
-    "ast_hash": "fb262d3c3525e4b28566b9de16035435",
+    "mtime": 1793839793.8807223,
+    "seen": 1793839857.587626,
+    "ast_hash": "897fcedc1dc65bcf9f8f861e49dbddd0",
     "semantic_hash": ""
   },
   "docs/audit/adr-lineage.json": {
@@ -4895,10 +4895,10 @@
     "semantic_hash": "1e4ad23acce7d003dc8d51944aa13c2e"
   },
   "services/infrastructure/kafka/test/test_configuration.py": {
-    "mtime": 1793282598.0,
-    "seen": 1793569141.2108312,
-    "ast_hash": "3be4091dd5e1b283d4e760f1e4a58fbd",
-    "semantic_hash": "3be4091dd5e1b283d4e760f1e4a58fbd"
+    "mtime": 1793839506.4702969,
+    "seen": 1793839857.599345,
+    "ast_hash": "0b8508ce56713badcdf9cfa35f647a75",
+    "semantic_hash": ""
   },
   "services/infrastructure/kafka/test/test_native_health.py": {
     "mtime": 1793282598.0,
@@ -5100,10 +5100,10 @@
     "semantic_hash": "c83fd88fd0ca9ea1789f8c462b1dbecb"
   },
   "services/infrastructure/minio/test/test_configuration.py": {
-    "mtime": 1793282598.0,
-    "seen": 1793569141.211366,
-    "ast_hash": "dc76cd0d8bf75f976c1c06bdf831aeb7",
-    "semantic_hash": "dc76cd0d8bf75f976c1c06bdf831aeb7"
+    "mtime": 1793839506.4711385,
+    "seen": 1793839857.599772,
+    "ast_hash": "38dfaa29d614d0b80d4a8fcf62237361",
+    "semantic_hash": ""
   },
   "services/infrastructure/minio/test/test_publisher_health.py": {
     "mtime": 1793282598.0,
@@ -5259,10 +5259,10 @@
     "semantic_hash": "a0d6f12a84f651c890086621deaadf9d"
   },
   "services/infrastructure/observability/delivery/renewal.py": {
-    "mtime": 1793282598.0,
-    "seen": 1793569141.211767,
-    "ast_hash": "fb40c01578e66f0617393de2bf0807a6",
-    "semantic_hash": "fb40c01578e66f0617393de2bf0807a6"
+    "mtime": 1793839769.1312184,
+    "seen": 1793839857.600124,
+    "ast_hash": "51117a697d097a1a59f9eba245855946",
+    "semantic_hash": ""
   },
   "services/infrastructure/observability/delivery/status_publisher.py": {
     "mtime": 1793282598.0,
@@ -5301,10 +5301,10 @@
     "semantic_hash": "35f81e68be95677a6c156f6b5aedb200"
   },
   "services/infrastructure/observability/delivery/test/test_delivery_http.py": {
-    "mtime": 1793282598.0,
-    "seen": 1793569141.211888,
-    "ast_hash": "43d3ab316641d4ec0accc495c93abde6",
-    "semantic_hash": "43d3ab316641d4ec0accc495c93abde6"
+    "mtime": 1793839751.0447373,
+    "seen": 1793839857.600233,
+    "ast_hash": "579ad114336ef7da70f720396bbba156",
+    "semantic_hash": ""
   },
   "services/infrastructure/observability/delivery/test/test_delivery_snapshot.py": {
     "mtime": 1793282598.0,
@@ -6921,10 +6921,10 @@
     "semantic_hash": "fef0c789a786ba7a2b288dbf48b975c6"
   },
   "services/infrastructure/spire/test/test_real_installation.py": {
-    "mtime": 1793282598.0,
-    "seen": 1793569141.217196,
-    "ast_hash": "a5ae2bf4dc3d2df1a156e5ee50fa7aa7",
-    "semantic_hash": "a5ae2bf4dc3d2df1a156e5ee50fa7aa7"
+    "mtime": 1793839506.4721568,
+    "seen": 1793839857.60394,
+    "ast_hash": "203499d2d02176c9a75770340eecb7b4",
+    "semantic_hash": ""
   },
   "services/infrastructure/spire/test/test_real_observation.py": {
     "mtime": 1793282598.0,
@@ -8241,9 +8241,9 @@
     "semantic_hash": "f52afb8f9a0015302e06c8e10f11bd44"
   },
   "tools/audit_boundary.py": {
-    "mtime": 1793571953.7263522,
-    "seen": 1793572707.47002,
-    "ast_hash": "c9692defa12e7eaf3d16139461940faa",
+    "mtime": 1793839679.6487353,
+    "seen": 1793839857.607005,
+    "ast_hash": "ad2b43ce71d75e55e52aad98283cc174",
     "semantic_hash": ""
   },
   "tools/check_architecture_traceability.py": {
@@ -8271,10 +8271,10 @@
     "semantic_hash": "61c04304275b4dd54c4a99e9fe6203e3"
   },
   "tools/prune_contract_artifacts.py": {
-    "mtime": 1793490081.0241208,
-    "seen": 1793569141.220603,
-    "ast_hash": "343a9f2df0419ad9c1dba5398084ab87",
-    "semantic_hash": "343a9f2df0419ad9c1dba5398084ab87"
+    "mtime": 1793839679.6490781,
+    "seen": 1793839857.6071181,
+    "ast_hash": "44718494b648f2631027b2aab2a27f47",
+    "semantic_hash": ""
   },
   ".githooks/pre-commit": {
     "mtime": 1793569731.5697868,
@@ -8295,9 +8295,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1793834781.2444928,
-    "seen": 1793838028.3378282,
-    "ast_hash": "22ee444abf1b5a98f5a9549e171eacc6",
+    "mtime": 1793839751.0464563,
+    "seen": 1793839857.607139,
+    "ast_hash": "b7024d2900783f5b6e80d507d8297744",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -9459,9 +9459,9 @@
     "semantic_hash": ""
   },
   "docs/audit/VALIDATION.md": {
-    "mtime": 1793839181.0831563,
-    "seen": 1793839319.20233,
-    "ast_hash": "348dd126dbdadb6fef4d5fe570148c0c",
+    "mtime": 1793839824.6506572,
+    "seen": 1793839857.60938,
+    "ast_hash": "0299f8746aec64cfca63ee056ece6515",
     "semantic_hash": ""
   },
   "services/discovery-engine/CHANGELOG.md": {
@@ -11169,15 +11169,15 @@
     "semantic_hash": ""
   },
   "services/infrastructure/observability/delivery/README.md": {
-    "mtime": 1793569058.6283717,
-    "seen": 1793569680.402281,
-    "ast_hash": "c4cbe5362e58798e5547714bcefb3797",
+    "mtime": 1793839751.0462155,
+    "seen": 1793839857.613185,
+    "ast_hash": "8af6cbce0f556921ed8624ef995273b6",
     "semantic_hash": ""
   },
   "services/infrastructure/observability/delivery/SPEC.md": {
-    "mtime": 1793491551.503496,
-    "seen": 1793569680.402282,
-    "ast_hash": "967c082128073c94c0806de88c667d2e",
+    "mtime": 1793839751.0457723,
+    "seen": 1793839857.6131861,
+    "ast_hash": "b262c3cb383f2c40b6d0c2b5a678fccf",
     "semantic_hash": ""
   },
   "services/infrastructure/observability/delivery/TASKS.md": {
@@ -13161,21 +13161,21 @@
     "semantic_hash": ""
   },
   "tools/ci_inventory.py": {
-    "mtime": 1793838913.3602502,
-    "seen": 1793838949.240633,
-    "ast_hash": "1c867b16ae40e84409044b3f7e8f3487",
+    "mtime": 1793839506.4687781,
+    "seen": 1793839857.607094,
+    "ast_hash": "94dc2b139651b8fc2e8a19dcffe30246",
     "semantic_hash": ""
   },
   "tools/ci_suites.json": {
-    "mtime": 1793831128.8026497,
-    "seen": 1793838028.3377721,
-    "ast_hash": "2f6bf57db22173a0f72c720ba2bd9e8e",
+    "mtime": 1793839506.468405,
+    "seen": 1793839857.607095,
+    "ast_hash": "8593de2d0d6a70ce996debc0b4258569",
     "semantic_hash": ""
   },
   "tools/run_ci_suite.py": {
-    "mtime": 1793833984.5641003,
-    "seen": 1793838028.3378072,
-    "ast_hash": "437d86d5e08c361f0b6758feea7d5ed0",
+    "mtime": 1793839506.4680867,
+    "seen": 1793839857.607119,
+    "ast_hash": "3152ff54b026b48b6660d6369382d1ba",
     "semantic_hash": ""
   },
   "docs/adr/CANONICAL.md": {
@@ -13197,9 +13197,9 @@
     "semantic_hash": ""
   },
   "docs/audit/REMEDIATION.md": {
-    "mtime": 1793838965.4959457,
-    "seen": 1793839152.9655511,
-    "ast_hash": "561ef0cf99d8ab73cfc0751e6cfb9224",
+    "mtime": 1793839824.649994,
+    "seen": 1793839857.609353,
+    "ast_hash": "688eaa0e8f32f719fba8b440f3df3ad2",
     "semantic_hash": ""
   },
   "docs/operations/capacity-and-resilience.md": {
@@ -13230,6 +13230,30 @@
     "mtime": 1793834316.7789538,
     "seen": 1793838028.339942,
     "ast_hash": "18000446e7ec998cb7781bb97ddee8a3",
+    "semantic_hash": ""
+  },
+  "services/infrastructure/platform-ui/test/__init__.py": {
+    "mtime": 1793839506.469583,
+    "seen": 1793839857.6020968,
+    "ast_hash": "445b8f6bfde1af955beeaa780ed24449",
+    "semantic_hash": ""
+  },
+  "tools/check_contract_digests.py": {
+    "mtime": 1793839824.6494749,
+    "seen": 1793839857.607039,
+    "ast_hash": "d738cdfdc9e38b0de4ed683b660d5e8e",
+    "semantic_hash": ""
+  },
+  "tools/check_recovery_coverage.py": {
+    "mtime": 1793839614.6985238,
+    "seen": 1793839857.607071,
+    "ast_hash": "b3bfa1b5986d797a44f3f3cd8c005a70",
+    "semantic_hash": ""
+  },
+  "tools/prepare_ci_assets.py": {
+    "mtime": 1793839527.1341717,
+    "seen": 1793839857.607117,
+    "ast_hash": "24e06cc2a472263f1673fd4de7ff5ad4",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {

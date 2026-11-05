@@ -4,9 +4,12 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import re
 import sys
 from pathlib import Path
+
+from prepare_ci_assets import ASSET
 
 
 TEXT_SUFFIXES = {
@@ -105,6 +108,16 @@ def main() -> int:
     findings: list[str] = []
     for path in candidates(root):
         relative = path.relative_to(root).as_posix()
+        if path.parent.name == "swagger-assets":
+            dockerfile = path.parent.parent / "Dockerfile"
+            pins = {
+                match.group(3): match.group(1)
+                for line in dockerfile.read_text(encoding="utf-8").splitlines()
+                if (match := ASSET.fullmatch(line))
+            } if dockerfile.is_file() else {}
+            if pins.get(path.name) != hashlib.sha256(path.read_bytes()).hexdigest():
+                findings.append(f"{relative}:unverified-third-party-asset")
+            continue
         try:
             text = path.read_text(encoding="utf-8")
         except UnicodeDecodeError:

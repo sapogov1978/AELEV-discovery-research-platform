@@ -25,7 +25,7 @@
     {"path": "services/infrastructure/public-egress-gateway", "mode": "pytest"},
     {"path": "services/infrastructure/spire", "mode": "pytest"},
     {"path": "services/infrastructure/test_infrastructure", "mode": "pytest"},
-    {"path": "services/infrastructure/translator-service/test/model_comparison", "mode": "unittest"},
+    {"path": "services/infrastructure/translator-service/test/model_comparison", "mode": "lock-only", "test_owner": "services/infrastructure/translator-service"},
     {"path": "services/infrastructure/translator-service", "mode": "pytest"},
     {"path": "services/research-management/discovery-scope", "mode": "pytest"},
     {"path": "services/research-management/policy-management", "mode": "pytest"}
