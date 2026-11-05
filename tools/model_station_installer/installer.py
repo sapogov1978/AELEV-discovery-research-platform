@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import os
@@ -39,7 +40,7 @@ def private_connection(root: Path) -> None:
         return
     marker = root / "_files/state/permissions.json"
     initialize = not marker.exists()
-    script = """+$ErrorActionPreference = 'Stop'
+    script = """$ErrorActionPreference = 'Stop'
 $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User
 $roots = @((Join-Path $env:DRP_INSTALL_PRIVATE_ROOT 'connection'), (Join-Path $env:DRP_INSTALL_PRIVATE_ROOT 'state'))
 foreach ($root in $roots) {
@@ -70,7 +71,13 @@ foreach ($root in $roots) {
         "DRP_INSTALL_PRIVATE_CREATE": "1" if initialize else "0",
     }
     result = subprocess.run(
-        ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", script],
+        [
+            "powershell.exe",
+            "-NoProfile",
+            "-NonInteractive",
+            "-EncodedCommand",
+            base64.b64encode(script.encode("utf-16le")).decode(),
+        ],
         env=environment,
         capture_output=True,
         timeout=30,

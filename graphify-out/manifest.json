@@ -8295,9 +8295,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1793877728.7717645,
-    "seen": 1793877978.757962,
-    "ast_hash": "2d35b0b8e6c55e34e2ee3c15348a16e6",
+    "mtime": 1793878250.0544784,
+    "seen": 1793878272.642088,
+    "ast_hash": "30527254151810df663fbf9fbd841097",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -13287,9 +13287,9 @@
     "semantic_hash": ""
   },
   "docs/audit/MODEL-STATIONS-READINESS.md": {
-    "mtime": 1793877913.251878,
-    "seen": 1793877978.7603168,
-    "ast_hash": "00419fee65f4eed6acfae8682518a7b5",
+    "mtime": 1793878250.0534258,
+    "seen": 1793878272.644373,
+    "ast_hash": "eabd15dbef791591ca4c346609166c0a",
     "semantic_hash": ""
   },
   "docs/operations/model-stations.md": {
@@ -13305,9 +13305,9 @@
     "semantic_hash": ""
   },
   "tools/model_station_installer/installer.py": {
-    "mtime": 1793877823.0226297,
-    "seen": 1793877978.7578702,
-    "ast_hash": "4c7dd025839683129003be89cf012746",
+    "mtime": 1793878250.389333,
+    "seen": 1793878272.641994,
+    "ast_hash": "dbb7d2d1f890d6e61ff546aba80e6b79",
     "semantic_hash": ""
   },
   "tools/model_station_installer/python-windows-lock.json": {
@@ -13317,9 +13317,9 @@
     "semantic_hash": ""
   },
   "tools/test_windows_model_installers.py": {
-    "mtime": 1793877913.2514443,
-    "seen": 1793877978.757951,
-    "ast_hash": "51e7d8885489728a36960661bbbfa04c",
+    "mtime": 1793878250.3892386,
+    "seen": 1793878272.642077,
+    "ast_hash": "f3bea1a842972cde7c971304948227b8",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {

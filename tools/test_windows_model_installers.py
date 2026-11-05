@@ -172,6 +172,22 @@ class DistributionTest(unittest.TestCase):
 
 @unittest.skipUnless(os.name == "nt", "requires Windows")
 class WindowsNativeTest(unittest.TestCase):
+    def test_acl_drift_is_rejected_without_repair(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            (root / "_files/connection").mkdir(parents=True)
+            (root / "_files/state").mkdir()
+            profile = root / "_files/connection/compute.env"
+            profile.write_text("SYNTHETIC=true\n")
+            installer.private_connection(root)
+            subprocess.run(
+                ["icacls.exe", str(profile), "/grant", "*S-1-1-0:(R)"],
+                capture_output=True,
+                check=True,
+            )
+            with self.assertRaises(installer.InstallError):
+                installer.private_connection(root)
+
     def test_exclusive_lock_prevents_two_installers(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -190,6 +206,22 @@ class WindowsNativeTest(unittest.TestCase):
                 continue
             with self.subTest(folder=folder.name):
                 embedded = folder / "_files/python/amd64/python.exe"
+                service = folder / "_files/payload/service"
+                entry = (
+                    (service / "host-runtime/asc_host_container_compute.py")
+                    if folder.name == "DRP-Advance-Screening"
+                    else (service / "compute-runtime/station.py")
+                )
+                help_result = subprocess.run(
+                    [str(embedded), "-I", str(entry), "--help"],
+                    capture_output=True,
+                    check=False,
+                )
+                self.assertEqual(
+                    help_result.returncode,
+                    0,
+                    help_result.stderr.decode("utf-8", errors="replace"),
+                )
                 result = subprocess.run(
                     [
                         str(embedded),

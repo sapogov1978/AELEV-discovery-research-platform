@@ -1,17 +1,17 @@
 # Graph Report - DiscoveryResearchPlatform  (2026-11-05)
 
 ## Corpus Check
-- 2168 files · ~1,365,166 words
+- 2168 files · ~1,365,277 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 317 file(s) not represented in the graph (top: (none) 83, .whl 57, .mmd 38)
 
 ## Summary
-- 25353 nodes · 60453 edges · 1188 communities (1060 shown, 128 thin omitted)
+- 25354 nodes · 60457 edges · 1198 communities (1069 shown, 129 thin omitted)
 - Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 4807 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `fa59d75d`
+- Built from commit: `2550113a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -22,21 +22,21 @@
 - socket
 - json
 - sqlalchemy
-- advance-screening/deployment/USER_MANUAL.md
-- test_kafka_recovery.py
-- test_installation_bootstrap_channel.py
+- advance-screening/SPEC.md
+- atomic
+- ModelUnavailable
 - triage.py
 - atomic
 - test_import_uses_private_input_and_no_local_provider
 - Repository
 - test_private_artifacts.py
-- Repository
+- digest
 - ZoneRepository
 - zone-ingestion/index.md
-- installation-recovery-handoff-result-20261022.md
+- advance-screening/deployment/USER_MANUAL.md
 - Возврат приёма и публикации Base Screening — 23 октября 2026
-- aelev_postgresql/__main__.py
-- zone-ingestion/test/test_runtime_configuration.py
+- Нормативная спецификация PostgreSQL
+- zone_ingestion/runtime.py
 - advance-screening/ui/src/App.tsx
 - asc_host_artifacts.py
 - ref_react
@@ -46,20 +46,20 @@
 - test_infrastructure/test_orchestration.py
 - Repository
 - infrastructure/recovery.py
-- Независимая активация управляющих ролей — 23 октября 2026
-- importlib
-- asc_host_release.py
+- Repository
+- training_protocol.py
+- keycloak/USER_MANUAL.md
 - login-expiry.cjs
 - certificate_delivery.py
-- collections_abc
-- operator_translation.py
+- Docker
+- ssl
 - setup
 - environment
 - test_restore.py
 - test_infrastructure/test_recovery.py
 - GatewayConnection
 - delivery/renewal.py
-- infrastructure/USER_MANUAL.md
+- INDEX.md
 - ModelClient
 - test_bootstrap_connection.py
 - test_delivery_http.py
@@ -74,7 +74,7 @@
 - GatewayHandler
 - host
 - test_installation_identity_operator.py
-- test_windows_authority_uses_its_verified_engine_mount
+- asc_host_egress_binding.py
 - platform-ui/src/App.tsx
 - environment
 - base_screening/repository.py
@@ -106,12 +106,12 @@
 - test_control_recovery.py
 - x-runtime-environment
 - test_fencing_return.py
-- base-screening/test/test_observability.py
+- measured_stage
 - zone_ingestion/kafka_topics.py
 - compose.remote.yml
 - document_text.py
 - test_egress_task.py
-- policy_projection.py
+- policy.py
 - Repository
 - AcceptanceProjection
 - expand
@@ -120,7 +120,7 @@
 - export
 - zone_ingestion/repository.py
 - Store
-- NativeComputeState
+- test_installation_sso.py
 - zone_ingestion/repository.py
 - ZoneIngestionPanel.tsx
 - tempo.yml
@@ -133,7 +133,7 @@
 - test_installation_egress_binding.py
 - loki.yml
 - test_operator_auth.py
-- base-screening/README.md
+- discovery-engine/index.md
 - import_model
 - test_installation_backup.py
 - deep-screening/ui/src/App.tsx
@@ -149,8 +149,8 @@
 - translator-service/SPEC.md
 - test_journal_counters.py
 - public-egress-gateway/renewal.py
-- translator_service/contracts.py
-- advance_screening/worker.py
+- test_every_record_is_bound_before_trimming
+- Repository
 - certificate_lifecycle.py
 - environment
 - spire-agent
@@ -172,22 +172,22 @@
 - advance-screening-compute-native-plan
 - test_native_health.py
 - Руководство по инфраструктурной оркестрации DRP
-- TranslationEngine
+- index_translation_provider.py
 - translator_service/runtime.py
 - environment
 - write
 - installation
 - JournalStatus
 - asyncio
-- apply_locked
+- archive_tree
 - release_admission.py
 - Diagnostics
-- asc_host_recovery.py
+- asc_host_compose.py
 - base-screening/test/test_delivery_snapshot.py
 - keycloak/test/test_status_publisher.py
 - test_authorization.py
 - test_recovery_schedulers.py
-- ssl
+- owner-metrics/exporter.py
 - research.py
 - test_model_wait.py
 - base-screening-topic-provisioner
@@ -239,7 +239,7 @@
 - test_coordinator.py
 - translator-topic-provisioner
 - TranslatorConfigurationTest
-- io
+- aelev_spire/backup.py
 - test_onboarding.py
 - health.c
 - test_installation_state_archive.py
@@ -251,9 +251,9 @@
 - delivery/test/test_renewal.py
 - FencingError
 - test_cancel_suspend.py
-- planned-restart-result-20261025.md
+- test_database_outage_never_commits_or_polls_next_message
 - platform-ui/api.py
-- advance_screening/repository.py
+- test_schema_indexes.py
 - PlatformPage
 - base-screening/ui/package.json
 - deep_screening/health_heartbeat.py
@@ -398,8 +398,8 @@
 - test_migration_history.py
 - test_installation_deployment.py
 - test_native_automatic_preparation.py
-- asc_host_container_compute.py
-- test_index_translation_provider.py
+- export
+- delivery/test/test_configuration.py
 - intake
 - base-screening-snapshot-recovery-worker
 - deep-screening-migrator
@@ -420,7 +420,7 @@
 - advance-screening-worker
 - Ожидание PostgreSQL без рестарта Advance — 21 октября 2026
 - Исходные тексты и полученные переводы
-- test_egress_access.py
+- test_renewal_description.py
 - fixture
 - base-screening-api
 - ADR-0141: Операторская разметка обучает модели только своего сервиса
@@ -440,14 +440,14 @@
 - services
 - Repository
 - Руководство оператора «Области исследования»
-- ADR-0052: Предметно-нейтральная политика исследования Web
+- ADR-0053: Операторский предметный профиль исследования Web
 - test_lifecycle.py
 - Public Egress Gateway
 - Keycloak — руководство пользователя
 - cfg
 - keycloak/recovery.py
-- test_compute_connection_apply.py
-- read_translator_lock
+- installation_activation_probe.py
+- ADR-0160: Deep Screening самостоятельно инъектирует интерфейс, состояние и метрики
 - test_installation_container_logs.py
 - 0070.sql
 - base-screening-delivery-worker
@@ -489,7 +489,7 @@
 - files
 - advance-screening-compute-prepare
 - advance-screening-compute-runtime
-- down
+- Kafka — руководство пользователя
 - zone_ingestion/status_publisher.py
 - ADR-0017: Нулевое доверие и эксплуатационная безопасность
 - tests
@@ -526,9 +526,9 @@
 - advance-screening-consumer
 - advance-screening-outbox
 - advance-screening-trainer
-- base_screening/dashboard_publisher.py
+- fixture
 - test_database_retry.py
-- IanaClient
+- recover_last_evidenced_policy
 - ref_vitest
 - .execute
 - selector
@@ -538,7 +538,7 @@
 - api-health-result-20261021.md
 - context
 - podSelector
-- tomllib
+- read_env
 - kafka-status-provision
 - test_cuda_export.py
 - environment
@@ -565,7 +565,7 @@
 - ADR-0010: Жизненный цикл сенсорного коннектора
 - plistlib
 - translator-service-status-provision
-- grafana/oidc_provision.py
+- deep-screening/compute-runtime/station.py
 - bind
 - delivery/test/test_status_publisher.py
 - ProviderError
@@ -636,7 +636,7 @@
 - GrafanaClient
 - Any
 - resolve
-- advance_screening/documentation.py
+- .training
 - test_dependency_security.py
 - Discovery Engine: группа независимых владельцев
 - ADR-0073: Инфраструктурная оболочка и подключаемые интерфейсы сервисов
@@ -686,7 +686,7 @@
 - extends
 - advance-screening-compute-enrollment
 - services
-- digest
+- test_qwen.py
 - RuntimeAndServiceTest
 - ADR-0081: Бессрочный журнал доставки между стадиями Discovery
 - base_screening/schema_release.py
@@ -700,13 +700,13 @@
 - x-database-identity-source
 - Service zone-egress
 - environment
-- test_windows_model_installers.py
+- policy_management/documentation.py
 - args
 - x-status-environment
 - Handler
 - args
 - volumes
-- ADR-0145: MiniLM исключён из активного исполнения Discovery
+- Установка моделей на отдельной станции
 - x-status-environment
 - x-status-environment
 - environment
@@ -726,7 +726,7 @@
 - Диагностика listener и восстановление приёмника — 21 октября 2026
 - Tempo — руководство пользователя
 - HistoryTest
-- test_recovery_registration.py
+- cache
 - measured_stage
 - frontier_feature_set
 - containers
@@ -760,7 +760,7 @@
 - Grafana — эксплуатация поставщика
 - x-runtime-environment
 - zone-ingestion/kubernetes/kind-config.yaml
-- translator-service/test/validation-result.md
+- fixture
 - ADR-0095: Самостоятельные UI сервисов без инфраструктурного каталога
 - build
 - volumes
@@ -783,7 +783,7 @@
 - spire/compose.yml
 - healthcheck
 - delivery/status_publisher.py
-- create_app
+- test_operator_decisions.py
 - test_deployment_bootstrap.py
 - Telemetry Delivery
 - volumes
@@ -795,9 +795,9 @@
 - spec
 - ports
 - spec
-- ADR-0147: Стендовая маршрутизация Qwen по собственной оценке уверенности
+- index_model.py
 - healthcheck
-- ADR-0149: Единая шкала соответствия сайта политике в Advance Screening
+- test_publisher.py
 - tls_server_config
 - healthcheck
 - cfg
@@ -826,13 +826,13 @@
 - frontier_triage_result
 - include
 - Первоначальный устойчивый SSO-этап — 22 октября 2026
-- ADR-0154: Самостоятельная поставка SPIRE и обновление удостоверений
+- ADR-0094: Файлы оркестрации непосредственно в корне инфраструктуры
 - include
 - Kafka KRaft broker/controller
 - volumes
 - Telemetry Delivery receiver
 - Подключение к Public Egress Gateway
-- main
+- ADR-0114: Независимая инфраструктурная поставка контролируемого публичного доступа
 - OpenTelemetry Collector
 - groups
 - networks
@@ -848,12 +848,12 @@
 - include
 - test_probe_uses_owner_unique_aliases_and_canonical_probe_bodies
 - ADR-0001: Kafka как единственный межсервисный транспорт
-- advance_screening/dashboard_publisher.py
+- ADR-0155: Автоматическое восстановление после временной паузы
 - advance-screening/ui/SPEC.md
 - Platform UI
 - include
 - advance-screening-compute-runtime
-- Логический владелец и Compose-координатор SPIRE — 23 октября 2026
+- ADR-0176: Физическая группа управления исследованием
 - test_frontier_counters.py
 - Advance без доступной модели — 22 октября 2026
 - EnrollmentServer
@@ -870,9 +870,9 @@
 - Runbook Base Screening
 - include
 - .test_executor_updates_a_tiny_synthetic_qwen_adapter
-- ADR-0111: Отдельный операторский вход и явные режимы запуска
+- test_environment.py
 - capsule
-- exercise_cycle
+- installation_native_egress_sandbox.py
 - RegistrationTest
 - base-screening/test/test_self_contained_delivery.py
 - Sandbox
@@ -903,7 +903,7 @@
 - bootstrap.sh script
 - ADR-0036: Допуск внешних источников и операторская проверка
 - ADR-0038: Независимое глобальное заполнение фронтира
-- test_egress_delivery.py
+- fixture
 - installation_handover_fixture.sh script
 - advance-screening/ui/src/vite-env.d.ts
 - bootstrap.sh script
@@ -933,7 +933,7 @@
 - NoRedirect
 - public-egress-gateway/gateway.py
 - ADR-0003: Разделение ограниченных контекстов
-- JsonFormatter
+- test_probe_uses_owner_unique_aliases_and_canonical_probe_bodies
 - ADR-0057: Только локально исполняемые и дообучаемые модели crawler
 - ADR-0063: Семейства документов и многометочное разбиение корпуса crawler
 - ADR-0069: Пересмотр и отзыв положительных и отрицательных решений crawler
@@ -955,12 +955,12 @@
 - ADR-0101: Универсальная оболочка с разделами и состоянием от владельцев
 - ADR-0125: Независимая от получателя публикация Zone Ingestion
 - ADR-0104: Все режимы Compose принадлежат сервисным поставкам
-- ADR-0105: Подтверждаемое присутствие издателя и штатная отписка
+- origin_url
 - ADR-0151: Физическая группа и совместная композиция Discovery Engine
 - ADR-0152: Самостоятельные владельцы вместо общего контура Discovery Registry
 - ADR-0153: Согласованная установка двух частей Advance Screening
-- ADR-0108: Локальный HTTP для операторских интерфейсов с собственной авторизацией
-- ADR-0119: Единая операторская учётная запись и SSO между интерфейсами
+- ADR-0056: Локализованный каскад классификации Web
+- Внутренние события
 - Самостоятельные сервисы Discovery
 - Компактная карточка модели — 18 октября 2026 года
 - ADR-0137: Имя второй стадии Discovery — advance-screening
@@ -977,7 +977,7 @@
 - migration.py
 - Развёртывание
 - test_outbox_reconnects_after_database_process_recovery
-- ADR-0173: Оператор указывает место без ручного восстановления иерархии сайта
+- discovery-cascade.md
 - Repository
 - ADR-0051: Ограниченное хранение нормализованных ревизий зон
 - ADR-0065: Первый production-допуск classifier crawler
@@ -989,7 +989,7 @@
 - ADR-0043: Граница Discovery Engine и первичная оценка домена
 - ADR-0047: Раздельный конвейер сенсорных коннекторов
 - policy_management/status_publisher.py
-- language_name
+- Каскад Discovery
 - ADR-0055: Локальная адаптивная классификация Web
 - ADR-0144: Qwen3-8B для экспертного отсева с отдельными LoRA
 - ADR-0060: Единое бинарное решение о предметной релевантности Web
@@ -1016,29 +1016,29 @@
 - collect
 - BackupTest
 - response
-- ADR-0090: Границы конфигурации инфраструктурных компонентов
+- ADR-0092: Техническая идентичность инфраструктурного MinIO
 - ADR-0044: Точные разрешения для закрытых служебных входов исследования
-- ADR-0161: Порядок функциональной навигации объявляет владелец
-- Оценка моделей Discovery
-- re
-- base_screening/local_health.py
-- JsonFormatter
+- ADR-0103: Инфраструктурная оркестрация без знания потребителей
+- ADR-0162: Deep Screening показывает отобранные домены и управление в карточке очереди
+- installation_ui.py
+- base_screening/health_heartbeat.py
+- ADR-0164: Deep Screening буквально повторяет режимы интерфейса Advance Screening
 - Продлённые SQL/TLS-сертификаты при подготовке Advance — 24 октября 2026
-- ADR-0157: Deep Screening начинается без наследования Source Research
+- ADR-0177: Точная цель исследования и кандидат логического источника
 - Независимый от Docker нативный цикл продления egress — 22 октября 2026
 - Руководство по обучению Qwen3-8B на Mac
 - Журналируемая передача прежнего egress-таймера — 22 октября 2026
 - jobs
 - container
-- ADR-0167: Владельческие заменяемые вычислительные модули моделей
-- ADR-0102: Единый индикатор получения данных под управлением открытого раздела
+- Проверка восстановления Advance, 21 октября 2026
+- Deep Screening: запуск и управление
 - Первый живой сайт Qwen3-8B — 18 октября 2026 года
 - Подключение публичного SPIRE installer — 22 октября 2026
 - with
-- ADR-0041: Управляемый каталог зон и техническое состояние в PostgreSQL
+- Автоматическое восстановление HA после смены аренды — 19 октября 2026 года
 - Спецификация Public Egress Gateway
-- ADR-0169: Нейтральный к движку вычислительный выпуск Deep Screening
-- Проверка готовности Advance Screening — 19 октября 2026
+- prove
+- start
 - ADR-0048: Авторитетное происхождение доменных адресов Discovery
 - ADR-0150: Готовность Advance Screening с отложенной реальной проверкой обучения
 - ADR-0084: Эксперимент обеих моделей на всей операторской разметке
@@ -1046,21 +1046,21 @@
 - ADR-0133: Технический отсев и последовательные повторные проверки Base Screening
 - canonical
 - delivery/delivery.py
-- ADR-0170: Единый владельческий вход вычислительной станции
+- main
 - Ограниченное восстановление инфраструктуры — 18 октября 2026
 - Проверка активации с сохранением предшественников — 22 октября 2026
 - Включение исходящей публикации Advance Screening — 19 октября 2026
-- ADR-0045: Только авторитетные данные IANA и ICANN для каталога и содержимого зон
+- open_links.py
 - command
-- .__init__
+- ADR-0168: Устойчивый конвейер пакетов сенсорной поверхности Deep Screening
 - test_operational_metrics.py
 - ExportBoundaryTest
-- tokenize_target
+- ADR-0010: Воспроизводимый локальный запуск продукта
 - ADR-0067: Содержательный допуск endpoint перед Connector Builder
 - test_progress_is_healthy_only_while_fresh
 - Административный API Base Screening
 - advance_screening/api.py
-- CANONICAL.md
+- architecture/index.md
 - asc_host_installation_state.py
 - Доставка SQL/TLS в собственные volumes — 24 октября 2026
 - pytest
@@ -1069,30 +1069,30 @@
 - test_only_closed_provider_error_codes_cross_output_boundary
 - Подготовка и читающая проверка Kafka topics Advance
 - Завершение согласованной SQL-выкладки — 22 октября 2026
-- Выкладка Base Screening 0077 — 18 октября 2026 года
+- Автоматическая публикация установленного Compose — 22 октября 2026
 - audit.yml
 - Подготовка и применение нативной конфигурации Qwen
 - base_screening/transport.py
 - loki/status_publisher.py
 - test_sqlite_runtime.py
 - test_migration_repeat_binds_public_issuer_input
-- Нормативная спецификация Deep Screening
+- Сохранность материалов перед снятием оболочек — 22 октября 2026
 - deep_screening/local_health.py
 - asc_host_client.py
 - Подготовка распределённой установки: проверка 20 октября 2026 года
-- JsonFormatter
+- Журналируемое снятие предшественников — 22 октября 2026
 - tempo/status_publisher.py
 - Snapshot
 - ADR-0085: Явное операторское включение экспериментального выпуска
 - Рабочий сетевой допуск Advance Screening — 18 октября 2026 года
 - CudaLearningRuntimeTest
-- Обновление центрального приёмника, 21 октября 2026
+- Нативный клиент ограничителя Linux/Windows — 22 октября 2026
 - Page
 - prove
 - Готовность сервисов
 - test_valid_rotated_identity_key_is_loaded_after_refresh_cooldown
 - windows-model-installers
-- target_url
+- candidates
 - Автоматическая подготовка Metal-вычислителя — 22 октября 2026
 - ui-tests
 - Проверка стендовой самооценки и маршрутизации Qwen
@@ -1103,21 +1103,21 @@
 - Сохранение и восстановление базовых весов Metal — 22 октября 2026
 - Журнал издателя Advance — 23 октября 2026
 - Подключение Advance Screening к Grafana — 19 октября 2026
-- Файловая связка управляющего клиента — 22 октября 2026
-- Переключение локальной установки 2026-10-29
+- .run_once
+- translator-service/test/test_observability.py
 - Проверка первого подключения модели
 - LocalQuickstartTest
 - inventory
 - Свежий снимок БД перед переключением — 22 октября 2026
 - Сохранённая конфигурация при переключении — 22 октября 2026
 - HTTP
-- Единая шкала соответствия — 19 октября 2026 года
+- ADR-0139: Готовность продукта Base Screening отделена от допуска конкретной production-платформы
 - Сохранение журналов Advance при подготовке переноса
 - Собственные SPIRE-агенты Advance на стенде
 - test_lost_control_finalization_does_not_repeat_committed_metadata_fetch
 - Сохраняющий импорт прежнего UI Advance — 24 октября 2026
 - HTTP endpoints Public Egress Gateway
-- zipfile
+- Discovery Research Platform
 - Журналируемый перевод нативной модели
 - ExportTests
 - Локальные health-пробы Advance Screening — 18 октября 2026 года
@@ -1142,6 +1142,7 @@
 - Установщик Qwen3-8B
 - Модельные артефакты Advance Screening
 - swagger-live-result.md
+- Сохранение производной конфигурации перед обновлением staging — 24 октября 2026
 - Advance Screening
 - Привязка вычислителя и восстановление обучения
 - 00-vision.md
@@ -1152,7 +1153,9 @@
 - base-screening/vendor/README.md
 - deep-screening/ui/vendor/README.md
 - single-node-lifecycle-result.md
+- Docker-состояние нативного Metal-вычислителя — 22 октября 2026
 - licenses/README.md
+- Конечные restart-политики и автономные проверки — 22 октября 2026
 - sql-operator-result.md
 - translator-service/test/status-labels-result.md
 - discovery-scope/ui/TASKS.md
@@ -1162,11 +1165,18 @@
 - policy-management/ui/vendor/README.md
 - policy-management/vendor/README.md
 - install_git_hooks.sh
+- Установка локальных проб и продления Base Screening — 23 октября 2026
 - Подготовительные архивы после продления SQL-сертификата — 24 октября 2026
+- Наблюдение Advance Screening
+- Проверка компонентов NVIDIA trainer — 2026-10-20
 - main
-- cuda-training-component-20261020.md
-- installation-migration-20261020.md
+- Подготовка переноса существующего Advance, 20 октября 2026
+- Отмена прежних удержаний Advance — 22 октября 2026
+- Распределённый обучающий цикл — 20 октября 2026
+- Контейнерная резервная копия Advance, 21 октября 2026
+- Область исследования
 - Копия технических томов: реализация и граница проверки
+- row
 - Проверка этапа переноса MLX LoRA в GGUF — 19 октября 2026
 - Первоначальная регистрация в существующем восстановлении
 - Подготовка модели из общего переноса — 22 октября 2026
@@ -1192,12 +1202,12 @@
   docs/adr/20261003-0072-owner-local-process-control.md → services/discovery-engine/advance-screening/host-runtime/asc_host_egress_binding.py
 - `Публикация в Kafka` --references--> `owner()`  [INFERRED]
   docs/api/zone-ingestion-admin.md → services/discovery-engine/advance-screening/host-runtime/asc_host_egress_cycle.py
-- `Миграция и откат` --references--> `ExplorationPolicy`  [INFERRED]
-  docs/adr/obsolete/20260910-0052-domain-neutral-web-exploration-policy.md → services/discovery-engine/base-screening/src/base_screening/policy.py
-- `Решение` --references--> `ExplorationPolicy`  [INFERRED]
-  docs/adr/obsolete/20260910-0052-domain-neutral-web-exploration-policy.md → services/discovery-engine/base-screening/src/base_screening/policy.py
 - `Решение` --references--> `ExplorationPolicy`  [INFERRED]
   docs/adr/obsolete/20260911-0053-operator-subject-profile.md → services/discovery-engine/base-screening/src/base_screening/policy.py
+- `Миграция и откат` --references--> `ExplorationPolicy`  [INFERRED]
+  docs/adr/obsolete/20260920-0054-contextual-web-exclusions.md → services/discovery-engine/base-screening/src/base_screening/policy.py
+- `Решение` --references--> `ExplorationPolicy`  [INFERRED]
+  docs/adr/obsolete/20260921-0056-localized-cascade-web-classification.md → services/discovery-engine/base-screening/src/base_screening/policy.py
 
 ## Import Cycles
 - None detected.
@@ -1212,115 +1222,107 @@
 - **Platform status publication flow** — services_infrastructure_spire_architecture_status, services_infrastructure_platform_ui_architecture_publishers, services_infrastructure_platform_ui_architecture_registry, services_infrastructure_platform_ui_architecture_shell [INFERRED 0.85]
 - **Observability storage and query pipeline** — docs_architecture_diagrams_infrastructure_observability_otel, docs_architecture_diagrams_infrastructure_observability_queue, docs_architecture_diagrams_infrastructure_observability_prometheus, services_infrastructure_observability_loki_architecture_loki, services_infrastructure_observability_tempo_architecture_tempo, services_infrastructure_observability_grafana_architecture_grafana [INFERRED 0.95]
 
-## Communities (1188 total, 128 thin omitted)
+## Communities (1198 total, 129 thin omitted)
 
 ### Community 0 - "argparse"
-Cohesion: 0.02
-Nodes (134): main(), main(), Backup, backup_plan(), client(), credential_root(), execute(), file_proof() (+126 more)
+Cohesion: 0.01
+Nodes (126): main(), connection(), decode_status(), Backup, backup_plan(), client(), credential_root(), execute() (+118 more)
 
 ### Community 1 - "installation_identity_check.py"
-Cohesion: 0.14
-Nodes (9): main(), verify(), Material, read(), ServerIdentity, Реальная ротация, test_invalid_delivered_generation_is_not_ready(), test_matching_metadata_cannot_hide_a_private_key_mismatch() (+1 more)
+Cohesion: 0.11
+Nodes (10): runtime_state(), main(), verify(), Material, read(), ServerIdentity, Реальная ротация, test_invalid_delivered_generation_is_not_ready() (+2 more)
 
 ### Community 2 - "blackbox-exporter/USER_MANUAL.md"
 Cohesion: 0.03
-Nodes (45): Keycloak — собственная ссылка «Открыть», История изменений, Blackbox Exporter: карта каталога, Blackbox Exporter, Запуск, Навигация, Основные возможности, blackbox-exporter: спецификация самостоятельной поставки (+37 more)
+Nodes (52): ADR-0111: Отдельный операторский вход и явные режимы запуска, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+44 more)
 
 ### Community 3 - "socket"
-Cohesion: 0.06
-Nodes (23): ApplicationLogFilter, configure_telemetry(), _credential(), instrument_api(), configure_telemetry(), _credential(), instrument_api(), configure_telemetry() (+15 more)
+Cohesion: 0.03
+Nodes (35): ApplicationLogFilter, configure_telemetry(), _credential(), instrument_api(), JsonFormatter, ApplicationLogFilter, configure_telemetry(), _credential() (+27 more)
 
 ### Community 4 - "json"
-Cohesion: 0.02
-Nodes (155): report(), check(), main(), prove(), execute(), _logical_model(), test_all_permanent_roles_have_a_finite_default_restart_policy(), test_default_compose_cannot_start_domain_roles() (+147 more)
+Cohesion: 0.01
+Nodes (148): report(), atomic(), configure_status(), current(), digest(), encode(), main(), publish() (+140 more)
 
 ### Community 5 - "sqlalchemy"
-Cohesion: 0.02
-Nodes (33): upgrade(), upgrade(), upgrade(), upgrade(), upgrade(), queue_metadata(), downgrade(), upgrade() (+25 more)
+Cohesion: 0.01
+Nodes (37): upgrade(), upgrade(), upgrade(), upgrade(), upgrade(), queue_metadata(), include_object(), run_migrations_offline() (+29 more)
 
-### Community 6 - "advance-screening/deployment/USER_MANUAL.md"
-Cohesion: 0.12
-Nodes (7): Возможности, Наблюдение Advance Screening, Навигация, Подключение, Подключение CPU/CUDA-вычислителя к прежнему восстановлению, Адресное обновление sender, 20 октября 2026, Закреплённые технические артефакты
+### Community 7 - "atomic"
+Cohesion: 0.09
+Nodes (27): _certificate(), _fingerprint(), main(), prepare(), stage_trust(), consume(), expiry(), export() (+19 more)
 
-### Community 7 - "test_kafka_recovery.py"
-Cohesion: 0.05
-Nodes (30): OidcAuthenticator, resolve_recipients(), database_url(), getenv(), require_environment(), require_setting(), healthy(), configure_logging() (+22 more)
-
-### Community 8 - "test_installation_bootstrap_channel.py"
-Cohesion: 0.06
-Nodes (32): authority(), certificate_bytes(), issuer(), key_bytes(), leaf(), request(), sign_request(), prove() (+24 more)
+### Community 8 - "ModelUnavailable"
+Cohesion: 0.03
+Nodes (55): connection(), IdentityConnection, origin(), join(), own_key(), verify_leaf(), Enrollment, control() (+47 more)
 
 ### Community 9 - "triage.py"
-Cohesion: 0.06
-Nodes (61): 2026-09-08, Выкладка и сохранность, Правило и примеры, Проверка и установка фильтра технических заглушек, Проверки, normalize_search_text(), ScreeningHandoffBuilder, canonical_language() (+53 more)
+Cohesion: 0.07
+Nodes (32): ScreeningHandoffBuilder, canonical_languages(), content_age_years(), ExtractedFeatures, _optional_json_object(), PolicyDecision, FrontierLease, ResearchSnapshot (+24 more)
 
 ### Community 10 - "atomic"
-Cohesion: 0.07
-Nodes (37): _certificate(), _fingerprint(), main(), prepare(), stage_trust(), consume(), expiry(), export() (+29 more)
+Cohesion: 0.11
+Nodes (24): append(), check_entry(), spiffe(), entries(), EntryNotFound, locked(), save(), native() (+16 more)
 
 ### Community 11 - "test_import_uses_private_input_and_no_local_provider"
-Cohesion: 0.11
-Nodes (9): Handler, serve(), Server, test_import_uses_private_input_and_no_local_provider(), docker(), execute(), imported(), provider_task() (+1 more)
+Cohesion: 0.06
+Nodes (24): claim(), digest(), endpoint(), Exchange, validate_invitation(), fetch(), Handler, Server (+16 more)
 
 ### Community 12 - "Repository"
-Cohesion: 0.11
-Nodes (28): DeltaBatch, DeltaChange, KafkaCoordinate, parse_delta_batch(), run(), accept(), InputConflictError, SnapshotReceiver (+20 more)
+Cohesion: 0.12
+Nodes (29): DeltaBatch, DeltaChange, KafkaCoordinate, parse_delta_batch(), accept_lifecycle(), run(), accept(), SnapshotReceiver (+21 more)
 
 ### Community 13 - "test_private_artifacts.py"
 Cohesion: 0.33
 Nodes (7): test_acl_failure_never_leaks_native_output(), test_native_user_bus_is_preserved_without_docker_or_service_secrets(), test_private_verifier_never_repairs_posix_drift(), test_private_verifier_rejects_links_before_platform_check(), test_windows_acl_uses_sid_and_never_takes_ownership(), test_windows_parent_alias_is_rejected_before_acl_setup(), test_windows_verifier_checks_acl_without_unix_uid_or_repair()
 
-### Community 14 - "Repository"
-Cohesion: 0.08
-Nodes (44): Queue, safe_code(), Repository, Worker, heartbeat(), command(), context(), SoftwarePredictor (+36 more)
+### Community 14 - "digest"
+Cohesion: 0.04
+Nodes (68): resolve_recipients(), digest(), event(), parse(), structured(), unwrap(), cancellation(), outgoing() (+60 more)
 
 ### Community 15 - "ZoneRepository"
-Cohesion: 0.04
-Nodes (30): update(), TldEntry, TldSnapshot, _aware(), _request_digest(), ZoneRepository, mutate(), mutate() (+22 more)
+Cohesion: 0.05
+Nodes (24): update(), TldEntry, TldSnapshot, _aware(), _request_digest(), _revision(), ZoneRepository, mutate() (+16 more)
 
 ### Community 16 - "zone-ingestion/index.md"
 Cohesion: 0.05
 Nodes (39): Конфигурация Zone Ingestion, Запуск и проверки, Навигация, Основные возможности, Развёртывание Zone Ingestion, Zone Ingestion: карта каталога, Zone Ingestion, Запуск (+31 more)
 
-### Community 17 - "installation-recovery-handoff-result-20261022.md"
-Cohesion: 0.08
-Nodes (19): Автоматическая публикация установленного Compose — 22 октября 2026, Настоящая изолированная публикация, Окончательные артефакты, Программные проверки, Рабочий стенд и продолжение, Реализованный результат, Настоящий Docker-прогон, Оставшаяся работа (+11 more)
-
 ### Community 18 - "Возврат приёма и публикации Base Screening — 23 октября 2026"
 Cohesion: 0.18
 Nodes (11): Возврат приёма и публикации Base Screening — 23 октября 2026, Доказательства этапа 23 октября, Завершение прежнего удержания outbox — 25 октября, Исправление повторного SQL-отказа — 24 октября, Объём, Предыдущее операторское восстановление — 23 октября, Проверки перед запуском, Результат (+3 more)
 
-### Community 19 - "aelev_postgresql/__main__.py"
-Cohesion: 0.06
-Nodes (25): Безопасность и ресурсная изоляция, Нормативная спецификация PostgreSQL, Операторское продление локального SQL-клиента, Сохранность и проверка, Устойчивость и управление, desired_cluster_config(), includes(), safety_config() (+17 more)
+### Community 19 - "Нормативная спецификация PostgreSQL"
+Cohesion: 0.50
+Nodes (4): Безопасность и ресурсная изоляция, Нормативная спецификация PostgreSQL, Операторское продление локального SQL-клиента, Сохранность и проверка
 
-### Community 20 - "zone-ingestion/test/test_runtime_configuration.py"
-Cohesion: 0.10
-Nodes (18): _next_czds_sync_after_run(), _retry_delay(), test_czds_schedule_does_not_skip_a_deadline_during_a_long_run(), test_czds_schedule_keeps_daily_sync_when_it_is_earlier(), test_czds_schedule_wakes_when_a_zone_interval_expires(), test_daily_schedule_uses_fixed_utc_time(), test_export_snapshot_cli_prints_committed_checkpoint(), test_production_database_accepts_verified_tls() (+10 more)
+### Community 20 - "zone_ingestion/runtime.py"
+Cohesion: 0.05
+Nodes (53): credentials_from_json(), IanaClient, verify_contract_artifact(), configure_logging(), OutboxPublisher, _api(), _czds_client(), _environment() (+45 more)
 
 ### Community 21 - "advance-screening/ui/src/App.tsx"
 Cohesion: 0.06
 Nodes (69): App(), applyDecision(), poll(), toggleProcessing(), JobCard(), Metric(), QueueEtaMetric(), categories (+61 more)
 
 ### Community 22 - "asc_host_artifacts.py"
-Cohesion: 0.06
-Nodes (44): child_environment(), execute(), cuda_budget(), cuda_device_bytes(), cuda_process_bytes(), inspect(), memory_safe(), output() (+36 more)
+Cohesion: 0.07
+Nodes (35): child_environment(), local_endpoint(), available(), candidate(), invoke(), preserve_partial(), safe_reason(), execute() (+27 more)
 
 ### Community 23 - "ref_react"
 Cohesion: 0.05
 Nodes (70): Спецификация Base Screening UI, Интерфейсы: Platform UI SDK, DataRefreshEvent, DataRefreshPhase, DataRefreshReporter, DataRefreshStatus, DeliveryStatusPanel(), DeliverySummary (+62 more)
 
 ### Community 24 - "base_screening/api.py"
-Cohesion: 0.04
-Nodes (39): create_api(), decide_frontier(), delivery(), events(), lifespan(), metrics(), operator(), overview() (+31 more)
+Cohesion: 0.05
+Nodes (30): create_api(), decide_frontier(), delivery(), events(), lifespan(), metrics(), operator(), overview() (+22 more)
 
 ### Community 25 - "test_automatic_recovery.py"
 Cohesion: 0.07
 Nodes (51): automatic(), docker(), crash(), event(), step(), test_cancel_exact_hold_does_not_restore_native_loop(), test_compose_dependency_wait_does_not_spend_attempt(), test_compose_handoff_preserves_an_unrelated_protective_block() (+43 more)
 
 ### Community 26 - "base_screening/runtime.py"
-Cohesion: 0.06
-Nodes (47): verify_contract_artifact(), controlled(), getenv(), api_loop(), Marker, monitor(), observe_engine(), completed() (+39 more)
+Cohesion: 0.08
+Nodes (35): _optional_env(), getenv(), configure_logging(), validate_telemetry_credentials(), run_parallel_workers(), validate_concurrency(), _api(), _environment() (+27 more)
 
 ### Community 27 - "test_infrastructure/test_orchestration.py"
 Cohesion: 0.06
@@ -1328,23 +1330,23 @@ Nodes (45): assert_sequence_advanced(), cleanup(), compose_prefix(), execute(), 
 
 ### Community 28 - "Repository"
 Cohesion: 0.05
-Nodes (23): deterministic_id(), LegacyPolicyDraftV3, parse_stored_definition(), PolicyDraft, sha256(), StoredPolicyDefinition, _objects(), recover_last_evidenced_policy() (+15 more)
+Nodes (19): deterministic_id(), LegacyPolicyDraftV3, parse_stored_definition(), PolicyDraft, PolicyRecord, sha256(), StoredPolicyDefinition, ConflictError (+11 more)
 
 ### Community 29 - "infrastructure/recovery.py"
-Cohesion: 0.07
-Nodes (52): account_native(), adopt_stopped(), proof(), automatic_block(), automatic_dispatch(), automatic_enable(), automatic_exit(), automatic_exit_records() (+44 more)
+Cohesion: 0.06
+Nodes (59): account_native(), adopt_stopped(), proof(), atomic(), automatic_block(), automatic_dispatch(), automatic_enable(), automatic_exit() (+51 more)
 
-### Community 30 - "Независимая активация управляющих ролей — 23 октября 2026"
-Cohesion: 0.33
-Nodes (5): Исправленный дефект, Независимая активация управляющих ролей — 23 октября 2026, Проверки и пакет, Сохранённые границы, Что не выполнялось
+### Community 30 - "Repository"
+Cohesion: 0.08
+Nodes (15): InputConflictError, _localization_source(), _reason_explanations(), Repository, _state_explanation(), _string_sequence(), RepositoryStub, test_events_stream_starts_immediately_and_disables_buffering() (+7 more)
 
-### Community 31 - "importlib"
+### Community 31 - "training_protocol.py"
 Cohesion: 0.04
-Nodes (39): configure(), configure_native(), configure_owned(), download_model(), main(), prepare_native(), serve(), serve_native() (+31 more)
+Nodes (34): configure(), configure_native(), configure_owned(), download_model(), main(), prepare_native(), serve(), serve_native() (+26 more)
 
-### Community 32 - "asc_host_release.py"
-Cohesion: 0.07
-Nodes (20): atomic(), configure_status(), current(), digest(), encode(), main(), publish(), setting() (+12 more)
+### Community 32 - "keycloak/USER_MANUAL.md"
+Cohesion: 0.06
+Nodes (30): Changelog, Keycloak: карта каталога, Keycloak, Запуск, Навигация, Основные возможности, Keycloak — нормативная спецификация, Восстановление формы входа (+22 more)
 
 ### Community 33 - "login-expiry.cjs"
 Cohesion: 0.04
@@ -1354,17 +1356,17 @@ Nodes (40): commands, errors, queue, commandHeaders, commands, errors, phases, q
 Cohesion: 0.16
 Nodes (18): atomic(), certificate(), certificate_bundle(), encoded(), extensions(), main(), marker(), public_key() (+10 more)
 
-### Community 35 - "collections_abc"
-Cohesion: 0.01
-Nodes (139): operator_target(), validate(), main(), connection(), IdentityConnection, origin(), decode_status(), object_value() (+131 more)
+### Community 35 - "Docker"
+Cohesion: 0.02
+Nodes (127): gpu_identifier(), validate(), object_value(), digest(), inspect_release(), main(), oneshot(), public() (+119 more)
 
-### Community 36 - "operator_translation.py"
-Cohesion: 0.06
-Nodes (17): configurations(), local_operator(), swagger_url(), create_app(), translate(), local_app(), network_app(), Settings (+9 more)
+### Community 36 - "ssl"
+Cohesion: 0.02
+Nodes (47): grafana_identifier(), GrafanaClient, GrafanaError, main(), _private_secret(), required(), grafana_identifier(), GrafanaClient (+39 more)
 
 ### Community 37 - "setup"
-Cohesion: 0.23
-Nodes (10): payload(), test_completed_configuration_drift_is_not_repaired(), test_consumer_arriving_after_snapshot_prevents_replacement(), test_identical_generated_files_in_use_are_only_verified(), test_interrupted_public_seed_reuses_original_and_pending_input(), test_lost_replacement_ack_reuses_the_saved_original(), test_saved_original_and_target_binding_are_not_repaired(), test_staging_cannot_replace_other_roles() (+2 more)
+Cohesion: 0.19
+Nodes (11): stage(), payload(), test_completed_configuration_drift_is_not_repaired(), test_consumer_arriving_after_snapshot_prevents_replacement(), test_identical_generated_files_in_use_are_only_verified(), test_interrupted_public_seed_reuses_original_and_pending_input(), test_lost_replacement_ack_reuses_the_saved_original(), test_saved_original_and_target_binding_are_not_repaired() (+3 more)
 
 ### Community 38 - "environment"
 Cohesion: 0.06
@@ -1380,19 +1382,19 @@ Nodes (61): document(), test_container_entry_needs_no_native_compiler_and_keeps_
 
 ### Community 41 - "GatewayConnection"
 Cohesion: 0.07
-Nodes (26): 2026-09-09, 2026-09-10, 2026-09-11, 2026-09-13, 2026-09-14, 2026-09-16, 2026-09-21, 2026-09-23 (+18 more)
+Nodes (28): 2026-09-08, 2026-09-09, 2026-09-10, 2026-09-11, 2026-09-13, 2026-09-14, 2026-09-16, 2026-09-21 (+20 more)
 
 ### Community 42 - "delivery/renewal.py"
 Cohesion: 0.11
 Nodes (30): atomic(), bind_delivery(), bound(), check(), delivery_operator(), enroll(), expiry(), export_issuers() (+22 more)
 
-### Community 43 - "infrastructure/USER_MANUAL.md"
-Cohesion: 0.05
-Nodes (34): Обзор системы, ADR-0068: Ограниченный TF-IDF-предфильтр перед MiniLM, Контекст, Проверки и откат, Решение, ADR-0075: Сравнение дообученной MiniLM с действующим выпуском и многоязычный TF-IDF, Проверки и миграция, Решение (+26 more)
+### Community 43 - "INDEX.md"
+Cohesion: 0.03
+Nodes (76): Обзор системы, ADR-0068: Ограниченный TF-IDF-предфильтр перед MiniLM, Контекст, Проверки и откат, Решение, ADR-0075: Сравнение дообученной MiniLM с действующим выпуском и многоязычный TF-IDF, Проверки и миграция, Решение (+68 more)
 
 ### Community 44 - "ModelClient"
 Cohesion: 0.10
-Nodes (26): QwenFailure, ModelClient, UnixConnection, native(), test_corrupt_weights_do_not_receive_bootstrap_proof(), test_non_native_runtime_has_no_bootstrap_proof(), test_other_installation_cannot_read_bootstrap(), test_unbound_compute_metadata_is_not_ready_and_contains_no_credentials() (+18 more)
+Nodes (25): QwenFailure, ModelClient, UnixConnection, Дефект и исправление, Настоящие Docker mounts, Программные проверки и рабочий стенд, Файловая связка управляющего клиента — 22 октября 2026, test_mtls_facade_reads_docker_native_state_and_private_backend() (+17 more)
 
 ### Community 45 - "test_bootstrap_connection.py"
 Cohesion: 0.15
@@ -1407,20 +1409,20 @@ Cohesion: 0.15
 Nodes (9): command(), compose(), execute(), inventory(), main(), roles(), verify_physical_restore(), verify_role_isolation() (+1 more)
 
 ### Community 48 - "catalog.py"
-Cohesion: 0.09
-Nodes (16): _api_datetime(), CzdsAvailableZone, CzdsClient, CzdsGrantStatus, CzdsZoneLink, _grant_status(), IncompleteDownloadError, _provider_revision() (+8 more)
+Cohesion: 0.07
+Nodes (17): CzdsAvailableZone, CzdsClient, CzdsZoneLink, IncompleteDownloadError, _provider_revision(), execute_zone_job(), test_czds_catalogue_does_not_retry_second_unauthorized_response(), test_czds_catalogue_refreshes_expired_token_once() (+9 more)
 
 ### Community 49 - "renewal_delivery.py"
 Cohesion: 0.09
 Nodes (31): artifact(), bind(), command(), DeliveryError, encoded(), need(), preserved_python(), public_certificate() (+23 more)
 
 ### Community 50 - "cryptography"
-Cohesion: 0.07
-Nodes (26): Enrollment, csrs(), enrollment(), test_csr_cannot_request_an_extra_identity_or_ca(), test_enrollment_is_scoped_and_idempotent(), test_enrollment_rejects_other_token_and_reuse_for_another_key(), test_expired_enrollment_cannot_be_revived_by_installation_retry(), test_partial_ca_write_finishes_same_key_without_replacing_it() (+18 more)
+Cohesion: 0.12
+Nodes (13): atomic(), fingerprint(), load(), main(), prepare(), stage(), fixture_authority(), test_rotation_is_explicit_and_keeps_overlap() (+5 more)
 
 ### Community 51 - "zone_worker.py"
-Cohesion: 0.04
-Nodes (57): credentials_from_json(), verify_contract_artifact(), GatewayConnection, _GatewayStream, GatewayTransport, _optional_env(), event_loop(), Marker (+49 more)
+Cohesion: 0.06
+Nodes (26): GatewayConnection, _GatewayStream, GatewayTransport, _optional_env(), event_loop(), Marker, monitor(), observe_engine() (+18 more)
 
 ### Community 52 - "test_installation_handover.py"
 Cohesion: 0.05
@@ -1444,11 +1446,11 @@ Nodes (18): ArtifactTest, host(), nvidia(), SelectionTest, fixture(), docker(), 
 
 ### Community 57 - "test_installation_identity_operator.py"
 Cohesion: 0.05
-Nodes (42): fixture(), run(), test_channel_is_requested_after_weights_not_before(), test_explicit_compute_subnet_uses_existing_owned_network_guard(), test_failed_preparation_never_calls_facade_or_returns_ready(), task(), test_failed_weights_never_claims_bootstrap(), test_preparation_composes_existing_helpers_and_never_stops_control_roles() (+34 more)
+Nodes (39): test_container_prepare_stages_one_gpu_and_no_native_plan(), test_gpu_request_never_expands_to_all_or_other_capabilities(), test_invalid_container_plan_cannot_authorize_or_start(), test_prepared_container_can_start_later_without_changed_release(), ComputeEngine, fixture(), run(), test_channel_is_requested_after_weights_not_before() (+31 more)
 
-### Community 58 - "test_windows_authority_uses_its_verified_engine_mount"
-Cohesion: 0.14
-Nodes (9): test_agent_adds_canonical_name_to_an_unchanged_existing_plan(), test_explicit_runtime_container_name_is_agent_only_and_canonical(), test_invalid_server_plan_is_rejected_before_persistence(), test_seed_is_repeatable_but_never_overwrites(), test_timed_out_helper_is_named_and_only_exact_owner_can_be_removed(), test_trust_domain_labels_are_strict(), test_volume_refuses_foreign_labels_or_persistent_credentials(), docker() (+1 more)
+### Community 58 - "asc_host_egress_binding.py"
+Cohesion: 0.10
+Nodes (25): Владение и совместимость, Операторская регистрация, Удостоверения рабочих нагрузок, Файловая доставка `spire-file-v1`, check_private(), agents_directory(), bindings(), current() (+17 more)
 
 ### Community 59 - "platform-ui/src/App.tsx"
 Cohesion: 0.09
@@ -1459,8 +1461,8 @@ Cohesion: 0.04
 Nodes (53): GF_ANALYTICS_CHECK_FOR_UPDATES, GF_ANALYTICS_REPORTING_ENABLED, GF_AUTH_ANONYMOUS_ENABLED, GF_AUTH_BASIC_ENABLED, GF_AUTH_DISABLE_LOGIN_FORM, GF_AUTH_GENERIC_OAUTH_ALLOW_ASSIGN_GRAFANA_ADMIN, GF_AUTH_GENERIC_OAUTH_ALLOW_SIGN_UP, GF_AUTH_GENERIC_OAUTH_API_URL (+45 more)
 
 ### Community 61 - "base_screening/repository.py"
-Cohesion: 0.06
-Nodes (20): cascade_event_id(), compressed_structured(), digest(), event_bytes(), structured(), cancel_dispatches(), cancel_operator_dispatches(), dispatch_decision() (+12 more)
+Cohesion: 0.07
+Nodes (18): cascade_event_id(), compressed_structured(), digest(), event_bytes(), structured(), cancel_dispatches(), cancel_operator_dispatches(), dispatch_decision() (+10 more)
 
 ### Community 62 - "policy_management/runtime.py"
 Cohesion: 0.06
@@ -1468,7 +1470,7 @@ Nodes (30): database_url(), ensure_database_transport(), ensure_kafka_transport(
 
 ### Community 63 - "test_recovery_cli.py"
 Cohesion: 0.13
-Nodes (16): fixture(), relocation_request(), test_all_scope_checked_before_first_suspend(), test_container_protocol_reads_a_line_not_eof(), test_controller_and_reset_are_not_exposed(), test_desktop_write_requires_host_window(), test_private_journal_links_and_permissions_rejected(), test_public_actions_report_selected_automatic_mode_without_reset() (+8 more)
+Nodes (15): fixture(), relocation_request(), test_all_scope_checked_before_first_suspend(), test_container_protocol_reads_a_line_not_eof(), test_controller_and_reset_are_not_exposed(), test_desktop_write_requires_host_window(), test_private_journal_links_and_permissions_rejected(), test_relocation_changes_identity_without_replenishing_history() (+7 more)
 
 ### Community 64 - "test_installation_docker.py"
 Cohesion: 0.09
@@ -1484,7 +1486,7 @@ Nodes (43): apiErrorMessage(), App(), poll(), BaseScreeningOverview, CompactMetr
 
 ### Community 67 - "Revision"
 Cohesion: 0.11
-Nodes (9): Revision, _revision(), _ingest_existing(), ArtifactStore, _file_digest(), gzip_normalized_artifact(), ZoneIngestionService, test_checkpoint_throttles_sql_but_forces_commit_check() (+1 more)
+Nodes (9): Revision, _ingest_existing(), ArtifactStore, _file_digest(), gzip_normalized_artifact(), RevisionCancelled, RevisionPaused, ZoneIngestionService (+1 more)
 
 ### Community 68 - "test_fencing.py"
 Cohesion: 0.11
@@ -1500,7 +1502,7 @@ Nodes (48): App(), act(), localize(), modalContent(), retry(), save(), showLocal
 
 ### Community 71 - "zone_ingestion/api.py"
 Cohesion: 0.05
-Nodes (35): poll(), AcquisitionCommand, create_api(), cancel_run(), change_zone(), control_run(), events(), stream() (+27 more)
+Nodes (37): AcquisitionCommand, create_api(), cancel_run(), change_zone(), control_run(), events(), stream(), lifespan() (+29 more)
 
 ### Community 72 - "environment"
 Cohesion: 0.05
@@ -1524,7 +1526,7 @@ Nodes (17): old_provider(), Connection, engine(), Inspector, inspector(), Rows, 
 
 ### Community 77 - "isolated_database"
 Cohesion: 0.06
-Nodes (27): install_object_count_triggers(), object_counts(), rebuild_object_counts(), install_processing_completion_trigger(), install_schedule_trigger(), rebuild_schedule(), install_request_header_trigger(), rebuild_request_headers() (+19 more)
+Nodes (20): install_object_count_triggers(), object_counts(), rebuild_object_counts(), install_processing_completion_trigger(), install_schedule_trigger(), rebuild_schedule(), install_request_header_trigger(), rebuild_request_headers() (+12 more)
 
 ### Community 78 - "sender"
 Cohesion: 0.05
@@ -1532,19 +1534,19 @@ Nodes (47): create_host_path, PYTHONDONTWRITEBYTECODE, PYTHONUNBUFFERED, cap_dro
 
 ### Community 79 - "zone_ingestion/repository.py"
 Cohesion: 0.06
-Nodes (12): upgrade(), reset_unfinished(), _revision_uuid(), _traceparent(), export(), tables_v1(), _revision_id(), test_remove_and_reintroduce_publish_monotonic_lifecycle_generation() (+4 more)
+Nodes (16): upgrade(), _api_datetime(), CzdsGrantStatus, _grant_status(), _RootDatabaseParser, reset_unfinished(), _revision_uuid(), _traceparent() (+8 more)
 
 ### Community 80 - "TrainingService"
-Cohesion: 0.07
-Nodes (26): SQL-сертификат, Источник показателей, Панель и права, Руководство по наблюдению Advance Screening, Сертификаты телеметрии, LearningBridge, LearningCycle, heartbeat() (+18 more)
+Cohesion: 0.05
+Nodes (46): SQL-сертификат, Источник показателей, Панель и права, Руководство по наблюдению Advance Screening, Сертификаты телеметрии, site_identity(), LearningBridge, LearningCycle (+38 more)
 
 ### Community 81 - "owner_root"
-Cohesion: 0.11
-Nodes (30): digest(), fetch_model(), instance_lock(), owner_root(), private(), save(), verify_model(), windows_private() (+22 more)
+Cohesion: 0.07
+Nodes (48): api_key(), digest(), fetch_model(), instance_lock(), owner_root(), private(), save(), verify_model() (+40 more)
 
 ### Community 82 - "test_installation_tls_staging.py"
-Cohesion: 0.14
-Nodes (27): bundle(), leaf(), inputs(), prepare(), run(), snapshot(), test_candidate_chain_must_verify_both_leaves_with_one_issuer(), test_changed_certificate_authority_or_profile_is_not_admitted() (+19 more)
+Cohesion: 0.13
+Nodes (28): bundle(), leaf(), inputs(), prepare(), run(), separate_server_authority(), snapshot(), test_candidate_chain_must_verify_both_leaves_with_one_issuer() (+20 more)
 
 ### Community 83 - "0062.sql"
 Cohesion: 0.06
@@ -1555,8 +1557,8 @@ Cohesion: 0.17
 Nodes (31): create_app(), modules(), publisher(), require(), cfg(), components(), description(), headers() (+23 more)
 
 ### Community 85 - "translator-service/test/test_runtime.py"
-Cohesion: 0.06
-Nodes (17): test_capacity_cannot_starve_cluster_operations(), test_capacity_has_one_canonical_source(), test_native_patroni_hook_matches_the_selected_mechanism(), test_required_value_has_no_default(), test_secret_errors_do_not_expose_values(), test_unowned_data_is_never_adopted(), test_wrong_cluster_volume_is_never_adopted(), runtime() (+9 more)
+Cohesion: 0.11
+Nodes (14): test_capacity_cannot_starve_cluster_operations(), test_capacity_has_one_canonical_source(), test_native_patroni_hook_matches_the_selected_mechanism(), test_required_value_has_no_default(), test_secret_errors_do_not_expose_values(), test_unowned_data_is_never_adopted(), test_wrong_cluster_volume_is_never_adopted(), runtime() (+6 more)
 
 ### Community 86 - "environment"
 Cohesion: 0.19
@@ -1574,9 +1576,9 @@ Nodes (46): environment, environment, environment, environment, environment, AEL
 Cohesion: 0.07
 Nodes (27): number(), rig(), test_absence_needs_two_valid_native_member_responses(), request(), test_absent_or_changed_lease_defers_without_spending_attempt(), test_cancel_and_rpc_share_nonblocking_file_and_node_locks(), test_confirmed_absence_returns_only_owned_intent(), test_failed_start_budget_survives_worker_restarts_and_cooldown() (+19 more)
 
-### Community 90 - "base-screening/test/test_observability.py"
-Cohesion: 0.07
-Nodes (10): ApplicationLogFilter, JsonFormatter, measured_stage(), decorate(), test_grafana_client_rejects_non_https_origin(), test_json_formatter_allows_only_safe_fields(), test_json_formatter_records_exception_type_without_message(), test_measured_stage_uses_base_screening_log_and_span_names() (+2 more)
+### Community 90 - "measured_stage"
+Cohesion: 0.15
+Nodes (3): measured_stage(), decorate(), test_measured_stage_uses_base_screening_log_and_span_names()
 
 ### Community 91 - "zone_ingestion/kafka_topics.py"
 Cohesion: 0.07
@@ -1594,45 +1596,45 @@ Nodes (21): decode_document(), DecodedDocument, _detect_language(), detect_searc
 Cohesion: 0.09
 Nodes (46): fixture(), renew(), helper(), run(), test_active_task_can_keep_older_immutable_generation(), test_changed_approval_or_source_delivers_negative_only(), test_installation_lock_delays_delivery_not_original_renewal(), test_observation_timeout_never_stops_or_duplicates_existing_helper() (+38 more)
 
-### Community 95 - "policy_projection.py"
-Cohesion: 0.11
-Nodes (29): upgrade(), policy_digest(), accept_localization_provided(), accept_policy_published(), apply_localization(), digest(), enqueue_localization_request(), execution_definition() (+21 more)
+### Community 95 - "policy.py"
+Cohesion: 0.05
+Nodes (68): ADR-0052: Предметно-нейтральная политика исследования Web, Контекст, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение, Связанные документы (+60 more)
 
 ### Community 96 - "Repository"
-Cohesion: 0.07
-Nodes (32): _localization_source(), _reason_explanations(), Repository, _state_explanation(), _string_sequence(), defer_exhausted(), technical_recheck_progress(), technical_recheck_rows() (+24 more)
+Cohesion: 0.10
+Nodes (27): defer_exhausted(), technical_recheck_progress(), technical_recheck_rows(), add(), database(), delta(), repository(), result() (+19 more)
 
 ### Community 97 - "AcceptanceProjection"
-Cohesion: 0.08
-Nodes (11): Handler, model_status(), _now(), operator_dry_run_job_ids(), overview(), process_command(), surfaces(), AcceptanceProjection (+3 more)
+Cohesion: 0.07
+Nodes (13): Handler, metrics(), model_status(), _now(), operator_dry_run_job_ids(), overview(), surfaces(), AcceptanceProjection (+5 more)
 
 ### Community 98 - "expand"
-Cohesion: 0.06
-Nodes (20): Gateway, rejection_code(), Anchor, Candidate, compact(), Frontier, service_link(), CollectionError (+12 more)
+Cohesion: 0.07
+Nodes (19): Gateway, GatewayError, rejection_code(), Anchor, Candidate, compact(), Frontier, service_link() (+11 more)
 
 ### Community 99 - "test_installation_restore.py"
 Cohesion: 0.10
-Nodes (21): component(), prepared(), test_archive_verification_never_chmods_or_initializes_the_readonly_source(), forbidden(), test_backup_chain_is_required_and_repeat_never_restarts_database(), test_completed_drift_is_not_cleared_by_restoring_the_original_file(), test_drift_never_rebuilds_or_overwrites_completed_copy(), test_empty_directories_are_part_of_the_restored_proof() (+13 more)
+Nodes (24): component(), fixture_copy(), prepared(), test_archive_verification_never_chmods_or_initializes_the_readonly_source(), forbidden(), test_backup_chain_is_required_and_repeat_never_restarts_database(), run(), test_completed_drift_is_not_cleared_by_restoring_the_original_file() (+16 more)
 
 ### Community 100 - "recovery_host.py"
-Cohesion: 0.10
-Nodes (31): apply(), document(), main(), preflight(), request(), require(), result(), run() (+23 more)
+Cohesion: 0.08
+Nodes (37): apply(), document(), preflight(), request(), require(), result(), run(), state() (+29 more)
 
 ### Community 101 - "export"
 Cohesion: 0.11
 Nodes (15): export(), factors(), adapted_model(), boolean_loss(), digest(), main(), optimize(), evaluate() (+7 more)
 
 ### Community 102 - "zone_ingestion/repository.py"
-Cohesion: 0.07
-Nodes (30): _delivery_packet(), test_deep_screening_routes_only_its_canonical_identity(), test_legacy_archive_replay_preserves_original_wire_sender(), test_new_archive_uses_advance_screening_wire_sender(), test_new_screening_commands_route_to_advance_screening(), _absolute_dns_name(), DelegationDelta, delta_batches() (+22 more)
+Cohesion: 0.08
+Nodes (29): _delivery_packet(), test_deep_screening_routes_only_its_canonical_identity(), test_legacy_archive_replay_preserves_original_wire_sender(), test_new_archive_uses_advance_screening_wire_sender(), test_new_screening_commands_route_to_advance_screening(), _absolute_dns_name(), DelegationDelta, delta_batches() (+21 more)
 
 ### Community 103 - "Store"
 Cohesion: 0.16
 Nodes (22): Description, Status, Store, test_component_description_change_and_reactivation_need_new_reports(), test_component_freshness_does_not_inherit_parent(), test_connection_timeout_is_not_an_unsubscribe_or_observation(), test_graceful_withdrawal_and_return_preserve_identity(), test_legacy_database_migration_preserves_description_and_status() (+14 more)
 
-### Community 104 - "NativeComputeState"
-Cohesion: 0.12
-Nodes (6): TrainingInbox, NativeBridgeHandler, NativeComputeState, require(), identifier(), TrainingProfile
+### Community 104 - "test_installation_sso.py"
+Cohesion: 0.14
+Nodes (21): IdentityAPI, run(), sealed(), test_absent_uncertain_grant_is_not_retried(), test_changed_client_plan_does_not_open_a_new_journal(), test_foreign_environment_cannot_change_client_recipe(), test_helper_consumes_exact_sealed_inputs_and_keeps_credentials_out_of_history(), test_helper_upgrade_does_not_reset_remote_grant_history() (+13 more)
 
 ### Community 105 - "zone_ingestion/repository.py"
 Cohesion: 0.11
@@ -1651,8 +1653,8 @@ Cohesion: 0.12
 Nodes (24): test_endpoint_inventory_covers_actual_routes(), test_model_formats_and_current_training_gate_are_documented(), test_operator_openapi_does_not_require_an_idempotency_header(), client(), test_activation_cannot_be_enabled_through_api(), test_command_key_is_not_operator_input_in_openapi(), test_decision_generates_a_backend_key_and_preserves_saved_client_key(), test_egress_report_requires_role_and_never_queries_domain_storage() (+16 more)
 
 ### Community 109 - "read"
-Cohesion: 0.08
-Nodes (26): read(), Installer, main(), dashboard(), call(), documents(), gateway_aliases(), gateway_routes() (+18 more)
+Cohesion: 0.07
+Nodes (27): Installer, main(), dashboard(), call(), documents(), gateway_aliases(), gateway_routes(), install() (+19 more)
 
 ### Community 110 - "local_quickstart.py"
 Cohesion: 0.19
@@ -1664,7 +1666,7 @@ Nodes (17): backend_ack(), digest_of(), Journal, Record, test_central_archive_re
 
 ### Community 112 - "infrastructure/observability/USER_MANUAL.md"
 Cohesion: 0.01
-Nodes (140): ADR-0099: Одноузловое наблюдение без знания потребителей, Контекст, Последствия и переход, Проверка, Решение, Ссылки, ADR-0100: Устойчивая доставка телеметрии из границ владельца, Контекст (+132 more)
+Nodes (128): ADR-0099: Одноузловое наблюдение без знания потребителей, Контекст, Последствия и переход, Проверка, Решение, Ссылки, ADR-0100: Устойчивая доставка телеметрии из границ владельца, Контекст (+120 more)
 
 ### Community 113 - "test_delta_runtime.py"
 Cohesion: 0.08
@@ -1682,25 +1684,25 @@ Nodes (39): analytics, reporting_enabled, auth_enabled, common, instance_addr, p
 Cohesion: 0.19
 Nodes (17): Verifier, jwks_client(), test_bad_rsa_key_does_not_block_the_valid_identity_key(), test_correct_own_read_token_is_accepted(), test_disabled_network_translation_has_no_identity_dependency(), test_disabled_translation_keeps_read_authorization(), test_hmac_token_is_rejected_before_identity_lookup(), test_identity_connection_failure_is_fail_closed() (+9 more)
 
-### Community 117 - "base-screening/README.md"
-Cohesion: 0.02
-Nodes (74): ADR-0139: Готовность продукта Base Screening отделена от допуска конкретной production-платформы, Контекст, Последствия и проверка, Решение, Связанные документы, Граница ответственности, Продление локального сетевого удостоверения Base Screening, Собственные параметры и диагностика (+66 more)
+### Community 117 - "discovery-engine/index.md"
+Cohesion: 0.07
+Nodes (22): История композиции Discovery Engine, Discovery Engine: карта каталога, Discovery Engine, Запуск, Навигация, Состав и возможности, Статистика Discovery Engine, Языки и форматы (+14 more)
 
 ### Community 118 - "import_model"
-Cohesion: 0.11
-Nodes (18): import_model(), NativeWeights, projection(), publish(), record(), snapshot(), verified(), cache() (+10 more)
+Cohesion: 0.17
+Nodes (14): import_model(), NativeWeights, projection(), publish(), record(), snapshot(), verified(), model() (+6 more)
 
 ### Community 119 - "test_installation_backup.py"
-Cohesion: 0.08
-Nodes (33): source(), stage(), success(), test_backup_repeat_from_new_process_reconciles_without_another_dump(), run(), test_completed_drift_never_overwrites_the_previous_copy(), test_interrupted_copy_is_retained_and_retry_gets_a_different_file(), fail() (+25 more)
+Cohesion: 0.11
+Nodes (26): source(), stage(), success(), test_backup_repeat_from_new_process_reconciles_without_another_dump(), run(), test_completed_drift_never_overwrites_the_previous_copy(), test_interrupted_copy_is_retained_and_retry_gets_a_different_file(), fail() (+18 more)
 
 ### Community 120 - "deep-screening/ui/src/App.tsx"
 Cohesion: 0.10
 Nodes (33): admissionLabel(), App(), Dashboard(), displayCount(), displayHourlyRate(), empty, Gate, GateList() (+25 more)
 
 ### Community 121 - ".error"
-Cohesion: 0.08
-Nodes (23): configure(), extract(), invoke(), ControlRecovery, guard_networks(), object_value(), observe(), main() (+15 more)
+Cohesion: 0.05
+Nodes (38): configure(), extract(), invocation(), invoke(), prepare(), selected_image(), container_install(), install() (+30 more)
 
 ### Community 122 - "field_validator"
 Cohesion: 0.09
@@ -1723,8 +1725,8 @@ Cohesion: 0.05
 Nodes (37): x-base-screening-environment, AELEV_BSS_DATABASE_URL_FILE, AELEV_BSS_EGRESS_CLIENT_CERT_PATH, AELEV_BSS_EGRESS_CLIENT_KEY_PATH, AELEV_BSS_EGRESS_GATEWAY_CA_PATH, AELEV_BSS_EGRESS_GATEWAY_URL, AELEV_BSS_ENVIRONMENT, AELEV_BSS_FRONTIER_RECHECK_SECONDS (+29 more)
 
 ### Community 127 - "test_operator_translation.py"
-Cohesion: 0.08
-Nodes (17): main(), check(), module(), wait_component(), check(), metadata(), Engine, configuration() (+9 more)
+Cohesion: 0.07
+Nodes (20): main(), check(), module(), wait_component(), check(), metadata(), TranslationInput, Engine (+12 more)
 
 ### Community 128 - "minio/compose.yml"
 Cohesion: 0.06
@@ -1735,24 +1737,24 @@ Cohesion: 0.05
 Nodes (37): x-ui-status-environment, AELEV_ENVIRONMENT, AELEV_INFRASTRUCTURE_TRANSLATOR_API_CONTAINER_PORT, AELEV_INFRASTRUCTURE_TRANSLATOR_API_PUBLIC_URL, AELEV_INFRASTRUCTURE_TRANSLATOR_COMPUTE_DESIRED_STATE, AELEV_INFRASTRUCTURE_TRANSLATOR_ENVIRONMENT, AELEV_INFRASTRUCTURE_TRANSLATOR_UI_AUDIENCE, AELEV_INFRASTRUCTURE_TRANSLATOR_UI_CLIENT_ID (+29 more)
 
 ### Community 130 - "translator-service/SPEC.md"
-Cohesion: 0.02
-Nodes (130): ADR-0096: Независимая от потребителей и горизонтально масштабируемая поставка translator-service, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+122 more)
+Cohesion: 0.01
+Nodes (143): ADR-0096: Независимая от потребителей и горизонтально масштабируемая поставка translator-service, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+135 more)
 
 ### Community 131 - "test_journal_counters.py"
 Cohesion: 0.19
 Nodes (9): CapacityError, assert_exact(), test_backfill_uses_existing_index_without_sorting_payloads(), test_concurrent_connections_cannot_over_admit(), test_diagnostics_redact_unknown_historical_error(), test_legacy_backfill_restarts_and_old_sql_writers(), test_status_does_not_read_records_or_wait_for_writer_lock(), connect() (+1 more)
 
 ### Community 132 - "public-egress-gateway/renewal.py"
-Cohesion: 0.12
-Nodes (26): finite_number(), Grant, GrantRejected, hostname(), identity_filename(), positive_int(), strict_json(), constant() (+18 more)
-
-### Community 133 - "translator_service/contracts.py"
-Cohesion: 0.08
-Nodes (14): digest(), event_name(), parse(), result_bytes(), validators(), OperatorTranslationError, request_bytes(), TranslationInput (+6 more)
-
-### Community 134 - "advance_screening/worker.py"
 Cohesion: 0.09
-Nodes (14): DatabaseRetries, transient_database_error(), wait_for_schema(), process_identity(), publish(), frame(), healthy(), process_identity() (+6 more)
+Nodes (36): finite_number(), Grant, GrantRejected, hostname(), identity_filename(), positive_int(), strict_json(), constant() (+28 more)
+
+### Community 133 - "test_every_record_is_bound_before_trimming"
+Cohesion: 0.12
+Nodes (4): OperatorTranslationError, request_bytes(), test_every_record_is_bound_before_trimming(), poll()
+
+### Community 134 - "Repository"
+Cohesion: 0.03
+Nodes (47): OidcAuthenticator, DatabaseRetries, transient_database_error(), wait_for_schema(), database_url(), getenv(), require_environment(), require_setting() (+39 more)
 
 ### Community 135 - "certificate_lifecycle.py"
 Cohesion: 0.11
@@ -1771,8 +1773,8 @@ Cohesion: 0.06
 Nodes (35): POSTGRES_DB, POSTGRES_PASSWORD_FILE, POSTGRES_USER, io.aelev.recovery.registration, policy-management-data, policy-management-identity, policy-management-operator, policy-management-telemetry (+27 more)
 
 ### Community 139 - "PolicyDefinition"
-Cohesion: 0.10
-Nodes (12): HTTP endpoints Policy Management, Доступ и общие правила, Локализации, Политики, Служебные endpoints Swagger, Состояние и метрики, PolicyDefinition, definition() (+4 more)
+Cohesion: 0.06
+Nodes (13): HTTP endpoints Policy Management, Доступ и общие правила, Локализации, Политики, Служебные endpoints Swagger, Состояние и метрики, PolicyDefinition, _PolicyDefinitionBase (+5 more)
 
 ### Community 140 - "compose.source.yml"
 Cohesion: 0.07
@@ -1783,8 +1785,8 @@ Cohesion: 0.11
 Nodes (16): rejection_material_usable(), route(), validate(), compare(), index(), route(), validate(), material() (+8 more)
 
 ### Community 142 - "NativeBridgeServer"
-Cohesion: 0.10
-Nodes (13): NativeBridgeServer, bridge(), remote(), request(), test_authenticated_status_artifact_and_repeat(), test_bridge_has_no_generic_read_proxy_or_command(), test_framing_and_bounded_body(), fixture() (+5 more)
+Cohesion: 0.12
+Nodes (8): NativeBridgeHandler, NativeBridgeServer, bridge(), remote(), request(), test_authenticated_status_artifact_and_repeat(), test_bridge_has_no_generic_read_proxy_or_command(), test_framing_and_bounded_body()
 
 ### Community 143 - "deep-screening-model-module"
 Cohesion: 0.06
@@ -1812,19 +1814,19 @@ Nodes (9): NoRedirect, ResponseLike, Transport, endpoints(), Response, test_infe
 
 ### Community 149 - "advance_screening/kafka_topics.py"
 Cohesion: 0.08
-Nodes (20): main(), check_topic(), deployment_configuration(), main(), partitions_ready(), provision_owned_topics(), topic_identities(), topic_profile() (+12 more)
+Nodes (22): main(), check_topic(), deployment_configuration(), main(), partitions_ready(), provision_owned_topics(), topic_identities(), topic_profile() (+14 more)
 
 ### Community 150 - "deep_screening/api.py"
-Cohesion: 0.11
-Nodes (15): metrics(), ComputeMode, ModelConnector, ModelConnectorError, NoRedirect, platform_state(), status(), test_environment_rejects_automatic_or_unknown_mode() (+7 more)
+Cohesion: 0.14
+Nodes (13): process_command(), ModelConnector, ModelConnectorError, NoRedirect, status(), test_environment_rejects_automatic_or_unknown_mode(), test_environment_separates_status_and_inference_timeouts(), test_exact_fresh_capabilities_are_required() (+5 more)
 
 ### Community 151 - "x-runtime-environment"
 Cohesion: 0.12
 Nodes (33): environment, environment, environment, environment, AELEV_DSC_DATABASE_HOST, AELEV_DSC_DATABASE_NAME, AELEV_DSC_DATABASE_PASSWORD_FILE, AELEV_DSC_DATABASE_USER (+25 more)
 
 ### Community 152 - "httpx"
-Cohesion: 0.09
-Nodes (15): GatewayConnection, _optional_env(), _reloadable_fetcher(), client(), respond(), test_atomic_identity_replacement_reloads_only_the_changed_client(), test_gateway_rejects_ambiguous_url(), test_gateway_rejects_partial_client_identity() (+7 more)
+Cohesion: 0.07
+Nodes (19): GatewayConnection, _reloadable_fetcher(), client(), respond(), test_atomic_identity_replacement_reloads_only_the_changed_client(), test_gateway_rejects_ambiguous_url(), test_gateway_rejects_partial_client_identity(), test_identity_change_during_tls_preparation_discards_candidate() (+11 more)
 
 ### Community 153 - "advance-screening-compute-native-plan"
 Cohesion: 0.06
@@ -1838,33 +1840,33 @@ Nodes (17): binary(), metadata(), packet(), probe(), receive(), server(), serve(
 Cohesion: 0.09
 Nodes (23): ADR-0171: Восстановление после паузы хоста и передача Compose-инкарнации, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+15 more)
 
-### Community 156 - "TranslationEngine"
-Cohesion: 0.13
-Nodes (8): _mapping(), _operator_translation_evidence(), translation_prompt(), TranslationEngine, TranslatorRuntimeRequestError, EvidenceTranslationRequest, test_private_boundary_and_version_check(), test_real_child_is_reaped_before_ownership_is_released()
+### Community 156 - "index_translation_provider.py"
+Cohesion: 0.05
+Nodes (58): language_name(), create_app(), dispatch(), evidence(), localize(), translate(), _evidence_segments(), main() (+50 more)
 
 ### Community 157 - "translator_service/runtime.py"
-Cohesion: 0.08
-Nodes (18): database_sslmode(), database_url(), _secret_path(), event_span(), observe_model(), start(), loop(), compute() (+10 more)
+Cohesion: 0.10
+Nodes (16): database_sslmode(), database_url(), _secret_path(), event_span(), compute(), execute_translation(), JsonFormatter, kafka_configuration() (+8 more)
 
 ### Community 158 - "environment"
 Cohesion: 0.06
 Nodes (31): create_host_path, environment, healthcheck, init, networks, volumes, AELEV_DSS_MODEL_MODULE_ALLOWED_CLIENT_SPIFFE_ID, AELEV_DSS_REMOTE_PROVIDER (+23 more)
 
 ### Community 159 - "write"
-Cohesion: 0.14
-Nodes (10): prepare(), checksum(), encoded(), read(), validate_plan(), write(), LearningComponentTest, compute() (+2 more)
+Cohesion: 0.09
+Nodes (13): prepare(), TrainingInbox, NativeComputeState, require(), checksum(), encoded(), identifier(), read() (+5 more)
 
 ### Community 160 - "installation"
 Cohesion: 0.24
 Nodes (4): test_retry_only_proved_busy_and_keep_safe_diagnostics(), test_two_existing_tasks_are_verified_before_any_runtime_stop(), command(), installation()
 
 ### Community 162 - "asyncio"
-Cohesion: 0.16
-Nodes (14): main(), OIDC, Settings, claims(), identity(), test_expired_trust_fails_closed(), test_signed_access_token(), test_wrong_claims() (+6 more)
-
-### Community 163 - "apply_locked"
 Cohesion: 0.27
-Nodes (9): apply(), apply_locked(), audit(), main(), mutation_lock(), revoke(), revoke_locked(), sync_directory() (+1 more)
+Nodes (10): OIDC, Settings, claims(), identity(), test_expired_trust_fails_closed(), test_signed_access_token(), test_wrong_claims(), test_wrong_signature() (+2 more)
+
+### Community 163 - "archive_tree"
+Cohesion: 0.16
+Nodes (8): archive_proof(), archive_tree(), check_deadline(), checksum(), DeadlineReader, entries(), Snapshot, tree()
 
 ### Community 164 - "release_admission.py"
 Cohesion: 0.17
@@ -1874,12 +1876,12 @@ Nodes (21): build_provenance(), _canonical_digest(), _digest_bytes(), _digest_fi
 Cohesion: 0.08
 Nodes (10): Diagnostics, locations(), supervise_worker(), worker_failure(), test_all_phase_markers_are_bounded_and_cannot_renew_health(), test_diagnostic_failure_cannot_escape_or_overwrite_original_reason(), test_report_preserves_pending_packets_and_excludes_private_data(), blocked() (+2 more)
 
-### Community 166 - "asc_host_recovery.py"
-Cohesion: 0.11
-Nodes (18): digest(), hashes(), install(), owned(), preflight(), save_once(), selected(), source() (+10 more)
+### Community 166 - "asc_host_compose.py"
+Cohesion: 0.31
+Nodes (10): digest(), hashes(), install(), owned(), preflight(), save_once(), selected(), source() (+2 more)
 
 ### Community 167 - "base-screening/test/test_delivery_snapshot.py"
-Cohesion: 0.07
+Cohesion: 0.09
 Nodes (12): empty_store(), pending_reads(), pending_timers(), test_cold_preparation_resumes_without_an_http_request(), test_cold_replica_waits_for_the_active_reader_without_operator_polling(), test_concurrent_http_reads_never_start_duplicate_sql_scans(), test_failed_first_read_remains_unknown_not_zero(), test_failure_retains_good_values_and_backs_off() (+4 more)
 
 ### Community 168 - "keycloak/test/test_status_publisher.py"
@@ -1894,13 +1896,9 @@ Nodes (16): replace(), interrupted(), GrantStore, IdentityApplications, grant(),
 Cohesion: 0.13
 Nodes (16): host_fixture(), scheduler(), test_changed_manager_and_unknown_state_fail_closed(), test_changed_script_or_task_cannot_be_paused(), test_install_check_pause_and_restore_preserve_journal(), test_linux_units_escape_argv_without_shell(), test_lost_registration_or_activation_ack_reconciles_same_task(), test_native_window_preserves_budget_and_retries_only_idempotent_apply() (+8 more)
 
-### Community 171 - "ssl"
-Cohesion: 0.06
-Nodes (18): Handler, check(), env(), query(), request(), apply(), probe(), main() (+10 more)
-
 ### Community 172 - "research.py"
 Cohesion: 0.11
-Nodes (11): Document, _document(), GatewayClient, _HtmlProjection, research_site(), ResearchError, ResearchResult, verify_evidence() (+3 more)
+Nodes (10): Document, _document(), GatewayClient, _HtmlProjection, research_site(), ResearchError, ResearchResult, verify_evidence() (+2 more)
 
 ### Community 173 - "test_model_wait.py"
 Cohesion: 0.14
@@ -1931,20 +1929,20 @@ Cohesion: 0.13
 Nodes (20): keycloak, keycloak, App(), labels, Mode, normalizeDomainLine(), normalizeDomainLines(), refreshTimestamp() (+12 more)
 
 ### Community 180 - "ComputeServer"
-Cohesion: 0.11
-Nodes (17): ComputeServer, inbox(), plan(), test_commit_needs_exact_plan_preparation_and_explicit_validation(), test_lost_submit_receipt_is_recoverable_and_does_not_duplicate(), test_rollback_before_lost_submission_is_a_persistent_tombstone(), test_unknown_or_overlapping_plan_is_not_accepted(), remote() (+9 more)
+Cohesion: 0.09
+Nodes (22): ComputeServer, inbox(), plan(), test_commit_needs_exact_plan_preparation_and_explicit_validation(), test_lost_submit_receipt_is_recoverable_and_does_not_duplicate(), test_rollback_before_lost_submission_is_a_persistent_tombstone(), test_unknown_or_overlapping_plan_is_not_accepted(), remote() (+14 more)
 
 ### Community 181 - "test_installation_lifecycle.py"
-Cohesion: 0.11
-Nodes (21): quiet(), test_completed_new_process_is_never_started_again(), test_drift_does_not_recreate_or_restart(), test_explicit_empty_replacement_command_does_not_inherit_image(), test_lost_ack_reconciles_exact_result_without_redispatch(), test_native_engine_null_empty_tmpfs_is_not_drift_but_added_mount_is(), test_network_drift_blocks_activation_before_any_container_action(), test_null_inherits_image_during_replacement_and_drift_still_blocks() (+13 more)
+Cohesion: 0.19
+Nodes (14): quiet(), test_completed_new_process_is_never_started_again(), test_drift_does_not_recreate_or_restart(), test_explicit_empty_replacement_command_does_not_inherit_image(), test_lost_ack_reconciles_exact_result_without_redispatch(), test_native_engine_null_empty_tmpfs_is_not_drift_but_added_mount_is(), test_network_drift_blocks_activation_before_any_container_action(), test_null_inherits_image_during_replacement_and_drift_still_blocks() (+6 more)
 
 ### Community 182 - "test_scheduler_storage_recovery.py"
 Cohesion: 0.21
 Nodes (13): runtime(), run_scheduler(), scheduler(), wait(), test_initial_deadline_read_recovers_without_metadata_request(), test_maintenance_storage_failure_uses_same_bounded_policy(), test_non_storage_metadata_failure_is_not_hidden_as_maintenance_warning(), test_paused_metadata_roles_do_not_read_or_fetch() (+5 more)
 
 ### Community 183 - "public-egress-gateway/test/test_documentation.py"
-Cohesion: 0.05
-Nodes (21): _settings(), test_description_is_functional_and_owner_controlled(), test_probe_uses_owner_unique_network_aliases(), settings(), test_description_is_functional_and_owner_controlled(), test_probe_uses_owner_unique_aliases_and_canonical_probe_bodies(), Settings, openapi() (+13 more)
+Cohesion: 0.08
+Nodes (14): _settings(), test_description_is_functional_and_owner_controlled(), test_probe_uses_owner_unique_network_aliases(), Settings, asset(), schema(), test_browser_origin_is_explicit_and_safe(), test_documentation_uses_only_local_assets_and_closed_paths() (+6 more)
 
 ### Community 184 - "25-policy-management.md"
 Cohesion: 0.04
@@ -1955,12 +1953,12 @@ Cohesion: 0.07
 Nodes (27): owner_id, service, global, external_labels, scrape_interval, scrape_timeout, batch_send_deadline, capacity (+19 more)
 
 ### Community 186 - "postgresql/USER_MANUAL.md"
-Cohesion: 0.03
-Nodes (64): ADR-0098: Кластерная инфраструктурная поставка PostgreSQL, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+56 more)
+Cohesion: 0.04
+Nodes (55): ADR-0098: Кластерная инфраструктурная поставка PostgreSQL, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+47 more)
 
 ### Community 187 - "hashlib"
-Cohesion: 0.02
-Nodes (57): package(), main(), fetch(), generate(), _source_language_localization(), Provider, test_owner_http_contract_works_against_fake_provider(), test_vendored_support_artifact_matches_documented_digest() (+49 more)
+Cohesion: 0.01
+Nodes (105): package(), archive(), verify_contract_artifact(), main(), test_changed_provider_is_not_executed(), test_changed_trust_does_not_run_the_provider(), test_missing_output_cannot_reuse_old_success(), test_revoke_delivers_failure_not_a_certificate() (+97 more)
 
 ### Community 188 - "test_installation_activation_probe.py"
 Cohesion: 0.14
@@ -1979,8 +1977,8 @@ Cohesion: 0.07
 Nodes (27): owner_id, service, global, external_labels, scrape_interval, scrape_timeout, batch_send_deadline, capacity (+19 more)
 
 ### Community 192 - "discovery_scope/storage.py"
-Cohesion: 0.18
-Nodes (14): base_data(), cloud_event(), event_id(), now(), admission_id(), digest(), encode(), entry_id() (+6 more)
+Cohesion: 0.15
+Nodes (18): Глоссарий, Решение, Вход и выход Deep Screening, ZoneRevision, base_data(), cloud_event(), event_id(), now() (+10 more)
 
 ### Community 193 - "remote_write"
 Cohesion: 0.07
@@ -1991,8 +1989,8 @@ Cohesion: 0.09
 Nodes (21): Граница доказательств, Объём, Предварительный барьер настройки SSO — 22 октября 2026, Проверки, Исходное состояние, Подготовка, Проверки исходников, Согласованный выпуск SPIRE — 22 октября 2026 (+13 more)
 
 ### Community 195 - "test_learning_cycle.py"
-Cohesion: 0.16
-Nodes (21): connection_file(), descriptor(), test_bridge_binding_never_persists_inline_secrets(), test_client_keeps_one_snapshot_but_detects_next_generation(), test_cycle_pins_connection_before_dispatch_and_preserves_it_in_rollback(), test_invalid_generation_is_never_a_stale_or_local_fallback(), test_native_result_cannot_replace_the_placement_pin(), test_restart_uses_checkpoint_not_changed_environment() (+13 more)
+Cohesion: 0.14
+Nodes (23): connection_file(), descriptor(), test_bridge_binding_never_persists_inline_secrets(), test_client_keeps_one_snapshot_but_detects_next_generation(), test_cycle_pins_connection_before_dispatch_and_preserves_it_in_rollback(), test_invalid_generation_is_never_a_stale_or_local_fallback(), test_native_result_cannot_replace_the_placement_pin(), test_restart_uses_checkpoint_not_changed_environment() (+15 more)
 
 ### Community 196 - "Deep worker"
 Cohesion: 0.09
@@ -2000,7 +1998,7 @@ Nodes (27): Base Screening, Pinned Qwen3-8B compute release, Deep Screening, Pub
 
 ### Community 197 - "unhealthy"
 Cohesion: 0.04
-Nodes (56): ADR-0148: Ограниченное локальное восстановление инфраструктуры, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+48 more)
+Nodes (54): ADR-0148: Ограниченное локальное восстановление инфраструктуры, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+46 more)
 
 ### Community 198 - "ADR-0083: Ограниченный модельный вход и автоматическое восстановление фильтров"
 Cohesion: 0.22
@@ -2043,8 +2041,8 @@ Cohesion: 0.30
 Nodes (18): apply(), prepare(), test_apply_keeps_exact_old_bytes_and_repeats_without_exports(), test_apply_prepared_uses_frozen_target_without_rebuilding(), test_drift_fails_closed(), test_export_failure_resumes_without_losing_previous(), test_failed_guard_never_changes_live_files(), test_live_runtime_lease_blocks_apply() (+10 more)
 
 ### Community 208 - "test_spire_identity.py"
-Cohesion: 0.29
-Nodes (13): authority(), facade(), material(), request(), test_fixture_refuses_unsupported_certificate_lifetimes(), test_fixture_supports_exact_docker_dns_without_disabling_hostname(), test_invalid_trust_domain_is_not_an_identity(), test_listener_waits_for_initial_identity_without_a_process_restart() (+5 more)
+Cohesion: 0.27
+Nodes (14): authority(), facade(), material(), request(), test_fixture_refuses_unsupported_certificate_lifetimes(), test_fixture_supports_exact_docker_dns_without_disabling_hostname(), test_invalid_trust_domain_is_not_an_identity(), test_listener_waits_for_initial_identity_without_a_process_restart() (+6 more)
 
 ### Community 209 - "test_installation_material.py"
 Cohesion: 0.22
@@ -2071,8 +2069,8 @@ Cohesion: 0.15
 Nodes (15): configuration(), configured_mode(), station(), test_compose_is_pinned_to_the_verified_local_endpoint(), test_compute_mode_is_closed_and_required(), test_remote_pilot_rejects_non_provider_endpoint(), test_remote_pilot_requires_exact_client_spiffe_identity(), test_remote_pilot_revision_and_reasoning_are_fixed() (+7 more)
 
 ### Community 215 - "Lifecycle"
-Cohesion: 0.20
-Nodes (10): Lifecycle, apply(), verify(), apply(), verify(), apply(), verify(), remove_one() (+2 more)
+Cohesion: 0.18
+Nodes (13): Lifecycle, apply(), verify(), apply(), verify(), apply(), verify(), remove_one() (+5 more)
 
 ### Community 216 - "environment"
 Cohesion: 0.26
@@ -2091,8 +2089,8 @@ Cohesion: 0.08
 Nodes (26): name, name, name, name, external, name, name, name (+18 more)
 
 ### Community 220 - "test_coordinator.py"
-Cohesion: 0.14
-Nodes (14): operator(), docker(), test_ambiguous_or_foreign_coordinator_is_rejected(), test_coordinator_is_derived_only_from_owned_runtime(), test_existing_runtime_remains_the_only_coordinator(), test_export_accepts_shared_coordinator_but_refuses_partial_transfer(), test_initial_install_keeps_its_logical_project(), test_initial_install_uses_explicit_canonical_physical_project() (+6 more)
+Cohesion: 0.13
+Nodes (15): operator(), docker(), test_ambiguous_or_foreign_coordinator_is_rejected(), test_coordinator_is_derived_only_from_owned_runtime(), test_existing_runtime_remains_the_only_coordinator(), test_export_accepts_shared_coordinator_but_refuses_partial_transfer(), test_initial_install_keeps_its_logical_project(), test_initial_install_uses_explicit_canonical_physical_project() (+7 more)
 
 ### Community 221 - "translator-topic-provisioner"
 Cohesion: 0.08
@@ -2102,9 +2100,9 @@ Nodes (26): POSTGRES_DB, POSTGRES_INITDB_ARGS, POSTGRES_PASSWORD_FILE, POSTGRES_
 Cohesion: 0.14
 Nodes (4): _clean_environment(), _resolved_compose(), _resolved_compute(), TranslatorConfigurationTest
 
-### Community 223 - "io"
-Cohesion: 0.17
-Nodes (13): build(), runtime(), runtime_files(), write_zip(), archive_files(), build(), digest(), main() (+5 more)
+### Community 223 - "aelev_spire/backup.py"
+Cohesion: 0.26
+Nodes (11): check_owners(), create(), file_hash(), key_bytes(), main(), restore(), roots_at(), fixture() (+3 more)
 
 ### Community 224 - "test_onboarding.py"
 Cohesion: 0.22
@@ -2120,7 +2118,7 @@ Nodes (16): lost(), fixture(), snapshot(), test_archive_only_verification_reject
 
 ### Community 227 - "setup"
 Cohesion: 0.08
-Nodes (27): Автоматическая подготовка нативной egress-привязки — 22 октября 2026, Настоящий артефакт и изолированный оператор, Окончательные локальные артефакты, Проверки кода, Реализовано, Сохранённое рабочее состояние и остаток, workflow(), test_derived_receipt_cannot_replace_canonical_journal_or_path() (+19 more)
+Nodes (28): Автоматическая подготовка нативной egress-привязки — 22 октября 2026, Настоящий артефакт и изолированный оператор, Окончательные локальные артефакты, Проверки кода, Реализовано, Сохранённое рабочее состояние и остаток, workflow(), test_derived_receipt_cannot_replace_canonical_journal_or_path() (+20 more)
 
 ### Community 228 - "advance-screening/ui/package.json"
 Cohesion: 0.09
@@ -2143,28 +2141,24 @@ Cohesion: 0.18
 Nodes (14): bundle(), run(), test_changed_key_blocks_issuance(), test_delivery_is_public_only_and_revocation_sends_no_leaf(), test_explicit_schema_three_normalizes_legacy_leaf_once(), test_explicit_schema_two_ca_transition_preserves_leaf_profile(), test_failed_delivery_is_not_reported_healthy(), test_fresh_receipt_is_a_fail_closed_installation_gate() (+6 more)
 
 ### Community 233 - "FencingError"
-Cohesion: 0.04
-Nodes (48): Docker: завершение точной инкарнации контейнера, Kubernetes: завершение точного Pod UID, Watchdog: только выделенный host, Ограждение PostgreSQL, Один выбор для самостоятельного и общего запуска, Оригинальная документация, Переменные Docker и общие переменные ограждения, Прерванная остановка и возврат (+40 more)
+Cohesion: 0.03
+Nodes (62): Docker: завершение точной инкарнации контейнера, Kubernetes: завершение точного Pod UID, Watchdog: только выделенный host, Ограждение PostgreSQL, Один выбор для самостоятельного и общего запуска, Оригинальная документация, Переменные Docker и общие переменные ограждения, Прерванная остановка и возврат (+54 more)
 
 ### Community 234 - "test_cancel_suspend.py"
 Cohesion: 0.22
 Nodes (13): cancel(), held(), target(), test_budget_and_identity_preserved(), test_lost_docker_ack_never_repeats_update(), lost(), test_manual_stop_after_completion_is_not_undone(), test_native_exit_spends_remaining_budget() (+5 more)
 
-### Community 235 - "planned-restart-result-20261025.md"
-Cohesion: 0.15
-Nodes (10): Квитанции и граница, Очистка, Проверки после запуска, Результат, Сохраняющая остановка, очистка и запуск — 25 октября 2026, Жизненный цикл вычислителя и давление памяти — 26 октября 2026, Исправление, Почему swap большой (+2 more)
+### Community 235 - "test_database_outage_never_commits_or_polls_next_message"
+Cohesion: 0.12
+Nodes (3): test_database_outage_never_commits_or_polls_next_message(), configuration(), test_existing_topics_are_verified_without_empty_creation()
 
 ### Community 236 - "platform-ui/api.py"
 Cohesion: 0.13
 Nodes (11): Component, ComponentStatus, publish(), ExternalLinks, Health, origin(), Section, StrictModel (+3 more)
 
-### Community 237 - "advance_screening/repository.py"
-Cohesion: 0.04
-Nodes (20): verify_schema(), training_guard(), check(), PreviewController, RuntimeController, repository(), service_contract_artifact(), main() (+12 more)
-
 ### Community 238 - "PlatformPage"
 Cohesion: 0.02
-Nodes (78): Браузерная граница и оформление, Инъекция, Общий индикатор получения данных, Ошибки и независимость, Присутствие и штатная отписка, Составные компоненты, Состояние, Ссылки на собственные интерфейсы (+70 more)
+Nodes (80): Браузерная граница и оформление, Инъекция, Общий индикатор получения данных, Ошибки и независимость, Присутствие и штатная отписка, Составные компоненты, Состояние, Ссылки на собственные интерфейсы (+72 more)
 
 ### Community 239 - "base-screening/ui/package.json"
 Cohesion: 0.09
@@ -2263,8 +2257,8 @@ Cohesion: 0.09
 Nodes (29): dependencies, @aelev/operator-ui-kit@file:vendor/aelev-operator-ui-kit-0.1..., keycloak-js@26.2.0, react@19.1.1, react-dom@19.1.1, devDependencies, @types/react@19.1.10, @types/react-dom@19.1.7 (+21 more)
 
 ### Community 263 - "create_app"
-Cohesion: 0.11
-Nodes (7): create_app(), activate_policy(), create_policy(), replace_policy(), request_localization(), withdraw_policy(), lifespan()
+Cohesion: 0.06
+Nodes (12): create_app(), activate_policy(), create_policy(), replace_policy(), request_localization(), retry_localization(), withdraw_policy(), lifespan() (+4 more)
 
 ### Community 264 - "aelev-platform-ui-client"
 Cohesion: 0.09
@@ -2283,8 +2277,8 @@ Cohesion: 0.18
 Nodes (11): Engine, fixture(), run(), test_ambiguous_start_without_observed_effect_is_not_retried(), test_drift_and_manual_stop_never_trigger_restart(), test_initial_and_repeated_run_are_same_created_object(), test_lost_ack_reconciles_effect_without_second_action(), test_null_entrypoint_inherits_image_and_repeat_verifies_same_process() (+3 more)
 
 ### Community 268 - "test_restore_cli_selects_the_exact_profile"
-Cohesion: 0.27
-Nodes (5): test_backup_returns_only_bounded_structured_safe_errors(), failed(), test_credential_generation_accepts_only_a_canonical_digest(), test_preparation_and_quiesced_generation_are_mutually_exclusive(), test_restore_cli_selects_the_exact_profile()
+Cohesion: 0.16
+Nodes (9): files(), test_backup_returns_only_bounded_structured_safe_errors(), failed(), test_credential_generation_accepts_only_a_canonical_digest(), test_credential_namespace_never_follows_a_link(), test_preparation_and_quiesced_generation_are_mutually_exclusive(), test_real_journals_keep_legacy_and_each_credential_generation(), test_restore_cli_selects_the_exact_profile() (+1 more)
 
 ### Community 269 - "test_installation_recovery_handoff.py"
 Cohesion: 0.26
@@ -2300,7 +2294,7 @@ Nodes (3): BaseScreeningComposeTest, _logical_model(), _resolved_compose()
 
 ### Community 272 - "platform-ui-injection.md"
 Cohesion: 0.02
-Nodes (94): Development Conventions, ADR-0117: Loopback HTTP для внедряемых локальных UI, Контекст, Критерии проверки, Миграция и откат, Последствия, Решение, Связанные документы (+86 more)
+Nodes (105): Development Conventions, ADR-0102: Единый индикатор получения данных под управлением открытого раздела, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы (+97 more)
 
 ### Community 273 - "x-status-environment"
 Cohesion: 0.09
@@ -2331,8 +2325,8 @@ Cohesion: 0.13
 Nodes (22): context, target, build, build, build, build, build, build (+14 more)
 
 ### Community 280 - "api"
-Cohesion: 0.08
-Nodes (28): ADR-0128: Самостоятельная оболочка и неактивный запуск Base Screening, Контекст, Миграция и откат, Последствия, Проверка, Решение, Связанные документы, ADR-0134: Единые HTTP-пробы и уникальные сетевые имена владельцев (+20 more)
+Cohesion: 0.06
+Nodes (34): ADR-0128: Самостоятельная оболочка и неактивный запуск Base Screening, Контекст, Миграция и откат, Последствия, Проверка, Решение, Связанные документы, ADR-0134: Единые HTTP-пробы и уникальные сетевые имена владельцев (+26 more)
 
 ### Community 281 - "translator_service/__init__.py"
 Cohesion: 0.18
@@ -2344,7 +2338,7 @@ Nodes (21): owner_id, service, global, external_labels, scrape_interval, scrape_
 
 ### Community 283 - "observation.py"
 Cohesion: 0.07
-Nodes (29): Handler, main(), metrics(), Outgoing, packet(), pending_files(), publish(), _renewal_receipt() (+21 more)
+Nodes (30): Handler, main(), metrics(), Outgoing, packet(), pending_files(), publish(), _renewal_receipt() (+22 more)
 
 ### Community 284 - "zone-ingestion/test/test_local_health.py"
 Cohesion: 0.15
@@ -2355,24 +2349,24 @@ Cohesion: 0.20
 Nodes (11): delivery(), case(), prepare(), test_invalid_input_never_changes_sql_material(), test_lost_ack_replays_without_reissuing(), test_next_cycle_recovers_interrupted_public_report(), test_old_report_cannot_overwrite_newer_status(), test_report_recovery_cannot_supersede_credentials() (+3 more)
 
 ### Community 286 - "public-egress-gateway/index.md"
-Cohesion: 0.07
-Nodes (28): ADR-0114: Независимая инфраструктурная поставка контролируемого публичного доступа, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+20 more)
+Cohesion: 0.10
+Nodes (20): gRPC, Changelog, Public Egress Gateway: карта каталога, Public Egress Gateway, Запуск, Навигация, Основные возможности, Допуск конкретной площадки (+12 more)
 
 ### Community 287 - "test_egress_binding.py"
 Cohesion: 0.21
 Nodes (11): fixture(), prepare(), test_cli_drives_container_preparation_and_prints_no_private_plan(), test_discovery_keeps_original_operator_and_exact_source_task(), test_mismatched_evidence_never_changes_a_task(), test_new_generation_keeps_old_plan_and_reuses_verified_native_paths(), test_non_macos_legacy_migration_is_not_silently_guessed(), test_public_description_is_closed() (+3 more)
 
 ### Community 288 - "discovery-scope/tests/test_domain.py"
-Cohesion: 0.36
-Nodes (4): normalize_site(), test_exact_targets_on_shared_origin_have_distinct_identity(), test_normalizes_public_origins(), test_rejects_unsafe_or_non_domain_addresses()
+Cohesion: 0.31
+Nodes (5): normalize_site(), test_exact_targets_on_shared_origin_have_distinct_identity(), test_list_is_deduplicated_sorted_and_digest_is_stable(), test_normalizes_public_origins(), test_rejects_unsafe_or_non_domain_addresses()
 
 ### Community 289 - "adapter_weights"
 Cohesion: 0.20
 Nodes (3): ExportTest, adapter_weights(), export_adapter()
 
 ### Community 290 - "GrafanaClient"
-Cohesion: 0.15
-Nodes (5): GrafanaClient, GrafanaError, main(), _private_secret(), required()
+Cohesion: 0.13
+Nodes (7): grafana_identifier(), GrafanaClient, GrafanaError, main(), _private_secret(), required(), test_grafana_identifiers_cannot_escape_owner_resources()
 
 ### Community 291 - "aelev_count_retained_object"
 Cohesion: 0.11
@@ -2475,8 +2469,8 @@ Cohesion: 0.23
 Nodes (13): cleanup(), compose(), execute(), identity(), request(), interrupt(), inventory(), preflight() (+5 more)
 
 ### Community 316 - "test_compute_transport.py"
-Cohesion: 0.14
-Nodes (13): ComputeHandler, peer_allowed(), runtime_state(), descriptor(), test_missing_credentials_do_not_fall_back_to_plaintext(), test_remote_connection_uses_hostname_verification_and_client_certificate(), test_remote_inference_does_not_silently_send_training_to_a_local_mac(), test_remote_origin_is_not_an_arbitrary_proxy() (+5 more)
+Cohesion: 0.32
+Nodes (9): descriptor(), test_missing_credentials_do_not_fall_back_to_plaintext(), test_remote_connection_uses_hostname_verification_and_client_certificate(), test_remote_inference_does_not_silently_send_training_to_a_local_mac(), test_remote_origin_is_not_an_arbitrary_proxy(), test_remote_readiness_does_not_require_a_shared_status_file(), test_remote_readiness_keeps_all_identity_and_freshness_gates(), test_remote_requires_an_explicit_owned_installation() (+1 more)
 
 ### Community 317 - "x-ui-status-environment"
 Cohesion: 0.10
@@ -2571,8 +2565,8 @@ Cohesion: 0.11
 Nodes (18): fail_if_not_ssl, follow_redirects, method, preferred_ip_protocol, http, prober, timeout, tls_config (+10 more)
 
 ### Community 340 - "site_id"
-Cohesion: 0.05
-Nodes (45): ADR-0168: Устойчивый конвейер пакетов сенсорной поверхности Deep Screening, Контекст, Критерии проверки, Последствия, Решение, Связанные документы, ADR-0172: Пользовательская область исследования и операторский пакет Deep Screening, Контекст (+37 more)
+Cohesion: 0.06
+Nodes (39): ADR-0172: Пользовательская область исследования и операторский пакет Deep Screening, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+31 more)
 
 ### Community 341 - "verify"
 Cohesion: 0.25
@@ -2600,7 +2594,7 @@ Nodes (19): x-etcd-environment, ETCD_AUTO_COMPACTION_RETENTION, ETCD_CERT_FILE, 
 
 ### Community 347 - "Руководство по согласованной установке Advance Screening"
 Cohesion: 0.06
-Nodes (33): Активация с сохранением предшественников, Временный HTTPS-канал первоначального подключения, Выбранный перенос действующего стенда, Вызов публичного установщика SPIRE, Доставка результатов продления egress, Единый вход вычислительной установки, Единый подготовительный запуск существующей установки, Единый управляющий перенос существующей установки (+25 more)
+Nodes (31): Активация с сохранением предшественников, Временный HTTPS-канал первоначального подключения, Выбранный перенос действующего стенда, Вызов публичного установщика SPIRE, Доставка результатов продления egress, Единый вход вычислительной установки, Единый подготовительный запуск существующей установки, Единый управляющий перенос существующей установки (+23 more)
 
 ### Community 348 - "discovery-scope-ui"
 Cohesion: 0.11
@@ -2639,8 +2633,8 @@ Cohesion: 0.20
 Nodes (8): export(), fixture(), test_context_cannot_contact_remote_daemon_before_scope_check(), test_foreign_or_changed_private_scope_is_never_exported(), test_mutable_compute_installer_is_rejected_in_every_environment(), test_private_export_is_read_only_exact_and_not_in_env_or_files(), test_same_invocation_prepares_compute_then_passes_private_bytes(), test_stale_installer_without_coordinator_is_not_accepted()
 
 ### Community 357 - "ADR-0178: Тяжеловесная модельная коллегия Deep Screening и Connector Builder"
-Cohesion: 0.07
-Nodes (25): ADR-0178: Тяжеловесная модельная коллегия Deep Screening и Connector Builder, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+17 more)
+Cohesion: 0.10
+Nodes (18): ADR-0178: Тяжеловесная модельная коллегия Deep Screening и Connector Builder, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+10 more)
 
 ### Community 358 - "provision"
 Cohesion: 0.16
@@ -2684,7 +2678,7 @@ Nodes (18): AELEV_INFRASTRUCTURE_GRAFANA_OIDC_CLIENT_ID, AELEV_INFRASTRUCTURE_GR
 
 ### Community 368 - "deep_screening/contracts.py"
 Cohesion: 0.12
-Nodes (25): cloud_event(), encode(), normalize_location_url(), now(), parse_advance_event(), parse_scope_event(), root_url(), _sha256() (+17 more)
+Nodes (26): cloud_event(), encode(), normalize_location_url(), now(), parse_advance_event(), parse_scope_event(), root_url(), _sha256() (+18 more)
 
 ### Community 369 - "spire/test/test_composition.py"
 Cohesion: 0.20
@@ -2707,8 +2701,8 @@ Cohesion: 0.11
 Nodes (18): x-database-environment, AELEV_ENVIRONMENT, AELEV_TRANSLATOR_DATABASE_CA_FILE, AELEV_TRANSLATOR_DATABASE_CLIENT_CERT_FILE, AELEV_TRANSLATOR_DATABASE_CLIENT_KEY_FILE, AELEV_TRANSLATOR_DATABASE_HOST, AELEV_TRANSLATOR_DATABASE_NAME, AELEV_TRANSLATOR_DATABASE_PASSWORD_FILE (+10 more)
 
 ### Community 374 - "test_installation_operator.py"
-Cohesion: 0.22
-Nodes (13): legacy_plan(), reserve(), legacy(), operator(), test_completed_legacy_layout_can_gain_parent_identity_without_erasing_history(), test_foreign_operator_volume_is_rejected_before_any_root_file(), inspect(), test_initial_reservation_allows_preparation_and_migration_children() (+5 more)
+Cohesion: 0.33
+Nodes (11): legacy(), operator(), test_completed_legacy_layout_can_gain_parent_identity_without_erasing_history(), test_foreign_operator_volume_is_rejected_before_any_root_file(), inspect(), test_initial_reservation_allows_preparation_and_migration_children(), test_nested_operation_does_not_bypass_symlink_validation(), test_operation_is_reentrant_but_excludes_an_independent_caller() (+3 more)
 
 ### Community 375 - "policy-management-oidc-provision"
 Cohesion: 0.11
@@ -2738,17 +2732,13 @@ Nodes (10): fixture(), run(), test_control_schema_not_ready_never_freezes_author
 Cohesion: 0.25
 Nodes (10): ensure(), fixture(), test_changed_daemon_fails_before_request_or_child(), test_changed_immutable_request_is_preserved(), test_first_preparation_and_repeat_keep_one_unapplied_generation(), test_foreign_or_missing_source_cannot_trigger_new_preparation(), test_invalid_legacy_resources_are_not_replaced_by_defaults(), test_lost_prepare_ack_reconciles_without_rebuilding_or_refetching_identity() (+2 more)
 
-### Community 382 - "asc_host_container_compute.py"
-Cohesion: 0.16
-Nodes (9): export(), prepare(), scoped_plan(), selected_image(), container_install(), install(), local_endpoint(), register_recovery() (+1 more)
-
-### Community 383 - "test_index_translation_provider.py"
-Cohesion: 0.19
-Nodes (18): install_native(), request(), response(), test_batches_yield_to_waiting_request_in_fifo_order(), translate(), test_full_text_keeps_last_segment_and_does_not_use_excerpt(), test_generation_and_cache_do_not_mix_source_languages(), test_http_timeout_kills_native_and_next_request_restarts() (+10 more)
+### Community 383 - "delivery/test/test_configuration.py"
+Cohesion: 0.21
+Nodes (9): model(), test_all_settings_are_owned_and_no_compose_defaults(), test_complete_owner_model(), test_init_is_explicit_and_has_no_network_or_secrets(), test_missing_setting_is_not_replaced(), test_own_build_context_and_immutable_artifact(), test_receiver_uses_minimal_probe_and_explicit_restart_budget(), test_remote_peer_targets_are_explicit_when_configured() (+1 more)
 
 ### Community 384 - "intake"
-Cohesion: 0.06
-Nodes (28): ADR-0130: Приём очереди Base Screening отделён от чтения Web, Контекст, Миграция и откат, Последствия и проверка, Решение, Связанные документы, ADR-0135: Публикация Base Screening не зависит от Web-обработки, Контекст (+20 more)
+Cohesion: 0.10
+Nodes (20): ADR-0130: Приём очереди Base Screening отделён от чтения Web, Контекст, Миграция и откат, Последствия и проверка, Решение, Связанные документы, ADR-0135: Публикация Base Screening не зависит от Web-обработки, Контекст (+12 more)
 
 ### Community 385 - "base-screening-snapshot-recovery-worker"
 Cohesion: 0.16
@@ -2819,20 +2809,20 @@ Cohesion: 0.13
 Nodes (16): extends, cap_drop, command, extends, group_add, image, mem_limit, profiles (+8 more)
 
 ### Community 402 - "Ожидание PostgreSQL без рестарта Advance — 21 октября 2026"
-Cohesion: 0.33
+Cohesion: 0.40
 Nodes (5): Исправление и модульные проверки, Ожидание PostgreSQL без рестарта Advance — 21 октября 2026, Подтверждённый отказ, Рабочая выкладка, Реальная изолированная PostgreSQL
 
 ### Community 403 - "Исходные тексты и полученные переводы"
 Cohesion: 0.08
 Nodes (25): climate-observatory-sentence (en → de), climate-observatory-term (en → de), de-en-negation (de → en), en-de-technical (en → de), en-ru-context (en → ru), en-ru-identifier (en → ru), en-ru-negation (en → ru), en-ru-newlines (en → ru) (+17 more)
 
-### Community 404 - "test_egress_access.py"
-Cohesion: 0.13
-Nodes (11): egress_access(), access_status(), combined_status(), GatewayError, test_gateway_diagnostic_is_preserved_without_payload(), test_gateway_error_never_persists_arbitrary_exception_text(), test_invalid_report_is_not_healthy(), test_missing_and_expired_report() (+3 more)
+### Community 404 - "test_renewal_description.py"
+Cohesion: 0.26
+Nodes (7): snapshot(), test_actual_cli_has_machine_readable_stdout_and_no_writes(), test_description_does_not_wait_for_or_interrupt_a_mutation(), test_description_fails_closed_without_repairing_anything(), test_description_has_no_dependency_on_private_keys_or_status(), test_description_is_closed_public_projection_and_never_mutates(), test_scope_binding_survives_an_approved_same_scope_renewal()
 
 ### Community 405 - "fixture"
-Cohesion: 0.13
-Nodes (10): fixture(), create(), hash_recipe(), fixture(), run(), test_changed_retirement_proof_closes_export(), test_export_is_the_same_sealed_recipe_without_container_mutations(), test_incomplete_service_hashes_close_export() (+2 more)
+Cohesion: 0.29
+Nodes (7): fixture(), run(), test_changed_retirement_proof_closes_export(), test_export_is_the_same_sealed_recipe_without_container_mutations(), test_incomplete_service_hashes_close_export(), test_lost_old_image_closes_export(), test_missing_retirement_result_cannot_complete_removal()
 
 ### Community 406 - "base-screening-api"
 Cohesion: 0.12
@@ -2895,16 +2885,16 @@ Cohesion: 0.13
 Nodes (15): create_host_path, name, services, x-database-secret, bind, read_only, source, target (+7 more)
 
 ### Community 422 - "Repository"
-Cohesion: 0.09
-Nodes (11): encode(), Handler, serve(), configuration(), mark_health(), run(), main(), database_url() (+3 more)
+Cohesion: 0.12
+Nodes (8): encode(), Handler, serve(), configuration(), run(), main(), database_url(), Repository
 
 ### Community 423 - "Руководство оператора «Области исследования»"
 Cohesion: 0.40
 Nodes (5): Запуск, Изменение настройки, Подготовка, Проверка, Руководство оператора «Области исследования»
 
-### Community 424 - "ADR-0052: Предметно-нейтральная политика исследования Web"
-Cohesion: 0.08
-Nodes (24): ADR-0052: Предметно-нейтральная политика исследования Web, Контекст, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение, Связанные документы (+16 more)
+### Community 424 - "ADR-0053: Операторский предметный профиль исследования Web"
+Cohesion: 0.25
+Nodes (8): ADR-0053: Операторский предметный профиль исследования Web, Контекст, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение, Связанные документы
 
 ### Community 425 - "test_lifecycle.py"
 Cohesion: 0.27
@@ -2916,7 +2906,7 @@ Nodes (15): Advance Screening, Base Screening, Deep Screening, Public Egress Gat
 
 ### Community 427 - "Keycloak — руководство пользователя"
 Cohesion: 0.09
-Nodes (25): Автоматическая публикация установленного рецепта, Адресное поколение выпуска API и издателя состояния, keycloak(), Keycloak — руководство пользователя, Восстановление давно открытой формы входа, Генерация TLS-ключа и сертификата, Лёгкая проба издателя, Назначение (+17 more)
+Nodes (24): Автоматическая публикация установленного рецепта, Адресное поколение выпуска API и издателя состояния, keycloak(), Keycloak — руководство пользователя, Восстановление давно открытой формы входа, Генерация TLS-ключа и сертификата, Лёгкая проба издателя, Назначение (+16 more)
 
 ### Community 428 - "cfg"
 Cohesion: 0.28
@@ -2926,13 +2916,13 @@ Nodes (4): cfg(), test_only_owned_components(), test_own_https_readiness(), test
 Cohesion: 0.15
 Nodes (24): migrate(), plan(), sync_directory(), values(), backup(), compose(), configuration(), digest() (+16 more)
 
-### Community 430 - "test_compute_connection_apply.py"
-Cohesion: 0.07
-Nodes (25): release(), candidate(), test_mismatch_or_stale_observation_cannot_verify(), test_release_digest_checked_before_network(), test_unknown_reason_is_not_echoed(), test_verification_never_infers_applies_or_admits(), fixture(), proof() (+17 more)
+### Community 430 - "installation_activation_probe.py"
+Cohesion: 0.06
+Nodes (32): initial(), initial_database(), main(), request(), run(), selected(), verify_schema(), enroll() (+24 more)
 
-### Community 431 - "read_translator_lock"
-Cohesion: 0.14
-Nodes (15): main(), read_translator_lock(), TranslationSettings, verify_model_artifacts(), engine(), noop(), settings(), test_initial_load_has_its_own_budget() (+7 more)
+### Community 431 - "ADR-0160: Deep Screening самостоятельно инъектирует интерфейс, состояние и метрики"
+Cohesion: 0.13
+Nodes (14): ADR-0160: Deep Screening самостоятельно инъектирует интерфейс, состояние и метрики, Контекст, Критерии проверки, Миграция и откат, Последствия, Решение, Связанные документы, ADR-0163: Deep Screening повторяет смысловую структуру Advance Screening (+6 more)
 
 ### Community 432 - "test_installation_container_logs.py"
 Cohesion: 0.15
@@ -2975,8 +2965,8 @@ Cohesion: 0.13
 Nodes (15): cap_drop, command, extra_hosts, group_add, image, mem_limit, networks, profiles (+7 more)
 
 ### Community 442 - "MinIO — руководство пользователя"
-Cohesion: 0.11
-Nodes (18): MinIO — руководство пользователя, Изолированный тест жизненного цикла и отказов, Каждая строка `.env`, Локальная подготовка и запуск, Лёгкая проба издателя, Назначение, Обновление журнала издателя, Почему это два кластера, а не один растянутый кластер (+10 more)
+Cohesion: 0.06
+Nodes (36): 2026-11-01, 2026-11-02, 2026-11-05, Changelog, Спецификация композиции Discovery Engine, Обновление нативной пробы, Остановка, обновление и резервная копия, MinIO — руководство пользователя (+28 more)
 
 ### Community 443 - "loki-status-publisher"
 Cohesion: 0.13
@@ -3098,9 +3088,9 @@ Nodes (14): condition, cap_drop, command, depends_on, image, mem_limit, pids_lim
 Cohesion: 0.14
 Nodes (14): cap_drop, image, labels, mem_limit, pids_limit, ports, read_only, restart (+6 more)
 
-### Community 473 - "down"
-Cohesion: 0.06
-Nodes (33): 2026-11-01, 2026-11-02, 2026-11-05, Changelog, Спецификация композиции Discovery Engine, Kafka — руководство пользователя, Жизненный тест, Лёгкая проба издателя (+25 more)
+### Community 473 - "Kafka — руководство пользователя"
+Cohesion: 0.12
+Nodes (16): Kafka — руководство пользователя, Жизненный тест, Лёгкая проба издателя, Назначение, Обновление журнала издателя, Остановка, обновление и восстановление, Параметры `.env`, Подготовка и самостоятельный запуск (+8 more)
 
 ### Community 474 - "zone_ingestion/status_publisher.py"
 Cohesion: 0.32
@@ -3191,8 +3181,8 @@ Cohesion: 0.14
 Nodes (14): create_host_path, volumes, bind, read_only, source, target, type, bind (+6 more)
 
 ### Community 496 - "test_model_download.py"
-Cohesion: 0.28
-Nodes (9): getresponse(), install(), respond(), Reply, test_final_sha256_required_before_weights_are_published(), test_http_200_is_not_a_range(), test_incomplete_range_resumes_without_discarding_downloaded_bytes(), test_valid_range_is_cached_without_redownload() (+1 more)
+Cohesion: 0.31
+Nodes (8): install(), respond(), Reply, test_final_sha256_required_before_weights_are_published(), test_http_200_is_not_a_range(), test_incomplete_range_resumes_without_discarding_downloaded_bytes(), test_valid_range_is_cached_without_redownload(), test_wrong_range_or_size_never_promoted()
 
 ### Community 497 - "translator-service/test/test_status_publisher.py"
 Cohesion: 0.29
@@ -3223,7 +3213,7 @@ Cohesion: 0.17
 Nodes (4): test_current_presentation_is_the_sdk_projection(), test_operator_identity_is_platform_wide(), test_previous_stylesheet_is_immutable(), test_required_settings()
 
 ### Community 504 - "platform-ui/test/test_status_publisher.py"
-Cohesion: 0.29
+Cohesion: 0.26
 Nodes (5): cfg(), test_api_probe_uses_readiness_endpoint(), test_only_own_composition(), test_own_api_health(), test_shell_health_uses_canonical_response()
 
 ### Community 505 - "Руководство оператора Advance Screening"
@@ -3246,13 +3236,17 @@ Nodes (13): cap_drop, command, group_add, image, mem_limit, networks, profiles, 
 Cohesion: 0.15
 Nodes (13): cap_drop, command, cpus, group_add, image, mem_limit, profiles, read_only (+5 more)
 
-### Community 510 - "base_screening/dashboard_publisher.py"
-Cohesion: 0.13
-Nodes (7): grafana_identifier(), GrafanaClient, GrafanaError, main(), _private_secret(), required(), test_grafana_identifiers_cannot_escape_owner_resources()
+### Community 510 - "fixture"
+Cohesion: 0.15
+Nodes (7): fixture(), test_operator_repeat_freezes_image_and_does_not_change_native_budget(), reserve(), run(), test_proof_freezes_both_stopped_generations_using_only_metadata(), test_unsafe_or_changed_writer_never_gets_a_copy_task(), writer()
 
 ### Community 511 - "test_database_retry.py"
 Cohesion: 0.15
 Nodes (10): DriverError, test_only_background_roles_can_enter_startup_wait(), test_only_transient_database_errors_can_wait(), test_permanent_startup_failure_is_not_masked(), test_running_role_waits_on_database_loss_then_continues_without_restart(), test_runtime_constructs_no_adapters_before_schema_gate(), test_shutdown_with_database_down_removes_local_marker_without_retrying(), test_startup_stop_is_cooperative_and_never_starts_adapters() (+2 more)
+
+### Community 512 - "recover_last_evidenced_policy"
+Cohesion: 0.16
+Nodes (5): _objects(), recover_last_evidenced_policy(), EvidenceRepository, legacy(), test_recovers_highest_evidenced_version_in_english()
 
 ### Community 513 - "ref_vitest"
 Cohesion: 0.35
@@ -3279,8 +3273,8 @@ Cohesion: 0.26
 Nodes (3): GatewayHandler, peer_allowed(), test_peer_identity_requires_one_exact_uri_san()
 
 ### Community 519 - "api-health-result-20261021.md"
-Cohesion: 0.07
-Nodes (22): Два контейнерных опыта, Живая диагностика, Живость API и стоимость локальной пробы Advance, Программные барьеры, Состояние на момент первого опыта, Объём, Ограничения развёртывания, Порядок и сохранность (+14 more)
+Cohesion: 0.12
+Nodes (14): Два контейнерных опыта, Живая диагностика, Живость API и стоимость локальной пробы Advance, Программные барьеры, Состояние на момент первого опыта, Объём, Ограничения развёртывания, Порядок и сохранность (+6 more)
 
 ### Community 520 - "context"
 Cohesion: 0.33
@@ -3290,9 +3284,9 @@ Nodes (13): context, dockerfile, target, x-zone-image, build, image, build, buil
 Cohesion: 0.21
 Nodes (13): to, podSelector, from, spec, spec, spec, spec, egress (+5 more)
 
-### Community 522 - "tomllib"
-Cohesion: 0.03
-Nodes (70): verify_contract_artifact(), test_contract_artifact(), test_env_example_covers_exactly_the_compose_inputs_without_inline_secrets(), test_local_wheels_are_digest_pinned(), test_only_owner_inputs_and_independent_domain_roles_in_compose(), test_only_selected_implementation_and_manifest_are_active(), test_python_checks_have_one_canonical_directory(), test_sender_health_trust_has_its_own_two_way_bundle() (+62 more)
+### Community 522 - "read_env"
+Cohesion: 0.07
+Nodes (27): test_all_settings_are_owned_and_no_compose_defaults(), test_missing_setting_is_not_replaced(), model(), test_all_settings_are_owned_and_no_compose_defaults(), test_complete_owner_model(), test_grafana_human_login_is_strict_owner_oidc(), test_init_is_explicit_and_has_no_network_or_secrets(), test_missing_setting_is_not_replaced() (+19 more)
 
 ### Community 523 - "kafka-status-provision"
 Cohesion: 0.15
@@ -3368,7 +3362,7 @@ Nodes (13): cap_drop, command, entrypoint, extra_hosts, image, networks, profile
 
 ### Community 541 - "pathlib"
 Cohesion: 0.01
-Nodes (119): dump(), owned_symlink(), api_key(), invocation(), main(), status(), serve(), docker() (+111 more)
+Nodes (131): dump(), owned_symlink(), execute(), main(), main(), status(), docker(), main() (+123 more)
 
 ### Community 542 - "public-egress-gateway"
 Cohesion: 0.15
@@ -3391,16 +3385,16 @@ Cohesion: 0.13
 Nodes (15): ADR-0010: Жизненный цикл сенсорного коннектора, Артефакт и сертификация, Владение и состояния, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Откат, разрывы и исправления (+7 more)
 
 ### Community 547 - "plistlib"
-Cohesion: 0.20
-Nodes (13): registered(), arguments(), bootstrap(), document(), execute(), owned(), owned_task(), require_stopped() (+5 more)
+Cohesion: 0.15
+Nodes (19): arguments(), bootstrap(), document(), execute(), owned(), owned_task(), require_stopped(), service_path() (+11 more)
 
 ### Community 548 - "translator-service-status-provision"
 Cohesion: 0.15
 Nodes (13): translator-service-status-provision, cap_drop, command, entrypoint, extra_hosts, image, networks, profiles (+5 more)
 
-### Community 549 - "grafana/oidc_provision.py"
-Cohesion: 0.13
-Nodes (9): _call(), client_description(), exact_operator(), https_origin(), provision(), required(), _write_secret(), test_client_is_confidential_pkce_and_exact_redirect() (+1 more)
+### Community 549 - "deep-screening/compute-runtime/station.py"
+Cohesion: 0.36
+Nodes (8): _compose(), _compute_mode(), _configuration(), _docker(), _execute(), _local_engine(), main(), run()
 
 ### Community 550 - "bind"
 Cohesion: 0.46
@@ -3439,8 +3433,8 @@ Cohesion: 0.28
 Nodes (4): cfg(), test_eight_owned_nodes_and_publisher(), test_native_write_quorum(), test_partial_outage_not_green()
 
 ### Community 559 - "installer.py"
-Cohesion: 0.21
-Nodes (12): commands(), configured_env(), exclusive_installation(), execute(), install(), InstallError, main(), private_connection() (+4 more)
+Cohesion: 0.10
+Nodes (15): commands(), configured_env(), exclusive_installation(), execute(), install(), InstallError, main(), private_connection() (+7 more)
 
 ### Community 560 - "x-presentation"
 Cohesion: 0.17
@@ -3451,8 +3445,8 @@ Cohesion: 0.17
 Nodes (11): description, summary, groups, name, rules, severity, alert, annotations (+3 more)
 
 ### Community 562 - "test_native_bridge.py"
-Cohesion: 0.22
-Nodes (12): checkpoint(), pair(), prepared(), submit(), test_connect_compute_preserves_state_and_refuses_a_live_writer(), test_docker_checkpoint_restores_lost_native_journal_and_artifact(), test_lost_checkpoint_ack_never_retrains_or_duplicates(), test_real_native_commit_and_late_rollback_use_independent_stores() (+4 more)
+Cohesion: 0.14
+Nodes (18): checkpoint(), pair(), prepared(), submit(), test_connect_compute_preserves_state_and_refuses_a_live_writer(), test_docker_checkpoint_restores_lost_native_journal_and_artifact(), test_lost_checkpoint_ack_never_retrains_or_duplicates(), test_real_native_commit_and_late_rollback_use_independent_stores() (+10 more)
 
 ### Community 563 - "ADR-0143: Бинарная оценка сайта Qwen3-8B и собственные пакеты LoRA"
 Cohesion: 0.29
@@ -3460,7 +3454,7 @@ Nodes (7): ADR-0143: Бинарная оценка сайта Qwen3-8B и соб
 
 ### Community 564 - "21-deployment.md"
 Cohesion: 0.02
-Nodes (130): ADR-0092: Техническая идентичность инфраструктурного MinIO, Контекст, Критерии проверки, Миграция и откат, Последствия, Решение, Связанные документы, ADR-0094: Файлы оркестрации непосредственно в корне инфраструктуры (+122 more)
+Nodes (110): Architecture lineage correction, Provenance, Инфраструктура DRP: карта каталога, Наблюдаемость, Самостоятельные продукты, Совместная поставка, История kafka, Kafka: карта каталога (+102 more)
 
 ### Community 565 - "Руководство оператора Zone Ingestion"
 Cohesion: 0.11
@@ -3519,7 +3513,7 @@ Cohesion: 0.17
 Nodes (11): summary, groups, name, rules, owner_id, severity, alert, annotations (+3 more)
 
 ### Community 579 - "consumer"
-Cohesion: 0.09
+Cohesion: 0.08
 Nodes (23): ADR-0087: Инфраструктурный translator-service, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+15 more)
 
 ### Community 580 - "keycloak-database"
@@ -3682,9 +3676,9 @@ Nodes (12): fixture(), test_ambiguous_issue_is_not_marked_complete(), test_concu
 Cohesion: 0.21
 Nodes (3): clean_environment(), CompositionTest, resolve()
 
-### Community 620 - "advance_screening/documentation.py"
-Cohesion: 0.24
-Nodes (7): _bootstrap_script(), install_documentation(), documentation(), initialize_documentation(), javascript(), stylesheet(), _security_headers()
+### Community 620 - ".training"
+Cohesion: 0.29
+Nodes (3): ComputeHandler, peer_allowed(), test_same_issuer_does_not_authorize_a_different_installation()
 
 ### Community 622 - "Discovery Engine: группа независимых владельцев"
 Cohesion: 0.33
@@ -3703,8 +3697,8 @@ Cohesion: 0.18
 Nodes (10): command, volumes, create_host_path, services, advance-screening-compute-prepare, bind, read_only, source (+2 more)
 
 ### Community 626 - "test_localization_waits_for_its_causal_policy_snapshot"
-Cohesion: 0.11
-Nodes (3): FakeMessage, test_localization_waits_for_its_causal_policy_snapshot(), consumer_factory()
+Cohesion: 0.10
+Nodes (4): FakeMessage, test_localization_waits_for_its_causal_policy_snapshot(), consumer_factory(), poll()
 
 ### Community 628 - "ADR-0037: Открытое исследование публичного Web и ограниченный исходящий доступ"
 Cohesion: 0.14
@@ -3866,17 +3860,17 @@ Nodes (10): cap_drop, command, image, mem_limit, pids_limit, read_only, restart,
 Cohesion: 0.20
 Nodes (9): external, name, volumes, volumes, services, advance-screening-trainer, advance-screening-worker, volumes (+1 more)
 
-### Community 670 - "digest"
-Cohesion: 0.07
-Nodes (42): digest(), site_identity(), normalize_search_text(), QwenScreener, fetch(), build_corpus(), join(), join_near() (+34 more)
+### Community 670 - "test_qwen.py"
+Cohesion: 0.13
+Nodes (19): response(), test_ignored_range_preserves_partial_and_restarts_without_appending(), test_interrupted_download_resumes_only_a_verified_range(), test_invalid_range_is_bounded_and_does_not_append_bytes(), test_unknown_partial_or_wrong_complete_model_is_not_adopted(), test_zero_length_owned_partial_is_recoverable(), encode(), configure() (+11 more)
 
 ### Community 672 - "ADR-0081: Бессрочный журнал доставки между стадиями Discovery"
 Cohesion: 0.22
 Nodes (9): ADR-0081: Бессрочный журнал доставки между стадиями Discovery, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+1 more)
 
 ### Community 673 - "base_screening/schema_release.py"
-Cohesion: 0.05
-Nodes (20): include_object(), run_migrations_offline(), run_migrations_online(), environment_value(), require_environment(), require_setting(), _localized_profile_table(), configuration() (+12 more)
+Cohesion: 0.11
+Nodes (15): environment_value(), require_environment(), require_setting(), configuration(), database_revision(), describe(), inspect_database(), main() (+7 more)
 
 ### Community 674 - "Создание и подключение UI нового сервиса"
 Cohesion: 0.14
@@ -3918,9 +3912,9 @@ Nodes (10): Service zone-egress, app, matchLabels, app, matchLabels, apiVersion,
 Cohesion: 0.36
 Nodes (10): AELEV_INFRASTRUCTURE_KAFKA_UI_AUDIENCE, AELEV_INFRASTRUCTURE_KAFKA_UI_CLIENT_ID, AELEV_INFRASTRUCTURE_KAFKA_UI_IDENTITY_URL, AELEV_INFRASTRUCTURE_KAFKA_UI_INTERVAL_SECONDS, AELEV_INFRASTRUCTURE_KAFKA_UI_MODULE_ID, AELEV_INFRASTRUCTURE_KAFKA_UI_REALM, AELEV_INFRASTRUCTURE_KAFKA_UI_TIMEOUT_SECONDS, AELEV_INFRASTRUCTURE_KAFKA_UI_URL (+2 more)
 
-### Community 684 - "test_windows_model_installers.py"
-Cohesion: 0.11
-Nodes (4): DistributionTest, InstallerTest, seal(), WindowsNativeTest
+### Community 684 - "policy_management/documentation.py"
+Cohesion: 0.24
+Nodes (7): _bootstrap_script(), install_documentation(), documentation(), initialize_documentation(), javascript(), stylesheet(), _security_headers()
 
 ### Community 685 - "args"
 Cohesion: 0.47
@@ -3938,9 +3932,9 @@ Nodes (10): PYTHON_IMAGE, args, context, dockerfile, target, build, build, build
 Cohesion: 0.47
 Nodes (10): create_host_path, volumes, volumes, volumes, volumes, bind, read_only, source (+2 more)
 
-### Community 690 - "ADR-0145: MiniLM исключён из активного исполнения Discovery"
-Cohesion: 0.33
-Nodes (6): ADR-0145: MiniLM исключён из активного исполнения Discovery, Контекст, Критерии проверки, Миграция и откат, Решение, Связанные документы
+### Community 690 - "Установка моделей на отдельной станции"
+Cohesion: 0.20
+Nodes (8): Выполненные проверки, Готовность установочных комплектов модельных станций, Передача, Подключение каждого владельца, Приёмка, Установка моделей на отдельной станции, Что делает оператор Windows, Что заранее готовит владелец платформы
 
 ### Community 691 - "x-status-environment"
 Cohesion: 0.20
@@ -3983,12 +3977,12 @@ Cohesion: 0.20
 Nodes (10): external, name, external, name, external, name, volumes, discovery-scope-database-data (+2 more)
 
 ### Community 701 - "create_app"
-Cohesion: 0.11
-Nodes (17): Authenticator, Identity, OidcAuthenticator, client(), FakeAuthenticator, test_admin_can_create_policy(), test_admin_replaces_a_draft_with_a_new_version(), test_admin_withdraws_a_draft_without_returning_deleted_content() (+9 more)
+Cohesion: 0.10
+Nodes (15): client(), FakeAuthenticator, FakeRepository, test_admin_can_create_policy(), test_admin_replaces_a_draft_with_a_new_version(), test_admin_withdraws_a_draft_without_returning_deleted_content(), test_localization_request_requires_only_target_language(), test_metrics_separate_localization_state_from_queue_health() (+7 more)
 
 ### Community 702 - "require"
-Cohesion: 0.07
-Nodes (66): check_private(), agents_directory(), bindings(), current(), describe(), generation(), main(), prepare() (+58 more)
+Cohesion: 0.11
+Nodes (44): code(), guard(), load(), main(), negative(), owner(), pending(), run() (+36 more)
 
 ### Community 703 - "test_observation_liveness.py"
 Cohesion: 0.19
@@ -4014,9 +4008,9 @@ Nodes (9): Диагностический sender — 21 октября 2026, Г�
 Cohesion: 0.15
 Nodes (13): Tempo — руководство пользователя, Локальная проба живости, Лёгкая проба издателя, Назначение, Нативный процесс: подготовка и отдельный запуск, Обновление журнала издателя, Обслуживание, обновление и восстановление, Память и аварийное восстановление (+5 more)
 
-### Community 711 - "test_recovery_registration.py"
-Cohesion: 0.16
-Nodes (8): fixture(), test_batch_reuse_cannot_create_a_second_budget(), test_existing_unrelated_enrollment_is_not_migrated(), test_fresh_host_installs_the_existing_task_and_repeat_does_not_reenable(), test_lost_enable_ack_resumes_the_same_intent(), test_registration_preserves_native_history_and_does_not_start(), test_repeat_cannot_cancel_suspend_or_manual_stop(), test_unsafe_target_is_refused_before_any_state_write()
+### Community 711 - "cache"
+Cohesion: 0.24
+Nodes (4): cache(), test_interrupted_cache_resumes_exact_bytes(), test_missing_cache_restores_without_an_active_model_publisher(), test_unknown_partial_and_wrong_published_cache_are_not_overwritten()
 
 ### Community 713 - "frontier_feature_set"
 Cohesion: 0.25
@@ -4123,8 +4117,8 @@ Cohesion: 0.25
 Nodes (7): apiVersion, kind, networking, disableDefaultCNI, podSubnet, nodes, role
 
 ### Community 741 - "test_page_disposition.py"
-Cohesion: 0.09
-Nodes (19): detect_page_disposition(), _Markup, _MarkupLimit, _normalize(), PageDisposition, Snapshot, _Fetcher, test_confirmed_parking_skips_policy_localization_and_is_rejected() (+11 more)
+Cohesion: 0.10
+Nodes (15): detect_page_disposition(), _Markup, _MarkupLimit, _normalize(), PageDisposition, localization(), test_confirmed_templates_skip_before_localization(), test_content_and_isolated_signals_do_not_authorize_skip() (+7 more)
 
 ### Community 742 - "Grafana — эксплуатация поставщика"
 Cohesion: 0.20
@@ -4138,9 +4132,9 @@ Nodes (8): x-runtime-environment, AELEV_ZIS_DATABASE_URL_FILE, AELEV_ZIS_ENVIRON
 Cohesion: 0.25
 Nodes (7): apiVersion, kind, networking, disableDefaultCNI, podSubnet, nodes, role
 
-### Community 745 - "translator-service/test/validation-result.md"
-Cohesion: 0.12
-Nodes (13): Результат очистки остатков предыдущих тестов translator-service, Результат проверки очистки translator-service после ошибки, Результат проверки жизненного цикла translator-service, Результат проверки повторного provisioning Kafka topics переводчика, Результат модульных проверок и проверок PostgreSQL translator-service, translator-service: результаты проверки, Дополнительные проверки, Не проверено этим прогоном (+5 more)
+### Community 745 - "fixture"
+Cohesion: 0.20
+Nodes (3): fixture(), create(), hash_recipe()
 
 ### Community 746 - "ADR-0095: Самостоятельные UI сервисов без инфраструктурного каталога"
 Cohesion: 0.22
@@ -4230,9 +4224,9 @@ Nodes (8): interval, retries, start_period, test, timeout, healthcheck, healthch
 Cohesion: 0.53
 Nodes (3): description(), probe(), server_state()
 
-### Community 768 - "create_app"
-Cohesion: 0.20
-Nodes (10): create_app(), dispatch(), evidence(), localize(), translate(), parse_evidence_translation_request(), parse_profile_localization_request(), ProfileLocalizationRequest (+2 more)
+### Community 768 - "test_operator_decisions.py"
+Cohesion: 0.49
+Nodes (7): database(), repository(), _seed_screened_page(), test_operator_can_accept_reject_and_accept_the_same_saved_page(), test_operator_can_reject_or_accept_before_page_material_is_saved(), test_repeated_automatic_decision_keeps_one_pending_transfer(), test_route_lists_separate_unprocessed_forwarded_and_not_forwarded_pages()
 
 ### Community 769 - "test_deployment_bootstrap.py"
 Cohesion: 0.24
@@ -4251,8 +4245,8 @@ Cohesion: 0.20
 Nodes (10): fixture(), lifecycle(), run(), test_chain_starts_one_release_retaining_sources_without_readiness_or_budget_claim(), test_control_schema_not_ready_does_not_rename_create_or_start(), test_lost_first_start_ack_resumes_same_release_and_migration(), test_lost_selection_commit_preserves_original_probe_and_rechecks_fresh_readiness(), preserve() (+2 more)
 
 ### Community 774 - "up"
-Cohesion: 0.05
-Nodes (44): ADR-0093: Многоплощадочная топология инфраструктурного MinIO, Контекст, Критерии проверки, Миграция и откат, Последствия, Решение, Связанные документы, ADR-0107: Самостоятельные продукты и слой оркестрации наблюдения (+36 more)
+Cohesion: 0.04
+Nodes (55): ADR-0090: Границы конфигурации инфраструктурных компонентов, Контекст, Критерии проверки, Миграция и откат, Последствия, Решение, Связанные документы, ADR-0093: Многоплощадочная топология инфраструктурного MinIO (+47 more)
 
 ### Community 775 - "outbox_event"
 Cohesion: 0.43
@@ -4274,17 +4268,17 @@ Nodes (7): ports, ports, name, port, protocol, targetPort, ports
 Cohesion: 0.29
 Nodes (7): automountServiceAccountToken, serviceAccountName, volumes, spec, configMap, name, secret
 
-### Community 780 - "ADR-0147: Стендовая маршрутизация Qwen по собственной оценке уверенности"
+### Community 780 - "index_model.py"
 Cohesion: 0.40
-Nodes (5): ADR-0147: Стендовая маршрутизация Qwen по собственной оценке уверенности, Контекст, Проверки и откат, Решение, Связанные документы
+Nodes (6): command(), healthy_model(), main(), send(), probe(), wait_result()
 
 ### Community 781 - "healthcheck"
 Cohesion: 0.48
 Nodes (7): interval, retries, start_period, test, timeout, healthcheck, healthcheck
 
-### Community 782 - "ADR-0149: Единая шкала соответствия сайта политике в Advance Screening"
-Cohesion: 0.40
-Nodes (5): ADR-0149: Единая шкала соответствия сайта политике в Advance Screening, Контекст, Проверки и миграция, Решение, Связанные документы
+### Community 782 - "test_publisher.py"
+Cohesion: 0.24
+Nodes (3): mark_health(), test_outbox_health_marks_private_process_file(), test_outbox_health_rejects_symlink()
 
 ### Community 783 - "tls_server_config"
 Cohesion: 0.29
@@ -4354,6 +4348,10 @@ Nodes (7): interval, retries, start_period, test, timeout, healthcheck, healthch
 Cohesion: 0.29
 Nodes (7): networks, translator-data, translator-telemetry, external, name, external, name
 
+### Community 800 - ".inspect"
+Cohesion: 0.09
+Nodes (3): verify(), network_matches(), container()
+
 ### Community 801 - "services"
 Cohesion: 0.33
 Nodes (5): networks, networks, services, advance-screening-trainer-connection, advance-screening-worker-connection
@@ -4391,12 +4389,12 @@ Cohesion: 0.33
 Nodes (5): include, env_file, path, project_directory, name
 
 ### Community 810 - "Первоначальный устойчивый SSO-этап — 22 октября 2026"
-Cohesion: 0.40
+Cohesion: 0.50
 Nodes (4): Граница, Первоначальный устойчивый SSO-этап — 22 октября 2026, Проверки, Реализовано
 
-### Community 811 - "ADR-0154: Самостоятельная поставка SPIRE и обновление удостоверений"
-Cohesion: 0.12
-Nodes (15): ADR-0154: Самостоятельная поставка SPIRE и обновление удостоверений, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+7 more)
+### Community 811 - "ADR-0094: Файлы оркестрации непосредственно в корне инфраструктуры"
+Cohesion: 0.22
+Nodes (9): ADR-0094: Файлы оркестрации непосредственно в корне инфраструктуры, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+1 more)
 
 ### Community 812 - "include"
 Cohesion: 0.33
@@ -4418,9 +4416,9 @@ Nodes (6): Verified acknowledgement, Owner telemetry sender, Telemetry Delivery 
 Cohesion: 0.17
 Nodes (12): 1. Что предоставить провайдеру, 2. Декларация прав у владельца, 3. Одобрение, применение и отзыв, 4. Проверить защищённый вызов, 5. Подключение контейнера и удалённого узла, 6. Ошибки и наблюдение, Swagger и группы endpoints, Автоматическое локальное продление (+4 more)
 
-### Community 817 - "main"
-Cohesion: 0.33
-Nodes (7): main(), await_owner(), command(), compose(), inventory(), modules(), own()
+### Community 817 - "ADR-0114: Независимая инфраструктурная поставка контролируемого публичного доступа"
+Cohesion: 0.22
+Nodes (9): ADR-0114: Независимая инфраструктурная поставка контролируемого публичного доступа, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+1 more)
 
 ### Community 818 - "OpenTelemetry Collector"
 Cohesion: 0.47
@@ -4482,13 +4480,13 @@ Nodes (3): settings(), test_description_is_functional_and_owner_controlled(), te
 Cohesion: 0.22
 Nodes (9): ADR-0001: Kafka как единственный межсервисный транспорт, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+1 more)
 
-### Community 833 - "advance_screening/dashboard_publisher.py"
-Cohesion: 0.14
-Nodes (6): grafana_identifier(), GrafanaClient, GrafanaError, main(), _private_secret(), required()
+### Community 833 - "ADR-0155: Автоматическое восстановление после временной паузы"
+Cohesion: 0.22
+Nodes (9): ADR-0155: Автоматическое восстановление после временной паузы, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+1 more)
 
 ### Community 834 - "advance-screening/ui/SPEC.md"
-Cohesion: 0.10
-Nodes (16): Причина и исправление, Проверка кнопок операторского решения, Проверки, Установка и реальный просмотр, Исправление, Проверка прямых операторских решений, Проверки, Установка (+8 more)
+Cohesion: 0.06
+Nodes (24): Форматирование показателей по образцу Base Screening, Причины и исправления, Проверка точных счётчиков и сведений о модели, Проверки, Установка и фактическое состояние, Диагностика и правило, Проверки, Рабочий приём и сохранение правильных ручных решений (+16 more)
 
 ### Community 835 - "Platform UI"
 Cohesion: 0.50
@@ -4502,9 +4500,9 @@ Nodes (4): include, path, project_directory, name
 Cohesion: 0.40
 Nodes (4): image, mem_limit, services, advance-screening-compute-runtime
 
-### Community 838 - "Логический владелец и Compose-координатор SPIRE — 23 октября 2026"
-Cohesion: 0.40
-Nodes (5): Автономные и хостовые проверки, Логический владелец и Compose-координатор SPIRE — 23 октября 2026, Настоящее изолированное испытание, Реализация, Читающая проверка рабочего стенда
+### Community 838 - "ADR-0176: Физическая группа управления исследованием"
+Cohesion: 0.22
+Nodes (9): ADR-0176: Физическая группа управления исследованием, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+1 more)
 
 ### Community 839 - "test_frontier_counters.py"
 Cohesion: 0.38
@@ -4554,21 +4552,25 @@ Nodes (9): Runbook Base Screening, Активный выпуск, Допуск �
 Cohesion: 0.40
 Nodes (4): include, env_file, path, name
 
-### Community 855 - "ADR-0111: Отдельный операторский вход и явные режимы запуска"
-Cohesion: 0.22
-Nodes (9): ADR-0111: Отдельный операторский вход и явные режимы запуска, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+1 more)
+### Community 855 - "test_environment.py"
+Cohesion: 0.25
+Nodes (4): environment_value(), test_configuration_has_one_prefix(), test_database_tls_cannot_be_silently_disabled(), test_file_secret_conflict_and_safe_failure()
 
 ### Community 856 - "capsule"
-Cohesion: 0.38
+Cohesion: 0.28
 Nodes (3): capsule(), RequestTest, validate()
 
-### Community 857 - "exercise_cycle"
-Cohesion: 0.27
-Nodes (6): client_installation(), exercise_cycle(), exercise_task(), run(), operator(), snapshot()
+### Community 857 - "installation_native_egress_sandbox.py"
+Cohesion: 0.10
+Nodes (15): run(), execute(), credentials(), prove(), invoke(), client_installation(), exercise_cycle(), verify() (+7 more)
+
+### Community 859 - "base-screening/test/test_self_contained_delivery.py"
+Cohesion: 0.12
+Nodes (4): verify_contract_artifact(), test_delivery_includes_required_readiness_and_release_artifacts(), test_exported_contract_artifact_is_complete_and_digest_pinned(), test_vendored_python_artifact_matches_documented_digest()
 
 ### Community 860 - "Sandbox"
-Cohesion: 0.14
-Nodes (7): test_observation_updates_require_explicit_operator_intent(), test_native_grafana_scoped_dashboard_rule_and_repeat(), call(), local(), ready(), test_actual_collection_delivery_outage_and_recovery(), Sandbox
+Cohesion: 0.13
+Nodes (8): test_seed_is_repeatable_but_never_overwrites(), test_observation_updates_require_explicit_operator_intent(), test_native_grafana_scoped_dashboard_rule_and_repeat(), call(), local(), ready(), test_actual_collection_delivery_outage_and_recovery(), Sandbox
 
 ### Community 861 - "Руководство translator-service"
 Cohesion: 0.17
@@ -4619,8 +4621,8 @@ Cohesion: 0.22
 Nodes (9): ADR-0142: Advance Screening публикует принятие сайта без выбора получателя, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+1 more)
 
 ### Community 876 - "20261020-0154-spire-workload-identity-provider.md"
-Cohesion: 0.06
-Nodes (32): История SPIRE, Технические интерфейсы SPIRE, SPIRE: карта каталога, SPIRE, Запуск, Навигация, Основные возможности, Задачи SPIRE (+24 more)
+Cohesion: 0.03
+Nodes (59): ADR-0154: Самостоятельная поставка SPIRE и обновление удостоверений, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+51 more)
 
 ### Community 882 - "base_screening/status_publisher.py"
 Cohesion: 0.32
@@ -4637,10 +4639,6 @@ Nodes (10): ADR-0036: Допуск внешних источников и опе
 ### Community 894 - "ADR-0038: Независимое глобальное заполнение фронтира"
 Cohesion: 0.20
 Nodes (10): ADR-0038: Независимое глобальное заполнение фронтира, Источники, Контекст, Критерии проверки, Область сканирования, Платные источники, Последствия, Решение (+2 more)
-
-### Community 895 - "test_egress_delivery.py"
-Cohesion: 0.18
-Nodes (6): fixture(), test_changed_provider_is_not_executed(), test_changed_trust_does_not_run_the_provider(), test_missing_output_cannot_reuse_old_success(), test_revoke_delivers_failure_not_a_certificate(), test_same_operator_and_two_owner_volumes_only()
 
 ### Community 906 - "Руководство по установке Qwen3-8B на хосте"
 Cohesion: 0.20
@@ -4667,12 +4665,16 @@ Cohesion: 0.25
 Nodes (8): Восстановление и миграция реальных данных, Выполненные проверки, Окончательный установленный состав, Последующая проверка очистки и длительной работы, Проверка устойчивого цикла обучения — 19 октября 2026, Реализованный цикл, Установленный выпуск, Что намеренно не подтверждено
 
 ### Community 938 - "public-egress-gateway/gateway.py"
-Cohesion: 0.09
-Nodes (15): validate_identity(), build_server(), ConcurrencyGate, configure_logging(), GatewayConfig, GatewayServer, IdentityState, JsonLogFormatter (+7 more)
+Cohesion: 0.06
+Nodes (19): openapi(), swagger_url(), validate_identity(), build_server(), ConcurrencyGate, configure_logging(), GatewayConfig, GatewayServer (+11 more)
 
 ### Community 939 - "ADR-0003: Разделение ограниченных контекстов"
 Cohesion: 0.22
 Nodes (9): ADR-0003: Разделение ограниченных контекстов, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+1 more)
+
+### Community 940 - "test_probe_uses_owner_unique_aliases_and_canonical_probe_bodies"
+Cohesion: 0.25
+Nodes (3): settings(), test_description_is_functional_and_owner_controlled(), test_probe_uses_owner_unique_aliases_and_canonical_probe_bodies()
 
 ### Community 941 - "ADR-0057: Только локально исполняемые и дообучаемые модели crawler"
 Cohesion: 0.22
@@ -4711,8 +4713,8 @@ Cohesion: 0.25
 Nodes (5): test_liveness_ignores_unavailable_dependencies(), unavailable(), test_ready_fails_when_kafka_is_unavailable(), test_ready_requires_database_and_kafka(), database_ready()
 
 ### Community 950 - "test_transfer_uses_nonreplacing_seed_and_verifies_exact_bytes"
-Cohesion: 0.25
-Nodes (6): credentials(), test_export_copies_only_fixed_filenames_without_rewriting(), test_rotation_between_passes_is_not_acknowledged(), test_transfer_uses_nonreplacing_seed_and_verifies_exact_bytes(), read_material(), test_unsafe_sources_fail_without_modification()
+Cohesion: 0.15
+Nodes (9): credentials(), source(), test_export_copies_only_fixed_filenames_without_rewriting(), test_rotation_between_passes_is_not_acknowledged(), test_source_changes_and_unbounded_permissions_are_rejected(), execute(), test_transfer_uses_nonreplacing_seed_and_verifies_exact_bytes(), read_material() (+1 more)
 
 ### Community 951 - "test_telemetry_certificates.py"
 Cohesion: 0.27
@@ -4727,8 +4729,8 @@ Cohesion: 0.24
 Nodes (3): ConfiguredProvider, read_api_key(), test_api_key_must_be_a_bounded_regular_file()
 
 ### Community 954 - "API Advance Screening"
-Cohesion: 0.18
-Nodes (10): Владение и совместимость, Операторская регистрация, Удостоверения рабочих нагрузок, Файловая доставка `spire-file-v1`, API Advance Screening, Авторизация и режим, Внутренние маршруты распределённого вычислителя, Команда обучения (+2 more)
+Cohesion: 0.33
+Nodes (6): API Advance Screening, Авторизация и режим, Внутренние маршруты распределённого вычислителя, Команда обучения, Команда процесса, Технические маршруты вне OpenAPI
 
 ### Community 955 - "MetalLossTest"
 Cohesion: 0.22
@@ -4758,9 +4760,9 @@ Nodes (9): ADR-0125: Независимая от получателя публи
 Cohesion: 0.22
 Nodes (9): ADR-0104: Все режимы Compose принадлежат сервисным поставкам, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+1 more)
 
-### Community 962 - "ADR-0105: Подтверждаемое присутствие издателя и штатная отписка"
-Cohesion: 0.22
-Nodes (9): ADR-0105: Подтверждаемое присутствие издателя и штатная отписка, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+1 more)
+### Community 962 - "origin_url"
+Cohesion: 0.25
+Nodes (8): Безопасность, Граница владельца, Команда и устойчивость, Нормализация списка, Режимы, События, Спецификация сервиса «Область исследования», origin_url()
 
 ### Community 963 - "ADR-0151: Физическая группа и совместная композиция Discovery Engine"
 Cohesion: 0.22
@@ -4774,13 +4776,13 @@ Nodes (9): ADR-0152: Самостоятельные владельцы вмес�
 Cohesion: 0.22
 Nodes (9): ADR-0153: Согласованная установка двух частей Advance Screening, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+1 more)
 
-### Community 966 - "ADR-0108: Локальный HTTP для операторских интерфейсов с собственной авторизацией"
-Cohesion: 0.22
-Nodes (9): ADR-0108: Локальный HTTP для операторских интерфейсов с собственной авторизацией, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+1 more)
+### Community 966 - "ADR-0056: Локализованный каскад классификации Web"
+Cohesion: 0.25
+Nodes (8): ADR-0056: Локализованный каскад классификации Web, Контекст, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение, Связанные документы
 
-### Community 967 - "ADR-0119: Единая операторская учётная запись и SSO между интерфейсами"
-Cohesion: 0.22
-Nodes (9): ADR-0119: Единая операторская учётная запись и SSO между интерфейсами, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+1 more)
+### Community 967 - "Внутренние события"
+Cohesion: 0.25
+Nodes (8): Policy и перевод, Внутренние события, Граница Discovery, Идентичность и безопасность, Канонические исполняемые артефакты, Каталог активных и совместимых семейств, Совместимость, Устойчивая доставка
 
 ### Community 968 - "Самостоятельные сервисы Discovery"
 Cohesion: 0.25
@@ -4835,24 +4837,24 @@ Cohesion: 0.22
 Nodes (9): ADR-0074: Принадлежащие сервисам зависимости исходящего доступа, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+1 more)
 
 ### Community 981 - "migration.py"
-Cohesion: 0.08
-Nodes (9): retry_localization(), LegacyPolicyDefinitionV3, LocalizationCommand, _PolicyDefinitionBase, PolicyRecord, _digest(), import_legacy_policy(), _legacy_definition() (+1 more)
+Cohesion: 0.33
+Nodes (5): LegacyPolicyDefinitionV3, _digest(), import_legacy_policy(), _legacy_definition(), _legacy_localization()
 
 ### Community 982 - "Развёртывание"
 Cohesion: 0.22
 Nodes (9): Recovery handoff, Композиции, Конфигурация и секреты, Локальный quickstart, Нормативные ссылки, Обновление, Профили запуска, Развёртывание (+1 more)
 
-### Community 985 - "ADR-0173: Оператор указывает место без ручного восстановления иерархии сайта"
-Cohesion: 0.03
-Nodes (58): ADR-0158: Deep Screening строит пакет сенсорной поверхности сайта, Контекст, Критерии проверки, Последствия, Решение, Связанные документы, ADR-0160: Deep Screening самостоятельно инъектирует интерфейс, состояние и метрики, Контекст (+50 more)
+### Community 985 - "discovery-cascade.md"
+Cohesion: 0.02
+Nodes (103): ADR-0080: Каскад Discovery выполняет только тематическую фильтрацию, Проверки, Решение, Совместимость и переключение, ADR-0145: MiniLM исключён из активного исполнения Discovery, Контекст, Критерии проверки, Миграция и откат (+95 more)
 
 ### Community 986 - "Repository"
-Cohesion: 0.09
-Nodes (26): Repository, verify(), opaque_request(), repo(), request(), success(), test_contract_accepts_an_independent_technical_client(), test_duplicate_computes_once_and_replays_exact_saved_result() (+18 more)
+Cohesion: 0.08
+Nodes (33): digest(), event_name(), parse(), result_bytes(), validators(), Repository, verify(), delivered_result() (+25 more)
 
 ### Community 987 - "ADR-0051: Ограниченное хранение нормализованных ревизий зон"
-Cohesion: 0.25
-Nodes (8): ADR-0051: Ограниченное хранение нормализованных ревизий зон, Контекст, Критерии проверки, Неизменяемые ограничения, Последствия, Решение, Связанные документы, ZoneRevision
+Cohesion: 0.33
+Nodes (6): ADR-0051: Ограниченное хранение нормализованных ревизий зон, Контекст, Критерии проверки, Неизменяемые ограничения, Последствия, Связанные документы
 
 ### Community 988 - "ADR-0065: Первый production-допуск classifier crawler"
 Cohesion: 0.25
@@ -4886,9 +4888,9 @@ Nodes (8): ADR-0047: Раздельный конвейер сенсорных к
 Cohesion: 0.32
 Nodes (3): description(), _http_state(), probe()
 
-### Community 997 - "language_name"
+### Community 997 - "Каскад Discovery"
 Cohesion: 0.25
-Nodes (6): language_name(), test_artifact_checks_hash_size_and_symlink(), test_bad_lock_fails_closed(), test_iso_aliases_preserve_language_and_script(), test_plain_prompt_matches_approved_experiment(), test_unknown_codes_do_not_silently_dispatch()
+Nodes (8): Failure semantics, Temporary zone path, Идентичности и guards, Каскад Discovery, Нормативные ссылки, Отзывы и поздние события, Последовательность событий, Устойчивая доставка
 
 ### Community 998 - "ADR-0055: Локальная адаптивная классификация Web"
 Cohesion: 0.25
@@ -4903,8 +4905,8 @@ Cohesion: 0.25
 Nodes (8): ADR-0060: Единое бинарное решение о предметной релевантности Web, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Решение, Связанные документы
 
 ### Community 1001 - "test_kafka_integration.py"
-Cohesion: 0.18
-Nodes (13): event(), _schemas(), validate_event(), test_localization_request_contract_has_only_language_and_request_identity(), test_publication_contains_only_symmetric_topic_declaration(), test_ready_localization_requires_both_polarities(), _consumer(), _next() (+5 more)
+Cohesion: 0.25
+Nodes (11): event(), test_localization_request_contract_has_only_language_and_request_identity(), test_publication_contains_only_symmetric_topic_declaration(), test_ready_localization_requires_both_polarities(), _consumer(), _next(), _next_request(), _publish() (+3 more)
 
 ### Community 1002 - "discovery_scope/status_publisher.py"
 Cohesion: 0.43
@@ -4939,7 +4941,7 @@ Cohesion: 0.33
 Nodes (6): ADR-0138: Технические идентификаторы операторских команд Base Screening создаёт backend, Контекст, Миграция и откат, Последствия и проверка, Решение, Связанные документы
 
 ### Community 1010 - "deep-screening/tests/test_status_publisher.py"
-Cohesion: 0.32
+Cohesion: 0.24
 Nodes (3): settings(), test_description_declares_only_owner_controlled_functional_section(), test_probe_uses_only_owner_private_endpoints()
 
 ### Community 1011 - "Спецификация поставки SPIRE"
@@ -4975,52 +4977,52 @@ Cohesion: 0.29
 Nodes (7): ADR-0089: Владение локальными сетями в Compose, Контекст, Критерии проверки, Миграция и откат, Последствия, Решение, Связанные документы
 
 ### Community 1019 - "Остановка предшественников и резервирование журналов — 22 октября 2026"
-Cohesion: 0.13
-Nodes (12): Итоговый выпуск и рабочая пауза, Настоящий Docker-прогон, Область, Оставшиеся ворота, Остановка предшественников и резервирование журналов — 22 октября 2026, Программные проверки, Настоящий изолированный прогон, Нативный клиент ограничителя Linux/Windows — 22 октября 2026 (+4 more)
+Cohesion: 0.33
+Nodes (6): Итоговый выпуск и рабочая пауза, Настоящий Docker-прогон, Область, Оставшиеся ворота, Остановка предшественников и резервирование журналов — 22 октября 2026, Программные проверки
 
 ### Community 1020 - "Доставка результатов продления egress — 22 октября 2026"
 Cohesion: 0.29
 Nodes (6): Артефакты, Доставка результатов продления egress — 22 октября 2026, Настоящий оператор и Docker, Проверки, Согласованный и реализованный объём, Сохранённое рабочее состояние
 
 ### Community 1021 - "collect"
-Cohesion: 0.20
-Nodes (13): collect(), fixture(), execute(), test_automatic_discovery_uses_project_and_service_then_normal_validator(), test_credentials_cannot_hide_inside_public_url(), test_drift_or_unsafe_runtime_is_not_adopted(), test_existing_renewal_reports_are_adopted_only_read_only(), test_incomplete_and_duplicate_targets_are_rejected_before_inspection() (+5 more)
+Cohesion: 0.11
+Nodes (20): collect(), public_environment(), fixture(), execute(), test_automatic_discovery_uses_project_and_service_then_normal_validator(), test_credentials_cannot_hide_inside_public_url(), test_drift_or_unsafe_runtime_is_not_adopted(), test_existing_renewal_reports_are_adopted_only_read_only() (+12 more)
 
-### Community 1023 - "response"
+### Community 1024 - "ADR-0092: Техническая идентичность инфраструктурного MinIO"
 Cohesion: 0.29
-Nodes (3): response(), test_provider_output_rejects_wrong_scope_and_private_data(), separate_server_authority()
-
-### Community 1024 - "ADR-0090: Границы конфигурации инфраструктурных компонентов"
-Cohesion: 0.29
-Nodes (7): ADR-0090: Границы конфигурации инфраструктурных компонентов, Контекст, Критерии проверки, Миграция и откат, Последствия, Решение, Связанные документы
+Nodes (7): ADR-0092: Техническая идентичность инфраструктурного MinIO, Контекст, Критерии проверки, Миграция и откат, Последствия, Решение, Связанные документы
 
 ### Community 1025 - "ADR-0044: Точные разрешения для закрытых служебных входов исследования"
+Cohesion: 0.09
+Nodes (19): ADR-0041: Управляемый каталог зон и техническое состояние в PostgreSQL, Контекст, Критерии проверки, Последствия, Решение, Связанные документы, ADR-0044: Точные разрешения для закрытых служебных входов исследования, Контекст (+11 more)
+
+### Community 1026 - "ADR-0103: Инфраструктурная оркестрация без знания потребителей"
 Cohesion: 0.29
-Nodes (7): ADR-0044: Точные разрешения для закрытых служебных входов исследования, Контекст, Критерии проверки, Миграция и откат, Последствия, Решение, Связанные документы
+Nodes (7): ADR-0103: Инфраструктурная оркестрация без знания потребителей, Контекст, Миграция и откат, Последствия, Проверка, Решение, Ссылки
 
-### Community 1026 - "ADR-0161: Порядок функциональной навигации объявляет владелец"
+### Community 1027 - "ADR-0162: Deep Screening показывает отобранные домены и управление в карточке очереди"
 Cohesion: 0.29
-Nodes (7): ADR-0161: Порядок функциональной навигации объявляет владелец, Контекст, Критерии проверки, Миграция и откат, Последствия, Решение, Связанные документы
+Nodes (7): ADR-0162: Deep Screening показывает отобранные домены и управление в карточке очереди, Контекст, Критерии проверки, Миграция и откат, Последствия, Решение, Связанные документы
 
-### Community 1027 - "Оценка моделей Discovery"
+### Community 1028 - "installation_ui.py"
+Cohesion: 0.12
+Nodes (10): archive_files(), read(), checked_ui(), legacy_ui(), single_file(), public_url(), render_ui(), ui_files() (+2 more)
+
+### Community 1029 - "base_screening/health_heartbeat.py"
+Cohesion: 0.19
+Nodes (16): controlled(), api_loop(), Marker, monitor(), observe_engine(), completed(), operation(), progress() (+8 more)
+
+### Community 1030 - "ADR-0164: Deep Screening буквально повторяет режимы интерфейса Advance Screening"
 Cohesion: 0.29
-Nodes (7): Failure semantics, Operator evidence, Release identity, Данные и оценка, Нормативные ссылки, Оценка моделей Discovery, Переключение
-
-### Community 1028 - "re"
-Cohesion: 0.02
-Nodes (66): safe_reason(), archive_files(), _capture(), read(), checked_ui(), derive(), legacy_ui(), required() (+58 more)
-
-### Community 1029 - "base_screening/local_health.py"
-Cohesion: 0.57
-Nodes (5): frame(), healthy(), identity(), read(), window()
+Nodes (7): ADR-0164: Deep Screening буквально повторяет режимы интерфейса Advance Screening, Контекст, Критерии проверки, Миграция и откат, Последствия, Решение, Связанные документы
 
 ### Community 1031 - "Продлённые SQL/TLS-сертификаты при подготовке Advance — 24 октября 2026"
 Cohesion: 0.29
 Nodes (7): Завершённая подготовка R5, Операционный результат, Причина и граница, Проверки и артефакт, Продлённые SQL/TLS-сертификаты при подготовке Advance — 24 октября 2026, Раздельные issuer и серверное доверие, Реализация
 
-### Community 1032 - "ADR-0157: Deep Screening начинается без наследования Source Research"
-Cohesion: 0.33
-Nodes (6): ADR-0157: Deep Screening начинается без наследования Source Research, Контекст, Критерии проверки, Последствия, Решение, Связанные документы
+### Community 1032 - "ADR-0177: Точная цель исследования и кандидат логического источника"
+Cohesion: 0.29
+Nodes (7): ADR-0177: Точная цель исследования и кандидат логического источника, Контекст, Контракты и совместимость, Критерии проверки, Миграция и откат, Последствия, Связанные документы
 
 ### Community 1033 - "Независимый от Docker нативный цикл продления egress — 22 октября 2026"
 Cohesion: 0.29
@@ -5039,44 +5041,44 @@ Cohesion: 0.22
 Nodes (9): runs-on, steps, jobs, boundary, recovery-coverage, sast, runs-on, runs-on (+1 more)
 
 ### Community 1037 - "container"
-Cohesion: 0.11
-Nodes (9): Predecessor, container(), public_environment(), Граница готовности, Настоящая проверка macOS, Настоящий изолированный Docker-прогон, Программные проверки, Промежуточная остановка писателей обучения (+1 more)
+Cohesion: 0.16
+Nodes (7): Predecessor, Граница готовности, Настоящая проверка macOS, Настоящий изолированный Docker-прогон, Программные проверки, Промежуточная остановка писателей обучения, Реализованный этап
 
-### Community 1038 - "ADR-0167: Владельческие заменяемые вычислительные модули моделей"
-Cohesion: 0.33
-Nodes (6): ADR-0167: Владельческие заменяемые вычислительные модули моделей, Контекст, Миграция и проверка, Последствия, Решение, Связанные документы
+### Community 1038 - "Проверка восстановления Advance, 21 октября 2026"
+Cohesion: 0.29
+Nodes (7): Восстановленная большая копия, Граница проверки, Открытые части, Проверка восстановления Advance, 21 октября 2026, Программная регрессия, Реальные контейнерные результаты, Сохранность и состояние стенда
 
-### Community 1039 - "ADR-0102: Единый индикатор получения данных под управлением открытого раздела"
-Cohesion: 0.22
-Nodes (9): ADR-0102: Единый индикатор получения данных под управлением открытого раздела, Контекст, Критерии выбора, Критерии проверки, Миграция и откат, Последствия, Рассмотренные альтернативы, Решение (+1 more)
+### Community 1039 - "Deep Screening: запуск и управление"
+Cohesion: 0.29
+Nodes (7): Deep Screening: запуск и управление, Process Control, Вычислительный модуль, Данные и доставка, Подготовка, Проверки исходников, Текущее состояние
 
 ### Community 1040 - "Первый живой сайт Qwen3-8B — 18 октября 2026 года"
 Cohesion: 0.29
 Nodes (7): Две попытки одного задания, Незавершённые части, Первый живой сайт Qwen3-8B — 18 октября 2026 года, Последующее исправление выбора ссылок, Результат, Сохранность и проверки, Что установлено
 
 ### Community 1041 - "Подключение публичного SPIRE installer — 22 октября 2026"
-Cohesion: 0.25
+Cohesion: 0.29
 Nodes (6): Настоящий SPIRE: попытка не пройдена, Подключение публичного SPIRE installer — 22 октября 2026, Подтверждённый блокер рабочего подключения, Программная проверка и упаковка, Реализованная граница, Следующая работа
 
 ### Community 1042 - "with"
 Cohesion: 0.18
 Nodes (11): quickstart-contract, runs-on, steps, with, cache, cache-dependency-path, if-no-files-found, name (+3 more)
 
-### Community 1043 - "ADR-0041: Управляемый каталог зон и техническое состояние в PostgreSQL"
-Cohesion: 0.33
-Nodes (6): ADR-0041: Управляемый каталог зон и техническое состояние в PostgreSQL, Контекст, Критерии проверки, Последствия, Решение, Связанные документы
+### Community 1043 - "Автоматическое восстановление HA после смены аренды — 19 октября 2026 года"
+Cohesion: 0.29
+Nodes (7): Автоматическое восстановление HA после смены аренды — 19 октября 2026 года, Исправление и ограничения автоматики, Не закрытые этим результатом вопросы, Подтверждённая цепочка отказа, Проверки, Результат, Установленные артефакты и наблюдение
 
 ### Community 1044 - "Спецификация Public Egress Gateway"
 Cohesion: 0.29
 Nodes (7): Авторизация, Контракт и состояние, Лимиты и отказ, Локальное операторское продление, Сетевой барьер, Спецификация Public Egress Gateway, Эксплуатационные допуски
 
-### Community 1045 - "ADR-0169: Нейтральный к движку вычислительный выпуск Deep Screening"
-Cohesion: 0.33
-Nodes (6): ADR-0169: Нейтральный к движку вычислительный выпуск Deep Screening, Контекст, Последствия, Проверка, Решение, Связанные документы
+### Community 1045 - "prove"
+Cohesion: 0.38
+Nodes (3): main(), prove(), resume()
 
-### Community 1046 - "Проверка готовности Advance Screening — 19 октября 2026"
-Cohesion: 0.25
-Nodes (8): Ворота промежуточного снимка, закрытые последующими проверками, Закрытые дефекты, Нативный обучающий компонент, Предшествующий промежуточный снимок: `0012`, Проверка готовности Advance Screening — 19 октября 2026, Проверки, Сверка документации с кодом, Установленное обновление отправителя
+### Community 1046 - "start"
+Cohesion: 0.29
+Nodes (3): observe_model(), start(), loop()
 
 ### Community 1047 - "ADR-0048: Авторитетное происхождение доменных адресов Discovery"
 Cohesion: 0.33
@@ -5106,9 +5108,9 @@ Nodes (9): ADR-0136: Base Screening получает адреса только �
 Cohesion: 0.14
 Nodes (8): critical_failure(), failure_context(), clear(), main(), record_failure(), run(), safe_reason(), stop_listener()
 
-### Community 1054 - "ADR-0170: Единый владельческий вход вычислительной станции"
-Cohesion: 0.33
-Nodes (6): ADR-0170: Единый владельческий вход вычислительной станции, Контекст, Миграция и проверка, Последствия, Решение, Связанные документы
+### Community 1054 - "main"
+Cohesion: 0.38
+Nodes (5): main(), capture(), health_response(), module_response(), URLMessage
 
 ### Community 1055 - "Ограниченное восстановление инфраструктуры — 18 октября 2026"
 Cohesion: 0.33
@@ -5119,24 +5121,24 @@ Cohesion: 0.33
 Nodes (5): Выпуски, Настоящий Docker без рабочей БД и сети, Проверка активации с сохранением предшественников — 22 октября 2026, Рабочая установка и оставшаяся граница, Реализация и программные проверки
 
 ### Community 1057 - "Включение исходящей публикации Advance Screening — 19 октября 2026"
-Cohesion: 0.33
+Cohesion: 0.40
 Nodes (5): Включение исходящей публикации Advance Screening — 19 октября 2026, Подготовка, Проверки и ограничения, Публикация, Согласованный объём
 
-### Community 1058 - "ADR-0045: Только авторитетные данные IANA и ICANN для каталога и содержимого зон"
-Cohesion: 0.33
-Nodes (6): ADR-0045: Только авторитетные данные IANA и ICANN для каталога и содержимого зон, Контекст, Критерии проверки, Последствия, Решение, Связанные документы
-
 ### Community 1059 - "command"
-Cohesion: 0.13
-Nodes (14): Передача бюджета через публичный оператор, capture(), command(), execute(), Клиент публичного ограничителя восстановления — 22 октября 2026, Оставшаяся граница, Программная проверка, Рабочий читающий запрос (+6 more)
+Cohesion: 0.14
+Nodes (11): Передача бюджета через публичный оператор, capture(), command(), execute(), Клиент публичного ограничителя восстановления — 22 октября 2026, Оставшаяся граница, Программная проверка, Рабочий читающий запрос (+3 more)
 
-### Community 1060 - ".__init__"
-Cohesion: 0.40
-Nodes (4): execute(), __init__(), execute(), Executor
+### Community 1060 - "ADR-0168: Устойчивый конвейер пакетов сенсорной поверхности Deep Screening"
+Cohesion: 0.33
+Nodes (6): ADR-0168: Устойчивый конвейер пакетов сенсорной поверхности Deep Screening, Контекст, Критерии проверки, Последствия, Решение, Связанные документы
 
 ### Community 1061 - "test_operational_metrics.py"
-Cohesion: 0.10
-Nodes (16): api_heartbeat(), lifespan(), observe(), render(), publisher(), sample(), test_existing_dashboard_in_foreign_folder_is_not_overwritten(), test_metrics_match_operator_counts_and_keep_pause_distinct_from_backlog() (+8 more)
+Cohesion: 0.12
+Nodes (14): observe(), render(), publisher(), sample(), test_existing_dashboard_in_foreign_folder_is_not_overwritten(), test_metrics_match_operator_counts_and_keep_pause_distinct_from_backlog(), test_observe_reuses_exact_canonical_sources_without_fetching_cards(), test_publication_updates_exact_existing_version_without_blind_overwrite() (+6 more)
+
+### Community 1063 - "ADR-0010: Воспроизводимый локальный запуск продукта"
+Cohesion: 0.33
+Nodes (6): ADR-0010: Воспроизводимый локальный запуск продукта, Контекст, Критерии проверки, Последствия, Решение, Связанные документы
 
 ### Community 1064 - "ADR-0067: Содержательный допуск endpoint перед Connector Builder"
 Cohesion: 0.33
@@ -5148,15 +5150,15 @@ Nodes (5): Авторизация, Административный API Base Scr
 
 ### Community 1067 - "advance_screening/api.py"
 Cohesion: 0.03
-Nodes (51): Authenticator, _command_id(), create_app(), decide(), details(), evidence(), metrics(), model_component() (+43 more)
+Nodes (50): api_heartbeat(), Authenticator, _command_id(), create_app(), decide(), details(), egress_access(), evidence() (+42 more)
 
-### Community 1068 - "CANONICAL.md"
-Cohesion: 0.03
-Nodes (62): ADR-0001: Граница самостоятельного продукта, Контекст, Последствия, Решение, ADR-0002: Kafka как единственный предметный межсервисный транспорт, Решение, ADR-0003: Независимое владение стадиями Discovery, Решение (+54 more)
+### Community 1068 - "architecture/index.md"
+Cohesion: 0.08
+Nodes (20): Модель изоляции владельца, Каталог архитектурных диаграмм, Архитектура, Диаграммы, Ворота выпуска, Состояние устранения замечаний архитектурного аудита, Continuous audit controls after the architect review, External gates (+12 more)
 
 ### Community 1069 - "asc_host_installation_state.py"
-Cohesion: 0.09
-Nodes (42): Ожидание модели после старта, Полная остановка и архивирование, Полные технические тома, Предварительная остановка писателей обучения, read_private(), identity(), advance(), apply() (+34 more)
+Cohesion: 0.08
+Nodes (44): Ожидание модели после старта, Полная остановка и архивирование, Полные технические тома, Предварительная остановка писателей обучения, Резервирование технических журналов, Свежий снимок БД перед переключением, read_private(), identity() (+36 more)
 
 ### Community 1070 - "Доставка SQL/TLS в собственные volumes — 24 октября 2026"
 Cohesion: 0.33
@@ -5164,7 +5166,7 @@ Nodes (6): Артефакты, Доставка SQL/TLS в собственны�
 
 ### Community 1071 - "pytest"
 Cohesion: 0.01
-Nodes (220): grafana_scope(), environment_value(), control_model(), environment(), _extra_host_routes(), frontend(), observation_files(), datasource() (+212 more)
+Nodes (210): operator_target(), validate(), grafana_scope(), derive(), required(), control_model(), environment(), _extra_host_routes() (+202 more)
 
 ### Community 1072 - "Подготовка вычислителя на стенде — 22 октября 2026"
 Cohesion: 0.33
@@ -5179,16 +5181,16 @@ Cohesion: 0.40
 Nodes (3): test_only_closed_provider_error_codes_cross_output_boundary(), failed(), test_svid_probe_failure_keeps_its_safe_specific_code()
 
 ### Community 1075 - "Подготовка и читающая проверка Kafka topics Advance"
-Cohesion: 0.33
+Cohesion: 0.40
 Nodes (5): Выбранные артефакты и установка, Живые проверки, Исправленный дефект, Подготовка и читающая проверка Kafka topics Advance, Регрессия и сохранность
 
 ### Community 1076 - "Завершение согласованной SQL-выкладки — 22 октября 2026"
 Cohesion: 0.40
 Nodes (4): Завершение согласованной SQL-выкладки — 22 октября 2026, Объём, Проверка данных и ограничения, Сохранность и порядок
 
-### Community 1077 - "Выкладка Base Screening 0077 — 18 октября 2026 года"
+### Community 1077 - "Автоматическая публикация установленного Compose — 22 октября 2026"
 Cohesion: 0.33
-Nodes (6): Выкладка Base Screening 0077 — 18 октября 2026 года, Итог, Обзор и статистика, Проверки и границы, Резервная копия и репетиция, Сохранность процессов
+Nodes (6): Автоматическая публикация установленного Compose — 22 октября 2026, Настоящая изолированная публикация, Окончательные артефакты, Программные проверки, Рабочий стенд и продолжение, Реализованный результат
 
 ### Community 1078 - "audit.yml"
 Cohesion: 0.29
@@ -5199,8 +5201,8 @@ Cohesion: 0.33
 Nodes (5): Воспроизведение, Исправление, Оставшиеся условия, Подготовка и применение нативной конфигурации Qwen, Проверки
 
 ### Community 1080 - "base_screening/transport.py"
-Cohesion: 0.07
-Nodes (17): accept_lifecycle(), OutboxRecord, _delivery_callback(), delivered(), DeltaConsumer, _event_context(), _kafka_values(), OutboxPublisher (+9 more)
+Cohesion: 0.11
+Nodes (11): OutboxRecord, DeltaConsumer, _kafka_values(), _create_topics(), _event(), _KafkaRepository, _produce(), _run_until() (+3 more)
 
 ### Community 1081 - "loki/status_publisher.py"
 Cohesion: 0.53
@@ -5210,9 +5212,9 @@ Nodes (3): description(), probe(), server_state()
 Cohesion: 0.40
 Nodes (3): test_migration_repeat_binds_public_issuer_input(), __init__(), task()
 
-### Community 1084 - "Нормативная спецификация Deep Screening"
+### Community 1084 - "Сохранность материалов перед снятием оболочек — 22 октября 2026"
 Cohesion: 0.33
-Nodes (6): Process Control и API, Ворота предметной обработки, Вычислительный модуль, Нормативная спецификация Deep Screening, Устойчивость и владение данными, Эксплуатационный механизм и UI
+Nodes (6): Настоящий Docker-прогон, Оставшаяся работа, Проверенная упаковка, Программные проверки, Реализованная часть, Сохранность материалов перед снятием оболочек — 22 октября 2026
 
 ### Community 1085 - "deep_screening/local_health.py"
 Cohesion: 0.60
@@ -5221,6 +5223,10 @@ Nodes (4): frame(), healthy(), identity(), read()
 ### Community 1087 - "Подготовка распределённой установки: проверка 20 октября 2026 года"
 Cohesion: 0.33
 Nodes (6): Docker, Выполненные программные проверки, Граница результата, Подготовка распределённой установки: проверка 20 октября 2026 года, Состояние стенда, обнаруженное при сверке, Что не закрыто
+
+### Community 1088 - "Журналируемое снятие предшественников — 22 октября 2026"
+Cohesion: 0.33
+Nodes (6): Журналируемое снятие предшественников — 22 октября 2026, Настоящий изолированный Docker-прогон, Программные проверки, Рабочий стенд и оставшиеся ворота, Реализованная граница, Упаковка
 
 ### Community 1089 - "tempo/status_publisher.py"
 Cohesion: 0.21
@@ -5234,9 +5240,9 @@ Nodes (5): ADR-0085: Явное операторское включение эк
 Cohesion: 0.33
 Nodes (5): Выданные права, Переключение и проверка, Полные сохранённые артефакты San Rafael, Рабочий сетевой допуск Advance Screening — 18 октября 2026 года, Следующий одиночный сайт
 
-### Community 1095 - "Обновление центрального приёмника, 21 октября 2026"
-Cohesion: 0.40
-Nodes (5): Область и сохранность, Обновление центрального приёмника, 21 октября 2026, Проверка новой SQLite, Проверки работы, Установленный выпуск
+### Community 1095 - "Нативный клиент ограничителя Linux/Windows — 22 октября 2026"
+Cohesion: 0.33
+Nodes (6): Настоящий изолированный прогон, Нативный клиент ограничителя Linux/Windows — 22 октября 2026, Окончательные артефакты, Оставшиеся ворота, Программная регрессия, Реализация
 
 ### Community 1098 - "Готовность сервисов"
 Cohesion: 0.40
@@ -5250,9 +5256,9 @@ Nodes (4): reply(), test_valid_rotated_identity_key_is_loaded_after_refresh_cool
 Cohesion: 0.50
 Nodes (4): PYTHONUTF8, windows-model-installers, env, runs-on
 
-### Community 1101 - "target_url"
-Cohesion: 0.05
-Nodes (42): Глоссарий, ADR-0177: Точная цель исследования и кандидат логического источника, Контекст, Контракты и совместимость, Критерии проверки, Миграция и откат, Последствия, Решение (+34 more)
+### Community 1101 - "candidates"
+Cohesion: 0.10
+Nodes (19): Решение, Внутренний контракт вычислительного модуля модели, Возможности и заменяемость, Вычисление, Конфигурация и транспорт, Наблюдаемость, Состояние, Deep Screening (+11 more)
 
 ### Community 1102 - "Автоматическая подготовка Metal-вычислителя — 22 октября 2026"
 Cohesion: 0.40
@@ -5275,8 +5281,8 @@ Cohesion: 0.40
 Nodes (5): Объём, Операторское продление сетевого допуска: 18 октября 2026, Причина пропуска cPanel в Base, Проверки исходников и ограничения, Установка и живая проверка
 
 ### Community 1107 - "Полное чтение восстановленной БД без сортировки широких строк — 24 октября 2026"
-Cohesion: 0.18
-Nodes (10): Полное чтение восстановленной БД без сортировки широких строк — 24 октября 2026, Причина и исправление, Проверки, Согласованные локальные образы, Фактический подготовительный запуск, Проверенные локальные артефакты, Проверки, Реализация и границы (+2 more)
+Cohesion: 0.40
+Nodes (5): Полное чтение восстановленной БД без сортировки широких строк — 24 октября 2026, Причина и исправление, Проверки, Согласованные локальные образы, Фактический подготовительный запуск
 
 ### Community 1108 - "Общий координатор вычислительной установки"
 Cohesion: 0.50
@@ -5291,16 +5297,16 @@ Cohesion: 0.33
 Nodes (5): Границы, Журнал издателя Advance — 23 октября 2026, Проверки, Сохранность, Установленный результат
 
 ### Community 1111 - "Подключение Advance Screening к Grafana — 19 октября 2026"
-Cohesion: 0.40
+Cohesion: 0.33
 Nodes (5): Grafana и права, Подключение Advance Screening к Grafana — 19 октября 2026, Проверки и границы, Реальные данные и интерфейс, Установленная поставка
 
-### Community 1112 - "Файловая связка управляющего клиента — 22 октября 2026"
-Cohesion: 0.50
-Nodes (4): Дефект и исправление, Настоящие Docker mounts, Программные проверки и рабочий стенд, Файловая связка управляющего клиента — 22 октября 2026
-
-### Community 1113 - "Переключение локальной установки 2026-10-29"
+### Community 1112 - ".run_once"
 Cohesion: 0.33
-Nodes (5): Runtime и восстановление, Переключение локальной установки 2026-10-29, Проверки исходников, Резервные доказательства до переключения, Сохранность данных
+Nodes (3): _delivery_callback(), delivered(), callback()
+
+### Community 1113 - "translator-service/test/test_observability.py"
+Cohesion: 0.60
+Nodes (3): configure_environment(), test_local_mode_allows_telemetry_to_be_disabled(), test_production_requires_https_durable_sender()
 
 ### Community 1114 - "Проверка первого подключения модели"
 Cohesion: 0.40
@@ -5311,16 +5317,16 @@ Cohesion: 0.40
 Nodes (5): outputs, runs-on, inventory, python, ui
 
 ### Community 1117 - "Свежий снимок БД перед переключением — 22 октября 2026"
-Cohesion: 0.33
+Cohesion: 0.40
 Nodes (5): Найденные и устранённые дефекты, Программные проверки и границы, Реализованный этап, Реальный PostgreSQL и mTLS, Свежий снимок БД перед переключением — 22 октября 2026
 
 ### Community 1118 - "Сохранённая конфигурация при переключении — 22 октября 2026"
 Cohesion: 0.40
 Nodes (4): Проверки, Рабочие инварианты и оставшаяся работа, Собранный helper, Сохранённая конфигурация при переключении — 22 октября 2026
 
-### Community 1120 - "Единая шкала соответствия — 19 октября 2026 года"
-Cohesion: 0.50
-Nodes (3): Единая шкала соответствия — 19 октября 2026 года, Проверки, Установка
+### Community 1120 - "ADR-0139: Готовность продукта Base Screening отделена от допуска конкретной production-платформы"
+Cohesion: 0.40
+Nodes (5): ADR-0139: Готовность продукта Base Screening отделена от допуска конкретной production-платформы, Контекст, Последствия и проверка, Решение, Связанные документы
 
 ### Community 1121 - "Сохранение журналов Advance при подготовке переноса"
 Cohesion: 0.40
@@ -5338,12 +5344,16 @@ Nodes (5): Подключения собственного журнала, Пр�
 Cohesion: 0.40
 Nodes (5): Endpoints, показанные в Swagger, HTTP endpoints Public Egress Gateway, Доступ и общие правила, Служебные endpoints Swagger, Тело `POST /v1/fetch`
 
+### Community 1126 - "Discovery Research Platform"
+Cohesion: 0.40
+Nodes (5): Discovery Research Platform, Product areas, Архитектура и аудит, Быстрый локальный запуск, Локальный pre-commit
+
 ### Community 1127 - "Журналируемый перевод нативной модели"
 Cohesion: 0.40
 Nodes (5): Журналируемый перевод нативной модели, Настоящий сценарий macOS, Оставшиеся ворота, Реализация, Регрессии и поставка
 
 ### Community 1129 - "Локальные health-пробы Advance Screening — 18 октября 2026 года"
-Cohesion: 0.40
+Cohesion: 0.33
 Nodes (5): Изменение, Измерение собранного образа, Локальные health-пробы Advance Screening — 18 октября 2026 года, Проверки, Установка и реальные пробы
 
 ### Community 1130 - "qwen-recovery-result-20261019.md"
@@ -5367,7 +5377,7 @@ Cohesion: 0.40
 Nodes (4): Изменения, Поставка и ограничения, Проверка поиска и вкладок Advance Screening — 18 октября 2026 года, Результат проверок
 
 ### Community 1139 - "Единая возобновляемая подготовка Advance"
-Cohesion: 0.40
+Cohesion: 0.50
 Nodes (4): Единая возобновляемая подготовка Advance, Контейнерная упаковка, Остающаяся граница, Проверенный программный объём
 
 ### Community 1140 - "Windows/NVIDIA: защита видеопамяти — 22 октября 2026"
@@ -5398,32 +5408,68 @@ Nodes (4): Возможности, Запуск, Навигация, Устан�
 Cohesion: 0.50
 Nodes (4): Модельные артефакты Advance Screening, Навигация, Назначение, Подготовка
 
+### Community 1154 - "Сохранение производной конфигурации перед обновлением staging — 24 октября 2026"
+Cohesion: 0.40
+Nodes (5): Проверенные локальные артефакты, Проверки, Реализация и границы, Сохранение производной конфигурации перед обновлением staging — 24 октября 2026, Фактический результат
+
 ### Community 1156 - "Advance Screening"
 Cohesion: 0.50
 Nodes (4): Advance Screening, Запуск, Навигация, Основные возможности
 
 ### Community 1157 - "Привязка вычислителя и восстановление обучения"
-Cohesion: 0.50
+Cohesion: 0.40
 Nodes (4): Выполненные проверки, Изменения, Не подтверждено, Привязка вычислителя и восстановление обучения
+
+### Community 1166 - "Docker-состояние нативного Metal-вычислителя — 22 октября 2026"
+Cohesion: 0.40
+Nodes (5): Docker-состояние нативного Metal-вычислителя — 22 октября 2026, Настоящий Docker-прогон, Область, Оставшиеся ворота общей цели, Программные проверки
+
+### Community 1168 - "Конечные restart-политики и автономные проверки — 22 октября 2026"
+Cohesion: 0.40
+Nodes (4): Конечные restart-политики и автономные проверки — 22 октября 2026, Проверки самостоятельной поставки, Сохранность и исторические отказы, Установленный результат
+
+### Community 1178 - "Установка локальных проб и продления Base Screening — 23 октября 2026"
+Cohesion: 0.40
+Nodes (5): Проверки после установки, Резервирование и сохранность, Сетевое удостоверение, Установка локальных проб и продления Base Screening — 23 октября 2026, Установленный выпуск
 
 ### Community 1179 - "Подготовительные архивы после продления SQL-сертификата — 24 октября 2026"
 Cohesion: 0.50
 Nodes (4): Граница исправления, Подготовительные архивы после продления SQL-сертификата — 24 октября 2026, Проверки и рабочая попытка, Фактический результат
 
+### Community 1180 - "Наблюдение Advance Screening"
+Cohesion: 0.50
+Nodes (4): Возможности, Наблюдение Advance Screening, Навигация, Подключение
+
+### Community 1181 - "Проверка компонентов NVIDIA trainer — 2026-10-20"
+Cohesion: 0.50
+Nodes (4): Не подтверждено, Проверка компонентов NVIDIA trainer — 2026-10-20, Результаты, Существенные инварианты
+
 ### Community 1182 - "main"
 Cohesion: 0.12
 Nodes (21): Доставка и отказ, Доставка конечных удостоверений операторскими задачами, Привязка, Существующий таймер, delivery: спецификация самостоятельной поставки, Приём, счётчики и восстановление, Продление локальных удостоверений, Читающий экспорт публичных issuer (+13 more)
 
-### Community 1185 - "cuda-training-component-20261020.md"
-Cohesion: 0.20
-Nodes (8): Не подтверждено, Проверка компонентов NVIDIA trainer — 2026-10-20, Результаты, Существенные инварианты, Выполненные проверки, Оставшиеся границы, Проверенные инварианты, Распределённый обучающий цикл — 20 октября 2026
+### Community 1183 - "Подготовка переноса существующего Advance, 20 октября 2026"
+Cohesion: 0.50
+Nodes (4): Повтор после обновления отправителя, 21 октября, Подготовка переноса существующего Advance, 20 октября 2026, Проверенная опись, Проверенный перенос конечных файлов
 
-### Community 1186 - "installation-migration-20261020.md"
-Cohesion: 0.18
-Nodes (8): Выполненная проверка, Граница результата, Контейнерная резервная копия Advance, 21 октября 2026, Реализованный этап, Повтор после обновления отправителя, 21 октября, Подготовка переноса существующего Advance, 20 октября 2026, Проверенная опись, Проверенный перенос конечных файлов
+### Community 1184 - "Отмена прежних удержаний Advance — 22 октября 2026"
+Cohesion: 0.50
+Nodes (3): Отмена прежних удержаний Advance — 22 октября 2026, Проверки и сохранность, Результат
+
+### Community 1185 - "Распределённый обучающий цикл — 20 октября 2026"
+Cohesion: 0.40
+Nodes (4): Выполненные проверки, Оставшиеся границы, Проверенные инварианты, Распределённый обучающий цикл — 20 октября 2026
+
+### Community 1186 - "Контейнерная резервная копия Advance, 21 октября 2026"
+Cohesion: 0.50
+Nodes (4): Выполненная проверка, Граница результата, Контейнерная резервная копия Advance, 21 октября 2026, Реализованный этап
+
+### Community 1187 - "Область исследования"
+Cohesion: 0.67
+Nodes (3): Компоненты, Навигация, Область исследования
 
 ### Community 1188 - "Копия технических томов: реализация и граница проверки"
-Cohesion: 0.40
+Cohesion: 0.50
 Nodes (4): Копия технических томов: реализация и граница проверки, Не выполнено этим этапом, Реализовано, Собранный образ
 
 ### Community 1192 - "Проверка этапа переноса MLX LoRA в GGUF — 19 октября 2026"
@@ -5447,8 +5493,8 @@ Cohesion: 0.50
 Nodes (4): Возможности, Запуск, Навигация, Обучающий компонент Mac
 
 ### Community 1199 - "install_scheduler"
-Cohesion: 0.08
-Nodes (30): atomic(), collect_events(), event_record(), event_scope(), execute(), install(), install_scheduler(), local_endpoint() (+22 more)
+Cohesion: 0.11
+Nodes (20): execute(), install(), install_scheduler(), powershell(), private(), ps_literal(), scheduler(), scheduler_label() (+12 more)
 
 ### Community 1201 - "Advance Screening: карта каталога"
 Cohesion: 0.67
@@ -5457,22 +5503,22 @@ Nodes (3): Advance Screening: карта каталога, Актуальные 
 ## Knowledge Gaps
 - **185 isolated node(s):** `aelev-advance-screening-cuda-training-runtime`, `aelev-advance-screening`, `aelev-advance-screening-training-runtime`, `aelev-base-screening`, `aelev-deep-screening-remote-pilot` (+180 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 11079 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **128 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **129 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `event_id()` connect `discovery_scope/storage.py` to `Нормативная спецификация Base Screening`, `ADR-0051: Ограниченное хранение нормализованных ревизий зон`, `json`?**
-  _High betweenness centrality (0.021) - this node is a cross-community bridge._
+- **Why does `up()` connect `up` to `DRP: заключение архитектора-инженера`, `Руководство по установке Qwen3-8B на хосте`, `Loki — руководство пользователя`, `Руководство по инфраструктурной оркестрации DRP`, `Создание и подключение UI нового сервиса`, `OpenTelemetry Collector — руководство пользователя`, `Blackbox Exporter — руководство пользователя`, `Keycloak — руководство пользователя`, `Подключение к Public Egress Gateway`, `Приёмка установщика модели и установленного состава — 25 октября 2026`, `Prometheus — руководство пользователя`, `Delivery — руководство пользователя`, `Руководство: метрики и панели нового владельца`, `MinIO — руководство пользователя`, `ADR-0151: Физическая группа и совместная композиция Discovery Engine`, `Диагностика listener и восстановление приёмника — 21 октября 2026`, `Tempo — руководство пользователя`, `Kafka — руководство пользователя`, `Руководство по согласованной установке Advance Screening`, `LocalQuickstartTest`, `Руководство SPIRE`, `Руководство оператора policy-management`, `20261020-0154-spire-workload-identity-provider.md`, `local_quickstart.py`, `infrastructure/observability/USER_MANUAL.md`, `discovery-engine/index.md`, `Руководство оператора Advance Screening`?**
+  _High betweenness centrality (0.028) - this node is a cross-community bridge._
 - **What connects `aelev-advance-screening-cuda-training-runtime`, `aelev-advance-screening`, `aelev-advance-screening-training-runtime` to the rest of the system?**
   _185 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `argparse` be split into smaller, more focused modules?**
-  _Cohesion score 0.015426065162907268 - nodes in this community are weakly interconnected._
-- **Why does `up()` connect `up` to `ADR-0090: Границы конфигурации инфраструктурных компонентов`, `DRP: заключение архитектора-инженера`, `Руководство по установке Qwen3-8B на хосте`, `Loki — руководство пользователя`, `Руководство по инфраструктурной оркестрации DRP`, `Создание и подключение UI нового сервиса`, `OpenTelemetry Collector — руководство пользователя`, `Blackbox Exporter — руководство пользователя`, `Keycloak — руководство пользователя`, `Подключение к Public Egress Gateway`, `Приёмка установщика модели и установленного состава — 25 октября 2026`, `Prometheus — руководство пользователя`, `Delivery — руководство пользователя`, `Руководство: метрики и панели нового владельца`, `MinIO — руководство пользователя`, `ADR-0151: Физическая группа и совместная композиция Discovery Engine`, `Диагностика listener и восстановление приёмника — 21 октября 2026`, `Tempo — руководство пользователя`, `Обновление центрального приёмника, 21 октября 2026`, `down`, `Руководство по согласованной установке Advance Screening`, `LocalQuickstartTest`, `Руководство SPIRE`, `Руководство оператора policy-management`, `20261020-0154-spire-workload-identity-provider.md`, `local_quickstart.py`, `infrastructure/observability/USER_MANUAL.md`, `Руководство оператора Advance Screening`?**
+  _Cohesion score 0.014488778054862842 - nodes in this community are weakly interconnected._
+- **Why does `event_id()` connect `discovery_scope/storage.py` to `Нормативная спецификация Base Screening`, `json`?**
   _High betweenness centrality (0.020) - this node is a cross-community bridge._
 - **Should `installation_identity_check.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.14210526315789473 - nodes in this community are weakly interconnected._
-- **Why does `Нормативная спецификация Base Screening` connect `Нормативная спецификация Base Screening` to `infrastructure/USER_MANUAL.md`?**
-  _High betweenness centrality (0.018) - this node is a cross-community bridge._
+  _Cohesion score 0.11231884057971014 - nodes in this community are weakly interconnected._
+- **Why does `relocate()` connect `infrastructure/recovery.py` to `argparse`, `json`, `recovery_host.py`, `unhealthy`, `Руководство по композиции «Управление исследованием»`, `pathlib`?**
+  _High betweenness centrality (0.017) - this node is a cross-community bridge._
 - **Should `blackbox-exporter/USER_MANUAL.md` be split into smaller, more focused modules?**
-  _Cohesion score 0.03302469135802469 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.03036935704514364 - nodes in this community are weakly interconnected._
