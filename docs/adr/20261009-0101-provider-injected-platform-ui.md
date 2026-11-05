@@ -58,7 +58,7 @@ API оболочки проверяет JWT, точные issuer/audience, ср�
 ## Связанные документы
 
 - [Контракт](../api/platform-ui-injection.md)
-- [Компонент](https://github.com/sapogov1978/platform-infrastructure/blob/eb6fb39fd9111d63ea4898890f82b38039a4f2ba/services/infrastructure/platform-ui/README.md)
+- [Компонент](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/platform-ui/README.md)
 - [Архитектура](../architecture/22-platform-ui.md)
 - [Историческая граница](20261009-0095-service-owned-standalone-ui.md)
 - [Изоляция iframe](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe)

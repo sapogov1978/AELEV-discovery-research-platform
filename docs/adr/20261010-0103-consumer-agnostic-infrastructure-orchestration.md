@@ -44,6 +44,6 @@
 
 ## Ссылки
 
-- [Руководство](https://github.com/sapogov1978/platform-infrastructure/blob/eb6fb39fd9111d63ea4898890f82b38039a4f2ba/services/infrastructure/README.md), [спецификация](https://github.com/sapogov1978/platform-infrastructure/blob/eb6fb39fd9111d63ea4898890f82b38039a4f2ba/services/infrastructure/SPEC.md), [тесты оркестрации](https://github.com/sapogov1978/platform-infrastructure/blob/eb6fb39fd9111d63ea4898890f82b38039a4f2ba/services/infrastructure/test_infrastructure/README.md).
+- [Руководство](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/README.md), [спецификация](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/SPEC.md), [тесты оркестрации](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/test_infrastructure/README.md).
 - [Развёртывание](../architecture/21-deployment.md), [схема](../architecture/diagrams/infrastructure-orchestration.mmd).
 - [Compose include](https://docs.docker.com/reference/compose-file/include/), [сброс при объединении](https://docs.docker.com/reference/compose-file/merge/).

@@ -1,6 +1,6 @@
 {
-  "archive_sha256": "0d81484f5706d8d5c8294d2f2b4c7c9ca60b59821dc5724a27d023f728d6edb7",
-  "archive_url": "https://api.github.com/repos/sapogov1978/platform-infrastructure/releases/assets/715174468",
+  "archive_sha256": "d8863dab28c288e4cbc84922d042703def544f406099d45c1930e95362cc28d7",
+  "archive_url": "https://api.github.com/repos/sapogov1978/platform-infrastructure/releases/assets/715242122",
   "files": {
     "services/infrastructure/.env.example": {
       "sha256": "627d58eacd4a8bfe497674973845631324b0d603dc20c9c1b0c1bcefd4e8264e",
@@ -39,7 +39,7 @@
       "text": true
     },
     "services/infrastructure/bootstrap.py": {
-      "sha256": "324bb6e1eba9e27fef39aefcdbe302a74f333b9a6fe5ec4fcba72ac59b941864",
+      "sha256": "589cdb9a0560a2f9a1fa3c4e5bc0de1af84a87bf0955f2e2eaccb62e7a18c8cb",
       "text": true
     },
     "services/infrastructure/certificate_authority.py": {
@@ -2903,7 +2903,7 @@
       "text": true
     },
     "services/infrastructure/release.json": {
-      "sha256": "5e7bbaf13b7ce59307ea7733a469f22ab26da03cb86ed89585dc65bb77aa08a3",
+      "sha256": "a57e6b848adc019aa9108c5045a7ff89744e3c52d78763db9f18b475e2c7c632",
       "text": true
     },
     "services/infrastructure/release_renewal_delivery.py": {
@@ -4133,6 +4133,6 @@
   },
   "repository": "sapogov1978/platform-infrastructure",
   "schema_version": 1,
-  "source_commit": "eb6fb39fd9111d63ea4898890f82b38039a4f2ba",
-  "version": "0.1.1"
+  "source_commit": "f617b7075599c37781d3b8d68809c50fc934bee9",
+  "version": "0.1.2"
 }

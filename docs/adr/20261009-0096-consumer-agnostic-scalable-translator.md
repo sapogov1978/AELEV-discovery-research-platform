@@ -87,5 +87,5 @@ Consumer масштабируется в общей Kafka consumer group не в
 - [ADR-0087](20261008-0087-infrastructure-translator-service.md)
 - [Границы конфигурации инфраструктуры](20261008-0090-infrastructure-configuration-boundaries.md)
 - [Kafka-контракт перевода](../api/translation.md)
-- [Компонент translator-service](https://github.com/sapogov1978/platform-infrastructure/blob/eb6fb39fd9111d63ea4898890f82b38039a4f2ba/services/infrastructure/translator-service/SPEC.md)
+- [Компонент translator-service](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/translator-service/SPEC.md)
 - [Развёртывание](../architecture/21-deployment.md)

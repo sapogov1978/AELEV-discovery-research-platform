@@ -53,8 +53,8 @@ TLS/mTLS и разделение чтения/приёма сохраняютс�
 
 ## Ссылки
 
-- [Спецификация компонента](https://github.com/sapogov1978/platform-infrastructure/blob/eb6fb39fd9111d63ea4898890f82b38039a4f2ba/services/infrastructure/observability/SPEC.md)
-- [Эксплуатация и результаты](https://github.com/sapogov1978/platform-infrastructure/blob/eb6fb39fd9111d63ea4898890f82b38039a4f2ba/services/infrastructure/observability/README.md)
+- [Спецификация компонента](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/observability/SPEC.md)
+- [Эксплуатация и результаты](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/observability/README.md)
 - [Ограничение remote_write](https://prometheus.io/docs/practices/remote_write/)
 - [Устойчивость Collector](https://opentelemetry.io/docs/collector/resiliency/)
 - [Границы Thanos Sidecar](https://thanos.io/v0.39/components/sidecar.md/)

@@ -33,6 +33,6 @@
 
 ## Ссылки
 
-- [Слой observability](https://github.com/sapogov1978/platform-infrastructure/blob/eb6fb39fd9111d63ea4898890f82b38039a4f2ba/services/infrastructure/observability/README.md), [спецификация](https://github.com/sapogov1978/platform-infrastructure/blob/eb6fb39fd9111d63ea4898890f82b38039a4f2ba/services/infrastructure/observability/SPEC.md).
+- [Слой observability](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/observability/README.md), [спецификация](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/observability/SPEC.md).
 - [Развёртывание](../architecture/21-deployment.md), [схема](../architecture/diagrams/infrastructure-observability.mmd), [контракт телеметрии](../api/telemetry.md).
 - Публичный артефакт.

@@ -33,6 +33,6 @@ Consumer-agnostic оператор Telemetry Delivery сопровождает �
 
 - [ADR-0154](../20261020-0154-spire-workload-identity-provider.md)
 - [Развёртывание](../../architecture/21-deployment.md)
-- [SPIRE](https://github.com/sapogov1978/platform-infrastructure/blob/eb6fb39fd9111d63ea4898890f82b38039a4f2ba/services/infrastructure/spire/SPEC.md)
-- [Telemetry Delivery](https://github.com/sapogov1978/platform-infrastructure/blob/eb6fb39fd9111d63ea4898890f82b38039a4f2ba/services/infrastructure/observability/delivery/SPEC.md)
-- [Platform UI](https://github.com/sapogov1978/platform-infrastructure/blob/eb6fb39fd9111d63ea4898890f82b38039a4f2ba/services/infrastructure/platform-ui/SPEC.md)
+- [SPIRE](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/spire/SPEC.md)
+- [Telemetry Delivery](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/observability/delivery/SPEC.md)
+- [Platform UI](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/platform-ui/SPEC.md)

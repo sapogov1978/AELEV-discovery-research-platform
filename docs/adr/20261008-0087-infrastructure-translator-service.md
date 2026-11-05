@@ -74,7 +74,7 @@ ADR-0082 продолжает применяться к самостоятель
 ## Связанные документы
 
 - [Kafka-контракт перевода](../api/translation.md)
-- [Инфраструктурный компонент](https://github.com/sapogov1978/platform-infrastructure/blob/eb6fb39fd9111d63ea4898890f82b38039a4f2ba/services/infrastructure/translator-service/SPEC.md)
+- [Инфраструктурный компонент](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/translator-service/SPEC.md)
 - [Компонентная оркестрация инфраструктуры](20261008-0088-componentized-infrastructure-orchestration.md)
 - [Развёртывание](../architecture/21-deployment.md)
 - [Discovery Registry Engine](../architecture/05-discovery-services.md)

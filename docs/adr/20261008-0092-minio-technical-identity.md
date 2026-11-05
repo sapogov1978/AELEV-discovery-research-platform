@@ -51,8 +51,8 @@
 
 ## Связанные документы
 
-- [Инфраструктура](https://github.com/sapogov1978/platform-infrastructure/blob/eb6fb39fd9111d63ea4898890f82b38039a4f2ba/services/infrastructure/README.md)
-- [MinIO](https://github.com/sapogov1978/platform-infrastructure/blob/eb6fb39fd9111d63ea4898890f82b38039a4f2ba/services/infrastructure/minio/README.md)
+- [Инфраструктура](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/README.md)
+- [MinIO](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/minio/README.md)
 - [Развёртывание](../architecture/21-deployment.md)
 - [Компонентная поставка инфраструктуры](20261008-0088-componentized-infrastructure-orchestration.md)
 - [Границы конфигурации инфраструктуры](20261008-0090-infrastructure-configuration-boundaries.md)
