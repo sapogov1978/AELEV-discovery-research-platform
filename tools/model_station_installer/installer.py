@@ -51,10 +51,11 @@ foreach ($root in $roots) {
     if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'LINK' }
     $inherit = if ($item.PSIsContainer) { 'ContainerInherit, ObjectInherit' } else { 'None' }
     if ($env:DRP_INSTALL_PRIVATE_CREATE -eq '1') {
-      $acl = if ($item.PSIsContainer) { New-Object Security.AccessControl.DirectorySecurity } else { New-Object Security.AccessControl.FileSecurity }
+      $acl = Get-Acl -LiteralPath $item.FullName
       $acl.SetOwner($sid)
       $acl.SetAccessRuleProtection($true, $false)
-      $rule = New-Object Security.AccessControl.FileSystemAccessRule($sid, 'FullControl', $inherit, 'None', 'Allow')
+      foreach ($existing in @($acl.Access)) { [void]$acl.RemoveAccessRuleSpecific($existing) }
+      $rule = [Security.AccessControl.FileSystemAccessRule]::new($sid, 'FullControl', $inherit, 'None', 'Allow')
       $acl.AddAccessRule($rule)
       Set-Acl -LiteralPath $item.FullName -AclObject $acl
     } else {

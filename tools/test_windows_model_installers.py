@@ -11,6 +11,7 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest.mock import patch
 
 from build_windows_model_installers import runtime_files, write_zip
 from model_station_installer import installer
@@ -179,7 +180,21 @@ class WindowsNativeTest(unittest.TestCase):
             (root / "_files/state").mkdir()
             profile = root / "_files/connection/compute.env"
             profile.write_text("SYNTHETIC=true\n")
-            installer.private_connection(root)
+            original = subprocess.run
+
+            def observed(*args, **kwargs):
+                result = original(*args, **kwargs)
+                # Only this empty synthetic fixture is diagnosed; production
+                # installer output and credentials remain undisclosed.
+                self.assertEqual(
+                    result.returncode,
+                    0,
+                    result.stderr.decode("utf-8", errors="replace"),
+                )
+                return result
+
+            with patch.object(installer.subprocess, "run", side_effect=observed):
+                installer.private_connection(root)
             subprocess.run(
                 ["icacls.exe", str(profile), "/grant", "*S-1-1-0:(R)"],
                 capture_output=True,
