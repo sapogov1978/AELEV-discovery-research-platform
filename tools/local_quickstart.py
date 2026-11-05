@@ -19,7 +19,10 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-import infrastructure_dependency
+if __package__:
+    from . import infrastructure_dependency
+else:
+    import infrastructure_dependency
 
 
 ROOT = Path(__file__).resolve().parents[1]

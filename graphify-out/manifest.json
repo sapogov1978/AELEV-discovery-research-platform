@@ -5434,9 +5434,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1793921357.9274123,
-    "seen": 1793921418.301397,
-    "ast_hash": "43e7020884b798d8f629c5c8a025f9f9",
+    "mtime": 1793921852.7898085,
+    "seen": 1793921868.053819,
+    "ast_hash": "956fbd3a5224e146d730483d2275feb1",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -8128,9 +8128,9 @@
     "semantic_hash": ""
   },
   "tools/local_quickstart.py": {
-    "mtime": 1793919078.8687966,
-    "seen": 1793919933.316799,
-    "ast_hash": "4652851c6e729cf605889ec998dd9ea7",
+    "mtime": 1793921852.7886581,
+    "seen": 1793921868.0536242,
+    "ast_hash": "955b508232b9bd7357739ca60a4bd87a",
     "semantic_hash": ""
   },
   "tools/test_local_quickstart.py": {
