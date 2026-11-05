@@ -1,8 +1,8 @@
 {
   ".github/workflows/audit.yml": {
-    "mtime": 1793840037.7917283,
-    "seen": 1793840214.0197551,
-    "ast_hash": "9fca082dd3435241cf8923e233b52f88",
+    "mtime": 1793840283.0923636,
+    "seen": 1793840443.0375,
+    "ast_hash": "d8048c45df39923b710d2cf1f4c9cff5",
     "semantic_hash": ""
   },
   "docs/audit/adr-lineage.json": {
@@ -8295,9 +8295,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1793840123.4942021,
-    "seen": 1793840214.039024,
-    "ast_hash": "1229d2e83f9cdae614e4440f81f27da5",
+    "mtime": 1793840283.092709,
+    "seen": 1793840443.0563579,
+    "ast_hash": "fe91e4fc2dff0c4d7481b529793779bb",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -13113,9 +13113,9 @@
     "semantic_hash": ""
   },
   "docs/audit/bandit-baseline.json": {
-    "mtime": 1793832029.6258914,
-    "seen": 1793838028.319228,
-    "ast_hash": "69bc8e05cc460cbe1a44d2c5bddf8c96",
+    "mtime": 1793840345.5812917,
+    "seen": 1793840443.0375302,
+    "ast_hash": "ec8e9766c9a5e629d4769e7f703ef3c5",
     "semantic_hash": ""
   },
   "docs/audit/container-security-exceptions.json": {
@@ -13137,9 +13137,9 @@
     "semantic_hash": ""
   },
   "tools/check_bandit.py": {
-    "mtime": 1793838913.2318645,
-    "seen": 1793838949.2405849,
-    "ast_hash": "ef451b4a9fdd120fe260d2859185663c",
+    "mtime": 1793840283.0918984,
+    "seen": 1793840443.0561762,
+    "ast_hash": "e9dd44a3d7506a11c672d4cd8f6804fe",
     "semantic_hash": ""
   },
   "tools/check_container_security.py": {
@@ -13197,9 +13197,9 @@
     "semantic_hash": ""
   },
   "docs/audit/REMEDIATION.md": {
-    "mtime": 1793840037.7934005,
-    "seen": 1793840214.041209,
-    "ast_hash": "26c9d17428e4a4026a061a45c5823526",
+    "mtime": 1793840422.4505796,
+    "seen": 1793840443.058496,
+    "ast_hash": "a53b367542b4a47292a5d93b42a5a7c5",
     "semantic_hash": ""
   },
   "docs/operations/capacity-and-resilience.md": {
@@ -13221,9 +13221,9 @@
     "semantic_hash": ""
   },
   "docs/security/supply-chain.md": {
-    "mtime": 1793840037.7925525,
-    "seen": 1793840214.0412679,
-    "ast_hash": "707eb9c60786b2491aeff51c6509c3bc",
+    "mtime": 1793840422.450143,
+    "seen": 1793840443.058563,
+    "ast_hash": "21cabe090d74634bd637d1db1e983749",
     "semantic_hash": ""
   },
   "docs/security/threat-model.md": {
@@ -13266,6 +13266,12 @@
     "mtime": 1793840087.4513533,
     "seen": 1793840214.038953,
     "ast_hash": "242ce8eaa14eceb1d667b6d327247709",
+    "semantic_hash": ""
+  },
+  "tools/test_audit_gates.py": {
+    "mtime": 1793840283.0921454,
+    "seen": 1793840443.0563369,
+    "ast_hash": "0dce7c40938472dd07195576abd0bb71",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {
