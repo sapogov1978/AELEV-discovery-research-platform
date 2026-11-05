@@ -40,6 +40,6 @@ Production требует отдельной SPIFFE-идентичности, mT
 ## Источники истины
 
 - [Публичный контракт перевода](../../api/translation.md)
-- [Исторически самостоятельный сервис](https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/translator-service/SPEC.md)
+- [Исторически самостоятельный сервис](https://github.com/sapogov1978/platform-infrastructure/blob/eb6fb39fd9111d63ea4898890f82b38039a4f2ba/services/infrastructure/translator-service/SPEC.md)
 - [Discovery Registry Engine](../../architecture/05-discovery-services.md)
 - [Развёртывание](../../architecture/21-deployment.md)

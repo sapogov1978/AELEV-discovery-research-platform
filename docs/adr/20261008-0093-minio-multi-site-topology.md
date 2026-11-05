@@ -59,7 +59,7 @@ Site replication применяется одноразовой профильн�
 
 ## Связанные документы
 
-- [MinIO](https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/minio/README.md)
+- [MinIO](https://github.com/sapogov1978/platform-infrastructure/blob/eb6fb39fd9111d63ea4898890f82b38039a4f2ba/services/infrastructure/minio/README.md)
 - [Развёртывание](../architecture/21-deployment.md)
 - [Хранение](../architecture/20-storage.md)
 - [Техническая идентичность MinIO](20261008-0092-minio-technical-identity.md)

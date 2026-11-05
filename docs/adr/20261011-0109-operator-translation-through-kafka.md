@@ -56,5 +56,5 @@ API читает только результат созданного им за�
 
 ## Связанные документы
 
-- [Контракт перевода](../api/translation.md), [поставка](https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/translator-service/README.md), [руководство](https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/translator-service/USER_MANUAL.md).
+- [Контракт перевода](../api/translation.md), [поставка](https://github.com/sapogov1978/platform-infrastructure/blob/eb6fb39fd9111d63ea4898890f82b38039a4f2ba/services/infrastructure/translator-service/README.md), [руководство](https://github.com/sapogov1978/platform-infrastructure/blob/eb6fb39fd9111d63ea4898890f82b38039a4f2ba/services/infrastructure/translator-service/USER_MANUAL.md).
 - Схема поставки, [развёртывание](../architecture/21-deployment.md).

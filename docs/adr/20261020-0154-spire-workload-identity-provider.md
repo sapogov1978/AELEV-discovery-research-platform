@@ -61,4 +61,4 @@ Production не создаёт новый корень автоматическ�
 - [Нулевое доверие](20260803-0017-zero-trust-and-operational-security.md)
 - [Согласованная установка](20261020-0153-distributed-advance-installation.md)
 - [Развёртывание](../architecture/21-deployment.md)
-- [Поставка SPIRE](https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/spire/README.md)
+- [Поставка SPIRE](https://github.com/sapogov1978/platform-infrastructure/blob/eb6fb39fd9111d63ea4898890f82b38039a4f2ba/services/infrastructure/spire/README.md)

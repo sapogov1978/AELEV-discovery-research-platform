@@ -81,6 +81,10 @@ def source_archive(root: Path, directory: Path, key: str) -> Path:
     raw = subprocess.check_output(
         [
             "git",
+            "-c",
+            "core.autocrlf=false",
+            "-c",
+            "core.eol=lf",
             "-C",
             str(source),
             "archive",

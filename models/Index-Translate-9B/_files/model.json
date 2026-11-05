@@ -301,9 +301,9 @@
     }
   },
   "source_release": {
-    "archive_sha256": "a0d3e31d101362827bab35d67d93a4ae09337d347ce9b72e7e3438df1764f618",
+    "archive_sha256": "0d81484f5706d8d5c8294d2f2b4c7c9ca60b59821dc5724a27d023f728d6edb7",
     "repository": "sapogov1978/platform-infrastructure",
-    "source_commit": "7a71c8e30efbd918c2066416e9247278c028d7e9",
-    "version": "0.1.0"
+    "source_commit": "eb6fb39fd9111d63ea4898890f82b38039a4f2ba",
+    "version": "0.1.1"
   }
 }

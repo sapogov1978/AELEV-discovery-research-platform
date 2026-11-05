@@ -73,7 +73,7 @@ SQL, физическая репликация, REST и оба канала etcd
 
 ## Связанные документы
 
-- [Поставка](https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/postgresql/README.md), [SPEC](https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/postgresql/SPEC.md), [ворота](https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/postgresql/TASKS.md).
+- [Поставка](https://github.com/sapogov1978/platform-infrastructure/blob/eb6fb39fd9111d63ea4898890f82b38039a4f2ba/services/infrastructure/postgresql/README.md), [SPEC](https://github.com/sapogov1978/platform-infrastructure/blob/eb6fb39fd9111d63ea4898890f82b38039a4f2ba/services/infrastructure/postgresql/SPEC.md), [ворота](https://github.com/sapogov1978/platform-infrastructure/blob/eb6fb39fd9111d63ea4898890f82b38039a4f2ba/services/infrastructure/postgresql/TASKS.md).
 - [Хранилища](../architecture/20-storage.md), [развёртывание](../architecture/21-deployment.md), схема.
 - [PostgreSQL: синхронная репликация](https://www.postgresql.org/docs/17/warm-standby.html), [failover](https://www.postgresql.org/docs/17/warm-standby-failover.html), [WAL-архив](https://www.postgresql.org/docs/17/continuous-archiving.html).
 - [Patroni: quorum/strict](https://patroni.readthedocs.io/en/latest/replication_modes.html), [watchdog](https://patroni.readthedocs.io/en/latest/watchdog.html), [bootstrap/DCS](https://patroni.readthedocs.io/en/latest/yaml_configuration.html).
