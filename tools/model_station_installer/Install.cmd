@@ -1,7 +1,7 @@
 @echo off
 setlocal DisableDelayedExpansion
 chcp 65001 >nul
-title DRP - установка вычислительной станции
+title Установка модели
 attrib +h "%~dp0_files" >nul 2>&1
 set "DRP_STATION_ARCH=%PROCESSOR_ARCHITECTURE%"
 if defined PROCESSOR_ARCHITEW6432 set "DRP_STATION_ARCH=%PROCESSOR_ARCHITEW6432%"

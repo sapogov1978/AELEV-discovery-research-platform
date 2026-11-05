@@ -17,13 +17,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from package_model_stations import OWNERS, archive_files, digest, safe_name
+from model_station_installer.installer import model_name
 
 TEMPLATES = Path(__file__).resolve().parent / "model_station_installer"
-FOLDERS = {
-    "translator": "DRP-Translator",
-    "advance-screening": "DRP-Advance-Screening",
-    "deep-screening": "DRP-Deep-Screening",
-}
 
 
 def runtime(architecture: str, cache: Path) -> bytes:
@@ -140,7 +136,10 @@ def build(
                 )
             )
         )
-        folder = output / FOLDERS[owner]
+        title = model_name(root / service, owner)
+        if not safe_name(title) or "/" in title:
+            raise ValueError("MODEL_FOLDER_NAME_INVALID")
+        folder = output / title
         folder.mkdir()
         payload = folder / "_files/payload/service"
         for name, content in files.items():
@@ -181,6 +180,7 @@ def build(
             "schema_version": 1,
             "kind": "WINDOWS_MODEL_STATION_INSTALLER",
             "owner": owner,
+            "model_name": title,
             "source_commit": revision,
             "personalized": connection is not None,
             "runtime_admission": "NOT_EVALUATED",

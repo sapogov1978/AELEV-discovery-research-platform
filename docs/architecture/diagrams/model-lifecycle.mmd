@@ -5,6 +5,8 @@ stateDiagram-v2
     IsolatedValidation --> AdmittedRelease: owner acceptance criteria passed
     AdmittedRelease --> Installed: sealed installation generation
     AdmittedRelease --> StationInstaller: issuer-bound Windows folder
+    CheckoutEntry --> RuntimePreparation: tracked model CMD; pinned Python
+    RuntimePreparation --> StationInstaller: verified owner source inventory
     StationInstaller --> InstallationPreparation: single entry; owner doctor and prepare
     InstallationPreparation --> Installed: canonical owner start
     StationInstaller --> InstallationBlocked: connection or prerequisite missing

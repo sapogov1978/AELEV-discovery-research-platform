@@ -1,0 +1,299 @@
+{
+  "model_name": "Index-Translate-9B",
+  "owner": "translator",
+  "python": {
+    "architectures": {
+      "amd64": {
+        "sha256": "f6cca216a359be84797cabb54149ce5e062afb16cc7567eb7fc51cacb2d86b65",
+        "url": "https://www.python.org/ftp/python/3.13.7/python-3.13.7-embed-amd64.zip"
+      },
+      "arm64": {
+        "sha256": "2ddcf25e71f7205e652ebb57439f22fd2bab37d7f5c9152dbe32867bf2c77a50",
+        "url": "https://www.python.org/ftp/python/3.13.7/python-3.13.7-embed-arm64.zip"
+      }
+    },
+    "schema_version": 1,
+    "source": "https://www.python.org/downloads/release/python-3137/",
+    "version": "3.13.7"
+  },
+  "schema_version": 1,
+  "service_root": "services/infrastructure/translator-service",
+  "source_files": {
+    "services/infrastructure/translator-service/.dockerignore": {
+      "sha256": "ba450d99b4690386529c50c447972963dda497a54573f757ca6aa7765c5c0437",
+      "text": true
+    },
+    "services/infrastructure/translator-service/.env.example": {
+      "sha256": "9c343e56489d4111bfca3f0d85bb99e11dbda5ff830c5effb0ec3b65c06ad62d",
+      "text": true
+    },
+    "services/infrastructure/translator-service/.gitignore": {
+      "sha256": "3e589cd29444722ed9136bd47e7f7a9a6dccff1acced4617dc93369673e1d101",
+      "text": true
+    },
+    "services/infrastructure/translator-service/CHANGELOG.md": {
+      "sha256": "237436c566a7153c3d732e61922d714a4d2d0cd623cf50a90317a0c19586a367",
+      "text": true
+    },
+    "services/infrastructure/translator-service/Dockerfile": {
+      "sha256": "44cefc9c9a07aa3a5686a7be6d95bd950eb3088cc43e75578f79a2b2856bc6cb",
+      "text": true
+    },
+    "services/infrastructure/translator-service/ENDPOINTS.md": {
+      "sha256": "af5693420b421e6fe6263c196976e17ebb9363c2192ac78debe2b27f7a0095de",
+      "text": true
+    },
+    "services/infrastructure/translator-service/README.md": {
+      "sha256": "b0708dbd21356c75d335046a82a8088951d8db9af3a03833795142e7c13b7ecf",
+      "text": true
+    },
+    "services/infrastructure/translator-service/SPEC.md": {
+      "sha256": "59f5048544fc22f9bfbc9a73e5fcfe13f2cacea3088371bdf5586ff0acb14144",
+      "text": true
+    },
+    "services/infrastructure/translator-service/TASKS.md": {
+      "sha256": "1f3956d2422253f621fb823a832e8aa72b8f2b7480c3db8c91dbd6db69cf8158",
+      "text": true
+    },
+    "services/infrastructure/translator-service/USER_MANUAL.md": {
+      "sha256": "134f64a65d349fa7b969261f70c4104f8d07dab40ea4d26bb0a3f98e0c744902",
+      "text": true
+    },
+    "services/infrastructure/translator-service/alembic.ini": {
+      "sha256": "de77d57e96b8c08140b3e4ff82220228df23dfb1feadbb030f3658a9b515b66f",
+      "text": true
+    },
+    "services/infrastructure/translator-service/alembic/env.py": {
+      "sha256": "85b22f969044e3f8629dca4fec1629a36964136f2f010a96835189679b14c3de",
+      "text": true
+    },
+    "services/infrastructure/translator-service/alembic/versions/20261007_0001_translation_jobs.py": {
+      "sha256": "f281f6de1f0b8b50236fdffbff5dbd07e63a61550b65d627c55735cda672c837",
+      "text": true
+    },
+    "services/infrastructure/translator-service/alembic/versions/20261009_0002_translation_priority.py": {
+      "sha256": "ac25f330e23e057ea4cc89fa3d67e98e6e2f40b043445c5f485d734b429eff95",
+      "text": true
+    },
+    "services/infrastructure/translator-service/alembic/versions/20261010_0003_runtime_presence.py": {
+      "sha256": "dfad054e27393223ee2d826d15095ce5b915982a898b587439231440cffb319e",
+      "text": true
+    },
+    "services/infrastructure/translator-service/alembic/versions/20261013_0004_private_execution.py": {
+      "sha256": "c795d1df3eb7d26b3f4325e0b3d7c6054a183a1bea57d95fb3030485ff9a995d",
+      "text": true
+    },
+    "services/infrastructure/translator-service/alembic/versions/20261014_0005_translation_segments.py": {
+      "sha256": "461d0b8189d30a64ba77708299cb86f390eb3b4e573255b3dd9e71efde5bae97",
+      "text": true
+    },
+    "services/infrastructure/translator-service/architecture.mmd": {
+      "sha256": "a568ca189514af75c0360fe1f6916b8a0615bec742c49d979fc850aa5c7ab0f6",
+      "text": true
+    },
+    "services/infrastructure/translator-service/compose.compute.yml": {
+      "sha256": "3e1f88da08f514547def85a38c47ec215b8c5df0354a9cc3c59291bebd226583",
+      "text": true
+    },
+    "services/infrastructure/translator-service/compose.local.yml": {
+      "sha256": "c88f19b9a710acdcc7ea6608338b0c1b7c73b8cc0c2d221fc5036e857ebdb5aa",
+      "text": true
+    },
+    "services/infrastructure/translator-service/compose.remote.yml": {
+      "sha256": "7dda8188a96083bc7a0ad9bfa9223c7045c50deaec9063b4900130d093526e35",
+      "text": true
+    },
+    "services/infrastructure/translator-service/compose.yml": {
+      "sha256": "b5900f7d54dcb2ee6378cb933d212ffbab310143082f315b2cabd7e50aca2f27",
+      "text": true
+    },
+    "services/infrastructure/translator-service/compute-runtime/README.md": {
+      "sha256": "1b3f6791af1ce0946c0a40104a10adbe1936ab7a5e2fe83a3bde430d425f6bab",
+      "text": true
+    },
+    "services/infrastructure/translator-service/compute-runtime/bootstrap.ps1": {
+      "sha256": "d58b488ecd56a73f0ad354a5a8c2c8931499d7dd25d395079ca0f69844ddb69d",
+      "text": true
+    },
+    "services/infrastructure/translator-service/compute-runtime/bootstrap.sh": {
+      "sha256": "eaf3cb42e2a2b5c7ab977341319837e32cbf0a29e4b5762c9b50f0152e697eaa",
+      "text": true
+    },
+    "services/infrastructure/translator-service/compute-runtime/compute.env.example": {
+      "sha256": "9ed215c81402caa9812528c28ceda3ae7a415cf5c8d16ca238be86124210a701",
+      "text": true
+    },
+    "services/infrastructure/translator-service/compute-runtime/station.py": {
+      "sha256": "a81fa3e5bc855e260aa739df7ebfc73f4fb9dc5c6751cf9a4baa3720c0ea8baa",
+      "text": true
+    },
+    "services/infrastructure/translator-service/contracts/translation-v1.json": {
+      "sha256": "c23d171f8224d2b70e462c1f63a5c911050489aa0115815e40c72ed523b08602",
+      "text": true
+    },
+    "services/infrastructure/translator-service/contracts/translation-v1.sha256": {
+      "sha256": "315245bae1b8d257a001b671573832c42b3b0662106db7a9d7f893ace346cfe6",
+      "text": true
+    },
+    "services/infrastructure/translator-service/deployment/check_state.py": {
+      "sha256": "71a2d88ee03bdf0a8f5f9a7b440ef0d9b66211c296939a538a137c03ad7747f8",
+      "text": true
+    },
+    "services/infrastructure/translator-service/download-model.py": {
+      "sha256": "d1871086b72168c123ed5ccc50207482e72602d7ebd66eb9499f078f299a471d",
+      "text": true
+    },
+    "services/infrastructure/translator-service/index.md": {
+      "sha256": "0b46ce7a8ebe6cbcfe3d1ec9d927889936acc798821e3a2569c3231bed8cb224",
+      "text": true
+    },
+    "services/infrastructure/translator-service/observability/prometheus.yml": {
+      "sha256": "972223a243cc0fddd2ad71a1e1ff91c90066008e47837370fba52dfd05b64911",
+      "text": true
+    },
+    "services/infrastructure/translator-service/observability/rules.yml": {
+      "sha256": "1c37abd0e53d0f9fc8fe0d92c9dad52bc82defa64f00e2fb84a8f2bcc55e323e",
+      "text": true
+    },
+    "services/infrastructure/translator-service/observability/sender.local.json": {
+      "sha256": "8aaa6a63b75a5ac0fdd7e8259f749cc09f231617624ea79dbeb787372b701f34",
+      "text": true
+    },
+    "services/infrastructure/translator-service/poetry.lock": {
+      "sha256": "65681eeb63b3279de88703445335790e34383fde923f193cf6b77f89f90eaefa",
+      "text": true
+    },
+    "services/infrastructure/translator-service/prepare-api-tls.py": {
+      "sha256": "305608c9088e67c50ea52a472a3ac5f0dd31dfdc3a89b2eaed94a351a09d7e17",
+      "text": true
+    },
+    "services/infrastructure/translator-service/pyproject.toml": {
+      "sha256": "e8e9fc5380c59902d1bfab9cfbb0f6e43b92a867eb009e5b9f4305fd8d30dec1",
+      "text": true
+    },
+    "services/infrastructure/translator-service/secrets/README.md": {
+      "sha256": "446f82f75344c56403367645e69962117337c73ce67376c9de22bd11f85f62e5",
+      "text": true
+    },
+    "services/infrastructure/translator-service/secrets/USER_MANUAL.md": {
+      "sha256": "e465ad121c855604d5e9594abcc9bdf66d0b69660438d7ec5f2ed73256d55df8",
+      "text": true
+    },
+    "services/infrastructure/translator-service/src/translator_service/__init__.py": {
+      "sha256": "50540a17f5f77173deb3921bbf1da86469d2f829cc669d79bc84a4d2ae31eae3",
+      "text": true
+    },
+    "services/infrastructure/translator-service/src/translator_service/api.py": {
+      "sha256": "a5fa782e0b4544e2ce56a89fb982acdaf58265e68baf3744d1ef68ba31cac0a5",
+      "text": true
+    },
+    "services/infrastructure/translator-service/src/translator_service/api_server.py": {
+      "sha256": "2e468f9ee4dd736a856804ceb516c3fefd6915e185b62cb58bcbf30608230f2e",
+      "text": true
+    },
+    "services/infrastructure/translator-service/src/translator_service/contracts.py": {
+      "sha256": "7891a6afdd921acf4ff111babeb77eeaca0ec2b97b60edc744a477438f06bed9",
+      "text": true
+    },
+    "services/infrastructure/translator-service/src/translator_service/environment.py": {
+      "sha256": "a9ef5e25af4ad6ecdd0fb159e530eb88fa02c2fceeef26e5a9ea07b4417b8285",
+      "text": true
+    },
+    "services/infrastructure/translator-service/src/translator_service/health_heartbeat.py": {
+      "sha256": "b53664dc7e41c64abe8c6ab36adabb55dedf024da46a127a777a3ff0f89fdbf1",
+      "text": true
+    },
+    "services/infrastructure/translator-service/src/translator_service/index_languages.py": {
+      "sha256": "d1500f8b70112c64e0542e7bd5c2cc37b0e22e64ae13946994117914a3e41f50",
+      "text": true
+    },
+    "services/infrastructure/translator-service/src/translator_service/index_translation_provider.py": {
+      "sha256": "8a43dea124454cf06fb6015c3fd3f0bad8045826286fb9b79580f9509dd57e68",
+      "text": true
+    },
+    "services/infrastructure/translator-service/src/translator_service/local_health.py": {
+      "sha256": "0d78ea776f1bbfb406292efd805b104d0b19db378222d3078bda53201b6c0aa0",
+      "text": true
+    },
+    "services/infrastructure/translator-service/src/translator_service/observability.py": {
+      "sha256": "a015d853298faaa02353e2a76410fae571a10afdbe0e9eaf97344ef5fe0fceaa",
+      "text": true
+    },
+    "services/infrastructure/translator-service/src/translator_service/operator_api.py": {
+      "sha256": "15c300b9555bcadfd5523ba1e3ca7c44071476d1bca800006f4528c6adc8d95d",
+      "text": true
+    },
+    "services/infrastructure/translator-service/src/translator_service/operator_auth.py": {
+      "sha256": "43b4a71601658148b09160729ebae9850b6d1625ee807528f60a4e40c9f34154",
+      "text": true
+    },
+    "services/infrastructure/translator-service/src/translator_service/operator_provision.py": {
+      "sha256": "754f7449a907efa3e3cafa1dad2a7621f5ec036ca6afdf66177422407e7c6de3",
+      "text": true
+    },
+    "services/infrastructure/translator-service/src/translator_service/operator_translation.py": {
+      "sha256": "3cfd8558265975a669b6fa631362968c11cb486883840376179c8c98db4e1430",
+      "text": true
+    },
+    "services/infrastructure/translator-service/src/translator_service/presence.py": {
+      "sha256": "bc5db3945ca1ddbc1b84ba383ab92cb96d97c6c169b9e29beeb8af97c7044020",
+      "text": true
+    },
+    "services/infrastructure/translator-service/src/translator_service/protocol.py": {
+      "sha256": "77f66864cdb39220792809924620f7a378d6b2f6fd5842946313ac911d7e612e",
+      "text": true
+    },
+    "services/infrastructure/translator-service/src/translator_service/repository.py": {
+      "sha256": "993f47db69bf3be3df4838d434eefd9d7b436c5d2f29d7d1aa76dd912404700f",
+      "text": true
+    },
+    "services/infrastructure/translator-service/src/translator_service/restore.py": {
+      "sha256": "6438d149c2da4b6ab4af8ccc3270df84f0f36251a37f925bae36ab1007b0cb44",
+      "text": true
+    },
+    "services/infrastructure/translator-service/src/translator_service/retry.py": {
+      "sha256": "9343b5e01d12d745bc1984771e14d9244b9c94934c101c2298e4bda91c83a5d2",
+      "text": true
+    },
+    "services/infrastructure/translator-service/src/translator_service/runtime.py": {
+      "sha256": "edb7de9439b5a7a1e9edacb7d63e33d689d2a5538a2af484369edd0d35c50dc1",
+      "text": true
+    },
+    "services/infrastructure/translator-service/src/translator_service/schema.py": {
+      "sha256": "b783a0bac3f87d7a358844cfb78693b08fc31d28b2ff781c526516d2bb13b5b2",
+      "text": true
+    },
+    "services/infrastructure/translator-service/src/translator_service/status_publisher.py": {
+      "sha256": "293565775d683a8b433372057b7c153f0ac5c85ea802d36ac4ce7fbef9dac665",
+      "text": true
+    },
+    "services/infrastructure/translator-service/src/translator_service/topic_provisioner.py": {
+      "sha256": "dbff0bfcc04154c4ad4fc86cfc08a6a9d427d83147b1b9b2eeb78f075f9e6eb0",
+      "text": true
+    },
+    "services/infrastructure/translator-service/src/translator_service/translator_healthcheck.py": {
+      "sha256": "005d086cc57ac81db2ddc9fbb10c5f32ade2e5db96dfbb74548a3bbde8ca0014",
+      "text": true
+    },
+    "services/infrastructure/translator-service/translator.lock.json": {
+      "sha256": "29ecd5378b1bfa631b9654d970e154d8c3f51fa2089865fd1a7f646b991415b8",
+      "text": true
+    },
+    "services/infrastructure/translator-service/typings/confluent_kafka/__init__.pyi": {
+      "sha256": "2463f7936b04dbbd95cae69f1671685ebebd5202add9725a7c1885a2428357e9",
+      "text": true
+    },
+    "services/infrastructure/translator-service/vendor/aelev_platform_ui_client-1.1.0-py3-none-any.whl": {
+      "sha256": "48107175d7e7d090118d11e55b0255ffd4d928bf37d7dfbbe81cef09ab4325a6",
+      "text": false
+    },
+    "services/infrastructure/translator-service/vendor/aelev_platform_ui_client-1.1.1-py3-none-any.whl": {
+      "sha256": "6137c8f99afcbf317f9313b4ea739490564c8fe3a68892a811d323b0e29fb61b",
+      "text": false
+    },
+    "tools/model_station_installer/installer.py": {
+      "sha256": "cbff552dbeb8cbd4454ab08ab945c5ed8fb18888fc9d1c903a437143ac7340ec",
+      "text": true
+    }
+  }
+}

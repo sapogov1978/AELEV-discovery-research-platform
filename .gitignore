@@ -10,6 +10,15 @@ node_modules/
 dist/
 runtime/
 
+# Model entry points are tracked; their downloaded runtime and private state are not.
+/models/*/_files/python/
+/models/*/_files/payload/
+/models/*/_files/installer.py
+/models/*/_files/package.json
+/models/*/_files/package.pending
+/models/*/_files/connection/
+/models/*/_files/state/
+
 # Materialized from checksum-pinned owner Dockerfile ADD instructions.
 services/**/swagger-assets/
 

@@ -1,8 +1,8 @@
 {
   ".github/workflows/audit.yml": {
-    "mtime": 1793877504.0952482,
-    "seen": 1793877978.734756,
-    "ast_hash": "0794962d03027d86787cbdb2d8d153a5",
+    "mtime": 1793910625.2135603,
+    "seen": 1793911178.297923,
+    "ast_hash": "9ebe5493fedafb37b3e26b1059267fe0",
     "semantic_hash": ""
   },
   "docs/audit/adr-lineage.json": {
@@ -8295,9 +8295,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1793878738.419829,
-    "seen": 1793878761.780492,
-    "ast_hash": "427f8efb39b94e0f8add729da65566f7",
+    "mtime": 1793910726.6113794,
+    "seen": 1793911178.31832,
+    "ast_hash": "eba618be1cd36537ba887eb70bc8c465",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -8307,9 +8307,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1793877728.7704175,
-    "seen": 1793877978.757973,
-    "ast_hash": "1f5dec71494e4ef2e2b88c44cc2c034f",
+    "mtime": 1793910726.6097684,
+    "seen": 1793911178.31833,
+    "ast_hash": "1824a6243dc9693579db6bc2bfa07be6",
     "semantic_hash": ""
   },
   "docs/00-vision.md": {
@@ -9399,9 +9399,9 @@
     "semantic_hash": ""
   },
   "docs/architecture/21-deployment.md": {
-    "mtime": 1793877728.7710164,
-    "seen": 1793877978.760211,
-    "ast_hash": "7a420b5c322634d4e9556b3f2be6fcfd",
+    "mtime": 1793910726.610606,
+    "seen": 1793911178.320531,
+    "ast_hash": "7a704ee17e4058f8e490f7af0da989d1",
     "semantic_hash": ""
   },
   "docs/architecture/22-platform-ui.md": {
@@ -13287,27 +13287,27 @@
     "semantic_hash": ""
   },
   "docs/audit/MODEL-STATIONS-READINESS.md": {
-    "mtime": 1793878250.0534258,
-    "seen": 1793878272.644373,
-    "ast_hash": "eabd15dbef791591ca4c346609166c0a",
+    "mtime": 1793910935.3703756,
+    "seen": 1793911178.320639,
+    "ast_hash": "8538de4f5933df5b611336dc77343557",
     "semantic_hash": ""
   },
   "docs/operations/model-stations.md": {
-    "mtime": 1793877728.763993,
-    "seen": 1793877978.7604082,
-    "ast_hash": "cc8c3527d81fc46305f5d2d933c09b8f",
+    "mtime": 1793910935.3698435,
+    "seen": 1793911178.320724,
+    "ast_hash": "dfb07c1c5bf6e0fc0d860179accc9dd5",
     "semantic_hash": ""
   },
   "tools/build_windows_model_installers.py": {
-    "mtime": 1793877460.938975,
-    "seen": 1793877978.757712,
-    "ast_hash": "4e3cbbb7882dc081dad5363543dbf386",
+    "mtime": 1793910438.5958042,
+    "seen": 1793911178.31806,
+    "ast_hash": "c70c119d944f19460176f56bd24f2844",
     "semantic_hash": ""
   },
   "tools/model_station_installer/installer.py": {
-    "mtime": 1793878738.6110694,
-    "seen": 1793878761.780392,
-    "ast_hash": "e2456d770e22c9bbf9fe08e1ba7c40ed",
+    "mtime": 1793910625.4254951,
+    "seen": 1793911178.3182201,
+    "ast_hash": "7cf247254d7e12de2df92f0cbf6b44bc",
     "semantic_hash": ""
   },
   "tools/model_station_installer/python-windows-lock.json": {
@@ -13317,9 +13317,69 @@
     "semantic_hash": ""
   },
   "tools/test_windows_model_installers.py": {
-    "mtime": 1793878531.7099607,
-    "seen": 1793878558.088574,
-    "ast_hash": "79fc8b5d1c0ab21f20900b7852644ff2",
+    "mtime": 1793910625.425162,
+    "seen": 1793911178.318309,
+    "ast_hash": "dc322bb0f7f50b1f7b6d8a006697401f",
+    "semantic_hash": ""
+  },
+  "models/Index-Translate-9B/_files/bootstrap.py": {
+    "mtime": 1793910935.7022498,
+    "seen": 1793911178.2980201,
+    "ast_hash": "22f80a8cc8b51b367f2746a50b79578a",
+    "semantic_hash": ""
+  },
+  "models/Index-Translate-9B/_files/model.json": {
+    "mtime": 1793910935.7023535,
+    "seen": 1793911178.2980218,
+    "ast_hash": "c053de3a4cc5d433b3d0230d6774b3ed",
+    "semantic_hash": ""
+  },
+  "models/Qwen3-8B/_files/bootstrap.py": {
+    "mtime": 1793910935.7025821,
+    "seen": 1793911178.298023,
+    "ast_hash": "22f80a8cc8b51b367f2746a50b79578a",
+    "semantic_hash": ""
+  },
+  "models/Qwen3-8B/_files/model.json": {
+    "mtime": 1793910935.7026815,
+    "seen": 1793911178.298024,
+    "ast_hash": "b4c21c0e964e85b2337c21d1def3a2a4",
+    "semantic_hash": ""
+  },
+  "models/Qwen3.8-Max/_files/bootstrap.py": {
+    "mtime": 1793910935.702798,
+    "seen": 1793911178.298025,
+    "ast_hash": "22f80a8cc8b51b367f2746a50b79578a",
+    "semantic_hash": ""
+  },
+  "models/Qwen3.8-Max/_files/model.json": {
+    "mtime": 1793910935.7028844,
+    "seen": 1793911178.298026,
+    "ast_hash": "fbfc86fde733e96569aca78c1f8551eb",
+    "semantic_hash": ""
+  },
+  "tools/model_station_installer/checkout.py": {
+    "mtime": 1793910726.6088884,
+    "seen": 1793911178.318219,
+    "ast_hash": "22f80a8cc8b51b367f2746a50b79578a",
+    "semantic_hash": ""
+  },
+  "tools/sync_model_installers.py": {
+    "mtime": 1793910625.4251695,
+    "seen": 1793911178.3182762,
+    "ast_hash": "d74e3e8d1e0824b6162be7db8399e5c1",
+    "semantic_hash": ""
+  },
+  "tools/test_model_checkout.py": {
+    "mtime": 1793910726.608521,
+    "seen": 1793911178.3182971,
+    "ast_hash": "b2372b8cd23cfb2a0d48d1d4cafbe6cb",
+    "semantic_hash": ""
+  },
+  "models/README.md": {
+    "mtime": 1793910726.609247,
+    "seen": 1793911178.3207622,
+    "ast_hash": "006b4b77a2542433b73caf0601f82e63",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {

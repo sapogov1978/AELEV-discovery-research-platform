@@ -17,11 +17,6 @@ SERVICES = {
     "advance-screening": "services/discovery-engine/advance-screening",
     "deep-screening": "services/discovery-engine/deep-screening",
 }
-TITLES = {
-    "translator": "Переводчик",
-    "advance-screening": "Продвинутый отсев",
-    "deep-screening": "Глубокий скрининг",
-}
 PATH_KEYS = {
     "AELEV_INFRASTRUCTURE_TRANSLATOR_DATABASE_SECRET_ROOT",
     "AELEV_INFRASTRUCTURE_TRANSLATOR_TELEMETRY_SECRET_ROOT",
@@ -32,6 +27,29 @@ PATH_KEYS = {
 
 class InstallError(Exception):
     """A bounded message safe to display without exposing child output."""
+
+
+def model_name(service: Path, owner: str) -> str:
+    """Read a display projection from the model owner's canonical lock."""
+    if owner == "translator":
+        value = json.loads(
+            (service / "translator.lock.json").read_text(encoding="utf-8")
+        )["model"]
+        return value.rsplit("/", 1)[-1].removesuffix("-GGUF")
+    if owner == "advance-screening":
+        models = json.loads((service / "model-lock.json").read_text(encoding="utf-8"))[
+            "models"
+        ]
+        if len(models) != 1:
+            raise InstallError(
+                "Описание модели неоднозначно. Получите актуальный установочный комплект."
+            )
+        return models[0]["base_model"].rsplit("/", 1)[-1]
+    if owner == "deep-screening":
+        return json.loads(
+            (service / "model-selection.json").read_text(encoding="utf-8")
+        )["family_selection"]["primary_model_family"]
+    raise InstallError("Не удалось прочитать описание модели.")
 
 
 def private_connection(root: Path) -> None:
@@ -285,7 +303,8 @@ def save_state(path: Path, value: dict) -> None:
 def install(root: Path, run=execute) -> str:
     manifest = verify(root)
     owner = manifest["owner"]
-    print(f"DRP — {TITLES[owner]}\n", flush=True)
+    title = model_name(root / "_files/payload/service", owner)
+    print(f"Установка модели {title}\n", flush=True)
     state_root = root / "_files/state"
     state_root.mkdir(exist_ok=True)
     private_connection(root)
@@ -334,7 +353,7 @@ def install(root: Path, run=execute) -> str:
             save_state(state, {"owner": owner, "phase": "STARTING", "step": label})
     save_state(state, {"owner": owner, "phase": "PROCESSES_INSTALLED"})
     print(
-        "\nВычислительные процессы установлены. Готовность модели подтверждается платформой отдельно. Очереди остаются на паузе.",
+        "\nМодельный процесс установлен. Состояние подключения проверяется отдельно.",
         flush=True,
     )
     return "PROCESSES_INSTALLED"

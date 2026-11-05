@@ -40,6 +40,7 @@ jobs:
       - run: python tools/check_container_security.py .
       - run: python tools/check_secrets.py .
       - run: python tools/check_supply_chain.py .
+      - run: python tools/sync_model_installers.py --check
       - run: python -m unittest discover -s tools -p 'test_*.py'
       - run: sh -n .githooks/pre-commit tools/install_git_hooks.sh services/infrastructure/spire/install.sh services/infrastructure/spire/export.sh
       - run: PYTHONPYCACHEPREFIX="$RUNNER_TEMP/pycache" python -m compileall -q services tools
@@ -63,6 +64,9 @@ jobs:
       - name: Exercise Windows ACL, locking and the actual CMD entry
         shell: pwsh
         run: python -m unittest discover -s tools -p test_windows_model_installers.py -v
+      - name: Launch the tracked model entries from a clean repository download
+        shell: pwsh
+        run: python -m unittest discover -s tools -p test_model_checkout.py -v
 
   python-tests:
     needs: inventory

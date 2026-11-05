@@ -12,12 +12,18 @@ import unittest
 import zipfile
 from pathlib import Path
 from unittest.mock import patch
+from contextlib import redirect_stdout
 
 from build_windows_model_installers import runtime_files, write_zip
 from model_station_installer import installer
 
 
 def seal(root: Path, owner: str = "translator") -> None:
+    service = root / "_files/payload/service"
+    service.mkdir(parents=True, exist_ok=True)
+    lock = service / "translator.lock.json"
+    if not lock.exists():
+        lock.write_text('{"model":"Synthetic/Neutral-Model"}')
     manifest = {
         "kind": "WINDOWS_MODEL_STATION_INSTALLER",
         "owner": owner,
@@ -61,7 +67,18 @@ class InstallerTest(unittest.TestCase):
         def run(arguments, directory):
             calls.append(arguments)
 
-        self.assertEqual(installer.install(self.root, run), "PROCESSES_INSTALLED")
+        visible = io.StringIO()
+        with redirect_stdout(visible):
+            self.assertEqual(installer.install(self.root, run), "PROCESSES_INSTALLED")
+        self.assertIn("Neutral-Model", visible.getvalue())
+        for internal in (
+            "Переводчик",
+            "Продвинутый отсев",
+            "Глубокий скрининг",
+            "translator",
+            "screening",
+        ):
+            self.assertNotIn(internal, visible.getvalue())
         self.assertEqual(
             [arguments[2] for arguments in calls],
             ["doctor", "prepare", "start", "status"],
@@ -113,7 +130,7 @@ class InstallerTest(unittest.TestCase):
             "AELEV_DSS_COMPUTE_MODE = LOCAL_RELEASE\n", encoding="utf-8"
         )
         service = self.root / "_files/payload/service"
-        service.mkdir(parents=True)
+        service.mkdir(parents=True, exist_ok=True)
         (service / "model-selection.json").write_text(
             '{"provider_contract":{"admitted_release_digest":null}}'
         )
@@ -216,7 +233,7 @@ class WindowsNativeTest(unittest.TestCase):
         output = os.environ.get("DRP_WINDOWS_INSTALLERS")
         if not output:
             self.skipTest("set DRP_WINDOWS_INSTALLERS to generated operator folders")
-        for folder in Path(output).glob("DRP-*"):
+        for folder in Path(output).iterdir():
             if not folder.is_dir():
                 continue
             with self.subTest(folder=folder.name):
@@ -224,7 +241,8 @@ class WindowsNativeTest(unittest.TestCase):
                 service = folder / "_files/payload/service"
                 entry = (
                     (service / "host-runtime/asc_host_container_compute.py")
-                    if folder.name == "DRP-Advance-Screening"
+                    if json.loads((folder / "_files/package.json").read_text())["owner"]
+                    == "advance-screening"
                     else (service / "compute-runtime/station.py")
                 )
                 help_result = subprocess.run(
