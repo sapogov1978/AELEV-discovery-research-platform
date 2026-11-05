@@ -13,6 +13,8 @@ import sys
 import tarfile
 from pathlib import Path, PurePosixPath
 
+import infrastructure_dependency
+
 OWNERS = {
     "translator": "services/infrastructure/translator-service",
     "advance-screening": "services/discovery-engine/advance-screening",
@@ -82,6 +84,23 @@ def digest(content: bytes) -> str:
     return hashlib.sha256(content).hexdigest()
 
 
+def owner_files(root: Path, service: str) -> dict[str, bytes]:
+    if service.startswith("services/infrastructure/"):
+        installation = infrastructure_dependency.ensure(root)
+        lock = infrastructure_dependency.load(root)
+        return {
+            name: (
+                installation / name[len(infrastructure_dependency.PREFIX) :]
+            ).read_bytes()
+            for name in lock["files"]
+            if name.startswith(service + "/")
+        }
+    source = subprocess.check_output(
+        ["git", "archive", "--format=tar", "HEAD", service], cwd=root
+    )
+    return archive_files(io.BytesIO(source))
+
+
 def verify(archive: Path) -> dict:
     files = archive_files(archive)
     manifest = json.loads(files.pop("PACKAGE.json"))
@@ -108,16 +127,14 @@ def build(root: Path, output: Path, owners: list[str]) -> list[dict]:
     reports = []
     for owner in owners:
         service = OWNERS[owner]
-        subprocess.run(
-            ["git", "diff", "--exit-code", "HEAD", "--", service],
-            cwd=root,
-            check=True,
-            stdout=subprocess.DEVNULL,
-        )
-        source = subprocess.check_output(
-            ["git", "archive", "--format=tar", revision, service], cwd=root
-        )
-        files = archive_files(io.BytesIO(source))
+        if not service.startswith("services/infrastructure/"):
+            subprocess.run(
+                ["git", "diff", "--exit-code", "HEAD", "--", service],
+                cwd=root,
+                check=True,
+                stdout=subprocess.DEVNULL,
+            )
+        files = owner_files(root, service)
         for name in (GUIDE, VERIFIER):
             path = root / name
             if path.is_symlink():
@@ -139,6 +156,11 @@ def build(root: Path, output: Path, owners: list[str]) -> list[dict]:
             "owner": owner,
             "service_root": service,
             "source_commit": revision,
+            "infrastructure_release": infrastructure_dependency.load(root)[
+                "source_commit"
+            ]
+            if owner == "translator"
+            else None,
             "supplemental_files": [GUIDE, VERIFIER],
             "runtime_admission": "NOT_EVALUATED",
             "files": {name: digest(data) for name, data in sorted(files.items())},

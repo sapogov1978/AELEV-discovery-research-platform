@@ -1,42 +1,52 @@
 {
   "schema_version": 1,
   "python": [
-    {"path": "services/discovery-engine/advance-screening/cuda-training-runtime", "mode": "lock-only"},
-    {"path": "services/discovery-engine/advance-screening", "mode": "pytest"},
-    {"path": "services/discovery-engine/advance-screening/training-runtime", "mode": "lock-only"},
-    {"path": "services/discovery-engine/base-screening", "mode": "pytest"},
-    {"path": "services/discovery-engine/deep-screening/compute-module/remote-pilot", "mode": "pytest"},
-    {"path": "services/discovery-engine/deep-screening", "mode": "pytest"},
-    {"path": "services/discovery-engine/zone-ingestion", "mode": "pytest"},
-    {"path": "services/infrastructure/kafka", "mode": "pytest"},
-    {"path": "services/infrastructure/keycloak", "mode": "pytest"},
-    {"path": "services/infrastructure/minio", "mode": "pytest"},
-    {"path": "services/infrastructure/observability/blackbox-exporter", "mode": "pytest"},
-    {"path": "services/infrastructure/observability/delivery", "mode": "pytest"},
-    {"path": "services/infrastructure/observability/grafana", "mode": "pytest"},
-    {"path": "services/infrastructure/observability/loki", "mode": "pytest"},
-    {"path": "services/infrastructure/observability/otel-collector", "mode": "pytest"},
-    {"path": "services/infrastructure/observability/prometheus", "mode": "pytest"},
-    {"path": "services/infrastructure/observability", "mode": "pytest"},
-    {"path": "services/infrastructure/observability/tempo", "mode": "pytest"},
-    {"path": "services/infrastructure/platform-ui/client", "mode": "lock-only"},
-    {"path": "services/infrastructure/platform-ui", "mode": "pytest"},
-    {"path": "services/infrastructure/postgresql", "mode": "pytest"},
-    {"path": "services/infrastructure/public-egress-gateway", "mode": "pytest"},
-    {"path": "services/infrastructure/spire", "mode": "pytest"},
-    {"path": "services/infrastructure/test_infrastructure", "mode": "pytest"},
-    {"path": "services/infrastructure/translator-service/test/model_comparison", "mode": "lock-only", "test_owner": "services/infrastructure/translator-service"},
-    {"path": "services/infrastructure/translator-service", "mode": "pytest"},
-    {"path": "services/research-management/discovery-scope", "mode": "pytest"},
-    {"path": "services/research-management/policy-management", "mode": "pytest"}
+    {
+      "path": "services/discovery-engine/advance-screening/cuda-training-runtime",
+      "mode": "lock-only"
+    },
+    {
+      "path": "services/discovery-engine/advance-screening",
+      "mode": "pytest"
+    },
+    {
+      "path": "services/discovery-engine/advance-screening/training-runtime",
+      "mode": "lock-only"
+    },
+    {
+      "path": "services/discovery-engine/base-screening",
+      "mode": "pytest"
+    },
+    {
+      "path": "services/discovery-engine/deep-screening/compute-module/remote-pilot",
+      "mode": "pytest"
+    },
+    {
+      "path": "services/discovery-engine/deep-screening",
+      "mode": "pytest"
+    },
+    {
+      "path": "services/discovery-engine/zone-ingestion",
+      "mode": "pytest"
+    },
+    {
+      "path": "services/research-management/discovery-scope",
+      "mode": "pytest"
+    },
+    {
+      "path": "services/research-management/policy-management",
+      "mode": "pytest"
+    }
   ],
   "ui": [
     "services/discovery-engine/advance-screening/ui",
     "services/discovery-engine/base-screening/ui",
     "services/discovery-engine/deep-screening/ui",
     "services/discovery-engine/zone-ingestion/ui",
-    "services/infrastructure/platform-ui",
     "services/research-management/discovery-scope/ui",
     "services/research-management/policy-management/ui"
+  ],
+  "dependency_roots": [
+    "services/infrastructure"
   ]
 }

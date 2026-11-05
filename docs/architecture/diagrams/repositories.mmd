@@ -1,0 +1,12 @@
+flowchart LR
+    IR[Platform Infrastructure repository] --> REL[Pinned infrastructure release]
+    REL --> INS[Infrastructure installation]
+    DR[Discovery Research Platform repository] -->|lockfile and digest verification| REL
+    DR --> D[Research Management and Discovery stages]
+    D -->|public technical interfaces| INS
+    FUT[Future independent product repository] -.-> REL
+    STOP[DRP shutdown] -->|stop only owned processes| D
+    click DR "../../../README.md" "DRP"
+    click IR "https://github.com/sapogov1978/platform-infrastructure" "Platform Infrastructure"
+    click D "../../../services/discovery-engine/discovery-engine.mmd" "Discovery owners"
+    click INS "../../../services/infrastructure/infrastructure.mmd" "Infrastructure owners"

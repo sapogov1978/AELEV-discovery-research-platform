@@ -20,6 +20,16 @@ def load(root: Path) -> dict[str, object]:
 
 def validate(root: Path, value: dict[str, object]) -> list[str]:
     errors: list[str] = []
+    dependency_roots = value.get("dependency_roots", [])
+    if dependency_roots not in ([], ["services/infrastructure"]):
+        return [
+            "only the pinned infrastructure dependency may be excluded from test ownership"
+        ]
+    if (
+        dependency_roots
+        and not (root / "dependencies/infrastructure.lock.json").is_file()
+    ):
+        return ["excluded infrastructure must have a pinned release lock"]
     python = value.get("python")
     ui = value.get("ui")
     if not isinstance(python, list) or not isinstance(ui, list):
@@ -39,9 +49,10 @@ def validate(root: Path, value: dict[str, object]) -> list[str]:
             errors.append(f"duplicate Python suite: {path}")
         declared_python.add(path)
         directory = root / path
-        if not (directory / "pyproject.toml").is_file() or not (
-            directory / "poetry.lock"
-        ).is_file():
+        if (
+            not (directory / "pyproject.toml").is_file()
+            or not (directory / "poetry.lock").is_file()
+        ):
             errors.append(f"Python suite lacks pyproject.toml or poetry.lock: {path}")
         if mode == "pytest" and not any(
             candidate.is_file()
@@ -62,6 +73,10 @@ def validate(root: Path, value: dict[str, object]) -> list[str]:
     actual_python = {
         path.parent.relative_to(root).as_posix()
         for path in (root / "services").rglob("pyproject.toml")
+        if not any(
+            path.is_relative_to(root / dependency)
+            for dependency in value.get("dependency_roots", [])
+        )
     }
     for path in sorted(actual_python - declared_python):
         errors.append(f"unclassified Python project: {path}")
@@ -95,6 +110,10 @@ def validate(root: Path, value: dict[str, object]) -> list[str]:
     actual_ui = {
         path.parent.relative_to(root).as_posix()
         for path in (root / "services").rglob("package-lock.json")
+        if not any(
+            path.is_relative_to(root / dependency)
+            for dependency in value.get("dependency_roots", [])
+        )
     }
     for path in sorted(actual_ui - declared_ui):
         errors.append(f"unclassified UI package: {path}")

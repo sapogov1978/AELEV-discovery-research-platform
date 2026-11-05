@@ -5,12 +5,15 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import subprocess
+import zipfile
 from pathlib import Path
 
 from model_station_installer.installer import model_name
 from package_model_stations import OWNERS, public_path
+import infrastructure_dependency
 
 TEMPLATES = Path(__file__).resolve().parent / "model_station_installer"
 
@@ -31,12 +34,25 @@ def generated(root: Path) -> dict[str, bytes]:
     for owner, service in OWNERS.items():
         title = model_name(root / service, owner)
         prefix = f"models/{title}"
-        paths = (
-            subprocess.check_output(["git", "ls-files", "-z", "--", service], cwd=root)
-            .decode()
-            .split("\0")
-        )
+        external = service.startswith(infrastructure_dependency.PREFIX)
+        if external:
+            infrastructure_dependency.ensure(root)
+            paths = [
+                name
+                for name in infrastructure_dependency.load(root)["files"]
+                if name.startswith(service + "/")
+            ]
+        else:
+            paths = (
+                subprocess.check_output(
+                    ["git", "ls-files", "-z", "--", service], cwd=root
+                )
+                .decode()
+                .split("\0")
+            )
         files = {}
+        source_bundle = io.BytesIO()
+        bundle = zipfile.ZipFile(source_bundle, "w", compression=zipfile.ZIP_STORED)
         for name in [
             *filter(None, paths),
             "tools/model_station_installer/installer.py",
@@ -47,8 +63,18 @@ def generated(root: Path) -> dict[str, bytes]:
                 continue
             if not public_path(name):
                 raise ValueError("MODEL_INSTALLER_PRIVATE_SOURCE_FORBIDDEN")
-            data, text = content(root / name)
+            path = (
+                infrastructure_dependency.home(root)
+                / name[len(infrastructure_dependency.PREFIX) :]
+                if external and name.startswith(infrastructure_dependency.PREFIX)
+                else root / name
+            )
+            data, text = content(path)
             files[name] = {"sha256": hashlib.sha256(data).hexdigest(), "text": text}
+            if external and name.startswith(service + "/"):
+                info = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
+                bundle.writestr(info, data)
+        bundle.close()
         descriptor = {
             "schema_version": 1,
             "model_name": title,
@@ -57,6 +83,18 @@ def generated(root: Path) -> dict[str, bytes]:
             "python": runtime,
             "source_files": files,
         }
+        if external:
+            raw = source_bundle.getvalue()
+            descriptor["source_bundle"] = {
+                "path": "_files/source.zip",
+                "sha256": hashlib.sha256(raw).hexdigest(),
+            }
+            lock = infrastructure_dependency.load(root)
+            descriptor["source_release"] = {
+                key: lock[key]
+                for key in ("repository", "version", "source_commit", "archive_sha256")
+            }
+            result[prefix + "/_files/source.zip"] = raw
         result[prefix + "/Install.cmd"] = (
             (TEMPLATES / "CheckoutInstall.cmd")
             .read_bytes()

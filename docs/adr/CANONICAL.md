@@ -14,6 +14,8 @@
 - `DRP-ADR-0008` — [вычислительные модули](20261101-0008-owner-compute-modules.md)
 - `DRP-ADR-0009` — [порядок навигации](20261102-0009-functional-navigation-sequence.md)
 - `DRP-ADR-0010` — [локальный quickstart](20261102-0010-local-product-quickstart.md)
+- `DRP-ADR-0011` — [независимая инфраструктурная зависимость](20261105-0011-independent-infrastructure-dependency.md)
+- `INFRA-ADR-0001` — [проекция решения владельца инфраструктуры](20261105-0001-independent-infrastructure-product.md); канонический источник закреплён в реестре происхождения.
 
 ## Основной маршрут чтения
 

@@ -1,5 +1,7 @@
 # Развёртывание
 
+Каноническая инфраструктура поставляется отдельным репозиторием Platform Infrastructure по [DRP-ADR-0011](../adr/20261105-0011-independent-infrastructure-dependency.md). DRP автоматически материализует точный выпуск по [lockfile](../../dependencies/infrastructure.lock.json), вызывает публичный установочный интерфейс и сохраняет прежние локальные пути состояния. `./drp down` останавливает только прикладные сервисы. [Порядок работы с отдельными репозиториями](../operations/multiple-repositories.md) определяет авторизацию, offline-пакет, общую установку и обновление; [диаграмма](diagrams/repositories.mmd) показывает границы поставки.
+
 Инфраструктура, Research Management и Discovery Engine имеют отдельные Compose-входы. Внутри групп каждый сервис сохраняет собственные images, env-prefix, volumes, networks, secrets и lifecycle.
 
 Рендеринг Compose не запускает контейнеры. Запуск выполняется только после подготовки owner-specific `.env`, секретов, сертификатов, существующих volumes и точных registry digests по локальному `USER_MANUAL.md`.

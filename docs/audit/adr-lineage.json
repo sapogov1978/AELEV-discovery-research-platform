@@ -2027,10 +2027,12 @@
       "title": "ADR-0010: Воспроизводимый локальный запуск продукта",
       "path": "docs/adr/20261102-0010-local-product-quickstart.md",
       "kind": "product",
-      "status": "Принят",
+      "status": "Частично заменён [DRP-ADR-0011](20261105-0011-independent-infrastructure-dependency.md) только в части размещения инфраструктурного кода и области остановки; остальные требования действуют",
       "supersedes": [],
-      "superseded_by": [],
-      "standalone_sha256": "01d09c7c056dc18c5a67b192e9107b863c7ef7267bdb6258d9650adaf2074b32"
+      "superseded_by": [
+        "0011"
+      ],
+      "standalone_sha256": "55374765b31a3b5b175eecb7a585aaca50581225c3b3487a2f445a4284c4f9fb"
     },
     {
       "adr": "ADR-0006",
@@ -2569,6 +2571,32 @@
       "source_path": "docs/adr/obsolete/20261029-0174-exact-location-is-the-sensor-candidate.md",
       "source_sha256": "fa2d3dd3de155f2511a0339859138cbe950fd84a6e2c085c30952b33e79915ac",
       "standalone_sha256": "6f2ba347ed48d9ea921eadb952b6e8391a11520be62800465bed5b8ba46de409"
+    },
+    {
+      "adr": "INFRA-ADR-0001",
+      "title": "INFRA-ADR-0001: Самостоятельный инфраструктурный продукт",
+      "path": "docs/adr/20261105-0001-independent-infrastructure-product.md",
+      "kind": "direct",
+      "status": "Принят по явному решению владельца от 2026-11-05",
+      "supersedes": [],
+      "superseded_by": [],
+      "standalone_sha256": "24394e7b42f867d6133d93621cd03e5cfabe57821c73ebb98e1d4310f69bb3d8",
+      "source_path": "docs/adr/20261105-0001-independent-infrastructure-product.md",
+      "source_sha256": "24394e7b42f867d6133d93621cd03e5cfabe57821c73ebb98e1d4310f69bb3d8",
+      "source_repository": "https://github.com/sapogov1978/platform-infrastructure",
+      "source_commit": "7a71c8e30efbd918c2066416e9247278c028d7e9"
+    },
+    {
+      "adr": "DRP-ADR-0011",
+      "title": "DRP-ADR-0011: Независимая инфраструктура как закреплённая зависимость",
+      "path": "docs/adr/20261105-0011-independent-infrastructure-dependency.md",
+      "kind": "standalone",
+      "status": "Принят по явному решению владельца от 2026-11-05",
+      "supersedes": [
+        "0010"
+      ],
+      "superseded_by": [],
+      "standalone_sha256": "2dd68e9f08693827b390b652ab56b0e1c51457dc56faaaf1040a28fcb6d84136"
     }
   ]
 }

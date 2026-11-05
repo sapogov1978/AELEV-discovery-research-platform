@@ -18,6 +18,10 @@
   },
   "schema_version": 1,
   "service_root": "services/infrastructure/translator-service",
+  "source_bundle": {
+    "path": "_files/source.zip",
+    "sha256": "f054924f42442b5ae481f0ee4af3aea7ccecc7a37f0679b148b7a66548b1a964"
+  },
   "source_files": {
     "services/infrastructure/translator-service/.dockerignore": {
       "sha256": "ba450d99b4690386529c50c447972963dda497a54573f757ca6aa7765c5c0437",
@@ -295,5 +299,11 @@
       "sha256": "cbff552dbeb8cbd4454ab08ab945c5ed8fb18888fc9d1c903a437143ac7340ec",
       "text": true
     }
+  },
+  "source_release": {
+    "archive_sha256": "a0d3e31d101362827bab35d67d93a4ae09337d347ce9b72e7e3438df1764f618",
+    "repository": "sapogov1978/platform-infrastructure",
+    "source_commit": "7a71c8e30efbd918c2066416e9247278c028d7e9",
+    "version": "0.1.0"
   }
 }

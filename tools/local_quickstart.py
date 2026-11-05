@@ -19,9 +19,12 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+import infrastructure_dependency
+
 
 ROOT = Path(__file__).resolve().parents[1]
-INFRASTRUCTURE = ROOT / "services/infrastructure"
+INFRASTRUCTURE = infrastructure_dependency.home(ROOT)
+CAPABILITIES = ("postgresql", "kafka", "object-storage", "identity", "platform-ui")
 RESEARCH = ROOT / "services/research-management"
 DISCOVERY = ROOT / "services/discovery-engine"
 PLATFORM = INFRASTRUCTURE / "platform-ui"
@@ -41,29 +44,6 @@ FORBIDDEN_SERVICES = frozenset(
         "advance-screening-trainer",
         "deep-screening-worker",
     }
-)
-
-INFRASTRUCTURE_RUNTIME = (
-    "etcd-1",
-    "etcd-2",
-    "etcd-3",
-    "postgresql-fencer",
-    "postgresql-1",
-    "postgresql-2",
-    "postgresql-3",
-    "kafka",
-    "minio-site-a-1",
-    "minio-site-a-2",
-    "minio-site-a-3",
-    "minio-site-a-4",
-    "minio-site-b-1",
-    "minio-site-b-2",
-    "minio-site-b-3",
-    "minio-site-b-4",
-    "keycloak-database",
-    "keycloak",
-    "platform-ui-api",
-    "platform-ui",
 )
 
 RESEARCH_RUNTIME = (
@@ -94,19 +74,7 @@ DISCOVERY_RUNTIME = (
     "deep-screening-status-publisher",
 )
 
-INFRASTRUCTURE_CORE = tuple(
-    service for service in INFRASTRUCTURE_RUNTIME if service not in {"platform-ui-api", "platform-ui"}
-)
-
 BUILD_SERVICES = {
-    INFRASTRUCTURE: (
-        "postgresql-1",
-        "kafka",
-        "keycloak",
-        "platform-ui-api",
-        "platform-ui",
-        "platform-ui-configuration-init",
-    ),
     RESEARCH: (
         "policy-management-migrator",
         "policy-management-api",
@@ -190,7 +158,17 @@ def compose(
     capture: bool = False,
 ) -> subprocess.CompletedProcess[str]:
     return run(
-        ["docker", "compose", "--profile", "ui", "--profile", "provision", "--profile", "provisioning", *arguments],
+        [
+            "docker",
+            "compose",
+            "--profile",
+            "ui",
+            "--profile",
+            "provision",
+            "--profile",
+            "provisioning",
+            *arguments,
+        ],
         cwd=directory,
         environment=environment,
         capture=capture,
@@ -248,105 +226,6 @@ def openssl(*arguments: str) -> None:
     run(["openssl", *arguments], capture=True)
 
 
-def initialize_keycloak() -> None:
-    initialize_env(
-        KEYCLOAK / ".env",
-        {
-            "AELEV_INFRASTRUCTURE_KEYCLOAK_BIND": "127.0.0.1",
-            "AELEV_INFRASTRUCTURE_KEYCLOAK_HTTPS_PORT": "18443",
-            "AELEV_INFRASTRUCTURE_KEYCLOAK_PUBLIC_URL": "https://127.0.0.1:18443",
-            "AELEV_INFRASTRUCTURE_KEYCLOAK_ADMIN_ENDPOINT": "https://127.0.0.1:18443",
-            "AELEV_INFRASTRUCTURE_KEYCLOAK_UI_URL": "https://host.docker.internal:18082",
-            "AELEV_INFRASTRUCTURE_KEYCLOAK_SECRET_GID": str(os.getgid()),
-            "AELEV_INFRASTRUCTURE_KEYCLOAK_UI_SECRET_GID": str(os.getgid()),
-            "AELEV_INFRASTRUCTURE_KEYCLOAK_UI_PROVISION_UID": str(os.getuid()),
-        },
-    )
-    secrets_root = KEYCLOAK / "secrets"
-    write_private(secrets_root / "admin-password", secrets.token_urlsafe(32) + "\n")
-    write_private(secrets_root / "database-password", secrets.token_urlsafe(32) + "\n")
-    tls = secrets_root / "https"
-    required = (tls / "ca.crt", tls / "tls.crt", tls / "tls.key")
-    if all(item.is_file() for item in required):
-        return
-    if any(item.exists() for item in required):
-        raise QuickstartError("partial Keycloak TLS identity exists; refusing to overwrite it")
-    tls.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="drp-keycloak-pki-") as temporary:
-        scratch = Path(temporary)
-        openssl(
-            "req", "-x509", "-newkey", "rsa:3072", "-nodes", "-days", "365",
-            "-subj", "/CN=DRP local identity CA",
-            "-addext", "basicConstraints=critical,CA:TRUE",
-            "-addext", "keyUsage=critical,keyCertSign,cRLSign",
-            "-keyout", str(scratch / "ca.key"), "-out", str(tls / "ca.crt"),
-        )
-        openssl(
-            "req", "-new", "-newkey", "rsa:3072", "-nodes",
-            "-subj", "/CN=keycloak", "-keyout", str(tls / "tls.key"),
-            "-out", str(scratch / "server.csr"),
-        )
-        (scratch / "extensions").write_text(
-            "basicConstraints=critical,CA:FALSE\n"
-            "keyUsage=critical,digitalSignature,keyEncipherment\n"
-            "extendedKeyUsage=serverAuth\n"
-            "subjectAltName=DNS:keycloak,DNS:localhost,DNS:host.docker.internal,IP:127.0.0.1\n"
-        )
-        openssl(
-            "x509", "-req", "-days", "365", "-sha256",
-            "-in", str(scratch / "server.csr"), "-CA", str(tls / "ca.crt"),
-            "-CAkey", str(scratch / "ca.key"), "-CAcreateserial",
-            "-extfile", str(scratch / "extensions"), "-out", str(tls / "tls.crt"),
-        )
-    (tls / "tls.key").chmod(0o600)
-    (tls / "tls.crt").chmod(0o644)
-    (tls / "ca.crt").chmod(0o644)
-
-
-def initialize_platform() -> None:
-    initialize_env(
-        PLATFORM / ".env",
-        {"AELEV_INFRASTRUCTURE_PLATFORM_UI_SECRET_GID": str(os.getgid())},
-    )
-    secrets_root = PLATFORM / "secrets"
-    if not (secrets_root / "nginx/server.crt").exists():
-        run(
-            [
-                sys.executable,
-                "prepare.py",
-                "development-pki",
-                "--identity-ca",
-                str(KEYCLOAK / "secrets/https/ca.crt"),
-                "--admin-password-file",
-                str(KEYCLOAK / "secrets/admin-password"),
-            ],
-            cwd=PLATFORM,
-        )
-    status_admin = secrets_root / "status-admin"
-    write_private(status_admin / "admin-user", "admin\n", 0o640)
-    write_private(
-        status_admin / "admin-password",
-        (KEYCLOAK / "secrets/admin-password").read_bytes(),
-        0o640,
-    )
-    run([sys.executable, "prepare.py", "render"], cwd=PLATFORM)
-
-
-def initialize_minio() -> None:
-    if not (MINIO / ".env").exists():
-        run(["sh", "generate-local-configuration.sh"], cwd=MINIO)
-
-
-def initialize_postgresql() -> None:
-    initialize_env(POSTGRESQL / ".env")
-    issuer = POSTGRESQL / "secrets/issuer/postgresql.crt"
-    if not issuer.exists() and (POSTGRESQL / "secrets/node-1/server.crt").exists():
-        info("preserving the existing PostgreSQL installation without restoring its offline issuer")
-        return
-    if not issuer.exists():
-        run([sys.executable, "prepare-tls.py"], cwd=POSTGRESQL)
-
-
 def prepare_status_identity(owner: Path) -> None:
     status = owner / "secrets/status"
     admin = owner / "secrets/status-admin"
@@ -355,30 +234,55 @@ def prepare_status_identity(owner: Path) -> None:
     if certificate.exists() != key.exists():
         raise QuickstartError(f"partial status publisher identity exists: {owner}")
     if certificate.exists():
-        write_private(status / "shell-ca.crt", (PLATFORM / "secrets/nginx/ca.crt").read_bytes(), 0o640)
-        write_private(status / "identity-ca.crt", (KEYCLOAK / "secrets/https/ca.crt").read_bytes(), 0o640)
+        write_private(
+            status / "shell-ca.crt",
+            (PLATFORM / "secrets/nginx/ca.crt").read_bytes(),
+            0o640,
+        )
+        write_private(
+            status / "identity-ca.crt",
+            (KEYCLOAK / "secrets/https/ca.crt").read_bytes(),
+            0o640,
+        )
         write_private(admin / "admin-user", "admin\n", 0o640)
-        write_private(admin / "admin-password", (KEYCLOAK / "secrets/admin-password").read_bytes(), 0o640)
+        write_private(
+            admin / "admin-password",
+            (KEYCLOAK / "secrets/admin-password").read_bytes(),
+            0o640,
+        )
         return
     run(
         [
             sys.executable,
             str(PLATFORM / "client/src/aelev_platform_ui_client/prepare.py"),
-            "--root", str(status),
-            "--ca-cert", str(PLATFORM / "secrets/issuer/publisher.crt"),
-            "--ca-key", str(PLATFORM / "secrets/issuer/publisher.key"),
-            "--trust", f"shell-ca.crt={PLATFORM / 'secrets/nginx/ca.crt'}",
-            "--trust", f"identity-ca.crt={KEYCLOAK / 'secrets/https/ca.crt'}",
-            "--admin-root", str(admin),
-            "--admin-user", "admin",
-            "--admin-password-file", str(KEYCLOAK / "secrets/admin-password"),
+            "--root",
+            str(status),
+            "--ca-cert",
+            str(PLATFORM / "secrets/issuer/publisher.crt"),
+            "--ca-key",
+            str(PLATFORM / "secrets/issuer/publisher.key"),
+            "--trust",
+            f"shell-ca.crt={PLATFORM / 'secrets/nginx/ca.crt'}",
+            "--trust",
+            f"identity-ca.crt={KEYCLOAK / 'secrets/https/ca.crt'}",
+            "--admin-root",
+            str(admin),
+            "--admin-user",
+            "admin",
+            "--admin-password-file",
+            str(KEYCLOAK / "secrets/admin-password"),
         ]
     )
 
 
 def issue_database_identity(owner: str) -> None:
     directory = DISCOVERY / owner.replace("_", "-") / "secrets/database"
-    required = (directory / "url", directory / "ca.crt", directory / "client.crt", directory / "client.key")
+    required = (
+        directory / "url",
+        directory / "ca.crt",
+        directory / "client.crt",
+        directory / "client.key",
+    )
     if all(path.is_file() for path in required):
         return
     if any(path.exists() for path in required):
@@ -393,9 +297,17 @@ def issue_database_identity(owner: str) -> None:
     with tempfile.TemporaryDirectory(prefix=f"drp-{owner}-db-") as temporary:
         scratch = Path(temporary)
         openssl(
-            "req", "-new", "-newkey", "rsa:3072", "-nodes",
-            "-subj", f"/CN={owner}", "-keyout", str(directory / "client.key"),
-            "-out", str(scratch / "client.csr"),
+            "req",
+            "-new",
+            "-newkey",
+            "rsa:3072",
+            "-nodes",
+            "-subj",
+            f"/CN={owner}",
+            "-keyout",
+            str(directory / "client.key"),
+            "-out",
+            str(scratch / "client.csr"),
         )
         (scratch / "extensions").write_text(
             "basicConstraints=critical,CA:FALSE\n"
@@ -403,13 +315,23 @@ def issue_database_identity(owner: str) -> None:
             "extendedKeyUsage=clientAuth\n"
         )
         openssl(
-            "x509", "-req", "-days", "90", "-sha256",
-            "-in", str(scratch / "client.csr"),
-            "-CA", str(issuer),
-            "-CAkey", str(issuer_key),
-            "-set_serial", str(secrets.randbits(128)),
-            "-extfile", str(scratch / "extensions"),
-            "-out", str(directory / "client.crt"),
+            "x509",
+            "-req",
+            "-days",
+            "90",
+            "-sha256",
+            "-in",
+            str(scratch / "client.csr"),
+            "-CA",
+            str(issuer),
+            "-CAkey",
+            str(issuer_key),
+            "-set_serial",
+            str(secrets.randbits(128)),
+            "-extfile",
+            str(scratch / "extensions"),
+            "-out",
+            str(directory / "client.crt"),
         )
     shutil.copyfile(issuer, directory / "ca.crt")
     encoded = urllib.parse.quote(password, safe="")
@@ -431,7 +353,11 @@ def initialize_functional_secrets() -> None:
     for owner in STATUS_OWNERS:
         prepare_status_identity(owner)
     identity_ca = KEYCLOAK / "secrets/https/ca.crt"
-    for owner in (DISCOVERY / "zone-ingestion", DISCOVERY / "base-screening", DISCOVERY / "advance-screening"):
+    for owner in (
+        DISCOVERY / "zone-ingestion",
+        DISCOVERY / "base-screening",
+        DISCOVERY / "advance-screening",
+    ):
         target = owner / "secrets/identity/ca.crt"
         if not target.exists():
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -439,25 +365,45 @@ def initialize_functional_secrets() -> None:
     policy = RESEARCH / "policy-management"
     if not (policy / "secrets/oidc-ca").exists():
         shutil.copyfile(identity_ca, policy / "secrets/oidc-ca")
-    write_private(policy / "secrets/database-password", secrets.token_urlsafe(32) + "\n")
+    write_private(
+        policy / "secrets/database-password", secrets.token_urlsafe(32) + "\n"
+    )
     policy_ui = policy / "secrets/ui"
     if not (policy_ui / "server.crt").exists():
         policy_ui.mkdir(parents=True, exist_ok=True)
         openssl(
-            "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "365",
-            "-subj", "/CN=policy-management-ui",
-            "-addext", "subjectAltName=DNS:policy-management-ui,DNS:localhost,IP:127.0.0.1",
-            "-keyout", str(policy_ui / "server.key"),
-            "-out", str(policy_ui / "server.crt"),
+            "req",
+            "-x509",
+            "-newkey",
+            "rsa:2048",
+            "-nodes",
+            "-days",
+            "365",
+            "-subj",
+            "/CN=policy-management-ui",
+            "-addext",
+            "subjectAltName=DNS:policy-management-ui,DNS:localhost,IP:127.0.0.1",
+            "-keyout",
+            str(policy_ui / "server.key"),
+            "-out",
+            str(policy_ui / "server.crt"),
         )
         shutil.copyfile(identity_ca, policy_ui / "oidc-ca.crt")
         (policy_ui / "server.key").chmod(0o600)
-    write_private(RESEARCH / "discovery-scope/secrets/database/password", secrets.token_urlsafe(32) + "\n")
-    write_private(DISCOVERY / "deep-screening/secrets/database/password", secrets.token_urlsafe(32) + "\n")
+    write_private(
+        RESEARCH / "discovery-scope/secrets/database/password",
+        secrets.token_urlsafe(32) + "\n",
+    )
+    write_private(
+        DISCOVERY / "deep-screening/secrets/database/password",
+        secrets.token_urlsafe(32) + "\n",
+    )
     for owner in ("zone_ingestion", "base_screening", "advance_screening"):
         issue_database_identity(owner)
     object_storage = DISCOVERY / "zone-ingestion/secrets/object-storage"
-    write_private(object_storage / "access-key", "drp-zone-" + secrets.token_hex(8) + "\n")
+    write_private(
+        object_storage / "access-key", "drp-zone-" + secrets.token_hex(8) + "\n"
+    )
     write_private(object_storage / "secret-key", secrets.token_urlsafe(40) + "\n")
     if not (object_storage / "ca.crt").exists():
         object_storage.mkdir(parents=True, exist_ok=True)
@@ -483,19 +429,31 @@ def initialize_functional_secrets() -> None:
         directory.mkdir(parents=True, exist_ok=True)
 
 
+def infrastructure(command: str, *arguments: str) -> None:
+    installation = infrastructure_dependency.ensure(ROOT)
+    run(
+        [
+            sys.executable,
+            str(installation / "bootstrap.py"),
+            command,
+            *(
+                argument
+                for capability in CAPABILITIES
+                for argument in ("--capability", capability)
+            ),
+            *arguments,
+        ]
+    )
+
+
 def initialize() -> None:
+    infrastructure_dependency.ensure(ROOT)
     require_tools()
     if ROOT.joinpath(".git").exists() is False:
         raise QuickstartError("run the quickstart from a Git checkout")
-    initialize_env(INFRASTRUCTURE / ".env")
+    infrastructure("init")
     initialize_env(RESEARCH / ".env")
     initialize_env(DISCOVERY / ".env")
-    owner_environments = {
-        INFRASTRUCTURE / "kafka",
-        INFRASTRUCTURE / "public-egress-gateway",
-    }
-    for directory in owner_environments:
-        initialize_env(directory / ".env")
     initialize_env(
         RESEARCH / "policy-management/.env",
         {
@@ -543,19 +501,17 @@ def initialize() -> None:
             "AELEV_DSS_MODEL_RELEASE_DIGEST": "",
         },
     )
-    initialize_keycloak()
-    initialize_minio()
-    initialize_postgresql()
-    initialize_platform()
-    for example in sorted((ROOT / "services").glob("**/.env.example")):
-        initialize_env(example.with_name(".env"))
+    for group in (RESEARCH, DISCOVERY):
+        for example in sorted(group.glob("**/.env.example")):
+            initialize_env(example.with_name(".env"))
     initialize_functional_secrets()
-    for directory in (INFRASTRUCTURE, RESEARCH, DISCOVERY):
+    for directory in (RESEARCH, DISCOVERY):
         compose(directory, "config", "--quiet")
     info("local configuration prepared without printing credentials")
 
 
 def build() -> None:
+    infrastructure("build")
     for directory, services in BUILD_SERVICES.items():
         info(f"building {directory.relative_to(ROOT)}")
         compose(directory, "build", *services)
@@ -567,7 +523,7 @@ def configured_services(directory: Path) -> set[str]:
 
 
 def stop_forbidden_roles() -> None:
-    for directory in (INFRASTRUCTURE, DISCOVERY):
+    for directory in (DISCOVERY,):
         forbidden = sorted(configured_services(directory) & FORBIDDEN_SERVICES)
         if forbidden:
             compose(directory, "stop", *forbidden)
@@ -587,7 +543,9 @@ def wait_url(url: str, *, cafile: Path | None = None, timeout: int = 180) -> Non
 
 
 def provision_database(name: str) -> None:
-    password_file = DISCOVERY / name.replace("_", "-") / "secrets/database/.quickstart-password"
+    password_file = (
+        DISCOVERY / name.replace("_", "-") / "secrets/database/.quickstart-password"
+    )
     if not password_file.is_file():
         info(f"preserving the existing database role: {name}")
         return
@@ -599,10 +557,14 @@ def provision_database(name: str) -> None:
     }
     compose(
         INFRASTRUCTURE,
-        "run", "--rm",
-        "-e", "AELEV_INFRASTRUCTURE_POSTGRESQL_PROVISION_DATABASE",
-        "-e", "AELEV_INFRASTRUCTURE_POSTGRESQL_PROVISION_ROLE",
-        "-e", "AELEV_INFRASTRUCTURE_POSTGRESQL_PROVISION_PASSWORD",
+        "run",
+        "--rm",
+        "-e",
+        "AELEV_INFRASTRUCTURE_POSTGRESQL_PROVISION_DATABASE",
+        "-e",
+        "AELEV_INFRASTRUCTURE_POSTGRESQL_PROVISION_ROLE",
+        "-e",
+        "AELEV_INFRASTRUCTURE_POSTGRESQL_PROVISION_PASSWORD",
         "database-provisioner",
         environment=environment,
     )
@@ -626,19 +588,36 @@ def up() -> None:
         build()
     stop_forbidden_roles()
     info("starting infrastructure required by the product")
-    compose(INFRASTRUCTURE, "up", "-d", "--no-build", *INFRASTRUCTURE_CORE)
-    wait_url("https://127.0.0.1:18443/realms/master", cafile=KEYCLOAK / "secrets/https/ca.crt", timeout=300)
+    infrastructure("up", "--no-build")
+    wait_url(
+        "https://127.0.0.1:18443/realms/master",
+        cafile=KEYCLOAK / "secrets/https/ca.crt",
+        timeout=300,
+    )
     for name in ("zone_ingestion", "base_screening", "advance_screening"):
         provision_database(name)
     if (MINIO / "secrets/sites-ca.crt").is_file():
-        access = (DISCOVERY / "zone-ingestion/secrets/object-storage/access-key").read_text().strip()
-        secret = (DISCOVERY / "zone-ingestion/secrets/object-storage/secret-key").read_text().strip()
+        access = (
+            (DISCOVERY / "zone-ingestion/secrets/object-storage/access-key")
+            .read_text()
+            .strip()
+        )
+        secret = (
+            (DISCOVERY / "zone-ingestion/secrets/object-storage/secret-key")
+            .read_text()
+            .strip()
+        )
         compose(
             INFRASTRUCTURE,
-            "run", "--rm", "--no-deps",
-            "-e", "AELEV_INFRASTRUCTURE_MINIO_PROVISION_BUCKET",
-            "-e", "AELEV_INFRASTRUCTURE_MINIO_PROVISION_ACCESS_KEY",
-            "-e", "AELEV_INFRASTRUCTURE_MINIO_PROVISION_SECRET_KEY",
+            "run",
+            "--rm",
+            "--no-deps",
+            "-e",
+            "AELEV_INFRASTRUCTURE_MINIO_PROVISION_BUCKET",
+            "-e",
+            "AELEV_INFRASTRUCTURE_MINIO_PROVISION_ACCESS_KEY",
+            "-e",
+            "AELEV_INFRASTRUCTURE_MINIO_PROVISION_SECRET_KEY",
             "bucket-provisioner",
             environment={
                 "AELEV_INFRASTRUCTURE_MINIO_PROVISION_BUCKET": "zone-ingestion-revisions",
@@ -647,13 +626,12 @@ def up() -> None:
             },
         )
     else:
-        info("preserving the existing object-storage bucket without restoring its offline CA bundle")
-    if (PLATFORM / "secrets/status/client-secret").is_file():
-        info("preserving the existing Platform UI realm and local network ownership")
-    else:
-        run_task(INFRASTRUCTURE, "platform-ui-configuration-init")
-        compose(INFRASTRUCTURE, "up", "-d", "--no-build", "--no-deps", "platform-ui-api", "platform-ui")
-    wait_url("https://127.0.0.1:18082/healthz", cafile=PLATFORM / "secrets/nginx/ca.crt")
+        info(
+            "preserving the existing object-storage bucket without restoring its offline CA bundle"
+        )
+    wait_url(
+        "https://127.0.0.1:18082/healthz", cafile=PLATFORM / "secrets/nginx/ca.crt"
+    )
 
     for task in (
         "policy-management-topic-provisioner",
@@ -701,21 +679,31 @@ def up() -> None:
     status(wait=True)
     info("DRP is ready: https://127.0.0.1:18082")
     info("login: platform-operator")
-    info("password file: services/infrastructure/platform-ui/secrets/provision/operator-password")
+    info(
+        "password file: services/infrastructure/platform-ui/secrets/provision/operator-password"
+    )
     info("LLM models and Translator compute/queue roles were not started")
 
 
 def running_services() -> set[str]:
-    result = run(
-        ["docker", "ps", "--format", "{{.Label \"com.docker.compose.service\"}}"],
-        capture=True,
-    )
-    return {line.strip() for line in result.stdout.splitlines() if line.strip()}
+    result = set()
+    for directory in (RESEARCH, DISCOVERY):
+        output = compose(
+            directory, "ps", "--status", "running", "--services", capture=True
+        )
+        result.update(
+            line.strip() for line in output.stdout.splitlines() if line.strip()
+        )
+    return result
 
 
 def status(*, wait: bool = False) -> None:
     urls = (
-        ("Platform UI", "https://127.0.0.1:18082/healthz", PLATFORM / "secrets/nginx/ca.crt"),
+        (
+            "Platform UI",
+            "https://127.0.0.1:18082/healthz",
+            PLATFORM / "secrets/nginx/ca.crt",
+        ),
         ("Policy Management", "http://127.0.0.1:18088/", None),
         ("Discovery Scope", "http://127.0.0.1:18089/", None),
         ("Zone Ingestion", "http://127.0.0.1:18083/", None),
@@ -731,19 +719,25 @@ def status(*, wait: bool = False) -> None:
         info(f"ready: {name} ({url})")
     forbidden = sorted(running_services() & FORBIDDEN_SERVICES)
     if forbidden:
-        raise QuickstartError("forbidden compute/queue roles are running: " + ", ".join(forbidden))
+        raise QuickstartError(
+            "forbidden compute/queue roles are running: " + ", ".join(forbidden)
+        )
 
 
 def down() -> None:
     compose(DISCOVERY, "stop", *DISCOVERY_RUNTIME)
     compose(RESEARCH, "stop", *RESEARCH_RUNTIME)
-    compose(INFRASTRUCTURE, "stop", *INFRASTRUCTURE_RUNTIME)
-    info("quickstart containers stopped; volumes and generated credentials were preserved")
+    info(
+        "product containers stopped; infrastructure, other consumers, volumes and credentials were preserved"
+    )
 
 
 def plan() -> None:
     payload = {
-        "infrastructure": INFRASTRUCTURE_RUNTIME,
+        "infrastructure": {
+            "release": infrastructure_dependency.load(ROOT)["version"],
+            "capabilities": CAPABILITIES,
+        },
         "research_management": RESEARCH_RUNTIME,
         "discovery": DISCOVERY_RUNTIME,
         "forbidden": sorted(FORBIDDEN_SERVICES),
@@ -754,10 +748,16 @@ def plan() -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("init", "build", "up", "status", "down", "plan"), nargs="?", default="up")
+    parser.add_argument(
+        "command",
+        choices=("deps", "init", "build", "up", "status", "down", "plan"),
+        nargs="?",
+        default="up",
+    )
     arguments = parser.parse_args()
     try:
         {
+            "deps": lambda: infrastructure_dependency.ensure(ROOT),
             "init": initialize,
             "build": lambda: (initialize(), build()),
             "up": up,

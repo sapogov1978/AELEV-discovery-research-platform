@@ -41,6 +41,7 @@ COMPOSITION_DIAGRAMS = (
 )
 
 ARCHITECTURE_DIAGRAMS = (
+    "docs/architecture/diagrams/repositories.mmd",
     "docs/architecture/diagrams/system-context.mmd",
     "docs/architecture/diagrams/architecture.mmd",
     "docs/architecture/diagrams/infrastructure-orchestration.mmd",

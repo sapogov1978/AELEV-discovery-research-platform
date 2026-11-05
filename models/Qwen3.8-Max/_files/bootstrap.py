@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import os
 import subprocess
 import sys
+import zipfile
 from pathlib import Path, PurePosixPath
 
 
@@ -28,6 +30,26 @@ def prepare(root: Path, repository: Path) -> None:
     service_prefix = descriptor["service_root"] + "/"
     if (internal / "package.json").exists():
         return  # Existing journal and payload are verified by the installer.
+    bundled = {}
+    if "source_bundle" in descriptor:
+        record = descriptor["source_bundle"]
+        if record["path"] != "_files/source.zip":
+            raise ValueError("SOURCE_BUNDLE_PATH_INVALID")
+        raw = source_bytes(root / record["path"], False)
+        if hashlib.sha256(raw).hexdigest() != record["sha256"]:
+            raise ValueError("SOURCE_BUNDLE_CHANGED")
+        with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+            total = 0
+            for member in archive.infolist():
+                total += member.file_size
+                if (
+                    member.filename not in descriptor["source_files"]
+                    or not member.filename.startswith(service_prefix)
+                    or member.filename in bundled
+                    or total > 64 * 1024 * 1024
+                ):
+                    raise ValueError("SOURCE_BUNDLE_MEMBER_INVALID")
+                bundled[member.filename] = archive.read(member)
     for name, record in descriptor["source_files"].items():
         relative = PurePosixPath(name)
         if (
@@ -37,7 +59,11 @@ def prepare(root: Path, repository: Path) -> None:
             or ":" in name
         ):
             raise ValueError("SOURCE_PATH_INVALID")
-        data = source_bytes(repository / name, record["text"])
+        data = (
+            bundled[name]
+            if name in bundled
+            else source_bytes(repository / name, record["text"])
+        )
         if hashlib.sha256(data).hexdigest() != record["sha256"]:
             raise ValueError("SOURCE_CHANGED")
         if name.startswith(service_prefix):
@@ -71,6 +97,7 @@ def prepare(root: Path, repository: Path) -> None:
         "owner": descriptor["owner"],
         "model_name": descriptor["model_name"],
         "source_kind": "PINNED_CHECKOUT",
+        "source_release": descriptor.get("source_release"),
         "runtime_admission": "NOT_EVALUATED",
         "personalized": (internal / "connection").is_dir(),
         "files": {

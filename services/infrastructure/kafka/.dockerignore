@@ -1,9 +1,0 @@
-.env
-.env.*
-!.env.example
-secrets/
-test/
-/test/*
-/secrets/*
-obsolete/
-/obsolete/*

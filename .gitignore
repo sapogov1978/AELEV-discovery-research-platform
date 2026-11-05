@@ -9,6 +9,7 @@ __pycache__/
 node_modules/
 dist/
 runtime/
+/services/infrastructure/
 
 # Model entry points are tracked; their downloaded runtime and private state are not.
 /models/*/_files/python/

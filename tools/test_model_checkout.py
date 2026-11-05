@@ -10,6 +10,7 @@ import subprocess
 import tarfile
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 from model_station_installer.checkout import prepare
@@ -68,6 +69,30 @@ class CheckoutPreparationTest(unittest.TestCase):
                 prepare(root, repository)
             self.assertFalse((root / "_files/package.json").exists())
 
+    def test_external_model_source_is_complete_without_provider_checkout(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            repository = Path(temporary).resolve()
+            root, source = self.fixture(repository)
+            descriptor_path = root / "_files/model.json"
+            descriptor = json.loads(descriptor_path.read_text())
+            bundle = root / "_files/source.zip"
+            with zipfile.ZipFile(bundle, "w") as archive:
+                archive.writestr(
+                    source.relative_to(repository).as_posix(),
+                    source.read_bytes().replace(b"\r\n", b"\n"),
+                )
+            descriptor["source_bundle"] = {
+                "path": "_files/source.zip",
+                "sha256": hashlib.sha256(bundle.read_bytes()).hexdigest(),
+            }
+            descriptor_path.write_text(json.dumps(descriptor))
+            source.unlink()
+            prepare(root, repository)
+            self.assertTrue(
+                (root / "_files/payload/service/translator.lock.json").is_file()
+            )
+            verify(root)
+
     def test_repeated_preparation_preserves_existing_state(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             repository = Path(temporary).resolve()
@@ -95,7 +120,6 @@ class WindowsCleanCheckoutTest(unittest.TestCase):
                 "HEAD",
                 "models",
                 "tools/model_station_installer/installer.py",
-                "services/infrastructure/translator-service",
                 "services/discovery-engine/advance-screening",
                 "services/discovery-engine/deep-screening",
             ],

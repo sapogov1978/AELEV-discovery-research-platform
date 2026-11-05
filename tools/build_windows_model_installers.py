@@ -16,7 +16,7 @@ import zipfile
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from package_model_stations import OWNERS, archive_files, digest, safe_name
+from package_model_stations import OWNERS, digest, owner_files, safe_name
 from model_station_installer.installer import model_name
 
 TEMPLATES = Path(__file__).resolve().parent / "model_station_installer"
@@ -123,19 +123,14 @@ def build(
     reports = []
     for owner in owners:
         service = OWNERS[owner]
-        subprocess.run(
-            ["git", "diff", "--exit-code", "HEAD", "--", service],
-            cwd=root,
-            check=True,
-            stdout=subprocess.DEVNULL,
-        )
-        files = archive_files(
-            io.BytesIO(
-                subprocess.check_output(
-                    ["git", "archive", "--format=tar", revision, service], cwd=root
-                )
+        if not service.startswith("services/infrastructure/"):
+            subprocess.run(
+                ["git", "diff", "--exit-code", "HEAD", "--", service],
+                cwd=root,
+                check=True,
+                stdout=subprocess.DEVNULL,
             )
-        )
+        files = owner_files(root, service)
         title = model_name(root / service, owner)
         if not safe_name(title) or "/" in title:
             raise ValueError("MODEL_FOLDER_NAME_INVALID")

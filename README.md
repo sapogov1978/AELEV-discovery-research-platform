@@ -4,18 +4,18 @@ Discovery Research Platform (DRP) is a domain-neutral product for defining web r
 
 DRP is a general-purpose research and discovery platform. It is not a trading, investment, financial-market, market-data, portfolio, capital-allocation, brokerage, or order-execution system; its build contains no contracts, services, runtime roles, or application semantics for those purposes. A downstream consumer chooses its own research objective outside the product boundary.
 
-The repository contains the complete infrastructure composition, Research Management, and Discovery Engine. It deliberately excludes every unrelated application-domain subsystem from the source platform.
+Репозиторий содержит прикладной продукт: Research Management и Discovery Engine. Каноническая инфраструктура находится в отдельном [Platform Infrastructure](https://github.com/sapogov1978/platform-infrastructure), а необходимый закреплённый выпуск получается автоматически при первом запуске. [Порядок работы с отдельными репозиториями](docs/operations/multiple-repositories.md) описывает установку, общий экземпляр и обновление.
 
 ## Product areas
 
-- `services/infrastructure` provides Kafka, PostgreSQL, MinIO, Keycloak, SPIRE, observability, controlled public egress, translation, and the operator shell.
+- `services/infrastructure` — исключённая из Git локальная материализация проверенного инфраструктурного выпуска; собственные исходники этого репозитория здесь не хранятся.
 - `services/research-management` owns research policy and exact operator-selected targets.
 - `services/discovery-engine` contains the independent `zone-ingestion`, `base-screening`, `advance-screening`, and `deep-screening` stages.
 - `docs` contains the standalone vision, axioms, architecture, APIs, ADRs, and audit evidence.
 
 ## Быстрый локальный запуск
 
-Для первого запуска нужны Git, Docker Engine с Compose 2.24.4 или новее, Python 3.11 или новее и OpenSSL. Репозиторий не содержит секретов или состояния: локальный bootstrap создаёт их в исключённых из Git владельческих каталогах, не печатает пароли и не перезаписывает существующую установку.
+Для первого запуска нужны Git, Docker Engine с Compose 2.24.4 или новее, Python 3.11 или новее и OpenSSL. Для доступа к закрытому выпуску инфраструктуры один раз авторизуйтесь через GitHub CLI: `gh auth login` с доступом к обоим репозиториям. Репозиторий не содержит секретов или состояния: локальный bootstrap создаёт их в исключённых из Git владельческих каталогах, не печатает пароли и не перезаписывает существующую установку.
 
 ```sh
 git clone https://github.com/sapogov1978/discovery-research-platform.git
@@ -30,7 +30,7 @@ cd discovery-research-platform
 ./drp down
 ```
 
-`./drp up` проверяет инструменты, создаёт локальную конфигурацию и PKI, собирает образы, поднимает инфраструктуру, выполняет владельческие миграции и provision-задачи, запускает API, UI и издателей состояния и проверяет доступность всех шести продуктовых экранов. Команда идемпотентна; подробный план без изменений показывает `./drp plan`.
+`./drp up` получает и проверяет точный инфраструктурный пакет, вызывает установщик его владельца, подготавливает локальную конфигурацию, собирает образы, выполняет прикладные миграции и provision-задачи и проверяет доступность шести продуктовых экранов. Команда идемпотентна; план без изменений показывает `./drp plan`. `./drp deps` отдельно получает зависимость без Docker. `./drp down` останавливает только DRP; инфраструктура продолжает работать для остальных потребителей и останавливается отдельно её владельцем.
 
 LLM-модели, модельные worker-роли Advance/Deep Screening и Translator API/очереди/worker не запускаются. Их вычислительные станции подключаются отдельно владельцем; без них интерфейсы и управление продуктом работают, а зависящая от модели обработка остаётся недоступной. Этот профиль предназначен для локальной проверки продукта и не заменяет production-допуск, внешнюю PKI, закреплённые digest, резервное копирование и эксплуатационные grants.
 
