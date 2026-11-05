@@ -44,6 +44,6 @@
 
 ## Ссылки
 
-- [Руководство](../../services/infrastructure/README.md), [спецификация](../../services/infrastructure/SPEC.md), [тесты оркестрации](../../services/infrastructure/test_infrastructure/README.md).
+- [Руководство](https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/README.md), [спецификация](https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/SPEC.md), [тесты оркестрации](https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/test_infrastructure/README.md).
 - [Развёртывание](../architecture/21-deployment.md), [схема](../architecture/diagrams/infrastructure-orchestration.mmd).
 - [Compose include](https://docs.docker.com/reference/compose-file/include/), [сброс при объединении](https://docs.docker.com/reference/compose-file/merge/).

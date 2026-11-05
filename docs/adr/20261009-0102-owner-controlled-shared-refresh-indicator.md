@@ -55,4 +55,4 @@
 - [ADR-0101](20261009-0101-provider-injected-platform-ui.md)
 - [Контракт инъекции](../api/platform-ui-injection.md)
 - [Архитектура UI](../architecture/22-platform-ui.md)
-- [Поставка оболочки](../../services/infrastructure/platform-ui/README.md)
+- [Поставка оболочки](https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/platform-ui/README.md)

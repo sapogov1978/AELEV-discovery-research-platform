@@ -67,4 +67,4 @@ ADR-0073 отделил функциональные web-приложения о
 - [Самодостаточная поставка](20261007-0082-self-contained-service-delivery.md)
 - [Границы конфигурации инфраструктуры](20261008-0090-infrastructure-configuration-boundaries.md)
 - [Архитектура интерфейсов](../architecture/22-platform-ui.md)
-- [Platform UI](../../services/infrastructure/platform-ui/README.md)
+- [Platform UI](https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/platform-ui/README.md)

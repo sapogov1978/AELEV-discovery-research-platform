@@ -21,13 +21,13 @@ flowchart TB
     Config -.-> Observability
     Remote["Remote compute / owner nodes"] -. routable endpoints only .-> Translator
 
-    click Kafka "../../../services/infrastructure/kafka/architecture.mmd" "Kafka"
-    click Gateway "../../../services/infrastructure/public-egress-gateway/architecture.mmd" "Public Egress Gateway"
-    click PostgreSQL "../../../services/infrastructure/postgresql/architecture.mmd" "PostgreSQL"
-    click MinIO "../../../services/infrastructure/minio/architecture.mmd" "MinIO"
-    click Keycloak "../../../services/infrastructure/keycloak/architecture.mmd" "Keycloak"
-    click SPIRE "../../../services/infrastructure/spire/architecture.mmd" "SPIRE"
-    click Translator "../../../services/infrastructure/translator-service/architecture.mmd" "Translator Service"
-    click UI "../../../services/infrastructure/platform-ui/architecture.mmd" "Platform UI"
-    click Observability "../../../services/infrastructure/observability/observability.mmd" "Observability"
+    click Kafka "https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/kafka/architecture.mmd" "Kafka"
+    click Gateway "https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/public-egress-gateway/architecture.mmd" "Public Egress Gateway"
+    click PostgreSQL "https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/postgresql/architecture.mmd" "PostgreSQL"
+    click MinIO "https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/minio/architecture.mmd" "MinIO"
+    click Keycloak "https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/keycloak/architecture.mmd" "Keycloak"
+    click SPIRE "https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/spire/architecture.mmd" "SPIRE"
+    click Translator "https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/translator-service/architecture.mmd" "Translator Service"
+    click UI "https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/platform-ui/architecture.mmd" "Platform UI"
+    click Observability "https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/observability/observability.mmd" "Observability"
     click Recovery "recovery-handoff.mmd" "Recovery handoff"

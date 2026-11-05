@@ -22,7 +22,7 @@ HOST_KEY = "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqK
 def source_archive(root: Path, directory: Path, key: str) -> Path:
     lock = dependency.load(root)
     private = directory / "read-key"
-    private.write_text(key, encoding="utf-8")
+    private.write_bytes((key.replace("\r\n", "\n").strip() + "\n").encode("utf-8"))
     private.chmod(0o600)
     if os.name == "nt":
         account = subprocess.check_output(["whoami"], text=True).strip()
@@ -54,7 +54,7 @@ def source_archive(root: Path, directory: Path, key: str) -> Path:
     subprocess.run(
         ["git", "init", "--bare", str(source)], check=True, capture_output=True
     )
-    subprocess.run(
+    fetched = subprocess.run(
         [
             "git",
             "-C",
@@ -65,9 +65,19 @@ def source_archive(root: Path, directory: Path, key: str) -> Path:
             lock["source_commit"],
         ],
         env=environment,
-        check=True,
+        check=False,
         capture_output=True,
     )
+    if fetched.returncode:
+        message = fetched.stderr.lower()
+        reason = "transport"
+        if b"libcrypto" in message or b"invalid format" in message:
+            reason = "key-format"
+        elif b"host key verification failed" in message:
+            reason = "host-key"
+        elif b"permission denied" in message or b"repository not found" in message:
+            reason = "read-access"
+        raise ValueError("INFRASTRUCTURE_FETCH_FAILED: " + reason)
     raw = subprocess.check_output(
         [
             "git",

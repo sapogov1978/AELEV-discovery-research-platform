@@ -68,6 +68,6 @@ Docker `unless-stopped` восстанавливает завершившийс�
 ## Связанные документы
 
 - [Развёртывание](../architecture/21-deployment.md#автоматическое-восстановление-локальных-процессов)
-- [Операторское руководство](../../services/infrastructure/USER_MANUAL.md#ограниченное-восстановление-по-unhealthy)
-- [Ограждение PostgreSQL](../../services/infrastructure/postgresql/FENCING.md)
+- [Операторское руководство](https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/USER_MANUAL.md#ограниченное-восстановление-по-unhealthy)
+- [Ограждение PostgreSQL](https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/postgresql/FENCING.md)
 - [Контракт проб](../api/health-readiness.md)

@@ -37,5 +37,5 @@ CI и установщик каждого владельца закрыто ср
 
 - [ADR-0017](20260803-0017-zero-trust-and-operational-security.md)
 - [Развёртывание](../architecture/21-deployment.md)
-- [Технический интерфейс доставки](../../services/infrastructure/CERTIFICATE_DELIVERY.md)
-- [Telemetry Delivery](../../services/infrastructure/observability/delivery/SPEC.md)
+- [Технический интерфейс доставки](https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/CERTIFICATE_DELIVERY.md)
+- [Telemetry Delivery](https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/observability/delivery/SPEC.md)

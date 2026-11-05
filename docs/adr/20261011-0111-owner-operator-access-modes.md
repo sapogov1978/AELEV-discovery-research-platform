@@ -56,5 +56,5 @@ Production-доставка предоставляет отдельные удо
 ## Связанные документы
 
 - [Развёртывание](../architecture/21-deployment.md), [схема наблюдения](../architecture/diagrams/infrastructure-observability.mmd), [операторские ссылки](../api/platform-ui-injection.md#ссылки-на-собственные-интерфейсы).
-- [Prometheus](../../services/infrastructure/observability/prometheus/README.md), [Blackbox Exporter](../../services/infrastructure/observability/blackbox-exporter/README.md), публичная библиотека.
+- [Prometheus](https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/observability/prometheus/README.md), [Blackbox Exporter](https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/observability/blackbox-exporter/README.md), публичная библиотека.
 - [Keycloak: introspection](https://www.keycloak.org/securing-apps/oidc-layers), [модель безопасности Prometheus](https://prometheus.io/docs/operating/security/), [web configuration exporter-toolkit](https://github.com/prometheus/exporter-toolkit/blob/master/docs/web-configuration.md), [профили Compose](https://docs.docker.com/compose/how-tos/profiles/).

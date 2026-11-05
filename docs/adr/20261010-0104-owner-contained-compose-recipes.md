@@ -54,5 +54,5 @@
 ## Связанные документы
 
 - [ADR-0103](20261010-0103-consumer-agnostic-infrastructure-orchestration.md), [ADR-0097](20261009-0097-translator-kafka-dependency.md).
-- [Корневое руководство](../../services/infrastructure/README.md), [спецификация](../../services/infrastructure/SPEC.md), [развёртывание](../architecture/21-deployment.md), [схема](../architecture/diagrams/infrastructure-orchestration.mmd).
-- [Переводчик](../../services/infrastructure/translator-service/README.md), [Keycloak](../../services/infrastructure/keycloak/README.md), [тесты оркестрации](../../services/infrastructure/test_infrastructure/README.md).
+- [Корневое руководство](https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/README.md), [спецификация](https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/SPEC.md), [развёртывание](../architecture/21-deployment.md), [схема](../architecture/diagrams/infrastructure-orchestration.mmd).
+- [Переводчик](https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/translator-service/README.md), [Keycloak](https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/keycloak/README.md), [тесты оркестрации](https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/test_infrastructure/README.md).

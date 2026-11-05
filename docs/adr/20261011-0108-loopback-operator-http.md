@@ -53,5 +53,5 @@
 ## Связанные документы
 
 - [Технические ссылки](../api/platform-ui-injection.md#ссылки-на-собственные-интерфейсы), [контракт перевода](../api/translation.md).
-- [Поставка переводчика](../../services/infrastructure/translator-service/USER_MANUAL.md#группы-и-операции-swagger).
+- [Поставка переводчика](https://github.com/sapogov1978/platform-infrastructure/blob/7a71c8e30efbd918c2066416e9247278c028d7e9/services/infrastructure/translator-service/USER_MANUAL.md#группы-и-операции-swagger).
 - [Swagger OAuth/PKCE](https://swagger.io/docs/open-source-tools/swagger-ui/usage/oauth2/), [OIDC-клиенты Keycloak](https://www.keycloak.org/docs/latest/server_admin/#_oidc_clients).

@@ -32,7 +32,7 @@
       "text": true
     },
     "services/discovery-engine/advance-screening/CHANGELOG.md": {
-      "sha256": "2dcfb501eeb6b8c27577c32f9e8980cdfcdc5b33fe7345c8e93562a8edb9386c",
+      "sha256": "9bdb491ad31c7c0ecb995bba5c5cce12dfe58b54923811c88176762688f0d60c",
       "text": true
     },
     "services/discovery-engine/advance-screening/Dockerfile": {
@@ -40,7 +40,7 @@
       "text": true
     },
     "services/discovery-engine/advance-screening/ENDPOINTS.md": {
-      "sha256": "0849df9e3a77329049485c0f41f5aa3113938a2c525b963aca41d236a55e2fe0",
+      "sha256": "c762db6f9005ed2b251a9aaeaa7e5283900d5005df2ed77d39f3aa994d6365a8",
       "text": true
     },
     "services/discovery-engine/advance-screening/README.md": {
@@ -48,15 +48,15 @@
       "text": true
     },
     "services/discovery-engine/advance-screening/SPEC.md": {
-      "sha256": "825b05db92f2bd422195631709b7069a16d4afdcd4e71ca5f87e4253d8232ba1",
+      "sha256": "f48908a5301bbb9f55989b9b07885f356ef1e459558b43ec6567046713ad66a9",
       "text": true
     },
     "services/discovery-engine/advance-screening/TASKS.md": {
-      "sha256": "0f3fb8224cf667ebafa8e3d70b3107cc256c9753774bb3a0b0393c3c0ba0e258",
+      "sha256": "a1ec3fecf5a9f8295950ed9195c41145ab1965e82ba9201e6db5dcffffac5723",
       "text": true
     },
     "services/discovery-engine/advance-screening/USER_MANUAL.md": {
-      "sha256": "1e4c41464b1e9d8a610f2c7519f221f9eb9868fe8af415f1a8227c704c1e2cb4",
+      "sha256": "647fa3718a6deb13b9a9cd0d04e5c455e5aa212b6aa5b7399d48432de960f518",
       "text": true
     },
     "services/discovery-engine/advance-screening/alembic/env.py": {
@@ -208,7 +208,7 @@
       "text": true
     },
     "services/discovery-engine/advance-screening/deployment/USER_MANUAL.md": {
-      "sha256": "a9ab949dc51f5663bb9bafc77496c6d88434e34bb58f8845ca9e7722932e74f5",
+      "sha256": "59b003527098b36084f63564361187fb3ee38b1a5c7b82d7b55f367ef5ecdce8",
       "text": true
     },
     "services/discovery-engine/advance-screening/deployment/backup.py": {
@@ -436,7 +436,7 @@
       "text": true
     },
     "services/discovery-engine/advance-screening/observability/USER_MANUAL.md": {
-      "sha256": "824fcd7d4b078146bb9abfab02048ff2c051c5a6dcbf06088c334772b18e825e",
+      "sha256": "a1d07e0d9b957e0fa4098edcc453648ab4f26a7b3b0b929d44bafaafc3cca011",
       "text": true
     },
     "services/discovery-engine/advance-screening/observability/certificate-renewal.mmd": {

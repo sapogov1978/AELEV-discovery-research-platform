@@ -271,7 +271,7 @@
       ],
       "source_path": "docs/adr/20261004-0073-pluggable-platform-ui.md",
       "source_sha256": "86430292d1ff24fc490660dd2ded46298cc633c59d2a62d4634960cc69a62ce4",
-      "standalone_sha256": "a4b6bca6d4679e09bf1802677be9c5c0d643d3c6e92c8cb1948e011b7b8569a1"
+      "standalone_sha256": "47d91bfb16d44e147b529b6d3b51f8417962d17eed3a050881ab6b989ef2f097"
     },
     {
       "adr": "ADR-0075",
@@ -492,7 +492,7 @@
       ],
       "source_path": "docs/adr/20261008-0087-infrastructure-translator-service.md",
       "source_sha256": "9ea55168c4b9f5a2cabdcb7ad5a42d2b3cd35ce1ca2fb26582810832acaca14c",
-      "standalone_sha256": "9f242151914dbc4279ad1ae4e9d70541f715e981fba20d4cdabdb74055a6a6e9"
+      "standalone_sha256": "f984424bb9f43ec4b91bebe01e98ec651d2ef7e18f35b8ecc81189da0e4ebc0f"
     },
     {
       "adr": "ADR-0088",
@@ -512,7 +512,7 @@
       ],
       "source_path": "docs/adr/20261008-0088-componentized-infrastructure-orchestration.md",
       "source_sha256": "30d8a8aeff025e92f5aa23934affe93779ba0b19b284c4915b9bf4ccd64d2aea",
-      "standalone_sha256": "8dc9d81799a5d1885095cfe6192077b178941c48e760ce9f1f2dc181b2555e41"
+      "standalone_sha256": "6f79cf2a2f7b187877aa5c70d60b687ccb468f29cd58b48cdcaea412776d969f"
     },
     {
       "adr": "ADR-0089",
@@ -529,7 +529,7 @@
       ],
       "source_path": "docs/adr/20261008-0089-compose-owned-local-networks.md",
       "source_sha256": "bc079055fe3e601b974c2f8d6de75db924122ce07c1e41ed98ab748e32a11e25",
-      "standalone_sha256": "88cd5709a4a423e11676fc00bfe755197c38a2294f967a65ef963b04d1374ffe"
+      "standalone_sha256": "be68f660b6507bdf8a2fc4d2e1ef379c12e19ebb6793c8cc8487d7484aafd073"
     },
     {
       "adr": "ADR-0090",
@@ -549,7 +549,7 @@
       ],
       "source_path": "docs/adr/20261008-0090-infrastructure-configuration-boundaries.md",
       "source_sha256": "1987f6473fa0351463068b8863637da96c274de59b76f39038bcf873c7b99de8",
-      "standalone_sha256": "aa7db746ea3bc7f0ee94596b7d9e628841f35170d6a59d7ed683c0ae0f90fbed"
+      "standalone_sha256": "d3016393c15242305b7254cf0abaf67f5cabf2acbfeec3b9de2782af33542f02"
     },
     {
       "adr": "ADR-0091",
@@ -567,7 +567,7 @@
       ],
       "source_path": "docs/adr/20261008-0091-service-owned-kafka-topics.md",
       "source_sha256": "dce8927aeab21404ebfc366b3b98672d36ae97ff1c30dad2f6839e7ae0313262",
-      "standalone_sha256": "4d8670a0a363a78cc85c0d53b8f034f8218b22f6bd85f56b670e6921aa1054b5"
+      "standalone_sha256": "baccef842a23035811cb7feea438252c0b5232126191f285ad18e49c46536148"
     },
     {
       "adr": "ADR-0092",
@@ -584,7 +584,7 @@
       ],
       "source_path": "docs/adr/20261008-0092-minio-technical-identity.md",
       "source_sha256": "e731b695109aa15d530aab6af1addc366977664c4d461b190c669f2c0c188593",
-      "standalone_sha256": "052783827c9f51d51cb3e23544c79fdf55a75e20eb04f7932ce190f5f8ada1ea"
+      "standalone_sha256": "b8ac6945b098e796217fb1acf11bc1dd3e927eca09477b09ac178570559b1286"
     },
     {
       "adr": "ADR-0093",
@@ -598,7 +598,7 @@
       "superseded_by": [],
       "source_path": "docs/adr/20261008-0093-minio-multi-site-topology.md",
       "source_sha256": "3fb906aaf28ca97162dbc5aaae77184b5c4a0baf45efbaa2e03aac9152a89927",
-      "standalone_sha256": "aacd4156b4f1f68c77bdaf56aabb1976008b8b3e5592862671d5d046ea25a75f"
+      "standalone_sha256": "1f835d742a560165f6277375af0ce27c625ce04de154a16c84f4c91ced30af23"
     },
     {
       "adr": "ADR-0094",
@@ -615,7 +615,7 @@
       ],
       "source_path": "docs/adr/20261009-0094-flat-infrastructure-orchestration-files.md",
       "source_sha256": "043888fd696adedf22106636084b4373ceb1222811f4c2fed5962e6287ffd26d",
-      "standalone_sha256": "ebad867a3551ee83b3c8edc4e7abe99157a293a3e15670a3a82bc8fa1179b13c"
+      "standalone_sha256": "3bfd202b143526924dddab4aa5f1b386f4d190dd35decaaae3c551a9e0e7dad5"
     },
     {
       "adr": "ADR-0095",
@@ -631,7 +631,7 @@
       ],
       "source_path": "docs/adr/20261009-0095-service-owned-standalone-ui.md",
       "source_sha256": "63c065112fba1ed317545f6b5ed3bb243d20d469d04fede10ca33dd026e886f5",
-      "standalone_sha256": "3a7c51d9df4f87cff8a9a923ee2f44a12c734932bfbb88444ccd576c4cd9162c"
+      "standalone_sha256": "dad86d1c6e73703e6fa445cd640647b78a7c38cdb8b153577a440ca739fe70bb"
     },
     {
       "adr": "ADR-0096",
@@ -650,7 +650,7 @@
       ],
       "source_path": "docs/adr/20261009-0096-consumer-agnostic-scalable-translator.md",
       "source_sha256": "cd530e536b648b786165b2b06f440d2072c321ce79446ed43e9aa89bf9fadcf9",
-      "standalone_sha256": "fbf9072c872b56b5706bc2d1f23562f6aa6947bd8d09db37d0e177879a963a68"
+      "standalone_sha256": "f5a8d62bebd1e2905a51c2a15fbc50546925310ec78b804906126a39461e8973"
     },
     {
       "adr": "ADR-0097",
@@ -664,7 +664,7 @@
       "superseded_by": [],
       "source_path": "docs/adr/20261009-0097-translator-kafka-dependency.md",
       "source_sha256": "a25b0ae95a1a2d35fd7e7dc1d4e1e84931b8485d401fbe1c0b7db1749af102f1",
-      "standalone_sha256": "2481fb316d64005d5cb307157c440914975bc81c1a8d4cf4ceba4cdae98c4d58"
+      "standalone_sha256": "39062e1d25116e819995f9c6e9ed13a60cfab0d7ff566111d54d1d9ed39eaeb1"
     },
     {
       "adr": "ADR-0098",
@@ -680,7 +680,7 @@
       ],
       "source_path": "docs/adr/20261009-0098-clustered-infrastructure-postgresql.md",
       "source_sha256": "6adc8bbf40d50faf9a8118553173df3e6a534e82d74ef2cff71d8253afaf2d49",
-      "standalone_sha256": "b3fe924245414f4d0a66109755260bab39f7d6bf41aab26c0f2c8085eedf7e6f"
+      "standalone_sha256": "c4ab88b074d66fbb2e4f6f51ac040ab5c22a040a92442bb12e381a7814b0ef13"
     },
     {
       "adr": "ADR-0099",
@@ -698,7 +698,7 @@
       ],
       "source_path": "docs/adr/20261009-0099-consumer-owned-observability.md",
       "source_sha256": "f410c135c60f5cdd828c08bb302c7915e5dcb575ac32e469f7e7dc7bbd139bb6",
-      "standalone_sha256": "45b98207c9900d92596fdee041b23bef49ec6954641b1abbaa2f4a52b998583a"
+      "standalone_sha256": "8c2e8561507c0ca73649b239544bc70ef56844736851009b0e598e5ebc09b9c3"
     },
     {
       "adr": "ADR-0100",
@@ -712,7 +712,7 @@
       "superseded_by": [],
       "source_path": "docs/adr/20261009-0100-durable-owner-telemetry-delivery.md",
       "source_sha256": "9a86e5862c628df7d91629dbf04aaebfea1093a763991ee0d324dabd73cbd202",
-      "standalone_sha256": "b7abee884eb4416d36b8c4fd3410be191355d1ccec226a446a412a84b7946017"
+      "standalone_sha256": "11e3e16c714be024353fa1f7499f2fa818b8bd39e8f5b83e1e498241e953c116"
     },
     {
       "adr": "ADR-0101",
@@ -733,7 +733,7 @@
       ],
       "source_path": "docs/adr/20261009-0101-provider-injected-platform-ui.md",
       "source_sha256": "f23aa88230bd268756a5ab09d6a22e133c496cf48bf9c6780c78725258dbaf1e",
-      "standalone_sha256": "f0325d7520a85585336b163db8bbce81e18c38b4d9ecab1504f7f6f29fe9060a"
+      "standalone_sha256": "5c551e83f0010a4005f0c2c255f19d5e150e4d1589641e4aec60de639233636a"
     },
     {
       "adr": "ADR-0102",
@@ -747,7 +747,7 @@
       "superseded_by": [],
       "source_path": "docs/adr/20261009-0102-owner-controlled-shared-refresh-indicator.md",
       "source_sha256": "92f95274747972f0eaf77fbb3bd52c0380318508db7c21f9726d9d14fe949232",
-      "standalone_sha256": "59da4dcb25c9b7081fff45de780bbaa29ac00d9a022f7c36706d7752dcaff4a4"
+      "standalone_sha256": "e0cd5ba04c2c34f8dee9240e02f20c620598f3ab6211f188111fd36da9b62417"
     },
     {
       "adr": "ADR-0103",
@@ -766,7 +766,7 @@
       ],
       "source_path": "docs/adr/20261010-0103-consumer-agnostic-infrastructure-orchestration.md",
       "source_sha256": "dfba747bdc863e04703740dbb7524ab79566ebde8a2686c72f73d524f2d05465",
-      "standalone_sha256": "26f8e7a1a2bd269db1512b80341850db937d1068420881492df477f88a82caef"
+      "standalone_sha256": "469a959fcd86d72decbb462f63fbfbad6bd8eaed53e6925d88ec6b21e82173d5"
     },
     {
       "adr": "ADR-0104",
@@ -782,7 +782,7 @@
       ],
       "source_path": "docs/adr/20261010-0104-owner-contained-compose-recipes.md",
       "source_sha256": "10f470d041f933daab27004b37730ea50ae0ba8622835c9055fc70848205379c",
-      "standalone_sha256": "ef82c8872b140706a1b7ce7fa2a0634bcd0c22691246aadd8ee934aa9a74bc21"
+      "standalone_sha256": "1799b8bd6103c7ea4458b0e3465c40e301e1654abda019ee5927f194d79adb2a"
     },
     {
       "adr": "ADR-0105",
@@ -798,7 +798,7 @@
       ],
       "source_path": "docs/adr/20261010-0105-publisher-presence-and-graceful-withdrawal.md",
       "source_sha256": "7d2251129544db72bd8863eab56e8b7066ce621bd134144c1d7ea615931ceeeb",
-      "standalone_sha256": "07b44e7d296b7246b8ead14bca3ba1d68ad6857a251b3c81582b8155c3c60fb0"
+      "standalone_sha256": "41b347e09d255954c1ee558588859c77edbe8520fd400f652bc587be898a4eb6"
     },
     {
       "adr": "ADR-0106",
@@ -813,7 +813,7 @@
       "superseded_by": [],
       "source_path": "docs/adr/20261010-0106-selectable-postgresql-fencing.md",
       "source_sha256": "b2921a4c187f6eae79f3799a133dbef156cbe21b1654e7c5e046919ce1484779",
-      "standalone_sha256": "c5da00ed701806c6851762f7897d6294a439268382514ba30997d8276b799d03"
+      "standalone_sha256": "67268e57896bdd93923c576248ac1fcd6da3ce6ded15c22b329cbed97fc90f14"
     },
     {
       "adr": "ADR-0107",
@@ -828,7 +828,7 @@
       "superseded_by": [],
       "source_path": "docs/adr/20261011-0107-independent-observability-products.md",
       "source_sha256": "f84a0c2184756e297cb1d84d712d30bf6f888a6cafd2a11d3253ab09a518995f",
-      "standalone_sha256": "f689bef7dbcca18efd9ae00303e61cc477f47912e563b14626f56ecb96a05ddd"
+      "standalone_sha256": "034a21660f8f31ec76a70f98840d3cfa662413b3b84e1269bbd71fdb390e6422"
     },
     {
       "adr": "ADR-0108",
@@ -846,7 +846,7 @@
       ],
       "source_path": "docs/adr/20261011-0108-loopback-operator-http.md",
       "source_sha256": "92d22088c5720afdd55594cd641be37ff4e1703165b3c238faa4ffc6ad67761f",
-      "standalone_sha256": "8e8aadf91a67e36cd9aec2714571a7f4b524cd311b36d1fa0c54231b6fbdca78"
+      "standalone_sha256": "a8de9fd4d5e1c3d1cf208a35de104f728e397a52e1a9f9f940a29eb15e79cccc"
     },
     {
       "adr": "ADR-0109",
@@ -863,7 +863,7 @@
       ],
       "source_path": "docs/adr/20261011-0109-operator-translation-through-kafka.md",
       "source_sha256": "f6c9aa0412bca18e86a20e0254e243a21617a245b51629c8d5cfa458b569b9b8",
-      "standalone_sha256": "eba9594a061b8a62b88c3d9113577408f90f616e1aea1bc6ae86e7de68217f8f"
+      "standalone_sha256": "2e902161d65ea36e78e1a9e6019e716068968dc12c0f1cb401f267186dbd02dd"
     },
     {
       "adr": "ADR-0110",
@@ -877,7 +877,7 @@
       "superseded_by": [],
       "source_path": "docs/adr/20261011-0110-translator-diagnostic-openapi-groups.md",
       "source_sha256": "0cb891aca886680ea75a936840ec93fee9781086bce66d7c5b068ce0cb01f526",
-      "standalone_sha256": "67819cf430d2c5410a12f7c5fa757354db694d42f0ebcc59c3d1fe95611df8fe"
+      "standalone_sha256": "de7f99f095690fa066d7aed303a1d6177b5b756bdac6b99ccf0c831277af171b"
     },
     {
       "adr": "ADR-0111",
@@ -891,7 +891,7 @@
       "superseded_by": [],
       "source_path": "docs/adr/20261011-0111-owner-operator-access-modes.md",
       "source_sha256": "467123a58d7130fab3685330bce54b1d03c2774b3cc1bb0a79edf71eae80c8ac",
-      "standalone_sha256": "6d291de9ce9c5059c93bbd1cd6909f438691e92fc7c3e490c75331f300410afe"
+      "standalone_sha256": "653f99b36b5d98aba3be4d8052f4380b4c1b552e9179069cdedc318b51cb2692"
     },
     {
       "adr": "ADR-0112",
@@ -908,7 +908,7 @@
       ],
       "source_path": "docs/adr/20261011-0112-index-translate-9b.md",
       "source_sha256": "67a981ae0e6899d066019e1d3406f0539c486d880bd64dbefc7861fdc51d6835",
-      "standalone_sha256": "1ddd58872748788f65bd71be128a8c1343617339c33ef3ba2e81799b0f9727fd"
+      "standalone_sha256": "a9f26b52c1495072244ac88ea8cd54f75fe31f47d11e1fc06ebc6fe53b1a15c2"
     },
     {
       "adr": "ADR-0113",
@@ -924,7 +924,7 @@
       ],
       "source_path": "docs/adr/20261012-0113-infrastructure-plan-stability.md",
       "source_sha256": "0dd84f5545d98286ac7851df8b0bd52d3154219971b8066cdcfe7557581d2556",
-      "standalone_sha256": "8662b281e5deb3858b6ae3b1d022055bbb00e9cad73acddc9af8d519aeed2fa0"
+      "standalone_sha256": "33344ed390f6199d29b2c7acc74e0089005b50d0cd632d4e1b49bf6f4a87d5e4"
     },
     {
       "adr": "ADR-0114",
@@ -940,7 +940,7 @@
       "superseded_by": [],
       "source_path": "docs/adr/20261012-0114-infrastructure-public-egress-gateway.md",
       "source_sha256": "0823d2adb65523e1e934c39e9bb7083c1a5d2268d76f2c293cca705df546701a",
-      "standalone_sha256": "5c9cee6000882507d82a8d7c82fcf824b73049b42341e9d69b0874eb822a6c05"
+      "standalone_sha256": "76048e5c44845472dee4bb2fc5674803848c2364c554b2b983e59e8346d07f61"
     },
     {
       "adr": "ADR-0115",
@@ -1492,7 +1492,7 @@
       ],
       "source_path": "docs/adr/20261018-0148-bounded-local-infrastructure-recovery.md",
       "source_sha256": "381bc7ea5145b3a2d5983321d39dd09e195f3afccafb2a4233f04cbb4ca611d9",
-      "standalone_sha256": "03e8f965e45f3a7248b83e216e5d8d4932bbe4c150aeeab52fed179b804b07fd"
+      "standalone_sha256": "5c8d66d35f4c06e7afb23ee9f4cf923cd9d133fa46727a4b48234740809ce26e"
     },
     {
       "adr": "ADR-0149",
@@ -1583,7 +1583,7 @@
       "superseded_by": [],
       "source_path": "docs/adr/20261020-0154-spire-workload-identity-provider.md",
       "source_sha256": "26ba25f8115aa188d14bcd685eb525cadfda96c9d67b5ed4deb735ec2f5e9986",
-      "standalone_sha256": "cc440ec98bfb2d07af95f6eaee17b70b379ae253e881a2620554b71f13270d48"
+      "standalone_sha256": "5cf32e4f26236dd78079b8a29f5e0e77c3c2be9bace78b1aaeaa0ca6002bb010"
     },
     {
       "adr": "ADR-0155",
@@ -1599,7 +1599,7 @@
       ],
       "source_path": "docs/adr/20261023-0155-automatic-recovery-after-cooldown.md",
       "source_sha256": "3b8ff05af1a23730f4df55d7161b22ca875408f871c84f51fc2f6a5d28f81616",
-      "standalone_sha256": "e635be1cb65aa32320e8a8d9b3cab773cb0bdbb5b2a4dc4fc27363e7b79be9f9"
+      "standalone_sha256": "d9372be38a6e234f951cba1836362fb1ab3bbbabcde45d13bcc4c13eef30414e"
     },
     {
       "adr": "ADR-0156",
@@ -1736,7 +1736,7 @@
       "superseded_by": [],
       "source_path": "docs/adr/20261027-0166-owner-declared-certificate-lifecycle.md",
       "source_sha256": "dea78f2fc448ef910efeedeccdfd65bad2dcdfddd5c8b00511813c08e1fc98d6",
-      "standalone_sha256": "6d68e2ae1f1a3d64a92c862e80f39b3b19a80c0e4049001f3b87290e22963357"
+      "standalone_sha256": "199c6aed45cfc2c7c5dc11af8478b5121f1b6882122ad24aa4f677942a17076e"
     },
     {
       "adr": "ADR-0167",
@@ -1818,7 +1818,7 @@
       "superseded_by": [],
       "source_path": "docs/adr/20261028-0171-recovery-resume-and-compose-handoff.md",
       "source_sha256": "e576febd27e3840856d51b09f51cff3989ac765a146a4c568ec5a9575e0c219a",
-      "standalone_sha256": "9e0606da18a533087a5886391b59d6cd90f986053c7868aba2902cd5fa031a73"
+      "standalone_sha256": "76fcb7775b5e0f801e281563aa93fbf2ce1c9775e0960dc22a31b536db8b5340"
     },
     {
       "adr": "ADR-0172",
@@ -2482,7 +2482,7 @@
       ],
       "source_path": "docs/adr/obsolete/20261007-0086-independent-kafka-translator-service.md",
       "source_sha256": "e124c78add75229c6457012651bea8c228a6398e69581c821bfa922a0f980c17",
-      "standalone_sha256": "b596ddb8502423d078227727ff17c06a7289fc4c92359dd464638bb459374c3c"
+      "standalone_sha256": "dd45fecddfa78c3693129a2e9c82f2f35298859b9b4a2bfe0c148e90dbedaf51"
     },
     {
       "adr": "ADR-0116",
@@ -2551,7 +2551,7 @@
       ],
       "source_path": "docs/adr/obsolete/20261027-0165-local-observation-certificate-lifecycle.md",
       "source_sha256": "995924407107982c7bc57d8171cae5dad817cd4ac3bdb20e0b9daf465ad016ec",
-      "standalone_sha256": "e86bfe616eb8b4e1ff2be75732f83e151d6ecd6fee0190daeb4c2e970c89a8d5"
+      "standalone_sha256": "30f7a3db7207a5789fb390bef9a6137b6e5e9a8c96d05bda51fb2dc89579792f"
     },
     {
       "adr": "ADR-0174",
