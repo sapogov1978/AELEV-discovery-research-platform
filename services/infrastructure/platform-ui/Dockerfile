@@ -52,6 +52,8 @@ RUN python -S -c "import sqlite3; assert sqlite3.sqlite_version_info == (3, 53, 
 USER 101:101
 
 FROM ${NGINX_IMAGE} AS ui
+USER 0:0
+RUN apk upgrade --no-cache
 COPY --from=frontend-build /work/dist /usr/share/nginx/html
 EXPOSE 8443
 USER 101:101

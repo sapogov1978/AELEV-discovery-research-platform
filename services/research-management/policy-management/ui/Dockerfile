@@ -1,4 +1,4 @@
-FROM node:22.18.0-alpine AS build
+FROM node:22.18.0-alpine@sha256:1b2479dd35a99687d6638f5976fd235e26c5b37e8122f786fcd5fe231d63de5b AS build
 WORKDIR /app
 COPY package*.json ./
 COPY vendor ./vendor
@@ -14,7 +14,9 @@ ENV VITE_KEYCLOAK_URL=$VITE_KEYCLOAK_URL \
     VITE_SWAGGER_URL=$VITE_SWAGGER_URL
 RUN npm test && npm run build
 
-FROM nginxinc/nginx-unprivileged:1.29.0-alpine
+FROM nginxinc/nginx-unprivileged:1.29.0-alpine@sha256:82dcf28da5a8cd97d43e8f8a64de766658b0c5fb9072368c5f0a9048c417a934
+USER 0:0
+RUN apk upgrade --no-cache
 ARG VITE_KEYCLOAK_ORIGIN
 ARG VITE_PLATFORM_UI_ORIGIN
 COPY nginx.conf /etc/nginx/conf.d/default.conf

@@ -1,8 +1,8 @@
 {
   ".github/workflows/audit.yml": {
-    "mtime": 1793839793.8807223,
-    "seen": 1793839857.587626,
-    "ast_hash": "897fcedc1dc65bcf9f8f861e49dbddd0",
+    "mtime": 1793840037.7917283,
+    "seen": 1793840214.0197551,
+    "ast_hash": "9fca082dd3435241cf8923e233b52f88",
     "semantic_hash": ""
   },
   "docs/audit/adr-lineage.json": {
@@ -6295,10 +6295,10 @@
     "semantic_hash": "1025205da846d9527fdef04d5bcc40dd"
   },
   "services/infrastructure/postgresql/renewal.py": {
-    "mtime": 1793282598.0,
-    "seen": 1793569141.215314,
-    "ast_hash": "66b05d5df75f32a6792d4a3e55e3080e",
-    "semantic_hash": "66b05d5df75f32a6792d4a3e55e3080e"
+    "mtime": 1793840123.4925919,
+    "seen": 1793840214.034403,
+    "ast_hash": "daaa236c08b7c0ef42ca8b19fa1f7ab4",
+    "semantic_hash": ""
   },
   "services/infrastructure/postgresql/src/aelev_postgresql/__init__.py": {
     "mtime": 1793282598.0,
@@ -8295,9 +8295,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1793839751.0464563,
-    "seen": 1793839857.607139,
-    "ast_hash": "b7024d2900783f5b6e80d507d8297744",
+    "mtime": 1793840123.4942021,
+    "seen": 1793840214.039024,
+    "ast_hash": "1229d2e83f9cdae614e4440f81f27da5",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -9399,9 +9399,9 @@
     "semantic_hash": ""
   },
   "docs/architecture/21-deployment.md": {
-    "mtime": 1793834781.0582273,
-    "seen": 1793838028.339844,
-    "ast_hash": "b816b2926144bd550b69347012034a62",
+    "mtime": 1793840037.793908,
+    "seen": 1793840214.0411038,
+    "ast_hash": "1e1fa95ecffb4a686f342ed1c3d9ff43",
     "semantic_hash": ""
   },
   "docs/architecture/22-platform-ui.md": {
@@ -9459,9 +9459,9 @@
     "semantic_hash": ""
   },
   "docs/audit/VALIDATION.md": {
-    "mtime": 1793839824.6506572,
-    "seen": 1793839857.60938,
-    "ast_hash": "0299f8746aec64cfca63ee056ece6515",
+    "mtime": 1793840178.8831332,
+    "seen": 1793840214.0412328,
+    "ast_hash": "3078816ed010153194a2ef8add664f8f",
     "semantic_hash": ""
   },
   "services/discovery-engine/CHANGELOG.md": {
@@ -11721,15 +11721,15 @@
     "semantic_hash": ""
   },
   "services/infrastructure/platform-ui/README.md": {
-    "mtime": 1793576336.6570857,
-    "seen": 1793576453.3176792,
-    "ast_hash": "6f036977cc93dab10f4e687f45604685",
+    "mtime": 1793840037.7946,
+    "seen": 1793840214.0462878,
+    "ast_hash": "0544981cfa325051ff131d1f38847d21",
     "semantic_hash": ""
   },
   "services/infrastructure/platform-ui/SPEC.md": {
-    "mtime": 1793491551.5080633,
-    "seen": 1793569680.402393,
-    "ast_hash": "d9f5868b4355bc0d473eeece79a2e82d",
+    "mtime": 1793840037.795291,
+    "seen": 1793840214.0462878,
+    "ast_hash": "bf1ab382b02a5243b20983ad6c35ae69",
     "semantic_hash": ""
   },
   "services/infrastructure/platform-ui/TASKS.md": {
@@ -11895,15 +11895,15 @@
     "semantic_hash": ""
   },
   "services/infrastructure/postgresql/README.md": {
-    "mtime": 1793569058.314223,
-    "seen": 1793569680.402417,
-    "ast_hash": "7d75931227e95fc8b25cc74039411659",
+    "mtime": 1793840123.4938712,
+    "seen": 1793840214.046648,
+    "ast_hash": "a1eefab2c03f93d66753c0a6c7b15c7b",
     "semantic_hash": ""
   },
   "services/infrastructure/postgresql/SPEC.md": {
-    "mtime": 1793491551.5097945,
-    "seen": 1793569680.402418,
-    "ast_hash": "aab89e4aad2a4ac2252856e462c09ff3",
+    "mtime": 1793840123.4933293,
+    "seen": 1793840214.046649,
+    "ast_hash": "b787c7254c7431c7ba4afd8950892171",
     "semantic_hash": ""
   },
   "services/infrastructure/postgresql/TASKS.md": {
@@ -13197,9 +13197,9 @@
     "semantic_hash": ""
   },
   "docs/audit/REMEDIATION.md": {
-    "mtime": 1793839824.649994,
-    "seen": 1793839857.609353,
-    "ast_hash": "688eaa0e8f32f719fba8b440f3df3ad2",
+    "mtime": 1793840037.7934005,
+    "seen": 1793840214.041209,
+    "ast_hash": "26c9d17428e4a4026a061a45c5823526",
     "semantic_hash": ""
   },
   "docs/operations/capacity-and-resilience.md": {
@@ -13221,9 +13221,9 @@
     "semantic_hash": ""
   },
   "docs/security/supply-chain.md": {
-    "mtime": 1793834316.801579,
-    "seen": 1793838028.339942,
-    "ast_hash": "4de8dd6c688306eb5b09496849677891",
+    "mtime": 1793840037.7925525,
+    "seen": 1793840214.0412679,
+    "ast_hash": "707eb9c60786b2491aeff51c6509c3bc",
     "semantic_hash": ""
   },
   "docs/security/threat-model.md": {
@@ -13254,6 +13254,18 @@
     "mtime": 1793839527.1341717,
     "seen": 1793839857.607117,
     "ast_hash": "24e06cc2a472263f1673fd4de7ff5ad4",
+    "semantic_hash": ""
+  },
+  "tools/build_ci_ui_image.py": {
+    "mtime": 1793839981.8895507,
+    "seen": 1793840214.038827,
+    "ast_hash": "df6a6ddc7165492e062ec57456b70444",
+    "semantic_hash": ""
+  },
+  "tools/image_evidence.py": {
+    "mtime": 1793840087.4513533,
+    "seen": 1793840214.038953,
+    "ast_hash": "242ce8eaa14eceb1d667b6d327247709",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {

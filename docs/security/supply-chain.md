@@ -4,6 +4,10 @@
 
 Release-кандидат не допускается к production только по зелёному unit CI. Для каждого публикуемого runtime-образа площадка обязана сохранить OCI digest, CycloneDX или SPDX SBOM, отчёт image vulnerability scan, подпись keyless/организационным ключом и результат admission-проверки подписи. Отсутствие любого артефакта оставляет release в состоянии `BLOCKED`; mutable tag не заменяет digest.
 
-В репозитории пока нет доверенного registry и signing identity, поэтому image scan, SBOM и подпись остаются внешними воротами G0. Этот пробел нельзя закрыть фиктивным локальным файлом: evidence должна ссылаться на точный digest фактически публикуемого образа и на проверяемую подпись.
+CI собирает семь владельческих UI-образов и запускает Trivy 0.76.1, чей исполняемый архив закреплён SHA-256. `tools/image_evidence.py` сначала закрепляет фактический immutable image ID, затем формирует полный vulnerability report, CycloneDX SBOM и `evidence.json` с хешами обоих файлов. Любой High/Critical блокирует job; пустой scan, отсутствующий перечень пакетов или несовпадающий image ID также считаются отказом. Отчёты сохраняются как GitHub artifacts даже при найденной уязвимости. Команда для локального образа: `python tools/image_evidence.py --image IMAGE --output NEW_DIRECTORY --trivy PATH_TO_TRIVY`.
+
+UI-образы получают security patches из прежней Alpine 3.22, сохраняя закреплённые Node/Nginx build-входы и конечный UID 101. Точные версии пакетов фиксируются в SBOM конкретного результата сборки; повторный выпуск с новыми пакетами имеет новый image ID и проходит scan снова.
+
+Registry release digest, независимая signing identity и проверка подписи ещё не подключены. Локальный image ID и отчёт уязвимостей не являются подписью опубликованного OCI release; production admission остаётся отдельным отрицательным/непроверенным полем. Охват backend/infra images расширяется по владельческим release-рецептам, а успешная UI matrix не выдаётся за scan всего продукта.
 
 Каталоги `vendor` допускаются только как закреплённые service-local входы с hash в lock/build recipe. Неиспользуемая версия не должна копироваться в runtime image; её удаление либо сохранение как rollback artifact оформляется владельцем с точным назначением и проверкой отсутствия выбора в активном lock.

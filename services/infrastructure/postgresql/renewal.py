@@ -819,23 +819,26 @@ def once(root: Path, *, force: bool = False) -> dict[str, Any]:
                             0o600,
                         )
                         os.close(descriptor)
-                        openssl(
-                            config,
-                            "x509",
-                            "-in",
-                            str(cert),
-                            "-CA",
-                            config["issuer_certificate"],
-                            "-CAkey",
-                            config["issuer_key"],
-                            "-set_serial",
-                            str(secrets.randbits(128) | 1),
-                            "-days",
-                            str(DAYS),
-                            "-sha256",
-                            "-out",
-                            str(candidate),
+                        request = cert.parent / (
+                            ".sql-renewal-" + uuid.uuid4().hex + ".csr"
                         )
+                        try:
+                            openssl(
+                                config, "x509", "-x509toreq", "-in", str(cert),
+                                "-signkey", str(cert.parent / config["client_key"]),
+                                "-copy_extensions", "copyall", "-out", str(request),
+                            )
+                            openssl(
+                                config, "x509", "-req", "-in", str(request),
+                                "-CA", config["issuer_certificate"],
+                                "-CAkey", config["issuer_key"],
+                                "-set_serial", str(secrets.randbits(128) | 1),
+                                "-days", str(DAYS), "-sha256",
+                                "-copy_extensions", "copyall",
+                                "-out", str(candidate),
+                            )
+                        finally:
+                            request.unlink(missing_ok=True)
                         fresh = material(config, candidate)
                         require(
                             fresh["extensions_sha256"] == state["extensions_sha256"],

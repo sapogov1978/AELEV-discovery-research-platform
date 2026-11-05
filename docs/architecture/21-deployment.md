@@ -38,6 +38,8 @@ Process Control state принадлежит сервису и не выводи
 
 Обновление закрепляет immutable image digest, schema/migration head, service-local contract compatibility, backup point и rollback artifact. Consumer совместимой новой major-версии развёртывается раньше publisher; старый путь удаляется только после подтверждённого drain.
 
+CI проверяет полный scan и CycloneDX SBOM семи UI-образов по [правилам цепочки поставки](../security/supply-chain.md). Security patches устанавливаются в прежней OS-ветке, конечные роли работают под прежним непривилегированным UID; обновлённый образ имеет собственный digest и не заменяет запущенный экземпляр без владельческого release/handoff.
+
 Перед заменой durable SQLite owner создаёт остановленную проверенную копию и доказывает restore. PostgreSQL migration выполняется отдельной ролью и проверяется readiness. Volume не удаляется, не переименовывается и не создаётся заново ради исправления release.
 
 ## Recovery handoff
