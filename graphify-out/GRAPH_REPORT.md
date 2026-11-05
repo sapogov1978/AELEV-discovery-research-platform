@@ -1,9 +1,9 @@
 # Graph Report - DiscoveryResearchPlatform  (2026-11-05)
 
 ## Corpus Check
-- 2178 files · ~1,370,910 words
+- 2178 files · ~1,370,933 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 321 file(s) not represented in the graph (top: (none) 83, .whl 57, .mmd 38)
+- Unclassified: 322 file(s) not represented in the graph (top: (none) 84, .whl 57, .mmd 38)
 
 ## Summary
 - 25400 nodes · 60603 edges · 1168 communities (1053 shown, 115 thin omitted)
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3955c719`
+- Built from commit: `21167570`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -5417,17 +5417,17 @@ Nodes (4): Доставка и отказ, Доставка конечных у�
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `up()` connect `local_quickstart.py` to `Одна Compose-точка и обнаружение предшественников — 22 октября 2026`, `DRP: заключение архитектора-инженера`, `Руководство по установке Qwen3-8B на хосте`, `Loki — руководство пользователя`, `Руководство по инфраструктурной оркестрации DRP`, `Создание и подключение UI нового сервиса`, `OpenTelemetry Collector — руководство пользователя`, `ADR-0107: Самостоятельные продукты и слой оркестрации наблюдения`, `Blackbox Exporter — руководство пользователя`, `Keycloak — руководство пользователя`, `Подключение к Public Egress Gateway`, `Обновление центрального приёмника, 21 октября 2026`, `infrastructure/USER_MANUAL.md`, `Приёмка установщика модели и установленного состава — 25 октября 2026`, `Prometheus — руководство пользователя`, `MinIO — руководство пользователя`, `Delivery — руководство пользователя`, `MinIO — руководство пользователя`, `Руководство: метрики и панели нового владельца`, `ADR-0151: Физическая группа и совместная композиция Discovery Engine`, `Диагностика listener и восстановление приёмника — 21 октября 2026`, `Tempo — руководство пользователя`, `ADR-0090: Границы конфигурации инфраструктурных компонентов`, `ADR-0093: Многоплощадочная топология инфраструктурного MinIO`, `Руководство по согласованной установке Advance Screening`, `Руководство SPIRE`, `Фактическое наблюдение без запуска модели — 22 октября 2026`, `Руководство оператора policy-management`, `infrastructure/observability/USER_MANUAL.md`, `discovery-engine/index.md`, `kafka: спецификация`, `Руководство оператора Advance Screening`, `Руководство по композиции Discovery Engine`?**
+- **Why does `PlatformPage()` connect `PlatformPage` to `intake`, `DRP: заключение архитектора-инженера`, `История policy-management`, `discovery-engine/index.md`, `ref_react`?**
   _High betweenness centrality (0.019) - this node is a cross-community bridge._
 - **What connects `aelev-advance-screening-cuda-training-runtime`, `aelev-advance-screening`, `aelev-advance-screening-training-runtime` to the rest of the system?**
   _185 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `installation_restore.py` be split into smaller, more focused modules?**
   _Cohesion score 0.05584415584415584 - nodes in this community are weakly interconnected._
-- **Why does `PlatformPage()` connect `PlatformPage` to `intake`, `DRP: заключение архитектора-инженера`, `История policy-management`, `discovery-engine/index.md`, `ref_react`?**
+- **Why does `up()` connect `local_quickstart.py` to `Одна Compose-точка и обнаружение предшественников — 22 октября 2026`, `DRP: заключение архитектора-инженера`, `Руководство по установке Qwen3-8B на хосте`, `Loki — руководство пользователя`, `Руководство по инфраструктурной оркестрации DRP`, `Создание и подключение UI нового сервиса`, `OpenTelemetry Collector — руководство пользователя`, `ADR-0107: Самостоятельные продукты и слой оркестрации наблюдения`, `Blackbox Exporter — руководство пользователя`, `Keycloak — руководство пользователя`, `Подключение к Public Egress Gateway`, `Обновление центрального приёмника, 21 октября 2026`, `infrastructure/USER_MANUAL.md`, `Приёмка установщика модели и установленного состава — 25 октября 2026`, `Prometheus — руководство пользователя`, `MinIO — руководство пользователя`, `Delivery — руководство пользователя`, `MinIO — руководство пользователя`, `Руководство: метрики и панели нового владельца`, `ADR-0151: Физическая группа и совместная композиция Discovery Engine`, `Диагностика listener и восстановление приёмника — 21 октября 2026`, `Tempo — руководство пользователя`, `ADR-0090: Границы конфигурации инфраструктурных компонентов`, `ADR-0093: Многоплощадочная топология инфраструктурного MinIO`, `Руководство по согласованной установке Advance Screening`, `Руководство SPIRE`, `Фактическое наблюдение без запуска модели — 22 октября 2026`, `Руководство оператора policy-management`, `infrastructure/observability/USER_MANUAL.md`, `discovery-engine/index.md`, `kafka: спецификация`, `Руководство оператора Advance Screening`, `Руководство по композиции Discovery Engine`?**
   _High betweenness centrality (0.018) - this node is a cross-community bridge._
 - **Should `installation_identity_check.py` be split into smaller, more focused modules?**
   _Cohesion score 0.10826210826210826 - nodes in this community are weakly interconnected._
-- **Why does `relocate()` connect `infrastructure/recovery.py` to `recovery_host.py`, `unhealthy`, `typing`, `infrastructure/recovery.py`, `re`, `Руководство по композиции «Управление исследованием»`, `json`, `replacement_release_proof`, `test_recovery_cli.py`?**
+- **Why does `site_id()` connect `site_id` to `discovery_scope/storage.py`, `target_id`, `ADR-0142: Advance Screening публикует принятие сайта без выбора получателя`, `История advance-screening`, `Нормативная спецификация Advance Screening`?**
   _High betweenness centrality (0.015) - this node is a cross-community bridge._
 - **Should `socket` be split into smaller, more focused modules?**
   _Cohesion score 0.03608058608058608 - nodes in this community are weakly interconnected._
