@@ -6,8 +6,10 @@ import base64
 import copy
 import hashlib
 import json
+import time
 from collections.abc import Sequence
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any, BinaryIO
 
 import pytest
@@ -333,7 +335,18 @@ def test_lost_observer_repolls_same_live_helper_and_retains_completed_children(
         polls += 1
         engine.pending = False  # The same authoritative helper has now disappeared.
 
-    monkeypatch.setattr(transport.time, "sleep", finish_after_observation)
+    monkeypatch.setattr(
+        transport,
+        "time",
+        SimpleNamespace(
+            monotonic=time.monotonic,
+            sleep=finish_after_observation,
+        ),
+    )
+    # subprocess also uses the global time module while rendering Compose.
+    # Its polling must not consume this Docker-helper observation callback.
+    time.sleep(0)
+    assert polls == 0
     assert (
         workflow.run(document, "test-engine", root, docker=docker)["runtime_started"]
         is False

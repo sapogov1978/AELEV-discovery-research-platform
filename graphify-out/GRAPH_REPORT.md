@@ -1,17 +1,17 @@
 # Graph Report - DiscoveryResearchPlatform  (2026-11-05)
 
 ## Corpus Check
-- 2178 files · ~1,370,983 words
+- 2178 files · ~1,371,051 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 322 file(s) not represented in the graph (top: (none) 84, .whl 57, .mmd 38)
 
 ## Summary
-- 25400 nodes · 60603 edges · 1168 communities (1053 shown, 115 thin omitted)
-- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 4813 edges (avg confidence: 0.89)
+- 25400 nodes · 60605 edges · 1168 communities (1053 shown, 115 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 4814 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `9af6c9b8`
+- Built from commit: `6fd6b7fa`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
