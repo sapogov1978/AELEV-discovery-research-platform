@@ -157,7 +157,7 @@ def build(
             (TEMPLATES / "python-windows-lock.json").read_bytes()
         )
         launcher = (TEMPLATES / "Install.cmd").read_text(encoding="utf-8")
-        (folder / "Установить.cmd").write_bytes(
+        (folder / "Install.cmd").write_bytes(
             launcher.replace("\r\n", "\n").replace("\n", "\r\n").encode("utf-8")
         )
         for architecture, content in runtimes.items():
@@ -198,7 +198,7 @@ def build(
         report = {
             "owner": owner,
             "folder": folder.name,
-            "entry": "Установить.cmd",
+            "entry": "Install.cmd",
             "archive": archive.name,
             "sha256": digest(archive.read_bytes()),
             "personalized": manifest["personalized"],

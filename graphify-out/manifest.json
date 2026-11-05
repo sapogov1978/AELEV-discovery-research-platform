@@ -8295,9 +8295,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1793911244.8612843,
-    "seen": 1793911265.065991,
-    "ast_hash": "9f2f5e246941f945eabbf9fd86d5d4e2",
+    "mtime": 1793916648.2001324,
+    "seen": 1793916818.873879,
+    "ast_hash": "08359453476fcd34cbba822e122927d7",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -8307,9 +8307,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1793910726.6097684,
-    "seen": 1793911178.31833,
-    "ast_hash": "1824a6243dc9693579db6bc2bfa07be6",
+    "mtime": 1793916647.6134496,
+    "seen": 1793916818.873889,
+    "ast_hash": "cfd2192e11953fb4da92742fb0c6f45b",
     "semantic_hash": ""
   },
   "docs/00-vision.md": {
@@ -9399,9 +9399,9 @@
     "semantic_hash": ""
   },
   "docs/architecture/21-deployment.md": {
-    "mtime": 1793910726.610606,
-    "seen": 1793911178.320531,
-    "ast_hash": "7a704ee17e4058f8e490f7af0da989d1",
+    "mtime": 1793916648.1935275,
+    "seen": 1793916818.875947,
+    "ast_hash": "f6de8609c069e00ce72ec5c09cb0d148",
     "semantic_hash": ""
   },
   "docs/architecture/22-platform-ui.md": {
@@ -13287,21 +13287,21 @@
     "semantic_hash": ""
   },
   "docs/audit/MODEL-STATIONS-READINESS.md": {
-    "mtime": 1793910935.3703756,
-    "seen": 1793911178.320639,
-    "ast_hash": "8538de4f5933df5b611336dc77343557",
+    "mtime": 1793916647.8666925,
+    "seen": 1793916818.876045,
+    "ast_hash": "40b3a1f81993e9ea9a7374bf20acde9e",
     "semantic_hash": ""
   },
   "docs/operations/model-stations.md": {
-    "mtime": 1793910935.3698435,
-    "seen": 1793911178.320724,
-    "ast_hash": "dfb07c1c5bf6e0fc0d860179accc9dd5",
+    "mtime": 1793916648.0171468,
+    "seen": 1793916818.876124,
+    "ast_hash": "0185a476416a8d4cd8e0bffce54036a8",
     "semantic_hash": ""
   },
   "tools/build_windows_model_installers.py": {
-    "mtime": 1793910438.5958042,
-    "seen": 1793911178.31806,
-    "ast_hash": "c70c119d944f19460176f56bd24f2844",
+    "mtime": 1793916647.4937727,
+    "seen": 1793916818.873612,
+    "ast_hash": "2c7efa16952ef50d87520aa29769adff",
     "semantic_hash": ""
   },
   "tools/model_station_installer/installer.py": {
@@ -13317,44 +13317,44 @@
     "semantic_hash": ""
   },
   "tools/test_windows_model_installers.py": {
-    "mtime": 1793910625.425162,
-    "seen": 1793911178.318309,
-    "ast_hash": "dc322bb0f7f50b1f7b6d8a006697401f",
+    "mtime": 1793916647.0625231,
+    "seen": 1793916818.873869,
+    "ast_hash": "a6a482f8233fb37445393cccc9a91229",
     "semantic_hash": ""
   },
   "models/Index-Translate-9B/_files/bootstrap.py": {
-    "mtime": 1793910935.7022498,
-    "seen": 1793911178.2980201,
+    "mtime": 1793916648.4983573,
+    "seen": 1793916818.854862,
     "ast_hash": "22f80a8cc8b51b367f2746a50b79578a",
     "semantic_hash": ""
   },
   "models/Index-Translate-9B/_files/model.json": {
-    "mtime": 1793910935.7023535,
-    "seen": 1793911178.2980218,
+    "mtime": 1793916648.4984868,
+    "seen": 1793916818.8548648,
     "ast_hash": "c053de3a4cc5d433b3d0230d6774b3ed",
     "semantic_hash": ""
   },
   "models/Qwen3-8B/_files/bootstrap.py": {
-    "mtime": 1793910935.7025821,
-    "seen": 1793911178.298023,
+    "mtime": 1793916648.4988089,
+    "seen": 1793916818.854866,
     "ast_hash": "22f80a8cc8b51b367f2746a50b79578a",
     "semantic_hash": ""
   },
   "models/Qwen3-8B/_files/model.json": {
-    "mtime": 1793910935.7026815,
-    "seen": 1793911178.298024,
+    "mtime": 1793916648.4990506,
+    "seen": 1793916818.854867,
     "ast_hash": "b4c21c0e964e85b2337c21d1def3a2a4",
     "semantic_hash": ""
   },
   "models/Qwen3.8-Max/_files/bootstrap.py": {
-    "mtime": 1793910935.702798,
-    "seen": 1793911178.298025,
+    "mtime": 1793916648.4992013,
+    "seen": 1793916818.854868,
     "ast_hash": "22f80a8cc8b51b367f2746a50b79578a",
     "semantic_hash": ""
   },
   "models/Qwen3.8-Max/_files/model.json": {
-    "mtime": 1793910935.7028844,
-    "seen": 1793911178.298026,
+    "mtime": 1793916648.4994886,
+    "seen": 1793916818.854869,
     "ast_hash": "fbfc86fde733e96569aca78c1f8551eb",
     "semantic_hash": ""
   },
@@ -13365,21 +13365,21 @@
     "semantic_hash": ""
   },
   "tools/sync_model_installers.py": {
-    "mtime": 1793910625.4251695,
-    "seen": 1793911178.3182762,
-    "ast_hash": "d74e3e8d1e0824b6162be7db8399e5c1",
+    "mtime": 1793916648.1996489,
+    "seen": 1793916818.873837,
+    "ast_hash": "a396e66c0e5778968cef0f10e0755c64",
     "semantic_hash": ""
   },
   "tools/test_model_checkout.py": {
-    "mtime": 1793910726.608521,
-    "seen": 1793911178.3182971,
-    "ast_hash": "b2372b8cd23cfb2a0d48d1d4cafbe6cb",
+    "mtime": 1793916647.1769135,
+    "seen": 1793916818.873858,
+    "ast_hash": "28b94252d6908fa6c1611bfccd0945ad",
     "semantic_hash": ""
   },
   "models/README.md": {
-    "mtime": 1793910726.609247,
-    "seen": 1793911178.3207622,
-    "ast_hash": "006b4b77a2542433b73caf0601f82e63",
+    "mtime": 1793916647.737782,
+    "seen": 1793916818.876158,
+    "ast_hash": "8cf52a1746322a8d0a9d87c5cac24b3f",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {

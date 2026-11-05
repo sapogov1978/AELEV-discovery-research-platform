@@ -43,7 +43,7 @@ class CheckoutPreparationTest(unittest.TestCase):
             },
         }
         (root / "_files/model.json").write_text(json.dumps(descriptor))
-        (root / "Установить.cmd").write_text("@echo off\n")
+        (root / "Install.cmd").write_text("@echo off\n")
         (source.parent / ".env").write_text("PRIVATE_LOCAL_STATE=not-for-copying\n")
         return root, source
 
@@ -107,7 +107,7 @@ class WindowsCleanCheckoutTest(unittest.TestCase):
             root = Path(temporary).resolve()
             with tarfile.open(fileobj=io.BytesIO(archive)) as stream:
                 stream.extractall(root, filter="data")
-            entries = sorted((root / "models").glob("*/Установить.cmd"))
+            entries = sorted((root / "models").glob("*/Install.cmd"))
             self.assertEqual(len(entries), 3)
             self.assertFalse((root / ".git").exists())
             system = Path(os.environ["SYSTEMROOT"])

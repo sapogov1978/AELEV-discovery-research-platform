@@ -156,7 +156,7 @@ class DistributionTest(unittest.TestCase):
             root = Path(temporary)
             folder = root / "DRP-Translator"
             (folder / "_files").mkdir(parents=True)
-            (folder / "Установить.cmd").write_text("@echo off\n")
+            (folder / "Install.cmd").write_text("@echo off\n")
             (folder / "_files/installer.py").write_text("pass\n")
             archive = root / "installer.zip"
             write_zip(folder, archive)
@@ -169,7 +169,7 @@ class DistributionTest(unittest.TestCase):
                     for item in stream.infolist()
                     if not item.external_attr & 0x02
                 ]
-                self.assertEqual(visible, ["DRP-Translator/Установить.cmd"])
+                self.assertEqual(visible, ["DRP-Translator/Install.cmd"])
 
     def test_embedded_python_uses_only_owner_script_import_directory(self) -> None:
         buffer = io.BytesIO()
@@ -271,7 +271,7 @@ class WindowsNativeTest(unittest.TestCase):
                     result.stdout.decode("utf-8", errors="replace"),
                 )
                 self.assertIn("не подключён", result.stdout.decode("utf-8"))
-                command = f'cmd.exe /d /s /c ""{folder / "Установить.cmd"}""'
+                command = f'cmd.exe /d /s /c ""{folder / "Install.cmd"}""'
                 result = subprocess.run(
                     command,
                     input=b"",

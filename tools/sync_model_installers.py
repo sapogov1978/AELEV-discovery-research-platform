@@ -57,7 +57,7 @@ def generated(root: Path) -> dict[str, bytes]:
             "python": runtime,
             "source_files": files,
         }
-        result[prefix + "/Установить.cmd"] = (
+        result[prefix + "/Install.cmd"] = (
             (TEMPLATES / "CheckoutInstall.cmd")
             .read_bytes()
             .replace(b"\r\n", b"\n")
@@ -78,7 +78,14 @@ def main() -> int:
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     errors = []
-    for name, expected in generated(root).items():
+    outputs = generated(root)
+    if args.check:
+        errors.extend(
+            path.relative_to(root).as_posix()
+            for path in (root / "models").glob("*/*.cmd")
+            if path.relative_to(root).as_posix() not in outputs
+        )
+    for name, expected in outputs.items():
         path = root / name
         if args.check:
             if not path.is_file() or path.read_bytes().replace(
