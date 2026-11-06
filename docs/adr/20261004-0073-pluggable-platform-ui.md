@@ -137,5 +137,5 @@ Keycloak остаётся владельцем человеческой иден
 - [ADR-0049](20260901-0049-discovery-registry-engine-service-boundaries.md)
 - [ADR-0072](20261003-0072-owner-local-process-control.md)
 - [Развёртывание](../architecture/21-deployment.md)
-- [Текущая спецификация Platform UI](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/platform-ui/SPEC.md)
-- [Текущая поставка Platform UI](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/platform-ui/README.md)
+- [Текущая спецификация Platform UI](https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/09ebda2e8e2b6a27718cec36da9c9e35694eb1ff/platform-ui/SPEC.md)
+- [Текущая поставка Platform UI](https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/09ebda2e8e2b6a27718cec36da9c9e35694eb1ff/platform-ui/README.md)

@@ -33,8 +33,8 @@ OTLP технической телеметрии не заменяет Kafka и 
 
 ## Ссылки
 
-- [Компонент](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/observability/README.md)
-- [Спецификация](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/observability/SPEC.md)
+- [Компонент](https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/09ebda2e8e2b6a27718cec36da9c9e35694eb1ff/observability/README.md)
+- [Спецификация](https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/09ebda2e8e2b6a27718cec36da9c9e35694eb1ff/observability/SPEC.md)
 - [Развёртывание](../architecture/21-deployment.md)
 - [Исторические границы](20261008-0090-infrastructure-configuration-boundaries.md)
 - [Историческое размещение](20261009-0094-flat-infrastructure-orchestration-files.md)

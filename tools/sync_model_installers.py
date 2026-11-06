@@ -37,11 +37,7 @@ def generated(root: Path) -> dict[str, bytes]:
         external = service.startswith(infrastructure_dependency.PREFIX)
         if external:
             infrastructure_dependency.ensure(root)
-            paths = [
-                name
-                for name in infrastructure_dependency.load(root)["files"]
-                if name.startswith(service + "/")
-            ]
+            paths = list(infrastructure_dependency.service_inventory(root, service))
         else:
             paths = (
                 subprocess.check_output(

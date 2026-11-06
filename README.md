@@ -4,7 +4,7 @@ Discovery Research Platform (DRP) is a domain-neutral product for defining web r
 
 DRP is a general-purpose research and discovery platform. It is not a trading, investment, financial-market, market-data, portfolio, capital-allocation, brokerage, or order-execution system; its build contains no contracts, services, runtime roles, or application semantics for those purposes. A downstream consumer chooses its own research objective outside the product boundary.
 
-Репозиторий содержит прикладной продукт: Research Management и Discovery Engine. Каноническая инфраструктура находится в отдельном [Platform Infrastructure](https://github.com/sapogov1978/platform-infrastructure), а необходимый закреплённый выпуск получается автоматически при первом запуске. [Порядок работы с отдельными репозиториями](docs/operations/multiple-repositories.md) описывает установку, общий экземпляр и обновление.
+Репозиторий содержит прикладной продукт: Research Management и Discovery Engine. Каноническая инфраструктура находится в отдельном [Platform Infrastructure](https://github.com/sapogov1978/AELEV-platform-infrastructure), а необходимый закреплённый выпуск получается автоматически при первом запуске. [Порядок работы с отдельными репозиториями](docs/operations/multiple-repositories.md) описывает установку, общий экземпляр и обновление.
 
 ## Product areas
 

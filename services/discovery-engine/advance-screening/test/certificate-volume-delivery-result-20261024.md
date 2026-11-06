@@ -2,7 +2,7 @@
 
 ## Согласованный объём
 
-Два существующих оператора PostgreSQL и Telemetry Delivery доставляют только уже одобренные публичные leaf/issuer и отчёты в точные volumes владельца. CA, ключи, права, исходные одобрения, label/интервал таймеров и история сохраняются. Runtime не получает CA-ключей, операторского state или Docker socket. Провайдеры, рабочие роли и очередь этим этапом не перезапускаются. [Канонический интерфейс](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/CERTIFICATE_DELIVERY.md) отделяет обновление публичного помощника от выдачи новых прав.
+Два существующих оператора PostgreSQL и Telemetry Delivery доставляют только уже одобренные публичные leaf/issuer и отчёты в точные volumes владельца. CA, ключи, права, исходные одобрения, label/интервал таймеров и история сохраняются. Runtime не получает CA-ключей, операторского state или Docker socket. Провайдеры, рабочие роли и очередь этим этапом не перезапускаются. [Канонический интерфейс](https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/09ebda2e8e2b6a27718cec36da9c9e35694eb1ff/CERTIFICATE_DELIVERY.md) отделяет обновление публичного помощника от выдачи новых прав.
 
 ## Реализация и отказы
 

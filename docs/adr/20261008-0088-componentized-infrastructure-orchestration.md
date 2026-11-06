@@ -57,7 +57,7 @@
 
 ## Связанные документы
 
-- [Инфраструктура](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/README.md)
+- [Инфраструктура](https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/09ebda2e8e2b6a27718cec36da9c9e35694eb1ff/README.md)
 - [Развёртывание](../architecture/21-deployment.md)
 - [Самодостаточная поставка](20261007-0082-self-contained-service-delivery.md)
 - [Инфраструктурный translator-service](20261008-0087-infrastructure-translator-service.md)

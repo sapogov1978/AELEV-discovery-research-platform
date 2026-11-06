@@ -51,8 +51,8 @@
 
 ## Связанные документы
 
-- [Инфраструктура](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/README.md)
-- [MinIO](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/minio/README.md)
+- [Инфраструктура](https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/09ebda2e8e2b6a27718cec36da9c9e35694eb1ff/README.md)
+- [MinIO](https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/09ebda2e8e2b6a27718cec36da9c9e35694eb1ff/minio/README.md)
 - [Развёртывание](../architecture/21-deployment.md)
 - [Компонентная поставка инфраструктуры](20261008-0088-componentized-infrastructure-orchestration.md)
 - [Границы конфигурации инфраструктуры](20261008-0090-infrastructure-configuration-boundaries.md)

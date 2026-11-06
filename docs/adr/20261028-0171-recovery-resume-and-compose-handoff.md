@@ -66,5 +66,5 @@ Platform UI продолжает возвращать эффективное `st
 - [ADR-0148](20261018-0148-bounded-local-infrastructure-recovery.md)
 - [ADR-0155](20261023-0155-automatic-recovery-after-cooldown.md)
 - [Развёртывание](../architecture/21-deployment.md#автоматическое-восстановление-локальных-процессов)
-- [Контейнерный оператор](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/SPEC.md#контейнерный-оператор-восстановления)
+- [Контейнерный оператор](https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/09ebda2e8e2b6a27718cec36da9c9e35694eb1ff/SPEC.md#контейнерный-оператор-восстановления)
 - [Platform UI injection](../api/platform-ui-injection.md)

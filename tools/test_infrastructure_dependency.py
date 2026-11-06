@@ -7,6 +7,7 @@ import json
 import os
 import tempfile
 import unittest
+import urllib.request
 import zipfile
 from pathlib import Path
 from unittest import mock
@@ -23,6 +24,57 @@ def archive(entries: list[tuple[str, bytes]]) -> bytes:
 
 
 class DependencyTest(unittest.TestCase):
+    def test_flat_release_installs_without_an_extra_source_prefix(self) -> None:
+        with (
+            tempfile.TemporaryDirectory() as temporary,
+            mock.patch.dict(os.environ, {}, clear=True),
+        ):
+            root = Path(temporary).resolve()
+            value, _ = self.fixture(root)
+            name = "kafka/compose.yml"
+            data = b"services: {}\n"
+            value.update(
+                schema_version=2,
+                repository=dependency.REPOSITORY,
+                excluded_roots=[".codex", "graphify-out"],
+                files={name: {"sha256": dependency.digest(data), "text": True}},
+            )
+            content = archive([(name, data)])
+            value["archive_sha256"] = dependency.digest(content)
+            (root / "dependencies/infrastructure.lock.json").write_text(
+                json.dumps(value)
+            )
+            with mock.patch.object(dependency, "download", return_value=content):
+                installation = dependency.ensure(root)
+            self.assertEqual((installation / "kafka/compose.yml").read_bytes(), data)
+            self.assertFalse((installation / "services").exists())
+            self.assertFalse(dependency.verify(root))
+
+    def test_private_repository_rename_keeps_auth_only_on_same_api_origin(self) -> None:
+        request = urllib.request.Request(
+            "https://api.github.com/repos/old/releases/assets/1",
+            headers={"Authorization": "Bearer fixture"},
+        )
+        redirect = dependency.PrivateRedirect()
+        same = redirect.redirect_request(
+            request,
+            None,
+            302,
+            "rename",
+            {},
+            "https://api.github.com/repositories/1/releases/assets/1",
+        )
+        cross = redirect.redirect_request(
+            request,
+            None,
+            302,
+            "asset",
+            {},
+            "https://release-assets.githubusercontent.com/example",
+        )
+        self.assertEqual(same.get_header("Authorization"), "Bearer fixture")
+        self.assertIsNone(cross.get_header("Authorization"))
+
     def fixture(self, root: Path) -> tuple[dict, bytes]:
         name = "services/infrastructure/compose.yml"
         data = b"services: {}\n"

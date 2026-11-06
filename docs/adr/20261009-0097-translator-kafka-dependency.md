@@ -71,7 +71,7 @@ Compose не управляет Docker daemon другого сервера. П�
 
 ## Связанные документы
 
-- [Поставка translator-service](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/translator-service/README.md)
+- [Поставка translator-service](https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/09ebda2e8e2b6a27718cec36da9c9e35694eb1ff/translator-service/README.md)
 - [Компонентная инфраструктура](20261008-0088-componentized-infrastructure-orchestration.md)
 - [Владение Kafka topics](20261008-0091-service-owned-kafka-topics.md)
 - [Независимая поставка translator-service](20261009-0096-consumer-agnostic-scalable-translator.md)

@@ -58,6 +58,6 @@ Docker-сеть является только механизмом совмес�
 
 - [Развёртывание](../architecture/21-deployment.md)
 - [Архитектура Discovery](../architecture/05-discovery-services.md)
-- [Инфраструктура](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/README.md)
+- [Инфраструктура](https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/09ebda2e8e2b6a27718cec36da9c9e35694eb1ff/README.md)
 - [Zone Ingestion](../../services/discovery-engine/zone-ingestion/README.md)
 - [Base Screening](../../services/discovery-engine/base-screening/README.md)

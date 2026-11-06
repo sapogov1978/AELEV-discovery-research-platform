@@ -61,7 +61,7 @@ def source_archive(root: Path, directory: Path, key: str) -> Path:
             str(source),
             "fetch",
             "--depth=1",
-            "git@github.com:sapogov1978/platform-infrastructure.git",
+            "git@github.com:" + dependency.REPOSITORY + ".git",
             lock["source_commit"],
         ],
         env=environment,
@@ -89,12 +89,18 @@ def source_archive(root: Path, directory: Path, key: str) -> Path:
             str(source),
             "archive",
             lock["source_commit"],
-            "services/infrastructure",
+            *(
+                [dependency.PREFIX.rstrip("/")]
+                if lock.get("schema_version", 1) == 1
+                else []
+            ),
         ]
     )
     records = {}
     with tarfile.open(fileobj=io.BytesIO(raw)) as archive:
         for member in archive:
+            if member.name.split("/", 1)[0] in lock.get("excluded_roots", []):
+                continue
             if member.isdir():
                 continue
             if (

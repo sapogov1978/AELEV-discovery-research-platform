@@ -8,6 +8,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 
 LINK = re.compile(r"\[([^]]+)]\(([^)]+)\)")
@@ -79,9 +80,13 @@ def main() -> int:
         if kind in {"direct", "lineage"}:
             source_path = entry.get("source_path")
             source_hash = entry.get("source_sha256")
-            if not isinstance(source_path, str) or not source_path.startswith("docs/adr/"):
+            if not isinstance(source_path, str) or not source_path.startswith(
+                "docs/adr/"
+            ):
                 fail(errors, f"source path missing: {relative}")
-            if not isinstance(source_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", source_hash):
+            if not isinstance(source_hash, str) or not re.fullmatch(
+                r"[0-9a-f]{64}", source_hash
+            ):
                 fail(errors, f"source hash missing: {relative}")
 
     actual_adrs = {
@@ -106,16 +111,51 @@ def main() -> int:
             if href.split("#", 1)[0].endswith("docs/adr/INDEX.md"):
                 fail(errors, f"generic ADR index link: {document.relative_to(root)}")
                 continue
-            target = (document.parent / href.split("#", 1)[0]).resolve()
+            if href.startswith(("https://", "http://")):
+                parts = urlsplit(href).path.split("/")
+                if (
+                    urlsplit(href).netloc != "github.com"
+                    or len(parts) < 8
+                    or parts[1] != "sapogov1978"
+                    or parts[2].lower()
+                    not in {
+                        "aelev-platform-infrastructure",
+                        "platform-infrastructure",
+                        "discovery-research-platform",
+                        "aelev",
+                    }
+                    or parts[3] != "blob"
+                    or not re.fullmatch(r"[0-9a-f]{40}", parts[4])
+                    or parts[5:7] != ["docs", "adr"]
+                    or ".." in parts
+                ):
+                    fail(
+                        errors,
+                        f"unversioned or unknown ADR reference: {document.relative_to(root)} -> {href}",
+                    )
+                    continue
+                target = root / "/".join(parts[5:])
+            else:
+                target = (document.parent / href.split("#", 1)[0]).resolve()
             if not target.is_file():
-                fail(errors, f"missing concrete ADR target: {document.relative_to(root)} -> {href}")
+                fail(
+                    errors,
+                    f"missing concrete ADR target: {document.relative_to(root)} -> {href}",
+                )
                 continue
-            relative = target.relative_to(root).as_posix()
+            dependency_adrs = root / "services/infrastructure/docs/adr"
+            if target.is_relative_to(dependency_adrs):
+                relative = "docs/adr/" + target.relative_to(dependency_adrs).as_posix()
+            else:
+                relative = target.relative_to(root).as_posix()
             concrete_service_adrs.add(relative)
             if relative not in by_path:
                 fail(errors, f"service ADR absent from lineage: {relative}")
     if len(concrete_service_adrs) < 60:
-        fail(errors, f"too few concrete service ADR targets: {len(concrete_service_adrs)}")
+        fail(
+            errors,
+            f"too few concrete service ADR targets: {len(concrete_service_adrs)}",
+        )
 
     api_root = root / "docs/api"
     for name, minimum in MINIMUM_CONTRACT_LINES.items():
@@ -125,7 +165,10 @@ def main() -> int:
             continue
         lines = len(path.read_text(encoding="utf-8").splitlines())
         if lines < minimum:
-            fail(errors, f"normative contract collapsed: docs/api/{name} has {lines} lines, expected at least {minimum}")
+            fail(
+                errors,
+                f"normative contract collapsed: docs/api/{name} has {lines} lines, expected at least {minimum}",
+            )
 
     trace_entries = traceability.get("entries")
     if not isinstance(trace_entries, list) or len(trace_entries) < 10:
@@ -141,7 +184,10 @@ def main() -> int:
                 fail(errors, f"duplicate traceability id: {entry_id}")
             seen_ids.add(entry_id)
             for field in ("behavior", "owner"):
-                if not isinstance(entry.get(field), str) or not str(entry[field]).strip():
+                if (
+                    not isinstance(entry.get(field), str)
+                    or not str(entry[field]).strip()
+                ):
                     fail(errors, f"traceability {entry_id} lacks {field}")
             for field in ("adrs", "contracts", "artifacts", "tests"):
                 values = entry.get(field)
@@ -150,9 +196,15 @@ def main() -> int:
                     continue
                 for value in values:
                     if not isinstance(value, str) or not (root / value).exists():
-                        fail(errors, f"traceability {entry_id} missing {field} path: {value}")
+                        fail(
+                            errors,
+                            f"traceability {entry_id} missing {field} path: {value}",
+                        )
                     if field == "adrs" and value not in by_path:
-                        fail(errors, f"traceability {entry_id} ADR absent from lineage: {value}")
+                        fail(
+                            errors,
+                            f"traceability {entry_id} ADR absent from lineage: {value}",
+                        )
 
     if errors:
         print("Architecture traceability validation failed:")

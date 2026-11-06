@@ -268,7 +268,8 @@
       "owner": "DRP installer / Platform Infrastructure",
       "adrs": [
         "docs/adr/20261105-0011-independent-infrastructure-dependency.md",
-        "docs/adr/20261105-0001-independent-infrastructure-product.md"
+        "docs/adr/20261105-0001-independent-infrastructure-product.md",
+        "docs/adr/20261106-0002-infrastructure-repository-layout.md"
       ],
       "contracts": [
         "docs/api/installation.md"

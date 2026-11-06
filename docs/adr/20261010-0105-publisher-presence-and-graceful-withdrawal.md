@@ -61,4 +61,4 @@ SQLite оболочки сохраняет только прежнюю прои�
 - [ADR-0102](20261009-0102-owner-controlled-shared-refresh-indicator.md)
 - [Контракт инъекции](../api/platform-ui-injection.md)
 - [Архитектура интерфейса](../architecture/22-platform-ui.md)
-- [Поставка оболочки](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/platform-ui/README.md)
+- [Поставка оболочки](https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/09ebda2e8e2b6a27718cec36da9c9e35694eb1ff/platform-ui/README.md)

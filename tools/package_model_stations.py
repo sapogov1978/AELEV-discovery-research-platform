@@ -87,13 +87,11 @@ def digest(content: bytes) -> str:
 def owner_files(root: Path, service: str) -> dict[str, bytes]:
     if service.startswith("services/infrastructure/"):
         installation = infrastructure_dependency.ensure(root)
-        lock = infrastructure_dependency.load(root)
         return {
             name: (
                 installation / name[len(infrastructure_dependency.PREFIX) :]
             ).read_bytes()
-            for name in lock["files"]
-            if name.startswith(service + "/")
+            for name in infrastructure_dependency.service_inventory(root, service)
         }
     source = subprocess.check_output(
         ["git", "archive", "--format=tar", "HEAD", service], cwd=root

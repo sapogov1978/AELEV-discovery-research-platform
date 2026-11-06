@@ -173,3 +173,5 @@
 - [ADR-0163: Deep Screening повторяет смысловую структуру Advance Screening](obsolete/20261027-0163-deep-screening-advance-presentation.md) — Заменён ADR-0164, потому что ошибочно размещал эксплуатационные панели одновременно с очередью
 - [ADR-0165: Автоматическое сопровождение локальных сертификатов наблюдения](obsolete/20261027-0165-local-observation-certificate-lifecycle.md) — Заменён ADR-0166
 - [ADR-0174: Точный адрес является самостоятельной кандидатной точкой наблюдения](obsolete/20261029-0174-exact-location-is-the-sensor-candidate.md) — Заменён ADR-0177
+
+- `INFRA-ADR-0002` — [имя репозитория и исходники в корне](20261106-0002-infrastructure-repository-layout.md); проекция решения владельца инфраструктуры.

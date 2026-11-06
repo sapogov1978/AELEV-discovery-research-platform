@@ -59,5 +59,5 @@
 ## Связанные документы
 
 - [ADR-0148](20261018-0148-bounded-local-infrastructure-recovery.md)
-- [Спецификация оператора](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/SPEC.md#контейнерный-оператор-восстановления)
+- [Спецификация оператора](https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/09ebda2e8e2b6a27718cec36da9c9e35694eb1ff/SPEC.md#контейнерный-оператор-восстановления)
 - [Развёртывание](../architecture/21-deployment.md#автоматическое-восстановление-локальных-процессов)

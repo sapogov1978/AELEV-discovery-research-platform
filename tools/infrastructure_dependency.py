@@ -19,6 +19,8 @@ import zipfile
 from pathlib import Path, PurePosixPath
 
 PREFIX = "services/infrastructure/"
+REPOSITORY = "sapogov1978/AELEV-platform-infrastructure"
+LEGACY_REPOSITORY = "sapogov1978/platform-infrastructure"
 MAX_ARCHIVE = 64 * 1024 * 1024
 MAX_TOTAL = 128 * 1024 * 1024
 
@@ -30,17 +32,26 @@ def digest(data: bytes, text: bool = False) -> str:
 def load(root: Path) -> dict:
     value = json.loads((root / "dependencies/infrastructure.lock.json").read_text())
     if (
-        value.get("schema_version") != 1
-        or value.get("repository") != "sapogov1978/platform-infrastructure"
+        value.get("schema_version") not in {1, 2}
+        or value.get("repository") not in {REPOSITORY, LEGACY_REPOSITORY}
         or not isinstance(value.get("files"), dict)
         or not value["files"]
         or len(value.get("archive_sha256", "")) != 64
     ):
         raise ValueError("INFRASTRUCTURE_LOCK_INVALID")
+    if value["schema_version"] == 2 and value.get("excluded_roots") != [
+        ".codex",
+        "graphify-out",
+    ]:
+        raise ValueError("INFRASTRUCTURE_LOCK_EXCLUSIONS_INVALID")
     for name, record in value["files"].items():
         relative = PurePosixPath(name)
         if (
-            not name.startswith(PREFIX)
+            not name
+            or relative.is_absolute()
+            or relative.as_posix() == "."
+            or (value["schema_version"] == 1 and not name.startswith(PREFIX))
+            or (value["schema_version"] == 2 and name.startswith(PREFIX))
             or relative.as_posix() != name
             or ".." in relative.parts
             or "\\" in name
@@ -50,6 +61,19 @@ def load(root: Path) -> dict:
         ):
             raise ValueError("INFRASTRUCTURE_LOCK_PATH_INVALID")
     return value
+
+
+def relative_path(lock: dict, name: str) -> str:
+    return name[len(PREFIX) :] if lock["schema_version"] == 1 else name
+
+
+def service_inventory(root: Path, service: str) -> dict:
+    lock = load(root)
+    return {
+        PREFIX + relative_path(lock, name): record
+        for name, record in lock["files"].items()
+        if (PREFIX + relative_path(lock, name)).startswith(service + "/")
+    }
 
 
 def home(root: Path) -> Path:
@@ -73,7 +97,11 @@ class PrivateRedirect(urllib.request.HTTPRedirectHandler):
         if result is not None:
             if urllib.parse.urlsplit(new_url).scheme != "https":
                 raise ValueError("INFRASTRUCTURE_REDIRECT_INVALID")
-            result.remove_header("Authorization")
+            if (
+                urllib.parse.urlsplit(new_url).netloc
+                != urllib.parse.urlsplit(request.full_url).netloc
+            ):
+                result.remove_header("Authorization")
         return result
 
 
@@ -87,7 +115,7 @@ def download(lock: dict) -> bytes:
     else:
         url = lock["archive_url"]
         parsed = urllib.parse.urlsplit(url)
-        expected = "/repos/sapogov1978/platform-infrastructure/releases/assets/"
+        expected = "/repos/" + lock["repository"] + "/releases/assets/"
         if (
             parsed.scheme != "https"
             or parsed.netloc != "api.github.com"
@@ -159,7 +187,7 @@ def verify(root: Path, lock: dict | None = None) -> list[str]:
     installation = home(root)
     missing = []
     for name, record in lock["files"].items():
-        path = installation / name[len(PREFIX) :]
+        path = installation / relative_path(lock, name)
         no_links(path)
         if not path.exists():
             missing.append(name)
@@ -188,7 +216,7 @@ def ensure(root: Path) -> Path:
             # Validate the entire archive before writing any provider source.
             files = unpack(download(lock), lock)
             for name in missing:
-                path = installation / name[len(PREFIX) :]
+                path = installation / relative_path(lock, name)
                 no_links(path)
                 path.parent.mkdir(parents=True, exist_ok=True)
                 content, mode = files[name]

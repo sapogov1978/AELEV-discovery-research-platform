@@ -63,6 +63,6 @@
 ## Связанные документы
 
 - [Развёртывание](../architecture/21-deployment.md)
-- [Поставка и руководство](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/public-egress-gateway/README.md)
-- [Спецификация](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/public-egress-gateway/SPEC.md)
+- [Поставка и руководство](https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/09ebda2e8e2b6a27718cec36da9c9e35694eb1ff/public-egress-gateway/README.md)
+- [Спецификация](https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/09ebda2e8e2b6a27718cec36da9c9e35694eb1ff/public-egress-gateway/SPEC.md)
 - [ADR-0074](obsolete/20261004-0074-service-owned-egress-dependencies.md), [ADR-0089](20261008-0089-compose-owned-local-networks.md), [ADR-0113](20261012-0113-infrastructure-plan-stability.md)

@@ -20,7 +20,7 @@
   "service_root": "services/infrastructure/translator-service",
   "source_bundle": {
     "path": "_files/source.zip",
-    "sha256": "f054924f42442b5ae481f0ee4af3aea7ccecc7a37f0679b148b7a66548b1a964"
+    "sha256": "330214bf5ab338f824db3d97de24dcafc671501a4c4f6a665ccc8bada0a3337a"
   },
   "source_files": {
     "services/infrastructure/translator-service/.dockerignore": {
@@ -36,7 +36,7 @@
       "text": true
     },
     "services/infrastructure/translator-service/CHANGELOG.md": {
-      "sha256": "237436c566a7153c3d732e61922d714a4d2d0cd623cf50a90317a0c19586a367",
+      "sha256": "85049a5b3fa58e293085859427bc2a2d3d2c040b086e3a7c5dd703e633da2021",
       "text": true
     },
     "services/infrastructure/translator-service/Dockerfile": {
@@ -44,15 +44,15 @@
       "text": true
     },
     "services/infrastructure/translator-service/ENDPOINTS.md": {
-      "sha256": "af5693420b421e6fe6263c196976e17ebb9363c2192ac78debe2b27f7a0095de",
+      "sha256": "5bccc07a0df6452cd60140aa3a311d05a347f52d0d8c6c65dd6e2b1b7eed8bc5",
       "text": true
     },
     "services/infrastructure/translator-service/README.md": {
-      "sha256": "b0708dbd21356c75d335046a82a8088951d8db9af3a03833795142e7c13b7ecf",
+      "sha256": "3dfebec84de4000b1a77aeaf485882c7eaf74525345e886e2d9dec1272b7d23b",
       "text": true
     },
     "services/infrastructure/translator-service/SPEC.md": {
-      "sha256": "59f5048544fc22f9bfbc9a73e5fcfe13f2cacea3088371bdf5586ff0acb14144",
+      "sha256": "1bc622d3fe7b2bef544e84f27d668225670caa44553cf48c2d82e7d384b656f1",
       "text": true
     },
     "services/infrastructure/translator-service/TASKS.md": {
@@ -60,7 +60,7 @@
       "text": true
     },
     "services/infrastructure/translator-service/USER_MANUAL.md": {
-      "sha256": "134f64a65d349fa7b969261f70c4104f8d07dab40ea4d26bb0a3f98e0c744902",
+      "sha256": "9141829b410ff9019b1d2755d0d1ee845d785e6b582e2540d4c01f74d2dd4b06",
       "text": true
     },
     "services/infrastructure/translator-service/alembic.ini": {
@@ -148,7 +148,7 @@
       "text": true
     },
     "services/infrastructure/translator-service/index.md": {
-      "sha256": "0b46ce7a8ebe6cbcfe3d1ec9d927889936acc798821e3a2569c3231bed8cb224",
+      "sha256": "a57182df72818cf93867be3ea0bd1c18546c577db6dc15cf7d891ab8670c63dc",
       "text": true
     },
     "services/infrastructure/translator-service/observability/prometheus.yml": {
@@ -301,9 +301,9 @@
     }
   },
   "source_release": {
-    "archive_sha256": "d8863dab28c288e4cbc84922d042703def544f406099d45c1930e95362cc28d7",
-    "repository": "sapogov1978/platform-infrastructure",
-    "source_commit": "f617b7075599c37781d3b8d68809c50fc934bee9",
-    "version": "0.1.2"
+    "archive_sha256": "db0bb9f4aaf9c904b04ca3222cc7aed200be703b7e3f72165bfaa18f4ae70532",
+    "repository": "sapogov1978/AELEV-platform-infrastructure",
+    "source_commit": "09ebda2e8e2b6a27718cec36da9c9e35694eb1ff",
+    "version": "0.2.0"
   }
 }

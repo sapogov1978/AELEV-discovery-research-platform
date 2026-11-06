@@ -43,4 +43,4 @@
 
 ## Связанные документы
 
-- [Контракт](../api/translation.md), [SPEC](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/translator-service/SPEC.md), [README](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/translator-service/USER_MANUAL.md#группы-и-операции-swagger), [руководство](https://github.com/sapogov1978/platform-infrastructure/blob/f617b7075599c37781d3b8d68809c50fc934bee9/services/infrastructure/translator-service/USER_MANUAL.md#группы-и-операции-swagger).
+- [Контракт](../api/translation.md), [SPEC](https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/09ebda2e8e2b6a27718cec36da9c9e35694eb1ff/translator-service/SPEC.md), [README](https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/09ebda2e8e2b6a27718cec36da9c9e35694eb1ff/translator-service/USER_MANUAL.md#группы-и-операции-swagger), [руководство](https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/09ebda2e8e2b6a27718cec36da9c9e35694eb1ff/translator-service/USER_MANUAL.md#группы-и-операции-swagger).
