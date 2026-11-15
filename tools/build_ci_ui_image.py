@@ -26,14 +26,16 @@ def main() -> int:
         "VITE_KEYCLOAK_ORIGIN": "https://identity.drp.invalid",
         "VITE_PLATFORM_UI_ORIGIN": "https://shell.drp.invalid",
         "VITE_SWAGGER_URL": "https://owner.drp.invalid/docs",
-        "AELEV_DSS_PLATFORM_UI_ORIGIN": "https://shell.drp.invalid",
-        "AELEV_DSC_PLATFORM_UI_ORIGIN": "https://shell.drp.invalid",
-        "AELEV_ASC_KEYCLOAK_URL": "https://identity.drp.invalid/realms/drp",
-        "AELEV_ASC_KEYCLOAK_REALM": "drp",
-        "AELEV_ASC_KEYCLOAK_CLIENT_ID": "drp-ci",
-        "AELEV_ASC_KEYCLOAK_ORIGIN": "https://identity.drp.invalid",
-        "AELEV_ASC_PLATFORM_UI_ORIGIN": "https://shell.drp.invalid",
     }
+    for owner in ("ASC", "DSS", "DSC"):
+        for setting in (
+            "KEYCLOAK_URL",
+            "KEYCLOAK_REALM",
+            "KEYCLOAK_CLIENT_ID",
+            "KEYCLOAK_ORIGIN",
+            "PLATFORM_UI_ORIGIN",
+        ):
+            origins[f"AELEV_{owner}_{setting}"] = origins[f"VITE_{setting}"]
     command = ["docker", "build", "--tag", arguments.tag]
     if arguments.suite == "services/infrastructure/platform-ui":
         command.extend(["--target", "ui"])
@@ -41,7 +43,7 @@ def main() -> int:
             for name in ("NODE_IMAGE", "NGINX_IMAGE", "PYTHON_IMAGE"):
                 prefix = "AELEV_INFRASTRUCTURE_PLATFORM_UI_" + name + "="
                 if line.startswith(prefix):
-                    origins[name] = line[len(prefix):]
+                    origins[name] = line[len(prefix) :]
     for key, value in origins.items():
         command.extend(["--build-arg", f"{key}={value}"])
     command.append(str(root / arguments.suite))

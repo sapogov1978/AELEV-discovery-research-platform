@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1794780155.6776092,
-    "seen": 1794780186.003215,
-    "ast_hash": "85d921277811c06e0cc88197f08b60bf",
+    "mtime": 1794780217.5095906,
+    "seen": 1794780266.311266,
+    "ast_hash": "f1e9540bb69645d11278850c2d5191b7",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -6169,9 +6169,9 @@
     "semantic_hash": ""
   },
   "tools/build_ci_ui_image.py": {
-    "mtime": 1793839981.8895507,
-    "seen": 1793840214.038827,
-    "ast_hash": "df6a6ddc7165492e062ec57456b70444",
+    "mtime": 1794780241.8488295,
+    "seen": 1794780266.31083,
+    "ast_hash": "400b19ee44a3cf0addc26b6374200802",
     "semantic_hash": ""
   },
   "tools/image_evidence.py": {
@@ -6862,6 +6862,12 @@
     "mtime": 1794777904.2941222,
     "seen": 1794777960.8730628,
     "ast_hash": "75747052fb2eea0862071997a46bc745",
+    "semantic_hash": ""
+  },
+  "tools/test_build_ci_ui_image.py": {
+    "mtime": 1794780241.8492298,
+    "seen": 1794780266.311164,
+    "ast_hash": "b7c6f5460834cb174335e244c2d3326f",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {
