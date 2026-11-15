@@ -4,10 +4,11 @@
 from collections.abc import Callable
 from typing import TYPE_CHECKING
 
-from aelev_delivery.journal import SNAPSHOT_TOPIC, DeliveryJournal
+from aelev_delivery.journal import SNAPSHOT_TOPIC
 from aelev_delivery.runtime import DeliveryRuntime
 
 from base_screening import health_heartbeat as health
+from base_screening.delivery_routes import create_journal
 
 if TYPE_CHECKING:
     from base_screening.repository import Repository
@@ -42,7 +43,7 @@ def run(repository: "Repository") -> None:
             raise ValueError("UNDECLARED_OWNER_DELIVERY_INPUT")
 
     runtime = DeliveryRuntime(
-        DeliveryJournal(repository._engine, "base-screening"),
+        create_journal(repository._engine),
         _kafka_configuration("base-screening-durable-delivery"),
         accept,
     )

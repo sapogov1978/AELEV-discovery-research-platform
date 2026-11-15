@@ -1,0 +1,10 @@
+.owner-detail.compute-journal { box-sizing: border-box; width: min(900px, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 1.25rem; border: 1px solid #29463d; border-radius: .8rem; background: #091512; color: #e8f2ee; overflow: auto; }
+.owner-detail.compute-journal::backdrop { background: rgb(0 0 0 / 65%); }
+.owner-detail.compute-journal .tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.owner-detail.compute-journal .tabs > button { flex: 1 1 12rem; }
+.owner-detail.compute-journal pre { max-height: 18rem; max-width: 100%; margin: .75rem 0; padding: .8rem; border: 1px solid #29463d; border-radius: .6rem; background: #08130f; color: #dbe9e4; white-space: pre-wrap; overflow-wrap: anywhere; overflow: auto; text-align: left; }
+.owner-detail.compute-journal small { overflow-wrap: anywhere; }
+.owner-detail.compute-journal label { display: grid; gap: .5rem; margin: 1rem 0; }
+.owner-detail.compute-journal .card-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.owner-detail.compute-journal > button:last-child { margin-top: 1rem; }
+@media (max-width: 560px) { .owner-detail.compute-journal { padding: .8rem; } }

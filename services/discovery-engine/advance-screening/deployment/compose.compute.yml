@@ -1,62 +1,38 @@
-name: ${AELEV_ASC_COMPUTE_PROJECT:?set compute installation project}
+name: ${AELEV_ASC_COMPUTE_PROJECT:?set compute provider project}
 
 services:
-  advance-screening-compute-enrollment:
-    image: ${AELEV_ASC_INSTALLER_IMAGE:?set exact approved installer image by digest}
-    command: [compute, --invitation, /run/bootstrap/invitation.json, --root, /var/lib/aelev-compute]
-    read_only: true
-    tmpfs: ["/tmp:size=32m,mode=1777"]
-    cap_drop: [ALL]
-    security_opt: [no-new-privileges:true]
+  advance-screening-compute-provider:
+    image: ${AELEV_ASC_COMPUTE_IMAGE:?set exact admitted provider image by digest}
+    ports:
+      - "${AELEV_ASC_COMPUTE_BIND_ADDRESS:-0.0.0.0}:${AELEV_ASC_COMPUTE_PUBLIC_PORT:-18485}:18485"
     volumes:
-      - advance-screening-compute-state:/var/lib/aelev-compute
       - type: bind
-        source: ${AELEV_ASC_COMPUTE_INVITATION:-./runtime/initial-invitation.json}
-        target: /run/bootstrap/invitation.json
+        source: ${AELEV_ASC_COMPUTE_TLS_ROOT:-./secrets/compute-provider}
+        target: /run/secrets/compute-provider
         read_only: true
         bind: {create_host_path: false}
-    restart: "no"
-    mem_limit: 256m
-    pids_limit: 64
-  advance-screening-compute-runtime:
+      - type: bind
+        source: ${AELEV_ASC_COMPUTE_PROVIDER_SECRET_FILE:?set provider API secret file}
+        target: /run/secrets/provider/credential.env
+        read_only: true
+        bind: {create_host_path: false}
+    group_add:
+      - "${AELEV_ASC_COMPUTE_PROVIDER_SECRET_GID:?set provider credential group}"
+    read_only: true
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
     labels:
-      io.aelev.recovery.registration: unguarded-automatic-v1
-    image: ${AELEV_ASC_COMPUTE_IMAGE:?set exact approved compute image by digest}
-    depends_on:
-      advance-screening-compute-prepare: {condition: service_completed_successfully}
-    read_only: true
-    tmpfs: ["/tmp:size=64m,mode=1777"]
-    cap_drop: [ALL]
-    security_opt: [no-new-privileges:true]
-    volumes:
-      - advance-screening-compute-state:/var/lib/aelev-compute
-    ports:
-      - "${AELEV_ASC_COMPUTE_BIND_ADDRESS:?set compute listen address}:${AELEV_ASC_COMPUTE_PUBLIC_PORT:?set compute TLS port}:18190"
-    restart: "on-failure:3"
-    stop_grace_period: 60s
-    mem_limit: 8g
-    pids_limit: 128
-    healthcheck:
-      test: [CMD, python, -S, /opt/aelev/compute-health.py]
-      interval: 30s
-      timeout: 5s
-      retries: 3
-      start_period: 60s
-  advance-screening-compute-prepare:
-    image: ${AELEV_ASC_COMPUTE_IMAGE:?set exact approved compute image by digest}
-    command: [prepare]
-    depends_on:
-      advance-screening-compute-enrollment: {condition: service_completed_successfully}
-    read_only: true
-    tmpfs: ["/tmp:size=64m,mode=1777"]
-    cap_drop: [ALL]
-    security_opt: [no-new-privileges:true]
-    volumes:
-      - advance-screening-compute-state:/var/lib/aelev-compute
+      io.aelev.owner: advance-screening
+      io.aelev.advance-screening.compute-contract: opaque-provider-v1
     restart: "no"
-    mem_limit: 1g
-    pids_limit: 64
+    mem_limit: ${AELEV_ASC_COMPUTE_MEMORY_LIMIT:?set admitted provider memory limit}
+    pids_limit: ${AELEV_ASC_COMPUTE_PIDS_LIMIT:?set admitted provider pids limit}
+    networks: [provider-egress]
 
-volumes:
-  advance-screening-compute-state:
-    name: ${AELEV_ASC_COMPUTE_STATE_VOLUME:?set persistent compute volume}
+networks:
+  provider-egress:
+    name: ${AELEV_ASC_COMPUTE_PROVIDER_EGRESS_NETWORK:?set provider egress network}
+    ipam:
+      config:
+        - subnet: ${AELEV_ASC_COMPUTE_PROVIDER_EGRESS_SUBNET:?set a non-overlapping provider egress subnet}

@@ -56,7 +56,7 @@ RUN python -S -c 'import sqlite3; assert sqlite3.sqlite_version == "3.53.4"'
 FROM base AS runtime
 LABEL org.opencontainers.image.title="DRP Base Screening" \
     org.opencontainers.image.description="Durable public-Web base screening" \
-    org.opencontainers.image.source="https://github.com/sapogov1978/discovery-research-platform"
+    org.opencontainers.image.source="https://github.com/sapogov1978/AELEV-discovery-research-platform"
 COPY src ./src
 COPY --from=poetry-main /opt/aelev/.venv/lib/python3.13/site-packages/aelev_platform_ui_client/health.py ./publisher-health.py
 COPY alembic.ini ./alembic.ini

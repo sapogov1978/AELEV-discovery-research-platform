@@ -1,6 +1,0 @@
-services:
-  advance-screening-compute-runtime:
-    image: ${AELEV_ASC_COMPUTE_TRAINING_IMAGE:?set coordinated compute and pinned trainer image}
-    # Inference still has its own 8 GiB process guard. This container also runs
-    # the exclusive, short-lived trainer child after stopping only its engine.
-    mem_limit: 16g

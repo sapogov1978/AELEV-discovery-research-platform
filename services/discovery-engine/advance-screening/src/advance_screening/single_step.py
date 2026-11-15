@@ -10,8 +10,8 @@ from uuid import UUID
 
 from sqlalchemy import text
 
+from .compute_provider import OpaqueComputeProvider
 from .environment import database_url, require_setting
-from .qwen import QwenScreener
 from .repository import Repository
 from .worker import Worker
 
@@ -38,11 +38,13 @@ def step(
         barrier.commit()
         try:
             with repository.engine.begin() as connection:
-                connection.execute(text("""
+                connection.execute(
+                    text("""
                     UPDATE stage_single_step SET state='ABORTED',
                         finished_at=now(),error_code='ASC_SINGLE_STEP_EXPIRED'
                     WHERE state='RUNNING' AND lease_until<now()
-                """))
+                """)
+                )
                 previous = (
                     connection.execute(
                         text(
@@ -81,12 +83,15 @@ def step(
                 )
             job_id = None
             try:
-                worker.screener = QwenScreener(worker.model_path, worker.model_digest)
+                worker.screener = OpaqueComputeProvider(
+                    worker.model_path, worker.model_digest
+                )
                 worker.screener.ready()
                 lease = worker.queue.claim(
                     worker.worker_id,
                     worker.screener.bundle_digest,
                     job_id=target_job_id,
+                    policy_refs=worker.screener.policy_refs,
                 )
                 if lease is None:
                     state = "EMPTY"
@@ -147,7 +152,7 @@ def main() -> None:
             repository,
             Path(require_setting("AELEV_ASC_MODEL_FILE")),
             require_setting("AELEV_ASC_MODEL_DIGEST"),
-            loader=QwenScreener,
+            loader=OpaqueComputeProvider,
         )
         result = step(
             repository, arguments.request_id, worker, target_job_id=arguments.job_id

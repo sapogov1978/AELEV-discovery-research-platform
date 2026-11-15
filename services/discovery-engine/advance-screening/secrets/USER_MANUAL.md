@@ -8,7 +8,7 @@
 |---|---|
 | `database/` | `url`, `ca.crt`, `client.crt`, `client.key`: только собственная роль и БД |
 | `identity/` | `ca.crt`: публичный trust anchor Keycloak |
-| `qwen/` | собственные экспортированные `api.key`, `owner.json`, `config.json`, `connection.json`, `status.json`: ограниченный клиентский доступ worker к своему вычислителю; не полный нативный каталог, не CA и не ключи соседей |
+| `compute-client/` | `ca.crt`, `client.crt`, `client.key`: отдельная mTLS identity worker для непрозрачного provider endpoint; provider API keys и model configuration сюда не поступают |
 | `grafana/` | `token`, `grafana-ca.crt`: собственный ограниченный токен и публичный CA только одноразового `dashboard-publisher`, не API/worker |
 | `grafana-admin/` | закрытые операторские сведения выдачи токена; временная операторская сессия удаляется после настройки и не монтируется ни в одну роль |
 | `egress/` | собственные рабочие `ca.crt`, `client.crt`, `client.key`; CSR и запрос grant остаются у владельца, CA key и права изменения gateway сюда не поступают |

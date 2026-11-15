@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "generated_from": "docs/adr",
   "counts": {
-    "total": 163,
-    "product": 10,
+    "total": 167,
+    "product": 15,
     "direct": 71,
     "lineage": 81,
     "obsolete": 34
@@ -1763,17 +1763,18 @@
       "title": "ADR-0168: Устойчивый конвейер пакетов сенсорной поверхности Deep Screening",
       "path": "docs/adr/20261028-0168-deep-screening-durable-sensor-surface-pipeline.md",
       "kind": "direct",
-      "status": "Принят по явному требованию пользователя от 2026-10-28; частично заменён [ADR-0172](20261028-0172-discovery-scope-and-deep-operator-admission.md) в исключительности входа Advance Screening, v1 как контракте новых публикаций и обязательности модельного происхождения положительного пакета; owner-local устойчивость и Process Control сохраняются",
+      "status": "Принят по явному требованию пользователя от 2026-10-28; частично заменён [ADR-0172](20261028-0172-discovery-scope-and-deep-operator-admission.md) в исключительности входа Advance Screening, v1 как контракте новых публикаций и обязательности модельного происхождения положительного пакета, [DRP-ADR-0014](20261111-0014-deep-research-source-evidence.md) в едином byte limit исходного документа; owner-local устойчивость и Process Control сохраняются",
       "supersedes": [
         "0158",
         "0159"
       ],
       "superseded_by": [
-        "0172"
+        "0172",
+        "DRP-ADR-0014"
       ],
       "source_path": "docs/adr/20261028-0168-deep-screening-durable-sensor-surface-pipeline.md",
       "source_sha256": "52c8e2166d73a27eeddcff0929d82c1d44af1c944957e61fbf6f315978e85de8",
-      "standalone_sha256": "8ef74a26fc1a6632c37ad2353e5fe3de95ccc90a1f56c9f796dfadeb6715a183"
+      "standalone_sha256": "83944cdf7bed1812be0229de5beac38de72d1c93aa60bf6023d3d757bf859e69"
     },
     {
       "adr": "ADR-0169",
@@ -2617,6 +2618,57 @@
       "source_sha256": "cc5f7a9bc986d023d463a3a595f649f763099d7ff88cc461b602d1ed7a91f076",
       "source_repository": "https://github.com/sapogov1978/AELEV-platform-infrastructure",
       "source_commit": "09ebda2e8e2b6a27718cec36da9c9e35694eb1ff"
+    },
+    {
+      "adr": "DRP-ADR-0012",
+      "title": "DRP-ADR-0012: Непрозрачные поставщики вычислительных задач",
+      "path": "docs/adr/20261109-0012-opaque-compute-providers.md",
+      "kind": "standalone",
+      "status": "Принят по явному требованию владельца от 2026-11-09",
+      "supersedes": [
+        "0143",
+        "0146",
+        "0153",
+        "0167",
+        "0169",
+        "0170",
+        "0178",
+        "0179"
+      ],
+      "superseded_by": [],
+      "standalone_sha256": "634506b73020a6ab4f17c56764cd99ad5f7c463626efae12b846fe26a6200f5b"
+    },
+    {
+      "adr": "DRP-ADR-0013",
+      "title": "DRP-ADR-0013: Исходящая сеть и секрет непрозрачных вычислительных провайдеров",
+      "path": "docs/adr/20261109-0013-opaque-provider-runtime-egress.md",
+      "kind": "standalone",
+      "status": "Принят по явному требованию владельца от 2026-11-09",
+      "supersedes": [],
+      "superseded_by": [],
+      "standalone_sha256": "c4767b5b9ef456f750199d7f8bce77f152b368a3ad2a8ed20233abff79d8c1e6"
+    },
+    {
+      "adr": "DRP-ADR-0014",
+      "title": "DRP-ADR-0014: Исходные документы и проверяемые доказательства Deep Screening",
+      "path": "docs/adr/20261111-0014-deep-research-source-evidence.md",
+      "kind": "standalone",
+      "status": "Принят в рамках доведения исследовательской платформы до production-ready",
+      "supersedes": [
+        "0168"
+      ],
+      "superseded_by": [],
+      "standalone_sha256": "5d40fd3c23eee88939e3063b58d778638aebd2400ef6709e8e019aa0d9396007"
+    },
+    {
+      "adr": "DRP-ADR-0015",
+      "title": "DRP-ADR-0015: Независимое физическое размещение компонентов и реплик",
+      "path": "docs/adr/20261113-0015-independent-component-placement.md",
+      "kind": "standalone",
+      "status": "Принят по явному подтверждению владельца от 2026-11-13",
+      "supersedes": [],
+      "superseded_by": [],
+      "standalone_sha256": "f2a607b271921b4d587444a5f3dc94e712213e55a5ed561cd1afd8465d4e7d07"
     }
   ]
 }

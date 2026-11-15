@@ -72,13 +72,13 @@ class CompositionTest(unittest.TestCase):
         shutil.copyfile(ROOT / "deep-screening/compose.yml", deep / "compose.yml")
         shutil.copyfile(ROOT / "deep-screening/.env.example", deep / ".env")
 
-    def test_remote_compute_profile_remains_owned_in_common_composition(self) -> None:
+    def test_compute_client_profile_remains_owned_in_common_composition(self) -> None:
         owner = self.directory / "advance-screening"
         with (owner / ".env").open("a") as stream:
             stream.write("\nAELEV_ASC_COMPUTE_CONNECTION_PROFILE=remote\n")
         combined = resolve(self.directory, ("runtime",))
         standalone = resolve(owner, ("runtime",))
-        for role in ("worker", "trainer"):
+        for role in ("worker",):
             name = "advance-screening-" + role
             self.assertEqual(combined["services"][name], standalone["services"][name])
             self.assertIn(
@@ -186,9 +186,7 @@ class CompositionTest(unittest.TestCase):
 
     def test_active_shell_and_ci_paths_use_current_owner_roots(self) -> None:
         repository = ROOT.parents[1]
-        paths = [
-            repository / ".github/workflows/base-screening-release.yml",
-        ]
+        paths = list((repository / ".github/workflows").glob("*.yml"))
         for owner in (*OWNERS, "deep-screening"):
             for directory in ("host-runtime", "test", "tests", "deployment"):
                 paths.extend((ROOT / owner / directory).rglob("*.sh"))
@@ -241,11 +239,18 @@ class CompositionTest(unittest.TestCase):
         )
         second = resolve(self.directory, ("*",))
         self.assertEqual(first["volumes"], second["volumes"])
+        preserved_projects = {
+            "zone-ingestion": "drp-zone-ingestion",
+            "base-screening": "drp-base-screening",
+            "advance-screening": "aelev-advance-screening",
+        }
         for owner in OWNERS:
             for name, volume in first["volumes"].items():
                 if name.startswith(owner + "-"):
                     logical = name.removeprefix(owner + "-")
-                    self.assertEqual(volume["name"], "aelev-" + owner + "_" + logical)
+                    self.assertEqual(
+                        volume["name"], preserved_projects[owner] + "_" + logical
+                    )
 
     def test_existing_volumes_are_external_without_configuration_replacement(
         self,

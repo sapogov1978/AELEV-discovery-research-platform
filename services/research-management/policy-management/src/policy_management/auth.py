@@ -46,18 +46,21 @@ class OidcAuthenticator:
         self.keys = PyJWKClient(jwks_url, cache_keys=True, ssl_context=context)
 
     def authenticate(self, token: str) -> Identity:
-        key = self.keys.get_signing_key_from_jwt(token)
-        claims = cast(
-            dict[str, object],
-            jwt.decode(
-                token,
-                key.key,
-                algorithms=["RS256", "ES256"],
-                audience=self.audience,
-                issuer=self.issuer,
-                options={"require": ["exp", "iat", "iss", "sub"]},
-            ),
-        )
+        try:
+            key = self.keys.get_signing_key_from_jwt(token)
+            claims = cast(
+                dict[str, object],
+                jwt.decode(
+                    token,
+                    key.key,
+                    algorithms=["RS256", "ES256"],
+                    audience=self.audience,
+                    issuer=self.issuer,
+                    options={"require": ["exp", "iat", "iss", "sub"]},
+                ),
+            )
+        except jwt.PyJWTError as error:
+            raise ValueError("invalid bearer token") from error
         subject = str(claims["sub"])
         realm = claims.get("realm_access", {})
         roles_value: object = (

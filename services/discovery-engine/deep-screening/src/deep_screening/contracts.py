@@ -251,9 +251,7 @@ def parse_scope_event(raw: bytes) -> tuple[str, str, dict[str, object]]:
     if event_type in {USER_ADMITTED_TYPE, USER_TARGET_ADMITTED_TYPE}:
         if event_type == USER_TARGET_ADMITTED_TYPE:
             data["origin_url"] = root_url(data.get("origin_url"))
-            data["target_url"] = target_url(
-                data.get("target_url"), data["origin_url"]
-            )
+            data["target_url"] = target_url(data.get("target_url"), data["origin_url"])
             if data.get("target_kind") not in {"ORIGIN", "EXACT_URL"}:
                 raise ValueError("DSS_SCOPE_TARGET_KIND_INVALID")
             data.setdefault("site_id", data["origin_id"])

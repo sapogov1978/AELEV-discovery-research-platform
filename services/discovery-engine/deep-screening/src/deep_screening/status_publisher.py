@@ -11,7 +11,10 @@ from aelev_platform_ui_client import Settings, aggregate, observe, run
 
 PREFIX = "AELEV_DSS_PRESENTATION_"
 COMPONENTS = {
-    "api": {"ru": "API и входная проекция", "en": "API and input projection"},
+    "api-storage": {
+        "ru": "API и собственное хранилище",
+        "en": "API and owned storage",
+    },
     "model-connector": {"ru": "Вычислительная модель", "en": "Compute model"},
     "ui": {"ru": "Операторский интерфейс", "en": "Operator interface"},
     "publisher": {"ru": "Издатель состояния", "en": "Status publisher"},
@@ -82,7 +85,7 @@ def probe(cfg: Settings) -> tuple[str, list[dict[str, str]]]:
     """Probe only owner-private endpoints, without discovering peers."""
     observations = [
         observe(
-            "api",
+            "api-storage",
             lambda: _http_state(
                 "http://deep-screening-api:8080/readyz",
                 b'{"status":"ready"}',

@@ -326,6 +326,7 @@ services:
     command: [run]
     stop_grace_period: 2m
     user: "10001:10001"
+    group_add: ["${AELEV_BSS_SECRET_GID:?set the secret-reading group}"]
     environment: *presentation-environment
     restart: ${AELEV_BSS_STATUS_RESTART_POLICY:-on-failure:3}
     read_only: true
@@ -510,8 +511,8 @@ networks:
 
 volumes:
   base-screening-status-data:
-    name: ${AELEV_BSS_COMPOSE_PROJECT:?set owner project}_status-data
+    name: ${AELEV_BSS_STATUS_DATA_VOLUME:-${AELEV_BSS_COMPOSE_PROJECT:?set owner project}_status-data}
     external: ${AELEV_BSS_EXISTING_VOLUMES_EXTERNAL:-false}
   base-screening-telemetry-data:
-    name: ${AELEV_BSS_COMPOSE_PROJECT:?set owner project}_telemetry-data
+    name: ${AELEV_BSS_TELEMETRY_DATA_VOLUME:-${AELEV_BSS_COMPOSE_PROJECT:?set owner project}_telemetry-data}
     external: ${AELEV_BSS_EXISTING_VOLUMES_EXTERNAL:-false}

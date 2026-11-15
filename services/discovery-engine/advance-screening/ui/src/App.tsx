@@ -6,6 +6,7 @@ import { OperatorDecisionForm, reviewItem } from "./OperatorDecisionForm";
 import { DecisionConflict, OperatorDecisionClient, decisionError, type DecisionReason } from "./operatorDecision";
 import { ModelSummary, assertModelStatus, type ModelStatus } from "./ModelSummary";
 import { QueueProcessingControl } from "./QueueProcessingControl";
+import { ComputeRequestJournal } from "./ComputeRequestJournal";
 import { JobCategories, JobHistoryFilter } from "./JobNavigation";
 import {
   embedded, getPlatformLanguage, reportRefresh, setPlatformLanguage, subscribePlatformLanguage,
@@ -322,10 +323,11 @@ export function App({ keycloak }: { keycloak: Keycloak }) {
           <QueueEtaMetric queue={jobs} language={language} />
         </section>
         <p className="metric-note">{ru ? "Считаются задания, не уникальные домены. «Передано далее» — успешная публикация в Kafka, не подтверждение получателя. Неуверенные результаты ожидают оператора и не считаются завершённой обработкой. Средняя скорость — число завершённых заданий за скользящие 24 часа, делённое на 24, в заданиях/ч. Срок рассчитан для автоматической очереди по этой скорости без новых поступлений; при паузе — после возобновления. Техническая ошибка обработчика не является отсевом сайта." : "Counts refer to jobs, not unique domains. Passed on means successful Kafka publication, not recipient acknowledgment. Abstentions await an operator and do not count as completed processing. Hourly rate is completions over the rolling last 24 hours divided by 24. ETA uses this rate for the automatic queue without new arrivals; when paused, it applies after resumption. A processor failure is not a website rejection."}</p>
-        <ModelSummary snapshot={modelStatus} stale={modelStale} keycloak={keycloak} ru={ru} onRefresh={() => setRevision(value => value + 1)} />
+        <ModelSummary snapshot={modelStatus} stale={modelStale} ru={ru} />
       </>}
       {!stateView ? <section className="panel" aria-label={ru ? "Очереди заданий" : "Job queues"}>
         <h2>{ru ? "Работа сервиса" : "Service jobs"}</h2>
+        <ComputeRequestJournal keycloak={keycloak} ru={ru} onApplied={() => setRevision(value => value + 1)} />
         <JobCategories scope={scope} ru={ru} onChange={changeScope} />
         <p className="hint">{ru ? "Неуверенные результаты находятся в очереди оператора. Новая допущенная версия модели проверяет их приоритетно; решения человека не пересматриваются автоматически. Решение передать далее само по себе не подтверждает доставку." : "Abstentions await operator decisions. A new admitted model reassesses them first; human decisions are not reconsidered automatically. A pass-on decision is not itself proof of delivery."}</p>
         <label className="frontier-search"><span>{ru ? "Поиск по домену или URL" : "Search by domain or URL"}</span>

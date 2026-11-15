@@ -654,6 +654,15 @@ def accept_localization_provided(
                     "error": data["error_code"] or None,
                 },
             )
+            if state == "READY":
+                from base_screening.repository import Repository
+
+                Repository.reschedule_localization_waiters(
+                    connection,
+                    policy_id=str(local["policy_id"]),
+                    version=int(local["version"]),
+                    language=str(data["target_language"]),
+                )
 
 
 def _localization_request_exists(

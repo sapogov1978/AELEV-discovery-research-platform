@@ -1650,6 +1650,54 @@
             }
           ]
         }
+      },
+      "ConnectorBuildRequestRevoked": {
+        "name": "ConnectorBuildRequestRevoked",
+        "title": "ConnectorBuildRequestRevoked",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.connector-build-request-revoked.v1"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/ConnectorBuildRequestRevoked"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "ConnectorBuildRequestedV4": {
+        "name": "ConnectorBuildRequestedV4",
+        "title": "ConnectorBuildRequestedV4",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.connector-build-requested.v4"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/ConnectorBuildRequestedV4"
+                }
+              }
+            }
+          ]
+        }
       }
     }
   }

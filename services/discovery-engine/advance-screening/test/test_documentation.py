@@ -1,6 +1,5 @@
 """Check the service's own API inventory without storage, identity or network."""
 
-import re
 from pathlib import Path
 from typing import cast
 
@@ -31,7 +30,6 @@ def test_operator_openapi_does_not_require_an_idempotency_header() -> None:
     schema = cast(FastAPI, browser.app).openapi()
     for path in (
         "/jobs/{job_id}/decision",
-        "/model/training",
         "/processes/{role}/commands",
     ):
         parameters = schema["paths"][path]["post"].get("parameters", [])
@@ -41,15 +39,14 @@ def test_operator_openapi_does_not_require_an_idempotency_header() -> None:
         )
 
 
-def test_model_formats_and_current_training_gate_are_documented() -> None:
+def test_opaque_provider_boundary_is_documented() -> None:
     specification = (ROOT / "SPEC.md").read_text()
-    provider = (ROOT / "src/advance_screening/qwen.py").read_text()
-    versions = set(re.findall(r'"(QWEN3_SITE_V[0-9]+)"', provider))
-    assert versions
-    for version in versions:
-        assert version in specification
-    for name in ("README.md", "SPEC.md", "TASKS.md"):
-        assert "TODO_MVP_ASC_LORA_REAL_VALIDATION" in (ROOT / name).read_text()
+    provider = (ROOT / "src/advance_screening/compute_provider.py").read_text()
+    assert "20261109-0012-opaque-compute-providers.md" in specification
+    for forbidden in ("Qwen", "llama.cpp", "transformers", "safetensors"):
+        assert forbidden not in provider
+    assert not (ROOT / "model-lock.json").exists()
+    assert not (ROOT / "training-runtime").exists()
     endpoints = (ROOT / "ENDPOINTS.md").read_text()
     assert "discovery-cascade.md#операторский-поиск" in endpoints
     assert "`*`" in endpoints and "`?`" in endpoints

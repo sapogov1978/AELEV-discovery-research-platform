@@ -13,6 +13,6 @@
 | Как UI публикуется без передачи предметного владения оболочке? | [Platform UI](platform-ui-flow.mmd) | Publisher acknowledgement, iframe origin и точный `postMessage` |
 | Как устроена доставка метрик, журналов и трасс? | [Наблюдаемость](infrastructure-observability.mmd) | Семь самостоятельных владельцев Observability |
 | Как восстановление сохраняет PAUSE и явный RESUME? | [Передача управления при восстановлении](recovery-handoff.mmd) | Drain, backup, restore, attestation и bounded smoke |
-| Как вычислительный выпуск становится активным и откатывается? | [Жизненный цикл модели](model-lifecycle.mmd) | Candidate, validation, admission, installation, readiness и rollback |
+| Как непрозрачный вычислительный выпуск становится активным и откатывается? | [Жизненный цикл compute release](model-lifecycle.mmd) | Candidate, validation, admission, preparation, readiness и rollback |
 
 Полноту набора, наличие диаграммы в каждом из 21 каталогов владельцев, четыре композиции, десять верхнеуровневых представлений и разрешимость локальных `click`-целей проверяет `python tools/check_mermaid_diagrams.py`. Инфраструктурные диаграммы доступны из закреплённой зависимости и отдельно проверяются её владельцем.

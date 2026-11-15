@@ -21,8 +21,8 @@ export type Overview = {
 };
 
 const MODEL_NOT_RUNNING_BLOCKERS = new Set([
-  "ASC_QWEN_HOST_STOPPED",
-  "ASC_QWEN_HOST_STATUS_UNAVAILABLE",
+  "ASC_COMPUTE_STOPPED",
+  "ASC_COMPUTE_UNREACHABLE",
 ]);
 
 export function assertPreview(value: Overview): Overview {
@@ -40,13 +40,12 @@ export function processingLabel(value: Overview | undefined, ru: boolean): strin
   const worker = value.processes.processes.find(item => item.role === "worker");
   if (worker?.effective_state === "DRAINING") return ru ? "Обработка выключается" : "Processing is stopping";
   if (value.processing_enabled) return ru ? "Обработка включена" : "Processing enabled";
-  if (value.activation_blocker === "ASC_TRAINING_QUEUE_HELD") return ru ? "Пауза на обучение модели" : "Paused for model training";
-  if (MODEL_NOT_RUNNING_BLOCKERS.has(value.activation_blocker ?? "")) return ru ? "Обработка недоступна: модель не запущена" : "Processing unavailable: model is not running";
-  if (value.activation_blocker === "ASC_QWEN_HOST_STARTING") return ru ? "Обработка недоступна: модель запускается" : "Processing unavailable: model is starting";
-  if (value.activation_blocker?.startsWith("ASC_QWEN_HOST_MEMORY_") || value.activation_blocker === "ASC_QWEN_BLOCKED_MEMORY") return ru ? "Обработка недоступна: модели не хватает памяти" : "Processing unavailable: insufficient memory for the model";
-  if (value.activation_blocker === "ASC_MODEL_NOT_CONFIGURED") return ru ? "Обработка недоступна: модель не подключена" : "Processing unavailable: model is not configured";
+  if (value.activation_blocker === "ASC_TRAINING_QUEUE_HELD") return ru ? "Обработка удерживается прежним циклом; требуется операторское восстановление" : "Processing is held by a legacy cycle; operator recovery is required";
+  if (MODEL_NOT_RUNNING_BLOCKERS.has(value.activation_blocker ?? "")) return ru ? "Обработка недоступна: вычислитель не запущен" : "Processing unavailable: compute is not running";
+  if (value.activation_blocker === "ASC_COMPUTE_NOT_READY") return ru ? "Обработка недоступна: вычислитель запускается" : "Processing unavailable: compute is starting";
+  if (value.activation_blocker === "ASC_COMPUTE_NOT_CONFIGURED") return ru ? "Обработка недоступна: поставщик не подключён" : "Processing unavailable: provider is not configured";
   if (value.activation_blocker === "ASC_WORKER_UNAVAILABLE") return ru ? "Обработка недоступна: нет состояния обработчика" : "Processing unavailable: worker status is missing";
-  if (value.activation_blocker?.startsWith("ASC_MODEL_") || value.activation_blocker?.startsWith("ASC_QWEN_")) return ru ? "Обработка недоступна: модель не готова" : "Processing unavailable: model is not ready";
+  if (value.activation_blocker?.startsWith("ASC_COMPUTE_")) return ru ? "Обработка недоступна: вычислитель не готов" : "Processing unavailable: compute is not ready";
   if (value.activation_blocker === "ASC_PREVIEW_ACTIVATION_DISABLED") return ru ? "Обработка недоступна в режиме предпросмотра" : "Processing unavailable in preview mode";
   if (value.activation_blocker) return ru ? "Обработка недоступна" : "Processing unavailable";
   if (worker?.desired_state === "PAUSED") return ru ? "Обработка выключена" : "Processing disabled";
@@ -56,29 +55,26 @@ export function processingLabel(value: Overview | undefined, ru: boolean): strin
 export function processingGuidance(value: Overview | undefined, ru: boolean): string | undefined {
   const blocker = value?.activation_blocker;
   if (MODEL_NOT_RUNNING_BLOCKERS.has(blocker ?? "")) return ru
-    ? "Модель не запущена. Запустите модель штатным действием start на вычислительном компоненте Advance Screening, дождитесь READY и проверьте status и probe. После этого включение обработки станет доступно."
-    : "The model is not running. Start it with the standard start action on the Advance Screening compute component, wait for READY, then check status and probe. Processing can then be enabled.";
-  if (blocker === "ASC_QWEN_HOST_STARTING") return ru
-    ? "Модель уже запускается на вычислительном компоненте. Дождитесь READY; включение обработки станет доступно автоматически."
-    : "The model is starting on the compute component. Wait for READY; processing control will become available automatically.";
-  if (blocker?.startsWith("ASC_QWEN_HOST_MEMORY_") || blocker === "ASC_QWEN_BLOCKED_MEMORY") return ru
-    ? "Модель остановлена защитой памяти. Освободите память на вычислительном узле, выполните штатное действие start и проверьте status и probe."
-    : "The model is held by memory protection. Free memory on the compute node, run the standard start action, then check status and probe.";
-  if (blocker === "ASC_MODEL_NOT_CONFIGURED") return ru
-    ? "Подключите вычислительный компонент модели через host-runtime Advance Screening; после установки проверьте status и probe."
-    : "Connect the model compute component through Advance Screening host-runtime, then check status and probe.";
+    ? "Вычислитель не запущен. Запустите точный black-box выпуск через station, дождитесь READY и проверьте status. RESUME остаётся отдельной командой."
+    : "Compute is not running. Start the exact black-box release through the station and verify READY. RESUME remains a separate command.";
+  if (blocker === "ASC_COMPUTE_NOT_READY") return ru
+    ? "Вычислитель запускается. Дождитесь свежего READY; station не включает очередь."
+    : "Compute is starting. Wait for a fresh READY; the station does not enable the queue.";
+  if (blocker === "ASC_COMPUTE_NOT_CONFIGURED") return ru
+    ? "Подключите непрозрачного поставщика через compute station и проверьте точный digest."
+    : "Connect the opaque provider through the compute station and verify its exact digest.";
   if (blocker === "ASC_WORKER_UNAVAILABLE") return ru
     ? "Сначала восстановите собственный worker Advance Screening и его свежий модельный статус; команда очереди не заменяет восстановление обработчика."
     : "Restore the Advance Screening worker and its fresh model status first; a queue command does not recover the worker.";
   if (blocker === "ASC_TRAINING_QUEUE_HELD") return ru
-    ? "Очередь удерживает собственный цикл обучения. Дождитесь его завершения или выполните штатное восстановление цикла."
-    : "The owner-local training cycle is holding the queue. Wait for completion or use its documented recovery procedure.";
+    ? "Очередь удерживает прежний цикл. Не удаляйте историю: выполните отдельное операторское восстановление и оставьте обработку PAUSED."
+    : "A legacy cycle is holding the queue. Preserve history, perform explicit operator recovery, and keep processing PAUSED.";
   if (blocker === "ASC_PREVIEW_ACTIVATION_DISABLED") return ru
     ? "В режиме предпросмотра команды обработки запрещены."
     : "Processing commands are disabled in preview mode.";
   if (blocker) return ru
-    ? `Обработка недоступна. Диагностический код: «${blocker}». Подробности находятся ниже, в блоке «Состояние модели» по кнопке «Подробнее о модели». Кнопка «Включить» управляет только обработкой и не запускает модель.`
-    : `Processing is unavailable. Diagnostic code: “${blocker}”. Open “Model status” below and select “Model details”. The Enable button controls only processing and does not start the model.`;
+    ? `Обработка недоступна. Диагностический код: «${blocker}». Подробности находятся ниже, в блоке состояния вычислителя. Кнопка «Включить» управляет только очередью и не запускает provider.`
+    : `Processing is unavailable. Diagnostic code: “${blocker}”. See compute status below. Enable controls only the queue and does not start the provider.`;
   return undefined;
 }
 

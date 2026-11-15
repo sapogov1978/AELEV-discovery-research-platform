@@ -89,7 +89,13 @@ def test_baseline_does_not_use_future_application_metadata(
 
 
 @pytest.mark.parametrize(
-    "revision", ["20261015_0074", "20261016_0075", "20261017_0076"]
+    "revision",
+    [
+        "20261015_0074",
+        "20261016_0075",
+        "20261017_0076",
+        "20261018_0077",
+    ],
 )
 def test_upgrade_preserves_queue_and_operator_state(
     database: Engine, revision: str

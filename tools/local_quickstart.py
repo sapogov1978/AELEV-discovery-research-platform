@@ -26,8 +26,15 @@ else:
 
 
 ROOT = Path(__file__).resolve().parents[1]
+MINIMUM_OPERATOR_PYTHON = (3, 11)
 INFRASTRUCTURE = infrastructure_dependency.home(ROOT)
 CAPABILITIES = ("postgresql", "kafka", "object-storage", "identity", "platform-ui")
+DATABASE_OWNERS = (
+    "zone_ingestion",
+    "base_screening",
+    "advance_screening",
+    "deep_screening",
+)
 RESEARCH = ROOT / "services/research-management"
 DISCOVERY = ROOT / "services/discovery-engine"
 PLATFORM = INFRASTRUCTURE / "platform-ui"
@@ -57,6 +64,7 @@ RESEARCH_RUNTIME = (
     "discovery-scope-database",
     "discovery-scope-api",
     "discovery-scope-ui",
+    "discovery-scope-outbox",
     "discovery-scope-status-publisher",
 )
 
@@ -71,7 +79,6 @@ DISCOVERY_RUNTIME = (
     "advance-screening-api",
     "advance-screening-ui",
     "advance-screening-status-publisher",
-    "deep-screening-database",
     "deep-screening-api",
     "deep-screening-ui",
     "deep-screening-status-publisher",
@@ -90,8 +97,10 @@ BUILD_SERVICES = {
         "discovery-scope-ui",
         "discovery-scope-status-publisher",
         "discovery-scope-topic-provisioner",
+        "discovery-scope-oidc-provision",
     ),
     DISCOVERY: (
+        "deep-screening-database-identity-preparer",
         "zone-ingestion-migrator",
         "zone-ingestion-api",
         "zone-ingestion-ui",
@@ -122,6 +131,61 @@ STATUS_OWNERS = (
     DISCOVERY / "base-screening",
     DISCOVERY / "advance-screening",
     DISCOVERY / "deep-screening",
+)
+
+OIDC_CA_OWNERS = (
+    RESEARCH / "discovery-scope",
+    DISCOVERY / "zone-ingestion",
+    DISCOVERY / "base-screening",
+    DISCOVERY / "advance-screening",
+    DISCOVERY / "deep-screening",
+)
+
+DISCOVERY_SCOPE_ENV_KEYS = (
+    "AELEV_DSC_OIDC_ISSUER",
+    "AELEV_DSC_OIDC_JWKS_URL",
+    "AELEV_DSC_OIDC_AUDIENCE",
+    "AELEV_DSC_OIDC_SECRET_ROOT",
+    "AELEV_DSC_KEYCLOAK_URL",
+    "AELEV_DSC_KEYCLOAK_ORIGIN",
+    "AELEV_DSC_KEYCLOAK_REALM",
+    "AELEV_DSC_UI_OIDC_CLIENT_ID",
+    "AELEV_DSC_OIDC_ADMIN_URL",
+    "AELEV_DSC_UI_IDENTITY_REALM",
+    "AELEV_DSC_OPERATOR_USER",
+    "AELEV_DSC_PRESENTATION_UI_DESCRIPTION_REVISION",
+)
+
+DEEP_SCREENING_ENV_KEYS = (
+    "AELEV_DSS_OIDC_ISSUER",
+    "AELEV_DSS_OIDC_JWKS_URL",
+    "AELEV_DSS_OIDC_AUDIENCE",
+    "AELEV_DSS_OIDC_SECRET_ROOT",
+    "AELEV_DSS_KEYCLOAK_URL",
+    "AELEV_DSS_KEYCLOAK_ORIGIN",
+    "AELEV_DSS_KEYCLOAK_REALM",
+    "AELEV_DSS_UI_OIDC_CLIENT_ID",
+    "AELEV_DSS_OIDC_ADMIN_URL",
+    "AELEV_DSS_UI_IDENTITY_REALM",
+    "AELEV_DSS_OPERATOR_USER",
+    "AELEV_DSS_PRESENTATION_UI_DESCRIPTION_REVISION",
+)
+
+DISCOVERY_PROVISION_TASKS = (
+    "deep-screening-database-identity-preparer",
+    "zone-ingestion-database-identity-preparer",
+    "zone-ingestion-topic-provisioner",
+    "zone-ingestion-migrator",
+    "base-screening-topic-provisioner",
+    "base-screening-migrator",
+    "deep-screening-topic-provisioner",
+    "deep-screening-migrator",
+    "zone-ingestion-oidc-provision",
+    "base-screening-oidc-provision",
+    "deep-screening-oidc-provision",
+    "zone-ingestion-status-provision",
+    "base-screening-status-provision",
+    "deep-screening-status-provision",
 )
 
 
@@ -164,6 +228,7 @@ def compose(
         [
             "docker",
             "compose",
+            *native_compute_arguments(directory),
             "--profile",
             "ui",
             "--profile",
@@ -178,8 +243,44 @@ def compose(
     )
 
 
+def native_compute_arguments(directory: Path) -> list[str]:
+    """Retain explicitly configured owner SVID transports in the group recipe."""
+    if directory != DISCOVERY:
+        return []
+    selected: list[tuple[Path, Path]] = []
+    for owner, prefix in (
+        ("advance-screening", "AELEV_ASC_COMPUTE_CLIENT_"),
+        ("deep-screening", "AELEV_DSS_MODEL_CLIENT_"),
+    ):
+        owner_root = directory / owner
+        owner_env = owner_root / ".env"
+        if not owner_env.is_file():
+            continue
+        values = read_env(owner_env)
+        volume = values.get(prefix + "SVID_VOLUME", "").strip()
+        policy = values.get(prefix + "IDENTITY_FILE", "").strip()
+        if not volume and not policy:
+            continue
+        if not volume or not policy:
+            raise QuickstartError(f"incomplete native compute identity for {owner}")
+        selected.append(
+            (owner_env, owner_root / "deployment/compose.compute-client.spire.yml")
+        )
+    if not selected:
+        return []
+    arguments = []
+    if (directory / ".env").is_file():
+        arguments.extend(("--env-file", str(directory / ".env")))
+    for owner_env, _ in selected:
+        arguments.extend(("--env-file", str(owner_env)))
+    arguments.extend(("--file", str(directory / "compose.yml")))
+    for _, overlay in selected:
+        arguments.extend(("--file", str(overlay)))
+    return arguments
+
+
 def require_tools() -> None:
-    if sys.version_info < (3, 11):
+    if sys.version_info[:2] < MINIMUM_OPERATOR_PYTHON:
         raise QuickstartError("Python 3.11 or newer is required")
     for command in ("docker", "openssl"):
         if shutil.which(command) is None:
@@ -225,8 +326,94 @@ def initialize_env(path: Path, updates: dict[str, str] | None = None) -> None:
     write_private(path, "".join(f"{key}={value}\n" for key, value in values.items()))
 
 
+def synchronize_env_keys(path: Path, keys: tuple[str, ...]) -> None:
+    """Copy selected public settings from the template without touching other keys."""
+    example = read_env(path.with_name(".env.example"))
+    absent = [key for key in keys if key not in example]
+    if absent:
+        raise QuickstartError(
+            f"missing environment template keys for {path}: {', '.join(absent)}"
+        )
+    source = path.read_text().splitlines()
+    synchronized: list[str] = []
+    observed: set[str] = set()
+    changed = False
+    for line in source:
+        key, separator, _ = line.partition("=")
+        if separator and not line.lstrip().startswith("#") and key in keys:
+            if key in observed:
+                raise QuickstartError(f"duplicate environment key in {path}: {key}")
+            observed.add(key)
+            replacement = f"{key}={example[key]}"
+            synchronized.append(replacement)
+            changed = changed or replacement != line
+        else:
+            synchronized.append(line)
+    for key in keys:
+        if key not in observed:
+            synchronized.append(f"{key}={example[key]}")
+            changed = True
+    if not changed:
+        return
+    mode = path.stat().st_mode & 0o777
+    descriptor, temporary_name = tempfile.mkstemp(
+        prefix=".env.", suffix=".tmp", dir=path.parent
+    )
+    temporary = Path(temporary_name)
+    try:
+        with os.fdopen(descriptor, "w", encoding="utf-8") as output:
+            output.write("\n".join(synchronized) + "\n")
+        temporary.chmod(mode)
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
 def openssl(*arguments: str) -> None:
     run(["openssl", *arguments], capture=True)
+
+
+def status_identity_trusted(certificate: Path) -> bool:
+    try:
+        run(
+            [
+                "openssl",
+                "verify",
+                "-CAfile",
+                str(PLATFORM / "secrets/nginx/publisher-ca.crt"),
+                str(certificate),
+            ],
+            capture=True,
+        )
+    except subprocess.CalledProcessError:
+        return False
+    return True
+
+
+def rotate_status_identity(status: Path) -> None:
+    with tempfile.TemporaryDirectory(
+        prefix=".status-identity-", dir=status.parent
+    ) as temporary:
+        staged = Path(temporary) / "status"
+        run(
+            [
+                sys.executable,
+                str(PLATFORM / "client/src/aelev_platform_ui_client/prepare.py"),
+                "--root",
+                str(staged),
+                "--ca-cert",
+                str(PLATFORM / "secrets/issuer/publisher.crt"),
+                "--ca-key",
+                str(PLATFORM / "secrets/issuer/publisher.key"),
+            ]
+        )
+        os.replace(staged / "publisher.key", status / "publisher.key")
+        os.replace(staged / "publisher.crt", status / "publisher.crt")
+        directory = os.open(status, os.O_RDONLY)
+        try:
+            os.fsync(directory)
+        finally:
+            os.close(directory)
 
 
 def prepare_status_identity(owner: Path) -> None:
@@ -237,6 +424,9 @@ def prepare_status_identity(owner: Path) -> None:
     if certificate.exists() != key.exists():
         raise QuickstartError(f"partial status publisher identity exists: {owner}")
     if certificate.exists():
+        if not status_identity_trusted(certificate):
+            rotate_status_identity(status)
+            info(f"rotated untrusted local status publisher identity: {owner.name}")
         write_private(
             status / "shell-ca.crt",
             (PLATFORM / "secrets/nginx/ca.crt").read_bytes(),
@@ -278,8 +468,20 @@ def prepare_status_identity(owner: Path) -> None:
     )
 
 
+def database_identity_directory(owner: str) -> Path:
+    directory = DISCOVERY / owner.replace("_", "-")
+    if owner == "deep_screening":
+        environment = directory / ".env"
+        value = read_env(environment).get(
+            "AELEV_DSS_DATABASE_SECRET_ROOT", "./secrets/database"
+        )
+        path = Path(value)
+        return path if path.is_absolute() else directory / path
+    return directory / "secrets/database"
+
+
 def issue_database_identity(owner: str) -> None:
-    directory = DISCOVERY / owner.replace("_", "-") / "secrets/database"
+    directory = database_identity_directory(owner)
     required = (
         directory / "url",
         directory / "ca.crt",
@@ -288,11 +490,20 @@ def issue_database_identity(owner: str) -> None:
     )
     if all(path.is_file() for path in required):
         return
+    if owner == "deep_screening" and (directory / "password").exists():
+        raise QuickstartError(
+            "Deep Screening uses a legacy database; "
+            "verified owner migration is required before startup"
+        )
     if any(path.exists() for path in required):
         raise QuickstartError(f"partial database identity exists for {owner}")
     issuer = POSTGRESQL / "secrets/issuer/postgresql.crt"
     issuer_key = POSTGRESQL / "secrets/issuer/postgresql.key"
     if not issuer.is_file() or not issuer_key.is_file():
+        if owner == "deep_screening":
+            raise QuickstartError(
+                "Deep Screening requires its delivered PostgreSQL TLS identity"
+            )
         info(f"preserving the deployed external database identity for {owner}")
         return
     directory.mkdir(parents=True, exist_ok=True)
@@ -356,11 +567,7 @@ def initialize_functional_secrets() -> None:
     for owner in STATUS_OWNERS:
         prepare_status_identity(owner)
     identity_ca = KEYCLOAK / "secrets/https/ca.crt"
-    for owner in (
-        DISCOVERY / "zone-ingestion",
-        DISCOVERY / "base-screening",
-        DISCOVERY / "advance-screening",
-    ):
+    for owner in OIDC_CA_OWNERS:
         target = owner / "secrets/identity/ca.crt"
         if not target.exists():
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -397,11 +604,7 @@ def initialize_functional_secrets() -> None:
         RESEARCH / "discovery-scope/secrets/database/password",
         secrets.token_urlsafe(32) + "\n",
     )
-    write_private(
-        DISCOVERY / "deep-screening/secrets/database/password",
-        secrets.token_urlsafe(32) + "\n",
-    )
-    for owner in ("zone_ingestion", "base_screening", "advance_screening"):
+    for owner in DATABASE_OWNERS:
         issue_database_identity(owner)
     object_storage = DISCOVERY / "zone-ingestion/secrets/object-storage"
     write_private(
@@ -427,6 +630,9 @@ def initialize_functional_secrets() -> None:
         DISCOVERY / "advance-screening/secrets/telemetry/client",
         DISCOVERY / "deep-screening/secrets/kafka",
         DISCOVERY / "deep-screening/secrets/kafka-admin",
+        DISCOVERY / "deep-screening/secrets/model-client",
+        DISCOVERY / "deep-screening/secrets/egress",
+        DISCOVERY / "deep-screening/runtime/compute-admission",
     )
     for directory in empty_directories:
         directory.mkdir(parents=True, exist_ok=True)
@@ -465,13 +671,15 @@ def initialize() -> None:
             "AELEV_PMS_UI_SECRET_GID": str(os.getgid()),
         },
     )
+    discovery_scope_env = RESEARCH / "discovery-scope/.env"
     initialize_env(
-        RESEARCH / "discovery-scope/.env",
+        discovery_scope_env,
         {
             "AELEV_DSC_PRESENTATION_UI_PROVISION_UID": str(os.getuid()),
             "AELEV_DSC_SECRET_GID": str(os.getgid()),
         },
     )
+    synchronize_env_keys(discovery_scope_env, DISCOVERY_SCOPE_ENV_KEYS)
     initialize_env(
         DISCOVERY / "zone-ingestion/.env",
         {
@@ -495,8 +703,9 @@ def initialize() -> None:
             "AELEV_ASC_MODEL_DIGEST": "UNCONFIGURED",
         },
     )
+    deep_screening_env = DISCOVERY / "deep-screening/.env"
     initialize_env(
-        DISCOVERY / "deep-screening/.env",
+        deep_screening_env,
         {
             "AELEV_DSS_PRESENTATION_UI_PROVISION_UID": str(os.getuid()),
             "AELEV_DSS_SECRET_GID": str(os.getgid()),
@@ -504,6 +713,20 @@ def initialize() -> None:
             "AELEV_DSS_MODEL_RELEASE_DIGEST": "",
         },
     )
+    synchronize_env_keys(deep_screening_env, DEEP_SCREENING_ENV_KEYS)
+    existing_deep = read_env(deep_screening_env)
+    added_deep_keys = tuple(
+        key
+        for key in (
+            "AELEV_DSS_DATABASE_NETWORK",
+            "AELEV_DSS_DATABASE_IDENTITY_VOLUME",
+            "AELEV_DSS_DATABASE_IDENTITY_EXTERNAL",
+            "AELEV_DSS_IDENTITY_NETWORK",
+        )
+        if key not in existing_deep
+    )
+    if added_deep_keys:
+        synchronize_env_keys(deep_screening_env, added_deep_keys)
     for group in (RESEARCH, DISCOVERY):
         for example in sorted(group.glob("**/.env.example")):
             initialize_env(example.with_name(".env"))
@@ -546,9 +769,7 @@ def wait_url(url: str, *, cafile: Path | None = None, timeout: int = 180) -> Non
 
 
 def provision_database(name: str) -> None:
-    password_file = (
-        DISCOVERY / name.replace("_", "-") / "secrets/database/.quickstart-password"
-    )
+    password_file = database_identity_directory(name) / ".quickstart-password"
     if not password_file.is_file():
         info(f"preserving the existing database role: {name}")
         return
@@ -597,7 +818,7 @@ def up() -> None:
         cafile=KEYCLOAK / "secrets/https/ca.crt",
         timeout=300,
     )
-    for name in ("zone_ingestion", "base_screening", "advance_screening"):
+    for name in DATABASE_OWNERS:
         provision_database(name)
     if (MINIO / "secrets/sites-ca.crt").is_file():
         access = (
@@ -623,14 +844,17 @@ def up() -> None:
             "AELEV_INFRASTRUCTURE_MINIO_PROVISION_SECRET_KEY",
             "bucket-provisioner",
             environment={
-                "AELEV_INFRASTRUCTURE_MINIO_PROVISION_BUCKET": "zone-ingestion-revisions",
+                "AELEV_INFRASTRUCTURE_MINIO_PROVISION_BUCKET": (
+                    "zone-ingestion-revisions"
+                ),
                 "AELEV_INFRASTRUCTURE_MINIO_PROVISION_ACCESS_KEY": access,
                 "AELEV_INFRASTRUCTURE_MINIO_PROVISION_SECRET_KEY": secret,
             },
         )
     else:
         info(
-            "preserving the existing object-storage bucket without restoring its offline CA bundle"
+            "preserving the existing object-storage bucket "
+            "without restoring its offline CA bundle"
         )
     wait_url(
         "https://127.0.0.1:18082/healthz", cafile=PLATFORM / "secrets/nginx/ca.crt"
@@ -646,25 +870,13 @@ def up() -> None:
     for task in (
         "policy-management-oidc-provision",
         "policy-management-status-provision",
+        "discovery-scope-oidc-provision",
         "discovery-scope-status-provision",
     ):
         run_task(RESEARCH, task)
     compose(RESEARCH, "up", "-d", "--no-build", "--no-deps", *RESEARCH_RUNTIME)
 
-    discovery_tasks = [
-        "zone-ingestion-database-identity-preparer",
-        "zone-ingestion-topic-provisioner",
-        "zone-ingestion-migrator",
-        "base-screening-topic-provisioner",
-        "base-screening-migrator",
-        "deep-screening-topic-provisioner",
-        "deep-screening-migrator",
-        "zone-ingestion-oidc-provision",
-        "base-screening-oidc-provision",
-        "zone-ingestion-status-provision",
-        "base-screening-status-provision",
-        "deep-screening-status-provision",
-    ]
+    discovery_tasks = list(DISCOVERY_PROVISION_TASKS)
     if has_installed_advance_runtime():
         info("preserving the existing installer-managed Advance Screening deployment")
     else:
@@ -683,7 +895,8 @@ def up() -> None:
     info("DRP is ready: https://127.0.0.1:18082")
     info("login: platform-operator")
     info(
-        "password file: services/infrastructure/platform-ui/secrets/provision/operator-password"
+        "password file: "
+        "services/infrastructure/platform-ui/secrets/provision/operator-password"
     )
     info("LLM models and Translator compute/queue roles were not started")
 
@@ -731,7 +944,8 @@ def down() -> None:
     compose(DISCOVERY, "stop", *DISCOVERY_RUNTIME)
     compose(RESEARCH, "stop", *RESEARCH_RUNTIME)
     info(
-        "product containers stopped; infrastructure, other consumers, volumes and credentials were preserved"
+        "product containers stopped; infrastructure, other consumers, "
+        "volumes and credentials were preserved"
     )
 
 
@@ -757,10 +971,22 @@ def main() -> None:
         nargs="?",
         default="up",
     )
+    parser.add_argument("--upgrade-from", type=Path)
+    parser.add_argument("--rollback", action="store_true")
     arguments = parser.parse_args()
+    if (arguments.upgrade_from and arguments.command != "deps") or (
+        arguments.rollback and not arguments.upgrade_from
+    ):
+        parser.error("migration options require deps --upgrade-from PREVIOUS_LOCK")
     try:
         {
-            "deps": lambda: infrastructure_dependency.ensure(ROOT),
+            "deps": lambda: (
+                infrastructure_dependency.upgrade(
+                    ROOT, arguments.upgrade_from.resolve(), rollback=arguments.rollback
+                )
+                if arguments.upgrade_from
+                else infrastructure_dependency.ensure(ROOT)
+            ),
             "init": initialize,
             "build": lambda: (initialize(), build()),
             "up": up,
@@ -768,7 +994,12 @@ def main() -> None:
             "down": down,
             "plan": plan,
         }[arguments.command]()
-    except (QuickstartError, subprocess.CalledProcessError, OSError) as error:
+    except (
+        QuickstartError,
+        subprocess.CalledProcessError,
+        OSError,
+        ValueError,
+    ) as error:
         print(f"[drp] ERROR: {error}", file=sys.stderr)
         raise SystemExit(1) from None
 

@@ -52,18 +52,19 @@ test("durable owner pipeline is self-contained and visible", () => {
   assert.equal(read("observability/sender.local.json").includes('"journal": "/var/lib/delivery"'), true);
 });
 
-test("expert entry point cannot import or select the retired provider", () => {
+test("expert entry point exposes only the opaque provider contract", () => {
   const runtime = read("src/deep_screening/runtime.py");
   for (const retired of ["MiniLMScreener", "create_encoder", "base_screening", "run_stage"]) {
     assert.equal(runtime.includes(retired), false);
   }
   const selection = JSON.parse(read("model-selection.json"));
-  assert.deepEqual(selection.provider_contract.required_capabilities, ["INFERENCE", "LORA_ADAPTER"]);
-  assert.equal(selection.provider_contract.task, "SENSOR_SURFACE");
-  assert.equal(selection.execution.placement, "SEPARATE_COMPUTE_MODULE");
+  assert.deepEqual(selection.task_contract.required_capabilities, ["INFERENCE"]);
+  assert.equal(selection.task_contract.task, "SENSOR_SURFACE");
+  assert.equal(selection.provider.placement, "OPAQUE");
+  assert.equal(selection.provider.implementation_in_repository, false);
   assert.equal(selection.execution.runtime, "OWNER_CONNECTOR");
   assert.equal(selection.execution.shared_with_advance_screening, false);
-  assert.equal(selection.runtime_connector_implemented, true);
+  assert.equal(existsSync(resolve(root, "compute-module")), false);
 });
 
 test("active dependencies do not include the retired ML stack", () => {

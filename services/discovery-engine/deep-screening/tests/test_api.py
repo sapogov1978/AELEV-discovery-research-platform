@@ -89,10 +89,10 @@ class ApiSnapshotTests(unittest.TestCase):
     def test_model_connector_is_visible_without_claiming_ready(self) -> None:
         value = model_status()
         self.assertEqual(value["placement"], "SEPARATE_COMPUTE_MODULE")
-        self.assertEqual(value["compute_mode"], "LOCAL_RELEASE")
+        self.assertEqual(value["compute_mode"], "OPAQUE_PROVIDER")
         self.assertEqual(value["state"], "NOT_CONFIGURED")
         self.assertEqual(value["blocker"], "DSS_MODEL_NOT_CONFIGURED")
-        self.assertEqual(value["capabilities"], ["INFERENCE", "LORA_ADAPTER"])
+        self.assertEqual(value["capabilities"], ["INFERENCE"])
         self.assertFalse(value["processing_active"])
 
     def test_surface_list_is_empty_not_synthetic(self) -> None:

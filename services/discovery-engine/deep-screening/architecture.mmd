@@ -2,13 +2,19 @@ flowchart LR
     Advance["Advance Screening"] -->|Kafka admitted site| Inbox["Durable inbox"]
     Scope["Discovery Scope"] -->|Kafka exact target| Inbox
     Inbox --> Queue[("Owner PostgreSQL: jobs and evidence")]
+    SQL["Infrastructure PostgreSQL cluster"] -.->|isolated database, own role and mTLS| Queue
     Queue --> Worker["Deep worker"]
+    Admission["Owner admission: image, descriptor, instruction scope"] -.-> Worker
+    Admission -.-> API
     Worker -->|target-bounded fetch| Egress["Public Egress Gateway"]
+    Egress -->|MIME and exact source bytes| Worker
+    Worker -->|immutable snapshots before inference| Queue
     Worker --> Compute["Pinned compute module"]
     Compute --> Worker
-    Worker --> Outbox[("Transactional outbox")]
+    Worker -->|validated points and local execution evidence| Queue
+    Queue --> Outbox[("Transactional outbox")]
     Outbox -->|research package| Consumer["External consumer boundary"]
     Outbox -->|verified temporary zone file| Zone["Zone Ingestion"]
     API["Operator API and UI"] --> Queue
-    Queue --> Status["Platform UI status publisher"]
+    API --> Status["Platform UI status publisher"]
     Worker --> Telemetry["Telemetry sender"]

@@ -20,7 +20,7 @@
       ],
       "tests": [
         "services/discovery-engine/base-screening/test/test_contracts.py",
-        "services/discovery-engine/advance-screening/test/test_delivery.py"
+        "services/discovery-engine/advance-screening/test/test_neutral_publication.py"
       ]
     },
     {
@@ -84,7 +84,7 @@
         "services/discovery-engine/advance-screening/contracts/schemas/events.schema.json"
       ],
       "tests": [
-        "services/discovery-engine/advance-screening/test/test_delivery.py",
+        "services/discovery-engine/advance-screening/test/test_neutral_publication.py",
         "services/discovery-engine/advance-screening/test/two-block-acceptance-20261025.md"
       ]
     },
@@ -173,7 +173,7 @@
       ],
       "tests": [
         "services/infrastructure/translator-service/test/test_operator_translation.py",
-        "services/infrastructure/translator-service/test/test_index_translation_provider.py"
+        "services/infrastructure/translator-service/test/test_runtime.py"
       ]
     },
     {
@@ -255,11 +255,12 @@
       ],
       "artifacts": [
         "services/infrastructure/recovery.py",
-        "services/discovery-engine/advance-screening/src/advance_screening/installation_recovery.py"
+        "services/discovery-engine/advance-screening/src/advance_screening/runtime.py"
       ],
       "tests": [
         "services/infrastructure/test_infrastructure/bounded-recovery-result-20261018.md",
-        "services/infrastructure/test_infrastructure/automatic-recovery-result-20261023.md"
+        "services/infrastructure/test_infrastructure/automatic-recovery-result-20261023.md",
+        "services/discovery-engine/advance-screening/test/test_process_commands.py"
       ]
     },
     {
@@ -282,6 +283,45 @@
       "tests": [
         "tools/test_infrastructure_dependency.py",
         "tools/test_local_quickstart.py"
+      ]
+    },
+    {
+      "id": "deep-source-evidence",
+      "behavior": "Deep сохраняет исходные MIME-документы под арендой до inference, ограничивает общий input и подтверждает access points по конкретному наблюдённому evidence document.",
+      "owner": "deep-screening",
+      "adrs": [
+        "docs/adr/20261111-0014-deep-research-source-evidence.md"
+      ],
+      "contracts": [
+        "docs/api/model-compute.md"
+      ],
+      "artifacts": [
+        "services/discovery-engine/deep-screening/src/deep_screening/research.py",
+        "services/discovery-engine/deep-screening/src/deep_screening/document_projection.py",
+        "services/discovery-engine/deep-screening/alembic/versions/20261111_0007_research_snapshots.py"
+      ],
+      "tests": [
+        "services/discovery-engine/deep-screening/tests/test_research_collection.py",
+        "services/discovery-engine/deep-screening/tests/test_research_storage.py"
+      ]
+    },
+    {
+      "id": "opaque-compute-providers",
+      "behavior": "Advance and Deep own task contracts and durable work while model and provider implementation remain outside DRP behind an exact fail-closed release boundary.",
+      "owner": "advance-screening and deep-screening",
+      "adrs": [
+        "docs/adr/20261109-0012-opaque-compute-providers.md"
+      ],
+      "contracts": [
+        "docs/api/model-compute.md"
+      ],
+      "artifacts": [
+        "services/discovery-engine/advance-screening/src/advance_screening/compute_provider.py",
+        "services/discovery-engine/deep-screening/src/deep_screening/model_connector.py"
+      ],
+      "tests": [
+        "services/discovery-engine/advance-screening/test/test_compute_provider.py",
+        "services/discovery-engine/deep-screening/tests/test_model_connector.py"
       ]
     }
   ]

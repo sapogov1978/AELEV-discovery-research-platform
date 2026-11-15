@@ -135,6 +135,11 @@ describe("policy-management UI contract", () => {
     expect(appSource).toContain("`/policies/${policy.version}/activate`");
   });
 
+  it("refreshes its own access token after either authentication rejection", () => {
+    expect(appSource).toContain("response.status === 401 || response.status === 403");
+    expect(appSource).toContain("keycloak.updateToken(-1)");
+  });
+
   it("separates ordinary actions, technical links, and localization cards", () => {
     expect(appSource).toContain('className="inline localization-request"');
     expect(appSource.match(/className="technical-link"/g)).toHaveLength(3);

@@ -1,22 +1,11 @@
-# Развёртывание Advance Screening
+# Поставка Advance Screening
 
-В этой папке находятся Compose-профили и шаблоны для установки управляющего сервиса и отдельного вычислителя Qwen3-8B.
+Core запускается обычным `compose.yml`; непрозрачный provider — отдельным [compose.compute.yml](compose.compute.yml). Provider recipe содержит ровно один exact image и не задаёт ему `environment`, `command` или `entrypoint`.
 
-## Возможности
+Скопируйте [compute.env.example](compute.env.example) в закрытый файл станции, заполните immutable image, TLS root, путь к отдельному ignored provider secret, его read group, egress-сеть и resource limits, затем используйте [station entry](../compute-runtime/README.md). Значение credential и внутренняя model configuration не входят в DRP; recipe монтирует только generic read-only файл `/run/secrets/provider/credential.env`.
 
-- Совместное или раздельное размещение сервиса и модели.
-- Выбор CPU, Metal или NVIDIA CUDA.
-- Подключение собственных удостоверений и наблюдения.
-- Обновление существующей установки с сохранением данных и состояния очереди.
+Миграция с прежнего compute runtime сохраняет PostgreSQL, Kafka offsets, очередь, operator history, secrets и volumes. Старые provider processes останавливаются только после `PAUSE` и нуля активных аренд. Station не выполняет `RESUME`.
 
-## Запуск
+В режиме `--native-svid-volume` отдельный [overlay провайдера](compose.compute.spire.yml) заменяет только mounts: `AELEV_ASC_COMPUTE_SVID_VOLUME` задаёт существующий внешний compute SVID volume, `AELEV_ASC_COMPUTE_IDENTITY_FILE` — read-only файл политики. [Пример](compute-identity.example.json) требует замены environment, trust domain и обеих точных identities на разрешённые оператором; он сам не выдаёт права. Внешний volume должен быть подготовлен агентом SPIRE с пустой точкой `identity.json` по контракту инфраструктуры 1.1.6. В режиме каталога тот же файл политики обязателен в TLS root; PEM задаётся явно только для local/test.
 
-Выберите сценарий и подготовьте его входы по [руководству](USER_MANUAL.md): [только модель](USER_MANUAL.md#единый-вход-вычислительной-установки) или [существующий сервис](USER_MANUAL.md#единый-управляющий-перенос-существующей-установки). Входы установщика находятся в соседнем [host-runtime](../host-runtime/README.md); общий запуск сервиса описан в [его README](../README.md#запуск).
-
-## Навигация
-
-- [USER_MANUAL.md](USER_MANUAL.md) — установка, обновление, восстановление и ограничения.
-- `compose.*.yml` — профили управляющих и вычислительных компонентов.
-- [Пример конфигурации](../.env.example) — параметры владельца.
-- [Спецификация сервиса](../SPEC.md) — нормативное поведение.
-- [Результаты приёмки](../test/two-block-acceptance-20261025.md) — датированные проверки, не инструкция запуска.
+В core `AELEV_ASC_COMPUTE_CLIENT_SVID_VOLUME` и `AELEV_ASC_COMPUTE_CLIENT_IDENTITY_FILE` используются [отдельным overlay](compose.compute-client.spire.yml). Проверка перед переключением: `docker compose --env-file .env -f compose.source.yml -f deployment/compose.compute-client.spire.yml --profile runtime config --quiet`. Только worker получает control SVID; API читает его свежую владельческую проекцию. Overlay сохраняет подключения БД, telemetry, egress и admission, не передаёт core API-ключ провайдера и не запускает compute-процесс. `up` и переключение активной установки выполняются отдельным владельческим действием с сохранением Process Control.

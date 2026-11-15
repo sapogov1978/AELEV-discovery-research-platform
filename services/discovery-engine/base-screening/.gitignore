@@ -1,5 +1,6 @@
 .env
 runtime/
+observability/publisher-renewal*/
 secrets/*
 !secrets/README.md
 !secrets/USER_MANUAL.md

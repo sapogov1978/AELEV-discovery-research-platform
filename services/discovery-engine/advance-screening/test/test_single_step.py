@@ -19,6 +19,7 @@ class Model:
     model_ref = "software-fixture-not-a-model-admission"
     bundle_digest = "sha256:" + "a" * 64
     info: dict[str, Any] = {}
+    policy_refs = (context()["policy_ref"],)
 
     def __init__(self, *_: Any) -> None:
         self.classifier = self
@@ -39,7 +40,7 @@ def test_one_step_never_enables_or_drains_the_queue(
     queue = Queue(repository.engine)
     for name in ("first", "second"):
         queue.accept(COMMAND_TOPIC, "", command(name, context()))
-    monkeypatch.setattr(single_step, "QwenScreener", Model)
+    monkeypatch.setattr(single_step, "OpaqueComputeProvider", Model)
     worker = Worker(repository, Path("software-fixture"), Model.bundle_digest)
     request = str(uuid4())
     result = single_step.step(repository, request, worker)
@@ -97,7 +98,7 @@ def test_targeted_step_never_substitutes_another_job(
     queue = Queue(repository.engine)
     for name in ("first", "second"):
         queue.accept(COMMAND_TOPIC, "", command(name, context()))
-    monkeypatch.setattr(single_step, "QwenScreener", Model)
+    monkeypatch.setattr(single_step, "OpaqueComputeProvider", Model)
     worker = Worker(repository, Path("software-fixture"), Model.bundle_digest)
     result = single_step.step(repository, str(uuid4()), worker, target_job_id="second")
     assert result["job_id"] == "second"

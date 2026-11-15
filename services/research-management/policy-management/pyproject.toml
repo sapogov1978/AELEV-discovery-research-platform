@@ -8,14 +8,14 @@ version = "0.1.0"
 description = "AELEV canonical policy version and localization owner"
 requires-python = ">=3.13"
 dependencies = [
-    "aelev-platform-ui-client==1.1.1",
+    "aelev-platform-ui-client==1.1.2",
     "alembic==1.16.5",
     "confluent-kafka==2.11.1",
     "fastapi==0.141.1",
     "jsonschema==4.25.1",
-    "opentelemetry-api==1.45.1",
-    "opentelemetry-exporter-otlp-proto-http==1.45.1",
-    "opentelemetry-sdk==1.45.1",
+    "opentelemetry-api==1.45.2",
+    "opentelemetry-exporter-otlp-proto-http==1.45.2",
+    "opentelemetry-sdk==1.45.2",
     "psycopg[binary]==3.2.9",
     "PyJWT[crypto]==2.15.1",
     "SQLAlchemy==2.0.43",
@@ -27,7 +27,7 @@ dependencies = [
 package-mode = false
 
 [tool.poetry.dependencies]
-aelev-platform-ui-client = {path = "vendor/aelev_platform_ui_client-1.1.1-py3-none-any.whl"}
+aelev-platform-ui-client = {path = "vendor/aelev_platform_ui_client-1.1.2-py3-none-any.whl"}
 
 [tool.poetry.group.dev.dependencies]
 httpx2 = "2.13.0"

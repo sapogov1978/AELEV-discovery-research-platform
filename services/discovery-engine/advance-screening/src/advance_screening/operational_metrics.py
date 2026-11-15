@@ -6,8 +6,8 @@ import json
 from datetime import UTC, datetime
 from typing import Any
 
+from .compute_status import status as compute_status
 from .repository import Repository
-from .training import TrainingService
 
 
 def observe(repository: Repository) -> dict[str, Any]:
@@ -15,7 +15,7 @@ def observe(repository: Repository) -> dict[str, Any]:
     return {
         "jobs": repository.jobs(limit=0),
         "processing": repository.processing(),
-        "model": TrainingService(repository.engine).status(),
+        "model": compute_status(repository.engine),
     }
 
 
@@ -65,12 +65,6 @@ def render(value: dict[str, Any], *, now: datetime | None = None) -> str:
     gauge("processed_jobs", activity["processed_jobs"])
     gauge("processed_last_hour", activity["completed_last_hour"])
     gauge("processed_per_hour_24h", activity["completed_last_24_hours"] / 24)
-    gauge("training_active", int(model["training"]["active"]))
-    gauge("trainer_available", int(model["training"]["trainer_available"]))
-    # Missing/limited eligibility must not become a fabricated zero.
-    for key in ("eligible_count", "positive_count", "negative_count"):
-        if model["labels"][key] is not None:
-            gauge("training_" + key, model["labels"][key])
     gauge("model_state", 1, {"state": model["model"]["status"]})
     info = model["model"].get("info")
     if info:
@@ -79,7 +73,6 @@ def render(value: dict[str, Any], *, now: datetime | None = None) -> str:
             1,
             {
                 "name": str(info.get("name") or "unknown")[:120],
-                "quantization": str(info.get("quantization") or "unknown")[:32],
                 "version": str(info.get("version") or "unknown")[:160],
                 "admission": str(info.get("admission_status") or "UNKNOWN")[:40],
             },

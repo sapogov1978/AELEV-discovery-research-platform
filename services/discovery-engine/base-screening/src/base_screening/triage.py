@@ -718,8 +718,8 @@ class DomainTriager:
         chosen_document: _SubjectDocument | None = None
         handoff_text = searchable
         handoff_languages = detected_languages or document.declared_languages
-        assessment_profile = None if technical_reason is not None else semantic_profile
-        if semantic_profile is not None and technical_reason is None:
+        assessment_profile = semantic_profile
+        if semantic_profile is not None:
             root_sample = _distributed_text_sample(
                 searchable,
                 title=title,
@@ -974,7 +974,9 @@ class DomainTriager:
             and (language_confidence_bps or 0) >= 6000
             and len(literal_excluded_matches) > len(literal_subject_matches)
         )
-        if technical_reason is not None:
+        if assessment_profile is not None and localization_status != "READY":
+            decision = PolicyDecision("RECHECK", ("POLICY_LOCALIZATION_PENDING",))
+        elif technical_reason is not None:
             decision = PolicyDecision("SKIP", (technical_reason,))
         else:
             decision = PolicyDecision(

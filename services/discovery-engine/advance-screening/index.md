@@ -1,61 +1,14 @@
 # Advance Screening: карта каталога
 
-## Актуальные документы и реализация
-
 | Что искать | Где находится |
 |---|---|
-| Назначение, состав и начало работы | [README.md](README.md) |
-| Нормативные приём, обработка, модели, обучение и публикация | [SPEC.md](SPEC.md) |
-| Все HTTP-маршруты, авторизация, параметры и отказы | [ENDPOINTS.md](ENDPOINTS.md) |
-| Установка, обновление, управление, проверки и восстановление | [USER_MANUAL.md](USER_MANUAL.md) |
-| TODO реальной проверки обучения, новая незавершённая установка и ворота площадки | [TASKS.md](TASKS.md) |
-| Хронология изменений | [CHANGELOG.md](CHANGELOG.md) |
-| Backend, собственная схема и миграции | `src/advance_screening/`, `alembic/` |
-| Одна Compose-точка, исходный рецепт и выбор установленного выпуска | `compose.yml`, `compose.source.yml`, [порядок и ограничения](deployment/USER_MANUAL.md#связь-с-общей-композицией) |
-| Самостоятельный интерфейс | [ui](ui/README.md) |
-| Канонические метрики, правила и ограниченный издатель Grafana | [observability](observability/README.md) |
-| Автоматическая нативная установка Qwen по реальным ОС/GPU | [host-runtime](host-runtime/README.md), `host-runtime/Dockerfile` и bootstrap |
-| Новая распределённая установка: фактические компоненты и незавершённые части | [deployment](deployment/README.md), [схема](deployment/installation.mmd) |
-| Единый возобновляемый подготовительный запуск существующего экземпляра | [Порядок](deployment/USER_MANUAL.md#единый-подготовительный-запуск-существующей-установки), [проверка](test/installation-workflow-20261021.md) |
-| Полный архив технических томов после остановки писателей | [Порядок](deployment/USER_MANUAL.md#резервирование-технических-журналов), [проверка образа](test/installation-state-archive-20261021.md) |
-| Раздельные живость API/готовность БД и минимальная локальная проба | [Эксплуатация](USER_MANUAL.md#живость-api-и-готовность-хранилища), [контейнерный опыт](test/api-health-result-20261021.md) |
-| Изолированное восстановление собственной копии без сети и рабочего PGDATA | [Операторский этап](deployment/USER_MANUAL.md#контейнерная-проверка-восстановления), `installation_restore_operator.py`, `installation_restore.py` |
-| Реальные проверки восстановления и нативного пакетного курсора, границы результата | [Протокол 21 октября](test/installation-restore-20261021.md) |
-| Собственный MLX/LoRA-профиль на Mac, экспорт и ограничения | [training-runtime](training-runtime/README.md) |
-| NVIDIA-оптимизатор, экспорт, удалённый цикл и непроверенная аппаратная ветвь | [cuda-training-runtime](cuda-training-runtime/README.md) |
-| Единственная выбранная опись базы, GGUF и движка | [model-lock.json](model-lock.json) |
-| Выпуски и собственные модельные данные | [models](models/README.md) |
-| Публичные технические пакеты и контрольные суммы | [vendor](vendor/README.md) |
-| Состав своих секретов, не их значения | [secrets](secrets/README.md) |
-| Операторские команды обучения и устойчивый цикл | `src/advance_screening/training*.py`, `learning*.py`, `trainer.py`, [схема](model-training.mmd) |
-| Python-проверки API/очередей/установщика/документации | `test/`, `test/host-runtime/`; других тестовых каталогов backend нет |
-| Нейтральные принятие/отзыв и отдельная подготовка своих topics | [Контракт](../../../docs/api/discovery-cascade.md#нейтральный-выход-advance-screening), `kafka/topics.json`, `src/advance_screening/kafka_topics.py` |
-
-## Датированные проверки и архив
-
-Таблицы, digest, сроки и состояния в отчётах фиксируют момент проверки, не текущее состояние стенда и не дополнительный способ запуска. Актуальное поведение определяет SPEC, эксплуатационные действия — USER_MANUAL; история не переписывается ради совпадения с новой реализацией.
-
-| Что подтверждено в соответствующий момент | Отчёт |
-|---|---|
-| Итоговая приёмка существующей установки: перенос, защищённый канал без запуска Qwen, сопровождение и доставка телеметрии | [Итог R21 от 25 октября](test/two-block-acceptance-20261025.md#итог-r21-два-согласованных-блока-завершены) |
-| CPU/CUDA-вход вызывает прежний публичный recovery-оператор только для своего точного runtime | [Протокол восстановления вычислителя](test/compute-recovery-result-20261024.md) |
-| Атомарное применение вычислительного адреса, прежний SQL-барьер и восстановление потерянного ответа | [Протокол подключения](test/compute-connect-result-20261024.md) |
-| Чтение соединения между заданиями, прежнее размещение обучения после рестарта, mTLS-диагностика без применения | [Протокол 24 октября](test/connection-handoff-result-20261024.md) |
-| Граница готовности продукта и согласованный TODO | [Проверка 19 октября](test/production-readiness-20261019.md) |
-| Подготовка распределённой конфигурации и ограничения проверки стенда | [Протокол 20 октября](test/installation-preparation-20261020.md) |
-| Сохранение прежних клиентов/модели, читающий оператор и изолированная доставка файлов | [Протокол существующей конфигурации](test/installation-existing-configuration-20261021.md) |
-| Прежние физические журналы, имена контейнеров и закрытый переход бюджета рестартов | [Проверка привязок состояния](test/installation-state-preservation-20261021.md) |
-| Читающая опись и проверенный перенос credentials в Docker volumes | [Протокол переноса](test/installation-migration-20261020.md) |
-| Настоящий контейнерный dump и повтор без нового копирования; восстановление ещё не проверено | [Протокол резервирования 21 октября](test/installation-backup-20261021.md) |
-| Отправитель, резервная копия, бюджет и действующая доставка | [Протокол sender](test/sender-upgrade-20261020.md) |
-| Полный программный цикл, реальный Kafka crash/replay, восстановление БД, нагрузка и установка `0013` | [Итоговый протокол](test/learning-cycle-result-20261019.md) |
-| Только этап экспорта адаптера, не реальное обучение 8B | [MLX → GGUF](test/lora-export-result-20261019.md) |
-| Папка, права издателя и реальные данные Grafana | [Grafana](test/grafana-result-20261019.md) |
-| Ранняя самостоятельная поставка до нынешнего цикла | [Историческая проверка runtime](test/owned-runtime-validation.md) |
-| Первоначальная установка и нехватка памяти | [Установка](host-runtime/INSTALLATION_REPORT.md) |
-| Первый одиночный сайт и ограничения докачки | [Пошаговый запуск](test/single-step-result-20261018.md) |
-| Локальные health-пробы вместо повторных SQL-подключений | [Проверки проб](test/local-health-result-20261018.md) |
-| Рабочая identity и последующее автоматическое продление | [Допуск](test/runtime-egress-result-20261018.md), [продление](test/egress-renewal-result-20261018.md) |
-| Завершённые модельные сравнения и заменённый исполнитель | Неисполняемый архив |
-
-Kafka и операторские формы определены в [контракте каскада](../../../docs/api/discovery-cascade.md), границы — в [общей архитектуре](../../../docs/architecture/23-discovery-cascade.md).
+| Назначение и быстрый запуск | [README.md](README.md) |
+| Нормативная граница и гарантии | [SPEC.md](SPEC.md) |
+| Эксплуатация core | [USER_MANUAL.md](USER_MANUAL.md) |
+| Opaque provider connector | `src/advance_screening/compute_provider.py` |
+| Provider station | [compute-runtime/README.md](compute-runtime/README.md), [deployment/compose.compute.yml](deployment/compose.compute.yml) |
+| API | [ENDPOINTS.md](ENDPOINTS.md) |
+| Kafka contracts | `contracts/`, `kafka/` |
+| Owner storage and migrations | `alembic/`, `src/advance_screening/repository.py` |
+| Проверки | `test/`, `ui/src/*.test.tsx` |
+| История | [CHANGELOG.md](CHANGELOG.md) |

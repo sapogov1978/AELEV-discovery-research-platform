@@ -235,7 +235,7 @@ export function App({ keycloak }: { keycloak: Keycloak }) {
       signal: AbortSignal.timeout(15000),
     });
     let response = await send();
-    if (response.status === 403) {
+    if (response.status === 401 || response.status === 403) {
       await keycloak.updateToken(-1);
       response = await send();
     }

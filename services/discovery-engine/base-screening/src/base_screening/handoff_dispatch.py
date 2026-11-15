@@ -73,7 +73,8 @@ def _dispatch_material(
     row = (
         connection.execute(
             text("""
-                SELECT decision.state, decision.semantic_evidence,
+                SELECT decision.state, decision.reason_codes,
+                       decision.semantic_evidence,
                        decision.feature_set_id, features.features,
                        features.frontier_id, features.resolved_url,
                        features.observed_at, features.content_digest,
@@ -107,6 +108,23 @@ def _dispatch_material(
         raise RuntimeError("PMS_POLICY_PROJECTION_REQUIRED")
     evidence = cast(dict[str, Any], row["semantic_evidence"] or {})
     features = dict(row["features"])
+    localization_required = row["definition"].get("subject_profile") is not None
+    allowed_localization_states = (
+        ("READY",) if localization_required else ("READY", "NOT_REQUIRED")
+    )
+    localization_state = features.get(
+        "localization_status", "PENDING" if localization_required else "NOT_REQUIRED"
+    )
+    if (
+        localization_state not in allowed_localization_states
+        or "POLICY_LOCALIZATION_PENDING" in row["reason_codes"]
+    ):
+        cancel_dispatches(
+            connection,
+            frontier_id=str(row["frontier_id"]),
+            causation_id=decision_id,
+        )
+        return None
     if isinstance(evidence.get("request"), dict):
         features["handoff_request"] = evidence["request"]
     if not isinstance(features.get("handoff_request"), dict):
@@ -365,23 +383,21 @@ def cancel_dispatches(
                 ),
                 {"event_id": request_event_id},
             )
-            next_state = "CANCELLED"
-        else:
-            context = cast(dict[str, object], row["context"])
-            save_command(
-                connection,
-                context,
-                job_id=job_id,
-                frontier_id=frontier_id,
-                stage="SCREENING",
-                generation=int(row["generation"]),
-                action="CANCEL",
-                causation_id=causation_id,
-            )
-            next_state = "CANCEL_PENDING"
+        # The immutable delivery archive or an in-flight publisher may already
+        # hold this REQUEST. Suppression in the ordinary outbox cannot revoke it.
+        save_command(
+            connection,
+            cast(dict[str, object], row["context"]),
+            job_id=job_id,
+            frontier_id=frontier_id,
+            stage="SCREENING",
+            generation=int(row["generation"]),
+            action="CANCEL",
+            causation_id=causation_id,
+        )
         connection.execute(
             text("UPDATE cascade_dispatch SET state=:state WHERE job_id=:job_id"),
-            {"state": next_state, "job_id": job_id},
+            {"state": "CANCEL_PENDING", "job_id": job_id},
         )
         cancelled.append(job_id)
     return tuple(cancelled)

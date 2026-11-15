@@ -3,33 +3,36 @@ name: ${AELEV_DSS_MODEL_MODULE_PROJECT:?set model module project}
 services:
   deep-screening-model-module:
     image: ${AELEV_DSS_MODEL_MODULE_IMAGE:?set exact admitted Deep Screening compute image}
-    environment:
-      AELEV_DSS_COMPUTE_MODE: ${AELEV_DSS_COMPUTE_MODE:?set LOCAL_RELEASE or REMOTE_PILOT}
-      AELEV_DSS_MODEL_MODULE_RELEASE_DIGEST: ${AELEV_DSS_MODEL_MODULE_RELEASE_DIGEST:?set admitted release digest}
-      AELEV_DSS_MODEL_MODULE_BIND_ADDRESS: ${AELEV_DSS_MODEL_MODULE_BIND_ADDRESS:-0.0.0.0}
-      AELEV_DSS_MODEL_MODULE_PORT: "18486"
-      AELEV_DSS_MODEL_MODULE_TLS_ROOT: /run/secrets/model-module
-      AELEV_DSS_MODEL_MODULE_INSECURE_LOCAL: ${AELEV_DSS_MODEL_MODULE_INSECURE_LOCAL:-false}
     ports:
       - "${AELEV_DSS_MODEL_MODULE_BIND_ADDRESS:-0.0.0.0}:${AELEV_DSS_MODEL_MODULE_PUBLIC_PORT:-18486}:18486"
     volumes:
       - type: bind
-        source: ${AELEV_DSS_MODEL_MODULE_TLS_ROOT:?set model module TLS root}
+        source: ${AELEV_DSS_MODEL_MODULE_TLS_ROOT:-./secrets/model-module}
         target: /run/secrets/model-module
         read_only: true
         bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_DSS_MODEL_MODULE_PROVIDER_SECRET_FILE:?set provider API secret file}
+        target: /run/secrets/provider/credential.env
+        read_only: true
+        bind: {create_host_path: false}
+    group_add:
+      - "${AELEV_DSS_MODEL_MODULE_PROVIDER_SECRET_GID:?set provider credential group}"
     read_only: true
     tmpfs: ["/tmp:size=32m,mode=1777"]
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     labels:
       io.aelev.owner: deep-screening
-      io.aelev.deep-screening.compute-mode: ${AELEV_DSS_COMPUTE_MODE:?set LOCAL_RELEASE or REMOTE_PILOT}
-    networks: [model-control]
+      io.aelev.deep-screening.compute-contract: opaque-provider-v1
+    networks: [provider-egress]
     restart: "no"
     mem_limit: ${AELEV_DSS_MODEL_MODULE_MEMORY_LIMIT:?set admitted compute memory limit}
     pids_limit: ${AELEV_DSS_MODEL_MODULE_PIDS_LIMIT:?set admitted compute pids limit}
 
 networks:
-  model-control:
-    internal: true
+  provider-egress:
+    name: ${AELEV_DSS_MODEL_MODULE_PROVIDER_EGRESS_NETWORK:?set provider egress network}
+    ipam:
+      config:
+        - subnet: ${AELEV_DSS_MODEL_MODULE_PROVIDER_EGRESS_SUBNET:?set a non-overlapping provider egress subnet}

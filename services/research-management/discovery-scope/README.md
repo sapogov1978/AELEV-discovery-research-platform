@@ -12,6 +12,7 @@
 - `discovery-scope-outbox` — доставка сохранённых событий в Kafka;
 - `discovery-scope-topic-provisioner` — отдельная deployment-задача подготовки только трёх собственных topics с отдельным административным удостоверением;
 - `discovery-scope-ui` — собственный операторский интерфейс;
+- `discovery-scope-oidc-provision` — одноразовая владельческая настройка публичного PKCE-клиента, точной audience и операторской роли;
 - `discovery-scope-status-publisher` — инъекция интерфейса и состояния в Platform UI;
 - `discovery-scope-database` — каноническая owner-local PostgreSQL.
 
@@ -20,6 +21,8 @@
 Нормативное поведение задано в [SPEC.md](SPEC.md), эксплуатация — в [USER_MANUAL.md](USER_MANUAL.md), точная цель и её отличие от origin — в [ADR-0177](../../../docs/adr/20261029-0177-exact-research-target-and-logical-source-candidate.md), физическая композиция — в [ADR-0176](../../../docs/adr/20261029-0176-research-management-composition.md).
 
 Открытый операторский интерфейс обновляет снимок раз в час, как Policy Management; первое чтение и перечитывание после сохранения выполняются сразу.
+
+UI самостоятельно получает access token через общий realm Keycloak и собственный публичный клиент `discovery-scope-ui`; Platform UI не передаёт ему свой token. API принимает чтение и изменение `/scope` только с точной audience `discovery-scope` и ролью `discovery.scope.operator`, а actor аудита берёт из подписанного `sub`.
 
 ## Навигация
 

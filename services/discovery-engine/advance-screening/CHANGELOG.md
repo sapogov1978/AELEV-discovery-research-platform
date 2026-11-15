@@ -1,5 +1,24 @@
 # История advance-screening
 
+- 2026-11-14: собственная зависимость Platform UI client обновлена до immutable SDK 1.1.2 (SHA-256 d7fc03eee7df98d906a5390505a15e67c008fbeccd856f73ac0d5c67f62efb86): operator prepare явно задаёт SKI/AKI. Runtime/protocol Python-модули побайтно совместимы с 1.1.1; существующие credentials, UUID/sequence, журналы и восстановительные бюджеты этим handoff не меняются.
+
+- 2026-11-14: OpenTelemetry API/SDK/OTLP HTTP exporter и согласованные транзитивные пакеты обновлены в прежней patch-линии до 1.45.2 для устранения GHSA-mf5v-w3w3-f6cg. Предметный поток, Kafka-контракты и pause state сохраняются.
+
+- 2026-11-12: публичный отчёт server TLS egress имеет отдельный явно настроенный read-only каталог; старое соседнее расположение сохраняется по умолчанию. Отсутствие, атомарная замена, устаревание и запрет fallback проверены регрессией. Постоянные семь ролей подключены с прежними SQL/telemetry volumes и recovery budgets; действующий UI показывает `ADMITTED`, центральные метрики подтверждают очередь 23 184, egress ready и обработку на паузе. Нормальный consumer завершил retained-log replay с lag 0 без повторной предметной обработки известных событий; очереди не возобновлялись.
+- 2026-11-11: выдача lease использует статические SQL-предикаты с параметрами policy scope и recheck вместо сборки фрагментов. Условия отбора и повторная проверка под row lock сохраняются; два прежних SQL-исключения удалены из SAST baseline.
+
+- 2026-11-11: артефакт контрактов 1.1.1 восстанавливает две исторические build-request/revocation schemas из проверенного snapshot commit `84cef338a6f8bc416a5156d225e7a2daadb83f1c`, чтобы сохранённые прежние outbox-запросы можно было отозвать. Новая маршрутизация остаётся нейтральной; runtime не зависит от соседнего checkout.
+
+- 2026-11-11: compute admission отделён от provider descriptor и проверяется по точным image/descriptor, SHA-256 owner decision, сроку действия, release/quality/deployment evidence и списку `policy_ref`. Worker и single-step выбирают только допустимые задания; неподходящая политика не расходует attempt/failure count. Результат сохраняет identity допуска; provider не может выдать допуск самому себе.
+
+- 2026-11-09: внешний `AELEV-advance-screening-provider` реализует opaque `SITE_RELEVANCE` через собственный OpenAI Responses lock и отдельный secret; владельческий compute-рецепт предоставляет только generic read-only mount и изолированную исходящую сеть без model/prompt configuration override.
+
+- 2026-11-09: отсутствие выбранного opaque compute release теперь публикуется как подтверждённое `OFFLINE`, одинаково с Deep Screening. `UNKNOWN` сохранён для отдельного случая, когда release выбран, но свежего worker heartbeat нет; фиктивная доступность provider не объявляется.
+
+- 2026-11-09: пример конфигурации называет compute endpoint непрозрачным поставщиком и больше не связывает владельческий контракт с конкретным семейством модели.
+
+- 2026-11-09: встроенные Qwen/MLX/CUDA/llama.cpp, обучение, host installer и provider-specific transport удалены из поставки. Worker теперь вызывает только opaque provider task `SITE_RELEVANCE` с capability `INFERENCE`, exact release digest, свежей status-аттестацией и mTLS; owner сохраняет сбор материала, очередь, evidence, решения и admission. API обучения и trainer role удалены, прежние durable tables и исторические evidence не переписываются.
+
 - 2026-11-05: standalone local/test identity default и сетевые E2E переведены с исходного имени на `drp.local`; точный trust domain площадки по-прежнему задаётся планом, а совместимый технический префикс контейнеров/env не считается SPIFFE identity.
 
 - 2026-11-01: standalone-поставка устранила лексику исключённой прикладной области из исполняемого бинарного prompt и тестового policy-профиля; исторический San Rafael request явно помечен как нейтрализованная тестовая адаптация, а digest исходного запроса сохранён только как provenance.

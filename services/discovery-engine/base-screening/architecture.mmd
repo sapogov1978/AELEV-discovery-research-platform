@@ -5,7 +5,9 @@ flowchart LR
     Queue --> Worker["Bounded first-read worker"]
     Worker -->|mTLS exact grant| Egress["Public Egress Gateway"]
     Worker --> Snapshots[("Owner immutable material")]
-    Worker --> Outbox[("Transactional outbox")]
+    Worker --> PolicyReady{"Required policy localization READY?"}
+    PolicyReady -->|not ready: retain work| Queue
+    PolicyReady -->|ready: apply literal gate| Outbox[("Transactional outbox")]
     Outbox -->|accepted material| Advance["Advance Screening"]
     API["Operator API and UI"] --> Queue
     Queue --> Status["Platform UI status publisher"]

@@ -8,8 +8,8 @@ const errors = [];
 page.on("pageerror", error => errors.push(error.message));
 const phases = [
   {desired: "PAUSED", effective: "PAUSED", enabled: false, phase: "off", label: "Обработка выключена", action: "Включить", disabled: false},
-  {desired: "PAUSED", effective: "PAUSED", enabled: false, phase: "unavailable", label: "Обработка недоступна: модель не запущена", action: "Включить", blocker: "ASC_QWEN_HOST_STOPPED", disabled: true},
-  {desired: "PAUSED", effective: "PAUSED", enabled: false, phase: "unavailable", label: "Обработка недоступна: модель не запущена", action: "Включить", blocker: "ASC_QWEN_HOST_STATUS_UNAVAILABLE", disabled: true},
+  {desired: "PAUSED", effective: "PAUSED", enabled: false, phase: "unavailable", label: "Обработка недоступна: вычислитель не запущен", action: "Включить", blocker: "ASC_COMPUTE_STOPPED", disabled: true},
+  {desired: "PAUSED", effective: "PAUSED", enabled: false, phase: "unavailable", label: "Обработка недоступна: вычислитель не запущен", action: "Включить", blocker: "ASC_COMPUTE_UNREACHABLE", disabled: true},
   {desired: "RUNNING", effective: "STARTING", enabled: false, phase: "starting", label: "Обработка включается", action: "Выключить", disabled: false},
   {desired: "RUNNING", effective: "RUNNING", enabled: true, phase: "on", label: "Обработка включена", action: "Выключить", disabled: false},
   {desired: "PAUSED", effective: "DRAINING", enabled: true, phase: "stopping", label: "Обработка выключается", action: "Включить", disabled: true},

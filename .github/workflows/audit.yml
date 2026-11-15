@@ -48,37 +48,9 @@ jobs:
       - run: python tools/check_container_security.py .
       - run: python tools/check_secrets.py .
       - run: python tools/check_supply_chain.py .
-      - run: python tools/sync_model_installers.py --check
       - run: python -m unittest discover -s tools -p 'test_*.py'
       - run: sh -n .githooks/pre-commit tools/install_git_hooks.sh services/infrastructure/spire/install.sh services/infrastructure/spire/export.sh
       - run: PYTHONPYCACHEPREFIX="$RUNNER_TEMP/pycache" python -m compileall -q services tools
-
-  windows-model-installers:
-    runs-on: windows-latest
-    env:
-      PYTHONUTF8: "1"
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Restore pinned infrastructure release
-        env:
-          INFRASTRUCTURE_DEPLOY_KEY: ${{ secrets.INFRASTRUCTURE_DEPLOY_KEY }}
-        run: python tools/prepare_infrastructure_ci.py
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
-        with:
-          python-version: "3.13"
-      - name: Build operator folders with embedded Python
-        shell: pwsh
-        run: |
-          $env:DRP_WINDOWS_INSTALLERS = Join-Path $env:RUNNER_TEMP 'Windows models & test'
-          "DRP_WINDOWS_INSTALLERS=$env:DRP_WINDOWS_INSTALLERS" >> $env:GITHUB_ENV
-          python tools/build_windows_model_installers.py --output $env:DRP_WINDOWS_INSTALLERS
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Exercise Windows ACL, locking and the actual CMD entry
-        shell: pwsh
-        run: python -m unittest discover -s tools -p test_windows_model_installers.py -v
-      - name: Launch the tracked model entries from a clean repository download
-        shell: pwsh
-        run: python -m unittest discover -s tools -p test_model_checkout.py -v
 
   python-tests:
     needs: inventory
@@ -102,6 +74,54 @@ jobs:
         run: poetry --directory "${{ matrix.suite.path }}" export --without-hashes --format requirements.txt --output "$RUNNER_TEMP/requirements.txt"
       - if: matrix.suite.mode != 'lock-only'
         run: pip-audit --requirement "$RUNNER_TEMP/requirements.txt"
+
+  deep-postgresql-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17.6-bookworm@sha256:f3bd19c606e442c3d7bdfa8002e03fe260a1023351e0ea4598032022b68dd6e3
+        env:
+          POSTGRES_DB: test_dss
+          POSTGRES_USER: tester
+          POSTGRES_HOST_AUTH_METHOD: trust
+        options: >-
+          --read-only --memory 384m --cpus 1
+          --tmpfs /var/lib/postgresql/data:rw,size=256m
+          --tmpfs /var/run/postgresql:rw,size=8m
+          --tmpfs /tmp:rw,size=32m
+          --health-cmd "pg_isready -U tester -d test_dss"
+          --health-interval 5s --health-timeout 3s --health-retries 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Build independent Deep test target
+        run: docker build --target test --tag drp/deep-postgresql:test services/discovery-engine/deep-screening
+      - name: Run complete owner suite against disposable PostgreSQL
+        env:
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          install -d -m 0777 "$RUNNER_TEMP/deep-postgresql"
+          docker run --rm --network "container:$POSTGRES_CONTAINER" \
+            --read-only --cap-drop ALL --security-opt no-new-privileges:true \
+            --memory 512m --pids-limit 128 --tmpfs /tmp:rw,size=128m \
+            --mount "type=bind,src=$RUNNER_TEMP/deep-postgresql,dst=/evidence" \
+            --env AELEV_DSS_TEST_DATABASE_URL=postgresql+psycopg://tester@127.0.0.1:5432/test_dss \
+            drp/deep-postgresql:test -m pytest -p no:cacheprovider --junitxml=/evidence/junit.xml
+      - name: Reject skipped database checks
+        run: |
+          python - "$RUNNER_TEMP/deep-postgresql/junit.xml" <<'PY'
+          import sys
+          import xml.etree.ElementTree as ET
+          suites = ET.parse(sys.argv[1]).getroot().findall('testsuite')
+          assert suites and sum(int(s.get('tests', '0')) for s in suites) > 0
+          assert all(int(s.get(key, '0')) == 0 for s in suites for key in ('skipped', 'errors', 'failures'))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: deep-postgresql-junit
+          path: ${{ runner.temp }}/deep-postgresql/junit.xml
+          if-no-files-found: error
 
   ui-tests:
     needs: inventory

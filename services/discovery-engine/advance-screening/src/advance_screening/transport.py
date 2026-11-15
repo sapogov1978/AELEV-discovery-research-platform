@@ -80,7 +80,9 @@ class Outbox:
 
     def once(self) -> int:
         with self.journal.engine.connect() as connection:
-            rows = connection.execute(text("""
+            rows = (
+                connection.execute(
+                    text("""
                             SELECT o.event_id,o.topic,o.partition_key,o.payload FROM
                             stage_outbox o LEFT JOIN stage_job j ON j.job_id=o.job_id
                             WHERE o.published_at IS NULL AND
@@ -91,7 +93,11 @@ class Outbox:
                                 'discovery.connector-build-request-revocations.v1',
                                 'discovery.advance-screening.site-acceptance-revoked.v1'))
                             ORDER BY o.created_at,o.event_id LIMIT 1
-                        """)).mappings().all()
+                        """)
+                )
+                .mappings()
+                .all()
+            )
         sent: dict[str, bool] = {}
 
         def delivered(identifier: str) -> Any:

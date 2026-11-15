@@ -7,7 +7,6 @@ from collections.abc import AsyncGenerator, AsyncIterator
 from contextlib import asynccontextmanager
 from typing import Annotated, Any, Literal, cast
 
-from aelev_delivery.journal import DeliveryJournal
 from aelev_delivery.read_projection import PostgresSnapshotStore
 from aelev_delivery.snapshot import DeliverySnapshot, SnapshotUnavailable
 from aelev_runtime.process_api import register_process_routes
@@ -20,6 +19,7 @@ from pydantic import AliasChoices, AwareDatetime, BaseModel, ConfigDict, Field
 
 from base_screening import health_heartbeat
 from base_screening.auth import OidcAuthenticator
+from base_screening.delivery_routes import create_journal
 from base_screening.documentation import install_documentation
 from base_screening.overview_cache import OverviewCache, OverviewUnavailable
 from base_screening.repository import InputConflictError, Repository
@@ -51,6 +51,14 @@ class FrontierOperatorDecisionRequest(BaseModel):
             "нужно передать дальше или отсеять."
         ),
     )
+
+
+class DeliveryCancellationRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    expected_generation: int = Field(ge=1, strict=True)
+    expected_payload_digest: str = Field(pattern=r"^sha256:[0-9a-f]{64}$")
+    rationale: str = Field(min_length=1, max_length=2000)
 
 
 class FrontierItemResponse(BaseModel):
@@ -223,9 +231,8 @@ def create_api(
     allowed_origins: tuple[str, ...] = (),
 ) -> FastAPI:
     delivery_snapshot = DeliverySnapshot(
-        DeliveryJournal(
+        create_journal(
             repository._engine,  # pyright: ignore[reportPrivateUsage]
-            "base-screening",
         ).statistics,
         store=PostgresSnapshotStore(repository._engine, "base-screening:delivery:v1"),  # pyright: ignore[reportPrivateUsage]
     )
@@ -270,6 +277,10 @@ def create_api(
             {
                 "name": "metrics",
                 "description": "Метрики Prometheus.",
+            },
+            {
+                "name": "delivery",
+                "description": "Аудируемое восстановление доставки отмен.",
             },
         ],
         lifespan=lifespan,
@@ -616,6 +627,45 @@ def create_api(
             raise HTTPException(404, "frontier item not found") from error
         except InputConflictError as error:
             raise HTTPException(409, str(error)) from error
+        except ValueError as error:
+            raise HTTPException(409, str(error)) from error
+
+    @api.post(
+        "/deliveries/{delivery_id}/cancellation",
+        status_code=202,
+        tags=["delivery"],
+        summary="Доставить ранее сохранённую отмену",
+        description=(
+            "Для точного архивного REQUEST уже отменённого задания сохраняет "
+            "CANCEL и аудит в одной транзакции. Проверяет digest и поколение; "
+            "сохраняет исходный архив и решения, не включает обработку очередей. "
+            "Квитанция подтверждает локальную запись, приём проверяется отдельно."
+        ),
+    )
+    def cancel_retained_delivery(
+        delivery_id: Annotated[
+            str,
+            Path(
+                min_length=1,
+                max_length=160,
+                description="Идентификатор точной архивной передачи.",
+            ),
+        ],
+        request: DeliveryCancellationRequest,
+        actor: Annotated[str, Depends(operator)],
+        idempotency_key: Annotated[str, Depends(operator_command_id)],
+    ) -> dict[str, object]:
+        try:
+            return repository.reconcile_cancelled_delivery(
+                delivery_id,
+                actor_id=actor,
+                idempotency_key=idempotency_key,
+                expected_generation=request.expected_generation,
+                expected_payload_digest=request.expected_payload_digest,
+                rationale=request.rationale,
+            )
+        except KeyError as error:
+            raise HTTPException(404, "archived delivery not found") from error
         except ValueError as error:
             raise HTTPException(409, str(error)) from error
 

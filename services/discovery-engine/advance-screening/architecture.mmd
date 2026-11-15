@@ -1,14 +1,13 @@
 flowchart LR
-    Base["Base Screening"] -->|Kafka accepted material| Consumer["Material consumer"]
-    Consumer --> Queue[("Owner PostgreSQL: queue and decisions")]
-    Queue --> Worker["Advance worker"]
-    Worker -->|bounded related pages| Egress["Public Egress Gateway"]
-    Worker --> Compute["Pinned Qwen3-8B compute release"]
-    Compute --> Worker
-    Worker --> Outbox[("Transactional outbox")]
-    Outbox -->|AdvanceScreeningSiteAccepted| Deep["Deep Screening"]
-    API["Operator API and UI"] --> Queue
-    API --> Training["Owner LoRA training and admission"]
-    Training --> Compute
-    Queue --> Status["Platform UI status publisher"]
-    Worker --> Telemetry["Telemetry sender"]
+    KafkaIn[Kafka intake] --> Consumer[Owner consumer]
+    Consumer --> DB[(Owner PostgreSQL)]
+    DB --> Worker[Controlled worker]
+    Admission[Owner admission: image, descriptor, policy scope] -.-> Worker
+    Worker --> Egress[Public Egress Gateway]
+    Worker --> Provider[Opaque SITE_RELEVANCE provider]
+    Provider --> Worker
+    Worker --> DB
+    DB --> Outbox[Owner outbox]
+    Outbox --> KafkaOut[Kafka publications]
+    API[Owner API] --> DB
+    UI[Owner UI] --> API

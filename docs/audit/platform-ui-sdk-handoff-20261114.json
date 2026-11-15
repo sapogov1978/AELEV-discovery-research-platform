@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-14",
+  "status": "SDK_1_1_2_HANDOFF_SOURCE_VERIFIED_RELEASE_PENDING",
+  "sdk_sha256": "d7fc03eee7df98d906a5390505a15e67c008fbeccd856f73ac0d5c67f62efb86",
+  "only_changed_python_module": "aelev_platform_ui_client/prepare.py",
+  "runtime_python_modules_identical_to_1_1_1": true,
+  "old_artifacts_preserved": true,
+  "owners": [
+    {
+      "owner": "research-services-research-management-discovery-scope",
+      "version": "1.1.2",
+      "sha256": "d7fc03eee7df98d906a5390505a15e67c008fbeccd856f73ac0d5c67f62efb86",
+      "other_packages_unchanged": true,
+      "old_artifact_preserved": true,
+      "lock_sha256": "e3ad8f9f5013db6342b09e759964b26ed7fa38ac31773b5b0904c618918401ad"
+    },
+    {
+      "owner": "research-services-research-management-policy-management",
+      "version": "1.1.2",
+      "sha256": "d7fc03eee7df98d906a5390505a15e67c008fbeccd856f73ac0d5c67f62efb86",
+      "other_packages_unchanged": true,
+      "old_artifact_preserved": true,
+      "lock_sha256": "f6bbe4b73f23d30807ed2c845a1e8226d873f16614c13ad3dc02d9baaaf8bcdd"
+    },
+    {
+      "owner": "research-services-discovery-engine-zone-ingestion",
+      "version": "1.1.2",
+      "sha256": "d7fc03eee7df98d906a5390505a15e67c008fbeccd856f73ac0d5c67f62efb86",
+      "other_packages_unchanged": true,
+      "old_artifact_preserved": true,
+      "lock_sha256": "e1935842fdcfdd6e7d80c6e65645a2bcd5968729aec28dfdd56011cd77085de2"
+    },
+    {
+      "owner": "research-services-discovery-engine-base-screening",
+      "version": "1.1.2",
+      "sha256": "d7fc03eee7df98d906a5390505a15e67c008fbeccd856f73ac0d5c67f62efb86",
+      "other_packages_unchanged": true,
+      "old_artifact_preserved": true,
+      "lock_sha256": "ed3c95f87e7967514ca931d55cb6326f89fe60d6cf0f5479a3a7d12b9f2585ce"
+    },
+    {
+      "owner": "research-services-discovery-engine-advance-screening",
+      "version": "1.1.2",
+      "sha256": "d7fc03eee7df98d906a5390505a15e67c008fbeccd856f73ac0d5c67f62efb86",
+      "other_packages_unchanged": true,
+      "old_artifact_preserved": true,
+      "lock_sha256": "0ee413c8e6c7cf31e3bb640ac1b6290b63219b1cdc35de2d37aefc2498854b31"
+    },
+    {
+      "owner": "research-services-discovery-engine-deep-screening",
+      "version": "1.1.2",
+      "sha256": "d7fc03eee7df98d906a5390505a15e67c008fbeccd856f73ac0d5c67f62efb86",
+      "other_packages_unchanged": true,
+      "old_artifact_preserved": true,
+      "lock_sha256": "00b7590bd8bf02fb8933a21466a2780a88b4358c03da324b00404b1a2a888406"
+    }
+  ],
+  "local_presentation_checks": {
+    "source_status": "dirty_workspace",
+    "python": "3.13.16",
+    "tests": 15,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "results": [
+      {
+        "owner": "research-services-research-management-discovery-scope",
+        "versions": {
+          "python": "3.13.16",
+          "sdk": "1.1.2"
+        },
+        "totals": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "exit_code": 0,
+        "status": "PASS"
+      },
+      {
+        "owner": "research-services-research-management-policy-management",
+        "versions": {
+          "python": "3.13.16",
+          "sdk": "1.1.2"
+        },
+        "totals": {
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "exit_code": 0,
+        "status": "PASS"
+      },
+      {
+        "owner": "research-services-discovery-engine-zone-ingestion",
+        "versions": {
+          "python": "3.13.16",
+          "sdk": "1.1.2"
+        },
+        "totals": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "exit_code": 0,
+        "status": "PASS"
+      },
+      {
+        "owner": "research-services-discovery-engine-base-screening",
+        "versions": {
+          "python": "3.13.16",
+          "sdk": "1.1.2"
+        },
+        "totals": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "exit_code": 0,
+        "status": "PASS"
+      },
+      {
+        "owner": "research-services-discovery-engine-advance-screening",
+        "versions": {
+          "python": "3.13.16",
+          "sdk": "1.1.2"
+        },
+        "totals": {
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "exit_code": 0,
+        "status": "PASS"
+      },
+      {
+        "owner": "research-services-discovery-engine-deep-screening",
+        "versions": {
+          "python": "3.13.16",
+          "sdk": "1.1.2"
+        },
+        "totals": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "exit_code": 0,
+        "status": "PASS"
+      }
+    ]
+  },
+  "working_runtime_switched": false,
+  "credentials_rotated": false,
+  "full_product_release_admitted": false,
+  "hosted_exact_commit_ci": "PENDING",
+  "infrastructure_sdk_handoff_ci": {
+    "status": "PASS",
+    "source_commit": "aed701b435c1e0f2f1b06c7a9f5f038497be8993",
+    "jobs_passed": 26,
+    "jobs_total": 26,
+    "url": "https://github.com/sapogov1978/AELEV-platform-infrastructure/actions/runs/43561475967"
+  },
+  "open_gates": [
+    "exact committed source CI",
+    "signed product release and image builds",
+    "owner-controlled runtime rollout",
+    "full distributed and local acceptance"
+  ]
+}

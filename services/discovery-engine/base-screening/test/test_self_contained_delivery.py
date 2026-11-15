@@ -161,6 +161,9 @@ def test_exported_contract_artifact_is_complete_and_digest_pinned() -> None:
         "PolicyPublishedV4",
         "PolicyLocalizationRequestedV4",
         "PolicyLocalizationProvidedV4",
+        "DiscoveryDeliveryRecorded",
+        "DiscoveryDeliveryAcknowledged",
+        "DiscoveryDeliveryReplayRequested",
     ]
     artifact = json.loads(
         (SERVICE_ROOT / "contracts" / "asyncapi.json").read_text(encoding="utf-8")

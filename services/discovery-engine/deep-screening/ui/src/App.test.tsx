@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
+import type Keycloak from "keycloak-js";
 import { describe, expect, it } from "vitest";
-import { Dashboard, ModelSummary, OperatorDecisionDialog, type Overview, QueuePanel, QueueProcessingControl } from "./App";
+import { bearer, Dashboard, ModelSummary, OperatorDecisionDialog, type Overview, QueuePanel, QueueProcessingControl } from "./App";
 
 const value: Overview = {
   owner: "deep-screening",
@@ -10,11 +11,27 @@ const value: Overview = {
   input: { contracts: ["AdvanceScreeningSiteAccepted", "UserResearchTargetAdmittedV2"], scope_mode: "INTERNET", scope_revision: 0, queue_depth: 1, received: 2, user_list_domains: 1, active: 0, review: 0, enrichment_pending: 0, technical_failures: 0, connected: true, error: "", items: [{ job_id: "deep-job-one", site_id: "sha256:one", site_url: "https://example.test/", acceptance_id: "accept-one", recorded_at: "2026-10-27T00:00:00Z", admission_basis: "OPERATOR_ACCEPT", state: "PENDING", revision: 0, operator_dry_run: true }] },
   surface: { sensor_candidates: 0, suitable: 0, unsuitable: 0, sections: 0, pages: 0, packages: 0 },
   activity: { completed_last_hour: 0, completed_last_24_hours: 0, observed_at: "2026-10-26T12:00:00Z" },
-  model: { compute_mode: "LOCAL_RELEASE", state: "NOT_CONFIGURED", blocker: "DSS_MODEL_NOT_CONFIGURED", release_digest: null, capabilities: ["INFERENCE", "LORA_ADAPTER"], observed_at: null },
+  model: { compute_mode: "OPAQUE_PROVIDER", state: "NOT_CONFIGURED", blocker: "DSS_MODEL_NOT_CONFIGURED", release_digest: null, capabilities: ["INFERENCE"], observed_at: null },
   gates: [{ id: "model-connector", state: "BLOCKED", reason: "not connected" }],
 };
 
 describe("Deep Screening dashboard", () => {
+  it("refreshes and sends only its own bearer token to the owner API", async () => {
+    let refreshed = 0;
+    const keycloak = {
+      token: "deep-owner-token",
+      updateToken: async (minimumValidity: number) => {
+        refreshed = minimumValidity;
+        return true;
+      },
+    } as unknown as Keycloak;
+
+    await expect(bearer(keycloak)).resolves.toEqual({
+      Authorization: "Bearer deep-owner-token",
+    });
+    expect(refreshed).toBe(30);
+  });
+
   it("uses the shared filter-owner page frame", () => {
     const html = renderToStaticMarkup(<Dashboard data={value} />);
     expect(html).toContain('class="app-shell filter-app aelev-owner-ui deep-app"');
@@ -175,19 +192,10 @@ describe("Deep Screening dashboard", () => {
     expect(html).toContain("Вычислительная модель");
     expect(html).toContain("Модель не настроена");
     expect(html).toContain("Режим вычисления");
-    expect(html).toContain("Собственный выпуск");
-    expect(html).toContain("LoRA");
+    expect(html).toContain("Непрозрачный поставщик");
+    expect(html).toContain("Реализация, модель и параметры принадлежат поставщику");
     expect(html).not.toContain("Qwen");
-  });
-
-  it("shows remote pilot without claiming local adaptation", () => {
-    const html = renderToStaticMarkup(<ModelSummary model={{
-      ...value.model,
-      compute_mode: "REMOTE_PILOT",
-      capabilities: ["INFERENCE", "REMOTE_PILOT"],
-    }} />);
-    expect(html).toContain("Удалённый пилот");
-    expect(html).toContain("LoRA не заявляется");
+    expect(html).not.toContain("LoRA");
   });
 
   it("does not call an unreachable model stopped", () => {

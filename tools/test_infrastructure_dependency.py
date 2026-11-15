@@ -24,6 +24,38 @@ def archive(entries: list[tuple[str, bytes]]) -> bytes:
 
 
 class DependencyTest(unittest.TestCase):
+    def test_release_download_url_is_accepted_for_current_flat_bundle(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            value, content = self.fixture(root)
+            value.update(
+                schema_version=2,
+                repository=dependency.REPOSITORY,
+                version="1.0.0",
+                archive_url=(
+                    "https://github.com/sapogov1978/AELEV-platform-infrastructure/"
+                    "releases/download/v1.0.0/"
+                    "AELEV-platform-infrastructure-1.0.0.zip"
+                ),
+                excluded_roots=[".codex", "graphify-out"],
+                files={
+                    "compose.yml": {
+                        "sha256": dependency.digest(b"services: {}\n"),
+                        "text": True,
+                    }
+                },
+            )
+            value["archive_sha256"] = dependency.digest(content)
+            response = mock.MagicMock()
+            response.__enter__.return_value.read.return_value = content
+            response.__exit__.return_value = False
+            opener = mock.MagicMock()
+            opener.open.return_value = response
+            with mock.patch.object(
+                urllib.request, "build_opener", return_value=opener
+            ):
+                self.assertEqual(dependency.download(value), content)
+
     def test_flat_release_installs_without_an_extra_source_prefix(self) -> None:
         with (
             tempfile.TemporaryDirectory() as temporary,
@@ -165,6 +197,29 @@ class DependencyTest(unittest.TestCase):
             marker.write_text(json.dumps(value))
             with self.assertRaisesRegex(ValueError, "EXPLICIT_MIGRATION"):
                 dependency.ensure(root)
+
+    def test_release_mismatch_is_rejected_before_writing_or_download(self) -> None:
+        with (
+            tempfile.TemporaryDirectory() as temporary,
+            mock.patch.dict(os.environ, {}, clear=True),
+        ):
+            root = Path(temporary).resolve()
+            value, content = self.fixture(root)
+            with mock.patch.object(dependency, "download", return_value=content):
+                home = dependency.ensure(root)
+            value["version"] = "next"
+            value["source_commit"] = "1" * 40
+            (root / "dependencies/infrastructure.lock.json").write_text(
+                json.dumps(value)
+            )
+            before = sorted(path.relative_to(home) for path in home.rglob("*"))
+            with mock.patch.object(dependency, "download") as download:
+                with self.assertRaisesRegex(ValueError, "EXPLICIT_MIGRATION"):
+                    dependency.ensure(root)
+            download.assert_not_called()
+            self.assertEqual(
+                sorted(path.relative_to(home) for path in home.rglob("*")), before
+            )
 
     def test_busy_dependency_is_not_reentered(self) -> None:
         with (

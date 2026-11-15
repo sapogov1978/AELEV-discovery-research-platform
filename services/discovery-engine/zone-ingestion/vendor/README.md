@@ -4,7 +4,7 @@
 
 | Артефакт | Версия | SHA-256 | Происхождение |
 |---|---:|---|---|
-| `aelev_platform_ui_client-1.1.1-py3-none-any.whl` | 1.1.1 | `6137c8f99afcbf317f9313b4ea739490564c8fe3a68892a811d323b0e29fb61b` | отдельный технический клиент Platform UI с лёгкой локальной пробой |
+| `aelev_platform_ui_client-1.1.2-py3-none-any.whl` | 1.1.1 | `d7fc03eee7df98d906a5390505a15e67c008fbeccd856f73ac0d5c67f62efb86` | отдельный технический клиент Platform UI с лёгкой локальной пробой |
 | `aelev_service_support-1.0.0-py3-none-any.whl` | 1.0.0 | `80e9f6f8f5a4a937de187ee355d293d5fa1543ee55d3db8715f246465987511c` | `shared/python`, манифест сборки `sha256:87931b3c82aa0687e750ba1178b7e5b3277eb645c16c1309512264e5438da3c0` |
 
 Обновление `aelev_service_support` требует новой версии артефакта, пересборки wheel из канонического `shared/python`, проверки его SHA-256, обновления Poetry lock и полной изолированной проверки сервиса.

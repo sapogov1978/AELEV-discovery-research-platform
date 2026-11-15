@@ -161,7 +161,7 @@ def outgoing(
             result.get("operator_decision") if operator_decision_id else None
         ),
     }
-    if result.get("classification_stage") == "QWEN3_SITE":
+    if result.get("classification_stage") == "OPAQUE_PROVIDER_SITE":
         evidence.update(
             {
                 "site_documents": result["documents"],

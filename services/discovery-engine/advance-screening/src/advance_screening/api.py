@@ -20,6 +20,8 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.exc import SQLAlchemyError
 
 from .auth import OperatorIdentity
+from .compute_reconciliation import Reconciliation, ReconciliationConflict
+from .compute_status import status as compute_status
 from .delivery import resolve_recipients
 from .documentation import install_documentation
 from .egress_access import access_metrics, combined_status
@@ -34,7 +36,6 @@ from .sql_certificate import metrics as sql_certificate_metrics
 from .sql_certificate import status as sql_certificate_status
 from .telemetry_certificates import metrics as telemetry_certificate_metrics
 from .telemetry_certificates import status as telemetry_certificate_status
-from .training import TrainingConflict, TrainingService
 
 
 class OperatorDecision(BaseModel):
@@ -45,9 +46,12 @@ class OperatorDecision(BaseModel):
     comment: str = Field(default="", max_length=2000)
 
 
-class TrainingRequest(BaseModel):
+class ComputeReconciliationCommand(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    expected_corpus_digest: str = Field(pattern=r"^sha256:[0-9a-f]{64}$")
+    action: Literal["RETRY", "ABANDON"]
+    expected_job_version: str = Field(pattern=r"^sha256:[0-9a-f]{64}$")
+    expected_submission_version: str = Field(pattern=r"^sha256:[0-9a-f]{64}$")
+    rationale: str = Field(min_length=1, max_length=1000)
 
 
 class Authenticator(Protocol):
@@ -56,21 +60,13 @@ class Authenticator(Protocol):
 
 def model_component_state(model: dict[str, Any]) -> str:
     """Map the owned model projection to the technical presentation contract."""
-    if model.get("status") in {"ADMITTED", "REVIEW_ONLY", "STAND_HEURISTIC"}:
+    if model.get("status") in {"ADMITTED", "NOT_ADMITTED"}:
         return "ONLINE"
-    if model.get("status") == "BLOCKED":
-        return "OFFLINE"
     blocker = model.get("blocker")
-    if (
-        model.get("status") == "MISSING"
-        or blocker
-        in {
-            "ASC_MODEL_NOT_CONFIGURED",
-            "ASC_QWEN_HOST_STOPPED",
-            "ASC_QWEN_BLOCKED_MEMORY",
-        }
-        or (isinstance(blocker, str) and blocker.startswith("ASC_QWEN_HOST_MEMORY_"))
-    ):
+    if model.get("status") == "MISSING" or blocker in {
+        "ASC_COMPUTE_NOT_CONFIGURED",
+        "ASC_COMPUTE_STOPPED",
+    }:
         return "OFFLINE"
     return "UNKNOWN"
 
@@ -232,7 +228,7 @@ def create_app(
     @api.get("/internal/modelz", include_in_schema=False)
     def model_component() -> dict[str, str]:
         """Expose no model identity, only the owner-local connector state."""
-        model = TrainingService(repository.engine).status()["model"]
+        model = compute_status(repository.engine)["model"]
         return {
             "owner": "advance-screening",
             "state": model_component_state(model),
@@ -273,33 +269,7 @@ def create_app(
 
     @api.get("/model/status", dependencies=[Depends(authorize)], tags=["Модель"])
     def model_status() -> dict[str, Any]:
-        return {"mode": repository.mode, **TrainingService(repository.engine).status()}
-
-    @api.post("/model/training", status_code=202, tags=["Модель"])
-    def train_model(
-        body: TrainingRequest,
-        actor: Annotated[str, Depends(authorize)],
-        idempotency_key: Annotated[str, Depends(operator_command_id)],
-    ) -> dict[str, Any]:
-        if repository.mode != "SERVICE":
-            raise HTTPException(409, "ASC_PREVIEW_ACTIVATION_DISABLED")
-        try:
-            return TrainingService(repository.engine).request(
-                actor=actor,
-                idempotency_key=idempotency_key,
-                expected_corpus_digest=body.expected_corpus_digest,
-            )
-        except TrainingConflict as error:
-            raise HTTPException(409, str(error)) from error
-
-    @api.get(
-        "/model/training/{job_id}", dependencies=[Depends(authorize)], tags=["Модель"]
-    )
-    def training_job(job_id: str) -> dict[str, Any]:
-        try:
-            return TrainingService(repository.engine).job(job_id)
-        except KeyError as error:
-            raise HTTPException(404, "unknown training job") from error
+        return {"mode": repository.mode, **compute_status(repository.engine)}
 
     @api.get("/jobs/{job_id}", dependencies=[Depends(authorize)], tags=["Задания"])
     def details(job_id: str) -> dict[str, Any]:
@@ -307,6 +277,102 @@ def create_app(
             return repository.details(job_id)
         except KeyError as error:
             raise HTTPException(404, "unknown job") from error
+
+    @api.get(
+        "/compute-submissions",
+        dependencies=[Depends(authorize)],
+        tags=["Разбор запросов"],
+        summary="Владельческий журнал вычислительных запросов",
+    )
+    def compute_queue(
+        offset: int = Query(0, ge=0, le=1000000),
+        limit: int = Query(25, ge=1, le=50),
+        state: Literal["PENDING", "ALL"] = "PENDING",
+    ) -> dict[str, Any]:
+        result = Reconciliation(repository.engine).queue(
+            offset=offset, limit=limit, state=state
+        )
+        if repository.mode != "SERVICE":
+            for item in result["items"]:
+                item.update(can_reconcile=False, can_retry=False)
+        return result
+
+    @api.get(
+        "/jobs/{job_id}/compute-submissions",
+        dependencies=[Depends(authorize)],
+        tags=["Задания"],
+        summary="История вычислительных запросов задания",
+    )
+    def compute_submissions(
+        job_id: str, before_attempt: int | None = Query(None, ge=1)
+    ) -> dict[str, Any]:
+        try:
+            result = Reconciliation(repository.engine).list(
+                job_id, before_attempt=before_attempt
+            )
+            if repository.mode != "SERVICE":
+                for item in result["items"]:
+                    item.update(can_reconcile=False, can_retry=False)
+            return result
+        except KeyError as error:
+            raise HTTPException(404, "unknown job") from error
+        except ValueError as error:
+            raise HTTPException(422, str(error)) from error
+
+    @api.get(
+        "/jobs/{job_id}/compute-submissions/{submission_id}",
+        dependencies=[Depends(authorize)],
+        tags=["Задания"],
+        summary="Сохранённые данные вычислительного запроса",
+    )
+    def compute_submission(job_id: str, submission_id: str) -> dict[str, Any]:
+        try:
+            result = Reconciliation(repository.engine).details(job_id, submission_id)
+            if repository.mode != "SERVICE":
+                result.update(can_reconcile=False, can_retry=False)
+            return result
+        except KeyError as error:
+            raise HTTPException(404, "unknown compute submission") from error
+        except ValueError as error:
+            raise HTTPException(422, str(error)) from error
+
+    @api.post(
+        "/jobs/{job_id}/compute-submissions/{submission_id}/reconciliation",
+        tags=["Задания"],
+        summary="Разобрать неопределённый результат запроса",
+        description="RETRY разрешает новую попытку текущего задания; ABANDON завершает "
+        "техническую работу без повтора и предметного решения. Обе команды сохраняют "
+        "Process Control. Ключ выдаётся backend при чтении сохранённого запроса.",
+        responses={
+            409: {
+                "description": "Снимок изменился, запрос ещё выполняется "
+                "либо уже разобран"
+            }
+        },
+    )
+    def reconcile_compute(
+        job_id: str,
+        submission_id: str,
+        body: ComputeReconciliationCommand,
+        actor: Annotated[str, Depends(authorize)],
+        idempotency_key: Annotated[str, Depends(operator_command_id)],
+    ) -> dict[str, Any]:
+        if repository.mode != "SERVICE":
+            raise HTTPException(409, "ASC_PREVIEW_ACTIVATION_DISABLED")
+        try:
+            return Reconciliation(repository.engine).command(
+                job_id,
+                submission_id,
+                body.model_dump(),
+                actor=actor,
+                command_id=idempotency_key,
+            )
+        except KeyError as error:
+            raise HTTPException(404, "unknown compute submission") from error
+        except ReconciliationConflict as error:
+            raise HTTPException(409, str(error)) from error
+        except ValueError as error:
+            raise HTTPException(422, str(error)) from error
 
     @api.get(
         "/jobs/{job_id}/evidence", dependencies=[Depends(authorize)], tags=["Задания"]

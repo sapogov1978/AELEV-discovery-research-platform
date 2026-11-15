@@ -4,10 +4,12 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
 import hashlib
 import io
 import json
 import os
+import re
 import shutil
 import stat
 import subprocess
@@ -31,12 +33,19 @@ def digest(data: bytes, text: bool = False) -> str:
 
 def load(root: Path) -> dict:
     value = json.loads((root / "dependencies/infrastructure.lock.json").read_text())
+    return validate_lock(value)
+
+
+def validate_lock(value: dict) -> dict:
     if (
         value.get("schema_version") not in {1, 2}
         or value.get("repository") not in {REPOSITORY, LEGACY_REPOSITORY}
         or not isinstance(value.get("files"), dict)
         or not value["files"]
-        or len(value.get("archive_sha256", "")) != 64
+        or re.fullmatch(r"[0-9a-f]{64}", value.get("archive_sha256", "")) is None
+        or re.fullmatch(r"[0-9a-f]{40}", value.get("source_commit", "")) is None
+        or not isinstance(value.get("version"), str)
+        or not value["version"]
     ):
         raise ValueError("INFRASTRUCTURE_LOCK_INVALID")
     if value["schema_version"] == 2 and value.get("excluded_roots") != [
@@ -57,7 +66,8 @@ def load(root: Path) -> dict:
             or "\\" in name
             or ":" in name
             or any(ord(character) < 32 for character in name)
-            or len(record.get("sha256", "")) != 64
+            or re.fullmatch(r"[0-9a-f]{64}", record.get("sha256", "")) is None
+            or not isinstance(record.get("text"), bool)
         ):
             raise ValueError("INFRASTRUCTURE_LOCK_PATH_INVALID")
     return value
@@ -115,12 +125,24 @@ def download(lock: dict) -> bytes:
     else:
         url = lock["archive_url"]
         parsed = urllib.parse.urlsplit(url)
-        expected = "/repos/" + lock["repository"] + "/releases/assets/"
+        api_asset = "/repos/" + lock["repository"] + "/releases/assets/"
+        release_asset = (
+            "/"
+            + lock["repository"]
+            + "/releases/download/v"
+            + lock["version"]
+            + "/AELEV-platform-infrastructure-"
+            + lock["version"]
+            + ".zip"
+        )
+        valid_asset = (
+            parsed.netloc == "api.github.com"
+            and parsed.path.startswith(api_asset)
+            and parsed.path[len(api_asset) :].isdigit()
+        ) or (parsed.netloc == "github.com" and parsed.path == release_asset)
         if (
             parsed.scheme != "https"
-            or parsed.netloc != "api.github.com"
-            or not parsed.path.startswith(expected)
-            or not parsed.path[len(expected) :].isdigit()
+            or not valid_asset
             or parsed.query
             or parsed.fragment
         ):
@@ -199,18 +221,70 @@ def verify(root: Path, lock: dict | None = None) -> list[str]:
     return missing
 
 
+def identity(lock: dict) -> dict:
+    return {
+        key: lock[key]
+        for key in ("repository", "version", "source_commit", "archive_sha256")
+    }
+
+
+@contextmanager
+def operation(root: Path):
+    """Serialize consumers sharing one installation as well as one checkout."""
+    guards = (
+        root / "runtime/dependencies/infrastructure.lock",
+        home(root) / "runtime/dependency-operation.lock",
+    )
+    acquired = []
+    try:
+        for guard in guards:
+            no_links(guard)
+            guard.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                guard.mkdir()
+            except FileExistsError:
+                raise ValueError("INFRASTRUCTURE_DEPENDENCY_BUSY") from None
+            acquired.append(guard)
+        yield
+    finally:
+        for guard in reversed(acquired):
+            guard.rmdir()
+
+
+def pending_upgrade(installation: Path) -> bool:
+    pointer = installation / "runtime/dependency-upgrade.json"
+    no_links(pointer)
+    if not pointer.exists():
+        return False
+    value = json.loads(pointer.read_text())
+    journal = installation / "runtime/dependency-migrations" / value["journal"]
+    no_links(journal)
+    if journal.parent != installation / "runtime/dependency-migrations":
+        raise ValueError("INFRASTRUCTURE_UPGRADE_JOURNAL_INVALID")
+    return json.loads(journal.read_text())["state"] not in {"APPLIED", "ROLLED_BACK"}
+
+
+def upgrade(root: Path, previous_lock: Path, *, rollback: bool = False) -> Path:
+    # Keep the cold-install module usable in both package and direct CLI modes.
+    if __package__:
+        from .infrastructure_upgrade import migrate
+    else:
+        from infrastructure_upgrade import migrate
+    return migrate(root, previous_lock, rollback=rollback)
+
+
 def ensure(root: Path) -> Path:
     lock = load(root)
     installation = home(root)
     no_links(installation)
-    guard = root / "runtime/dependencies/infrastructure.lock"
-    no_links(guard)
-    guard.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        guard.mkdir()
-    except FileExistsError:
-        raise ValueError("INFRASTRUCTURE_DEPENDENCY_BUSY") from None
-    try:
+    marker = installation / "runtime/dependency.json"
+    no_links(marker)
+    with operation(root):
+        no_links(marker)
+        if pending_upgrade(installation):
+            raise ValueError("INFRASTRUCTURE_UPGRADE_PENDING")
+        if marker.exists() and json.loads(marker.read_text()) != identity(lock):
+            raise ValueError("INFRASTRUCTURE_UPGRADE_REQUIRES_EXPLICIT_MIGRATION")
         missing = verify(root, lock)
         if missing:
             # Validate the entire archive before writing any provider source.
@@ -225,46 +299,49 @@ def ensure(root: Path) -> Path:
                     stream.write(content)
             if verify(root, lock):
                 raise ValueError("INFRASTRUCTURE_INSTALL_INCOMPLETE")
-        marker = installation / "runtime/dependency.json"
-        no_links(marker)
         marker.parent.mkdir(parents=True, exist_ok=True)
-        identity = {
-            key: lock[key]
-            for key in ("repository", "version", "source_commit", "archive_sha256")
-        }
-        if marker.exists():
-            if json.loads(marker.read_text()) != identity:
-                raise ValueError("INFRASTRUCTURE_UPGRADE_REQUIRES_EXPLICIT_MIGRATION")
-        else:
+        if not marker.exists():
             with marker.open("x", encoding="utf-8") as stream:
-                json.dump(identity, stream, indent=2)
+                json.dump(identity(lock), stream, indent=2)
                 stream.write("\n")
-    finally:
-        guard.rmdir()
     return installation
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--upgrade-from", type=Path)
+    parser.add_argument("--rollback", action="store_true")
     parser.add_argument(
         "--root", type=Path, default=Path(__file__).resolve().parents[1]
     )
     args = parser.parse_args()
+    if (args.rollback and not args.upgrade_from) or (args.check and args.upgrade_from):
+        parser.error("--rollback requires --upgrade-from; --check cannot migrate")
     try:
         root = args.root.resolve()
-        if args.check:
+        if args.upgrade_from:
+            upgrade(root, args.upgrade_from.resolve(), rollback=args.rollback)
+        elif args.check:
+            marker = home(root) / "runtime/dependency.json"
+            no_links(marker)
+            if pending_upgrade(home(root)):
+                raise ValueError("INFRASTRUCTURE_UPGRADE_PENDING")
+            if not marker.is_file() or json.loads(marker.read_text()) != identity(
+                load(root)
+            ):
+                raise ValueError("INFRASTRUCTURE_DEPENDENCY_IDENTITY_MISMATCH")
             if verify(root):
                 raise ValueError("INFRASTRUCTURE_NOT_INSTALLED")
         else:
             ensure(root)
     except (OSError, ValueError, KeyError, zipfile.BadZipFile):
         print(
-            "Infrastructure dependency unavailable; authenticate to the private release or inspect the pinned local archive and source.",
+            "Infrastructure dependency unavailable; inspect release access, pinned archive, source integrity and migration journal.",
             file=sys.stderr,
         )
         return 2
-    print("Pinned infrastructure dependency verified")
+    print("Infrastructure dependency operation completed")
     return 0
 
 

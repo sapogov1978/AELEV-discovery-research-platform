@@ -9,7 +9,6 @@ import shutil
 from pathlib import Path
 from typing import Any
 
-
 ROOT = Path(__file__).resolve().parents[1]
 DISCOVERY_PREFIXES = (
     "Discovery",
@@ -29,21 +28,34 @@ EXCLUDED_CONTEXT_PARTS = (
     "CAP" + "ITAL",
     "VEN" + "UE",
 )
+EXCLUDED_SCHEMAS = (
+    "mar" + "ket-brain.schema.json",
+    "observation.schema.json",
+    "projection.schema.json",
+)
 
 
 def dump(path: Path, value: Any) -> None:
-    path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    path.write_text(
+        json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
 
 
 def refs(value: Any, *, external: str | None = None) -> set[str]:
     found: set[str] = set()
     if isinstance(value, dict):
         for key, item in value.items():
-            if key == "$ref" and isinstance(item, str):
-                if external is None and item.startswith("#/$defs/"):
-                    found.add(item.rsplit("/", 1)[-1])
-                elif external is not None and external in item and "#/$defs/" in item:
-                    found.add(item.rsplit("/", 1)[-1])
+            if (
+                key == "$ref"
+                and isinstance(item, str)
+                and (
+                    (external is None and item.startswith("#/$defs/"))
+                    or (
+                        external is not None and external in item and "#/$defs/" in item
+                    )
+                )
+            ):
+                found.add(item.rsplit("/", 1)[-1])
             found.update(refs(item, external=external))
     elif isinstance(value, list):
         for item in value:
@@ -96,6 +108,15 @@ def prune_bundle(contract_root: Path) -> None:
     selected_names = manifest.get("events") or [
         name for name in available if name.startswith(DISCOVERY_PREFIXES)
     ]
+    historical = manifest.get("historical_events", [])
+    if set(historical) - set(available):
+        raise ValueError("HISTORICAL_CONTRACT_DEFINITION_MISSING")
+    selected_names = list(dict.fromkeys([*selected_names, *historical]))
+    required = set(manifest.get("required_events", []))
+    if required - set(available):
+        raise ValueError("REQUIRED_CONTRACT_DEFINITION_MISSING")
+    if required - set(selected_names):
+        raise ValueError("REQUIRED_CONTRACT_NOT_SELECTED")
     selected = {name: available[name] for name in selected_names if name in available}
     asyncapi["components"]["messages"] = selected
     asyncapi["channels"] = {
@@ -123,17 +144,30 @@ def prune_bundle(contract_root: Path) -> None:
     common_roots = refs(asyncapi, external="common.schema.json") | refs(
         selected_events, external="common.schema.json"
     )
+    # A retained context can reference common types through another local schema.
+    for schema_path in sorted((contract_root / "schemas").glob("*.json")):
+        if (
+            schema_path in {common_path, events_path}
+            or schema_path.name in EXCLUDED_SCHEMAS
+        ):
+            continue
+        common_roots.update(
+            refs(
+                json.loads(schema_path.read_text(encoding="utf-8")),
+                external="common.schema.json",
+            )
+        )
     common["$defs"] = closure(common.get("$defs", {}), common_roots)
     scrub_enums(common)
     dump(common_path, common)
 
-    excluded = ROOT.parent / "DiscoveryResearchPlatform-excluded-contract-schemas" / contract_root.relative_to(ROOT)
+    excluded = (
+        ROOT.parent
+        / "DiscoveryResearchPlatform-excluded-contract-schemas"
+        / contract_root.relative_to(ROOT)
+    )
     excluded.mkdir(parents=True, exist_ok=True)
-    for name in (
-        "mar" + "ket-brain.schema.json",
-        "observation.schema.json",
-        "projection.schema.json",
-    ):
+    for name in EXCLUDED_SCHEMAS:
         path = contract_root / "schemas" / name
         if path.exists():
             shutil.move(str(path), excluded / name)

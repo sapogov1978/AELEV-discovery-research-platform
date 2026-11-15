@@ -1,0 +1,19 @@
+services:
+  advance-screening-worker:
+    volumes:
+      - type: volume
+        source: advance-screening-compute-client-svid
+        target: /run/secrets/compute-client
+        read_only: true
+        bind: !reset null
+        volume: {nocopy: true}
+      - type: bind
+        source: ${AELEV_ASC_COMPUTE_CLIENT_IDENTITY_FILE:?set immutable client identity policy file}
+        target: /run/secrets/compute-client/identity.json
+        read_only: true
+        bind: {create_host_path: false}
+
+volumes:
+  advance-screening-compute-client-svid:
+    external: true
+    name: ${AELEV_ASC_COMPUTE_CLIENT_SVID_VOLUME:?set existing public control SVID volume}

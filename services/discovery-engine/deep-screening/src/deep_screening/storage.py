@@ -3,15 +3,14 @@
 from __future__ import annotations
 
 import json
-import os
 import uuid
 from dataclasses import dataclass
 from datetime import UTC, datetime
-from typing import Any, TypedDict, cast
-from urllib.parse import quote
+from typing import TYPE_CHECKING, Any, TypedDict, cast
 
 from sqlalchemy import Engine, create_engine, text
 
+from . import compute_journal
 from .contracts import (
     PACKAGE_REVOKED_TOPIC,
     PACKAGE_REVOKED_TYPE,
@@ -40,33 +39,17 @@ from .contracts import (
     parse_scope_event,
     validate_operator_output,
 )
+from .database import database_url as _database_url
 
-HEAD = "20261029_0006"
+if TYPE_CHECKING:
+    from .research import Document
+
+HEAD = "20261111_0009"
 ROLES = ("consumer", "worker", "outbox")
 
 
 def database_url() -> str:
-    path = os.environ.get("AELEV_DSS_DATABASE_URL_FILE", "")
-    if path:
-        value = open(path, encoding="utf-8").read().strip()  # noqa: SIM115
-    else:
-        direct = os.environ.get("AELEV_DSS_DATABASE_URL", "").strip()
-        password_file = os.environ.get("AELEV_DSS_DATABASE_PASSWORD_FILE", "")
-        if direct:
-            value = direct
-        elif password_file:
-            password = open(password_file, encoding="utf-8").read().strip()  # noqa: SIM115
-            if not password or len(password) > 512:
-                raise ValueError("DSS_DATABASE_PASSWORD_INVALID")
-            user = quote(os.environ.get("AELEV_DSS_DATABASE_USER", "deep_screening"))
-            host = os.environ.get("AELEV_DSS_DATABASE_HOST", "deep-screening-database")
-            name = quote(os.environ.get("AELEV_DSS_DATABASE_NAME", "deep_screening"))
-            value = f"postgresql+psycopg://{user}:{quote(password)}@{host}:5432/{name}"
-        else:
-            value = ""
-    if not value.startswith("postgresql+psycopg://"):
-        raise ValueError("DSS_DATABASE_URL_INVALID")
-    return value
+    return _database_url()
 
 
 @dataclass(frozen=True)
@@ -135,7 +118,7 @@ class Repository:
             roles = connection.execute(
                 text("SELECT role FROM deep_process_control ORDER BY role")
             ).scalars()
-            if identity != ("deep-screening", 6) or head != HEAD:
+            if identity != ("deep-screening", 9) or head != HEAD:
                 raise RuntimeError("DSS_SCHEMA_NOT_READY")
             if set(roles) != set(ROLES):
                 raise RuntimeError("DSS_PROCESS_CONTROL_INVALID")
@@ -789,6 +772,7 @@ class Repository:
             )
 
     def claim(self, worker_id: str) -> Lease | None:
+        compute_journal.hold_expired(self.engine)
         with self.engine.begin() as connection:
             state = connection.execute(
                 text(
@@ -811,7 +795,10 @@ class Repository:
                         "LEFT JOIN LATERAL (SELECT og.decision_id,og.payload FROM "
                         "deep_operator_guidance og WHERE og.job_id=j.job_id ORDER BY "
                         "og.guidance_version DESC LIMIT 1) guidance ON true "
-                        "WHERE a.active AND (j.state IN "
+                        "WHERE a.active AND NOT EXISTS(SELECT 1 FROM "
+                        "deep_compute_submission s WHERE s.job_id=j.job_id "
+                        "AND s.state IN ('SENDING','RECEIVED','UNKNOWN')) "
+                        "AND (j.state IN "
                         "('PENDING','ENRICHMENT_PENDING','RETRY') OR "
                         "(j.state='RUNNING' AND "
                         "j.lease_until<now())) "
@@ -865,6 +852,73 @@ class Repository:
                 ),
             )
 
+    def save_document(self, lease: Lease, document: Document, kind: str) -> str:
+        from .research import SAFE_HEADERS
+
+        if kind not in {"ROBOTS", "DOCUMENT"} or len(document.body) > 524_288:
+            raise ValueError("DSS_DOCUMENT_SNAPSHOT_INVALID")
+        headers = {
+            key: value for key, value in document.headers.items() if key in SAFE_HEADERS
+        }
+        projection = document.projection()
+        identifier = digest(
+            encode(
+                {
+                    "job_id": lease.job_id,
+                    "attempt": lease.attempt,
+                    "url": document.url,
+                    "status": document.status,
+                    "kind": kind,
+                    "headers": headers,
+                    "body_digest": document.content_digest,
+                    "projection": projection,
+                }
+            )
+        )
+        with self.engine.begin() as connection:
+            current = connection.execute(
+                text(
+                    "SELECT j.job_id FROM deep_job j "
+                    "JOIN deep_acceptance a USING(acceptance_id) "
+                    "WHERE j.job_id=:job AND j.attempt=:attempt "
+                    "AND j.worker_id=:worker AND j.state='RUNNING' "
+                    "AND j.lease_until>=now() AND a.active FOR UPDATE OF j"
+                ),
+                {
+                    "job": lease.job_id,
+                    "attempt": lease.attempt,
+                    "worker": lease.worker_id,
+                },
+            ).scalar_one_or_none()
+            if current is None:
+                raise ValueError("DSS_WORK_LEASE_LOST")
+            connection.execute(
+                text(
+                    "INSERT INTO deep_document_snapshot("
+                    "snapshot_id,job_id,attempt,target_id,kind,"
+                    "url,status,headers,content_type,body,body_digest,projection) "
+                    "VALUES(:id,:job,:attempt,:target,:kind,:url,:status,"
+                    "CAST(:headers AS jsonb),"
+                    ":content_type,:body,:digest,CAST(:projection AS jsonb)) "
+                    "ON CONFLICT(snapshot_id) DO NOTHING"
+                ),
+                {
+                    "id": identifier,
+                    "job": lease.job_id,
+                    "attempt": lease.attempt,
+                    "target": lease.target_id,
+                    "kind": kind,
+                    "url": document.url,
+                    "status": document.status,
+                    "headers": encode(headers).decode(),
+                    "content_type": document.content_type,
+                    "body": document.body,
+                    "digest": document.content_digest,
+                    "projection": encode(projection).decode(),
+                },
+            )
+        return identifier
+
     def complete(
         self,
         lease: Lease,
@@ -873,6 +927,7 @@ class Repository:
         coverage: dict[str, object],
         model_release_digest: str,
         instruction_digest: str,
+        execution_evidence: dict[str, object] | None = None,
     ) -> None:
         with self.engine.begin() as connection:
             locked = connection.execute(
@@ -895,6 +950,7 @@ class Repository:
             ).scalar_one()
             if locked is None or not active:
                 raise ValueError("DSS_WORK_LEASE_LOST")
+            compute_journal.completed(connection, lease.job_id, lease.attempt)
             model_verdict = cast(str, result["decision"])
             if lease.selection_source == "OPERATOR" and model_verdict == "UNSUITABLE":
                 raise ValueError("DSS_MODEL_CANNOT_OVERRIDE_OPERATOR")
@@ -936,6 +992,8 @@ class Repository:
                 "candidates": result["candidates"],
                 "unknown_scope": result["unknown_scope"],
             }
+            if execution_evidence is not None:
+                job_result["execution_evidence"] = execution_evidence
             connection.execute(
                 text(
                     "UPDATE deep_job SET state=:state,decision=:decision,"
@@ -1060,22 +1118,56 @@ class Repository:
 
     def fail(self, lease: Lease, code: str) -> None:
         with self.engine.begin() as connection:
+            valid = connection.execute(
+                text(
+                    "SELECT job_id FROM deep_job WHERE job_id=:job "
+                    "AND attempt=:attempt AND worker_id=:worker "
+                    "AND state='RUNNING' AND lease_until>=now() FOR UPDATE"
+                ),
+                {
+                    "job": lease.job_id,
+                    "attempt": lease.attempt,
+                    "worker": lease.worker_id,
+                },
+            ).scalar_one_or_none()
+            if valid is None:
+                return
+            pending = connection.execute(
+                text(
+                    "SELECT EXISTS(SELECT 1 FROM deep_compute_submission "
+                    "WHERE job_id=:job "
+                    "AND state IN ('SENDING','RECEIVED','UNKNOWN'))"
+                ),
+                {"job": lease.job_id},
+            ).scalar_one()
             connection.execute(
                 text(
-                    "UPDATE deep_job SET state=CASE WHEN attempt<3 THEN 'RETRY' "
+                    "UPDATE deep_job SET state=CASE WHEN :pending THEN 'REVIEW' "
+                    "WHEN failure_count+1<3 THEN 'RETRY' "
                     "ELSE 'FAILED' END,error_code=:code,finished_at=CASE WHEN "
-                    "attempt>=3 THEN now() ELSE NULL END,lease_until=NULL,"
+                    "failure_count+1>=3 AND NOT :pending THEN now() ELSE NULL END,"
+                    "failure_count=failure_count+CASE WHEN :pending THEN 0 ELSE 1 END,"
+                    "lease_until=NULL,"
                     "worker_id=NULL,revision=revision+1 "
                     "WHERE job_id=:job AND attempt=:attempt AND worker_id=:worker "
                     "AND state='RUNNING'"
                 ),
                 {
-                    "code": code[:120],
+                    "code": compute_journal.BLOCKER if pending else code[:120],
+                    "pending": pending,
                     "job": lease.job_id,
                     "attempt": lease.attempt,
                     "worker": lease.worker_id,
                 },
             )
+            if pending:
+                connection.execute(
+                    text(
+                        "UPDATE deep_compute_submission SET state='UNKNOWN',code=:code "
+                        "WHERE job_id=:job AND state IN ('SENDING','RECEIVED')"
+                    ),
+                    {"job": lease.job_id, "code": compute_journal.BLOCKER},
+                )
 
     def operator_decide(
         self,
@@ -1144,6 +1236,15 @@ class Repository:
                 or not row["active"]
             ):
                 raise ValueError("DSS_OPERATOR_DECISION_CONFLICT")
+            pending = connection.execute(
+                text(
+                    "SELECT EXISTS(SELECT 1 FROM deep_compute_submission "
+                    "WHERE job_id=:job AND state IN ('SENDING','RECEIVED','UNKNOWN'))"
+                ),
+                {"job": job_id},
+            ).scalar_one()
+            if pending:
+                raise ValueError(compute_journal.BLOCKER)
             normalized = validate_operator_output(
                 value, site_url=cast(str, row["site_url"])
             )
@@ -1275,8 +1376,9 @@ class Repository:
                 text(
                     "UPDATE deep_job SET state=:state,decision=:decision,"
                     "result=CAST(:result AS jsonb),finished_at=CASE WHEN "
-                    ":state='COMPLETED' THEN now() ELSE NULL END,attempt=CASE WHEN "
-                    ":state='ENRICHMENT_PENDING' THEN 0 ELSE attempt END,"
+                    ":state='COMPLETED' THEN now() ELSE NULL END,"
+                    "failure_count=CASE WHEN "
+                    ":state='ENRICHMENT_PENDING' THEN 0 ELSE failure_count END,"
                     "error_code=NULL,lease_until=NULL,worker_id=NULL,"
                     "revision=revision+1 WHERE job_id=:job"
                 ),

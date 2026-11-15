@@ -96,16 +96,16 @@ describe("passive owner preview", () => {
   });
   it("does not equate a start command with a live admitted processor", () => {
     const value = {owner: "advance-screening", mode: "SERVICE", processing_enabled: false,
-      activation_blocker: "ASC_MODEL_NOT_CONFIGURED", processes: {processes: [{role: "worker", desired_state: "RUNNING", revision: 2}]}} as Overview;
-    expect(processingLabel(value, true)).toBe("Обработка недоступна: модель не подключена");
+      activation_blocker: "ASC_COMPUTE_NOT_CONFIGURED", processes: {processes: [{role: "worker", desired_state: "RUNNING", revision: 2}]}} as Overview;
+    expect(processingLabel(value, true)).toBe("Обработка недоступна: поставщик не подключён");
     expect(processingLabel({...value, processing_enabled: true}, true)).toBe("Обработка включена");
     expect(processingLabel({...value, processes: {processes: [{role: "worker", desired_state: "PAUSED", effective_state: "DRAINING", revision: 3}]}}, true)).toBe("Обработка выключается");
-    expect(processingLabel({...value, activation_blocker: "ASC_QWEN_HOST_STOPPED", processes: {processes: [{role: "worker", desired_state: "PAUSED", revision: 3}]}}, true)).toBe("Обработка недоступна: модель не запущена");
-    expect(processingLabel({...value, activation_blocker: "ASC_QWEN_HOST_STATUS_UNAVAILABLE", processes: {processes: [{role: "worker", desired_state: "PAUSED", revision: 3}]}}, true)).toBe("Обработка недоступна: модель не запущена");
+    expect(processingLabel({...value, activation_blocker: "ASC_COMPUTE_STOPPED", processes: {processes: [{role: "worker", desired_state: "PAUSED", revision: 3}]}}, true)).toBe("Обработка недоступна: вычислитель не запущен");
+    expect(processingLabel({...value, activation_blocker: "ASC_COMPUTE_UNREACHABLE", processes: {processes: [{role: "worker", desired_state: "PAUSED", revision: 3}]}}, true)).toBe("Обработка недоступна: вычислитель не запущен");
   });
   it("permits pause during a model failure but rejects resume until the blocker clears", () => {
     const value = {owner: "advance-screening", mode: "SERVICE", processing_enabled: false,
-      activation_blocker: "ASC_QWEN_HOST_STOPPED", processes: {processes: [{role: "worker", desired_state: "PAUSED", effective_state: "PAUSED", revision: 3}]}} as Overview;
+      activation_blocker: "ASC_COMPUTE_STOPPED", processes: {processes: [{role: "worker", desired_state: "PAUSED", effective_state: "PAUSED", revision: 3}]}} as Overview;
     expect(canToggleProcessing(value)).toBe(false);
     expect(canToggleProcessing({...value, activation_blocker: null})).toBe(true);
     expect(canToggleProcessing({...value, processes: {processes: [{role: "worker", desired_state: "RUNNING", effective_state: "RUNNING", revision: 4}]}})).toBe(true);

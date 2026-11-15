@@ -1,9 +1,0 @@
-services:
-  advance-screening-compute-prepare:
-    command: [prepare-native, --weights-source, /run/bootstrap/base-model.gguf]
-    volumes:
-      - type: bind
-        source: ${AELEV_ASC_NATIVE_WEIGHTS_SOURCE:?set installer-selected verified base file}
-        target: /run/bootstrap/base-model.gguf
-        read_only: true
-        bind: {create_host_path: false}

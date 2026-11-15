@@ -1,5 +1,9 @@
 # Changelog
 
+- 2026-11-14: собственная зависимость Platform UI client обновлена до immutable SDK 1.1.2 (SHA-256 d7fc03eee7df98d906a5390505a15e67c008fbeccd856f73ac0d5c67f62efb86): operator prepare явно задаёт SKI/AKI. Runtime/protocol Python-модули побайтно совместимы с 1.1.1; существующие credentials, UUID/sequence, журналы и восстановительные бюджеты этим handoff не меняются.
+
+- 2026-11-14: OpenTelemetry API/SDK/OTLP HTTP exporter закреплены на 1.45.2 для устранения GHSA-mf5v-w3w3-f6cg. Источники зон, сохранённые ревизии, предметные события и управление worker сохраняются.
+
 - 2026-10-29: операторский UI закрепляет SDK Platform UI 0.1.4 с каноническими путём и digest `/presentation/v6.css`; встроенный handshake исправлен без изменения загрузки зон, процессов или API.
 
 - 2026-10-26: будущий источник `TemporaryZoneFileSubmitted` переименован в `urn:aelev:deep-screening` по ADR-0156 до появления рабочего производителя; consumer, документация и контрактные проверки обновлены без создания topic, изменения payload или запуска Deep Screening.

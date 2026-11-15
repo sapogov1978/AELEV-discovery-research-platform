@@ -144,3 +144,42 @@ def test_server_task_has_independent_freshness(
     assert result["healthy"] is False
     assert result["server"]["code"] == "RENEWAL_STATUS_STALE"
     assert result["server"]["last_failure_code"] == "PKI_COMMAND_FAILED"
+
+
+def test_separate_server_report_refreshes_without_local_fallback(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import time
+
+    now = time.time()
+    report = {
+        "schema_version": 1,
+        "healthy": True,
+        "code": "READY",
+        "checked_at": now,
+        "certificate_expires_at": now + 900000,
+        "grant_expires_at": now + 900000,
+        "ca_expires_at": now + 900000,
+    }
+    client = tmp_path / "client"
+    server = tmp_path / "server"
+    client.mkdir()
+    server.mkdir()
+    (client / "status.json").write_text(json.dumps(report))
+    # A valid legacy neighbor must not mask a missing explicit server report.
+    (client / "server-status.json").write_text(json.dumps(report))
+    target = server / "server-status.json"
+    monkeypatch.setenv("AELEV_ASC_EGRESS_STATUS_FILE", str(client / "status.json"))
+    monkeypatch.setenv("AELEV_ASC_EGRESS_SERVER_STATUS_FILE", str(target))
+    assert combined_status()["code"] == "SERVER_RENEWAL_UNHEALTHY"
+    server_report = {k: v for k, v in report.items() if k != "grant_expires_at"}
+    target.write_text(json.dumps(server_report))
+    assert combined_status()["healthy"] is True
+    replacement = server / "replacement.json"
+    replacement.write_text(json.dumps(server_report | {"checked_at": now - 1000}))
+    replacement.replace(target)
+    result = combined_status()
+    assert result["healthy"] is False
+    assert result["server"]["code"] == "RENEWAL_STATUS_STALE"
+    target.unlink()
+    assert combined_status()["server"]["code"] == "RENEWAL_STATUS_UNAVAILABLE"

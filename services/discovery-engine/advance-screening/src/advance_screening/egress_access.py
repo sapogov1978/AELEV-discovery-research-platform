@@ -117,7 +117,13 @@ def combined_status() -> dict[str, Any]:
         getenv("AELEV_ASC_EGRESS_STATUS_FILE", "/run/egress-status/status.json")
     )
     client = access_status(source)
-    server = access_status(source.with_name("server-status.json"), server_only=True)
+    server_source = Path(
+        getenv(
+            "AELEV_ASC_EGRESS_SERVER_STATUS_FILE",
+            str(source.with_name("server-status.json")),
+        )
+    )
+    server = access_status(server_source, server_only=True)
     client["server"] = server
     client["server_certificate_expires_at"] = server.get("certificate_expires_at")
     if not server["healthy"]:

@@ -14,6 +14,13 @@ x-kafka-secret: &kafka-secret
   read_only: true
   bind: {create_host_path: false}
 
+x-identity-secret: &identity-secret
+  type: bind
+  source: ${AELEV_DSC_OIDC_SECRET_ROOT:?set operator identity root}
+  target: /run/secrets/identity
+  read_only: true
+  bind: {create_host_path: false}
+
 x-runtime-environment: &runtime-environment
   AELEV_DSC_ENVIRONMENT: ${AELEV_DSC_ENVIRONMENT:-local}
   AELEV_DSC_DATABASE_PASSWORD_FILE: /run/secrets/database/password
@@ -103,8 +110,14 @@ services:
     environment:
       <<: *runtime-environment
       AELEV_DSC_HTTP_PORT: "8080"
+      AELEV_DSC_OIDC_ISSUER: ${AELEV_DSC_OIDC_ISSUER:?set operator issuer}
+      AELEV_DSC_OIDC_JWKS_URL: ${AELEV_DSC_OIDC_JWKS_URL:?set operator JWKS URL}
+      AELEV_DSC_OIDC_AUDIENCE: ${AELEV_DSC_OIDC_AUDIENCE:?set exact operator audience}
+      AELEV_DSC_OIDC_CA_FILE: /run/secrets/identity/ca.crt
     ports: ["127.0.0.1:${AELEV_DSC_HTTP_PORT:-18187}:8080"]
     depends_on: {discovery-scope-migrator: {condition: service_completed_successfully}}
+    extra_hosts: ["keycloak:host-gateway"]
+    volumes: [*database-secret, *identity-secret]
     networks:
       discovery-scope-data: {}
       discovery-scope-operator: {aliases: [discovery-scope-api]}
@@ -137,6 +150,10 @@ services:
       context: ./ui
       args:
         AELEV_DSC_PLATFORM_UI_ORIGIN: ${AELEV_DSC_PLATFORM_UI_ORIGIN:?set Platform UI origin}
+        AELEV_DSC_KEYCLOAK_URL: ${AELEV_DSC_KEYCLOAK_URL:?set browser identity URL}
+        AELEV_DSC_KEYCLOAK_REALM: ${AELEV_DSC_KEYCLOAK_REALM:?set browser identity realm}
+        AELEV_DSC_KEYCLOAK_CLIENT_ID: ${AELEV_DSC_UI_OIDC_CLIENT_ID:?set owner UI client}
+        AELEV_DSC_KEYCLOAK_ORIGIN: ${AELEV_DSC_KEYCLOAK_ORIGIN:?set browser identity origin}
     profiles: [ui]
     ports: ["127.0.0.1:${AELEV_DSC_UI_PUBLIC_PORT:-18089}:8080"]
     depends_on: {discovery-scope-api: {condition: service_healthy}}
@@ -211,6 +228,32 @@ services:
       - type: bind
         source: ${AELEV_DSC_PRESENTATION_UI_SECRET_ROOT:?set publisher secret root}
         target: /run/secrets/status
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_DSC_PRESENTATION_UI_ADMIN_ROOT:?set admin secret root}
+        target: /run/secrets/status-admin
+        read_only: true
+        bind: {create_host_path: false}
+    networks: [discovery-scope-operator]
+
+  discovery-scope-oidc-provision:
+    <<: *runtime
+    profiles: [provision]
+    entrypoint: [python, -m, discovery_scope.oidc_provision]
+    environment:
+      AELEV_DSC_OPERATOR_USER: ${AELEV_DSC_OPERATOR_USER:?set platform operator}
+      AELEV_DSC_OIDC_ADMIN_URL: ${AELEV_DSC_OIDC_ADMIN_URL:?set identity admin URL}
+      AELEV_DSC_UI_IDENTITY_REALM: ${AELEV_DSC_UI_IDENTITY_REALM:?set identity realm}
+      AELEV_DSC_OIDC_AUDIENCE: ${AELEV_DSC_OIDC_AUDIENCE:?set exact operator audience}
+      AELEV_DSC_UI_OIDC_CLIENT_ID: ${AELEV_DSC_UI_OIDC_CLIENT_ID:?set owner UI client}
+      AELEV_DSC_PRESENTATION_UI_PUBLIC_URL: ${AELEV_DSC_PRESENTATION_UI_PUBLIC_URL:?set public UI URL}
+    user: "${AELEV_DSC_PRESENTATION_UI_PROVISION_UID:?set provision UID}:${AELEV_DSC_SECRET_GID:?set secret group}"
+    extra_hosts: ["host.docker.internal:host-gateway", "keycloak:host-gateway"]
+    volumes:
+      - type: bind
+        source: ${AELEV_DSC_PRESENTATION_UI_SECRET_ROOT:?set publisher secret root}
+        target: /run/secrets/status
+        read_only: true
         bind: {create_host_path: false}
       - type: bind
         source: ${AELEV_DSC_PRESENTATION_UI_ADMIN_ROOT:?set admin secret root}

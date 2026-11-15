@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from pathlib import Path
 
 import pytest
 
@@ -8,6 +9,13 @@ from base_screening.page_disposition import detect_page_disposition
 from base_screening.policy import ExplorationPolicy
 from base_screening.repository import FrontierLease
 from base_screening.triage import DomainTriager, Snapshot
+
+_BROKER_SALE = (
+    Path(__file__).parent / "fixtures/page-disposition/inline-domain-sale.html"
+).read_text(encoding="utf-8")
+_BROKER_WITHOUT_NOTICE = _BROKER_SALE.replace(
+    "Premium domain · For sale", "Premium domain"
+).replace("Expired .test domain for sale", "Domain registration details")
 
 
 class _Fetcher:
@@ -336,3 +344,150 @@ def test_confirmed_templates_skip_before_localization(_name: str, html: str) -> 
     assert result.reason_codes == (
         detect_page_disposition(html, content_type="text/html").reason_code,
     )
+
+
+@pytest.mark.parametrize("host", ["examplename.test", "ExampleName.Test."])
+@pytest.mark.parametrize(
+    "html",
+    [
+        _BROKER_SALE,
+        _BROKER_SALE.replace("Premium domain · For sale", "Premium domain"),
+        _BROKER_SALE.replace(
+            "Expired .test domain for sale", "Domain registration details"
+        ),
+        _BROKER_SALE.replace("Buy </span>", "Purchase </span>"),
+    ],
+    ids=["observed-structure", "expiry-sale-label", "premium-sale-label", "purchase"],
+)
+def test_broker_sale_requires_matching_heading_notice_and_action(
+    host: str, html: str
+) -> None:
+    result = detect_page_disposition(html, content_type="text/html", site_host=host)
+    assert result.state == "PARKED_CONFIRMED"
+    assert result.detector_version == "parking-evidence-v3"
+    assert result.matched_signatures == (
+        "DOMAIN_SALE_TARGET_HEADING",
+        "DOMAIN_SALE_BADGE",
+        "DOMAIN_TARGET_PURCHASE_ACTION",
+    )
+
+
+@pytest.mark.parametrize(
+    "host", [None, "other.test", "name.test", "examplename.test.evil.test"]
+)
+def test_broker_listing_for_another_target_does_not_skip(host: str | None) -> None:
+    assert (
+        detect_page_disposition(
+            _BROKER_SALE, content_type="text/html", site_host=host
+        ).reason_code
+        is None
+    )
+
+
+@pytest.mark.parametrize(
+    "html",
+    [
+        _BROKER_WITHOUT_NOTICE,
+        _BROKER_SALE.replace(
+            "Buy </span><strong>ExampleName.test", "Buy </span><strong>other.test"
+        ),
+        _BROKER_SALE.replace("Buy </span>", "Do not buy </span>"),
+        _BROKER_SALE.replace(
+            "<span>Buy </span><strong>ExampleName.test</strong>",
+            "Buy</a><a>ExampleName.test",
+        ),
+        _BROKER_SALE.replace("<a href=", "<a hidden href="),
+        _BROKER_SALE.replace("<body>", "<body><article>").replace(
+            "</body>", "</article></body>"
+        ),
+        _BROKER_SALE.replace("<body>", "<body><blockquote>").replace(
+            "</body>", "</blockquote></body>"
+        ),
+        _BROKER_SALE.replace("<body>", "<body><div hidden>").replace(
+            "</body>", "</div></body>"
+        ),
+        _BROKER_SALE.replace("<body>", "<body><pre><code>").replace(
+            "</body>", "</code></pre></body>"
+        ),
+        _BROKER_SALE.replace("<body>", "<body><h1>Domain catalogue</h1>"),
+        _BROKER_SALE.replace(
+            "<h1>Example<wbr>Name<span>.test</span></h1>", "<h1>Research portal</h1>"
+        ),
+        _BROKER_WITHOUT_NOTICE.replace(
+            "Premium domain</span>",
+            "A guide to Premium domain · For sale notices</span>",
+        ),
+        _BROKER_SALE + "<p>Independent substantive information.</p>" * 300,
+    ],
+    ids=[
+        "no-notice",
+        "different-purchase-target",
+        "negative-action",
+        "separate-actions",
+        "hidden-action",
+        "article",
+        "quotation",
+        "hidden-template",
+        "code-example",
+        "multiple-main-headings",
+        "no-target-heading",
+        "notice-in-prose",
+        "substantive-document",
+    ],
+)
+def test_broker_sale_controls_do_not_authorize_skip(html: str) -> None:
+    assert (
+        detect_page_disposition(
+            html, content_type="text/html", site_host="examplename.test"
+        ).reason_code
+        is None
+    )
+
+
+def test_truncated_broker_lander_does_not_skip() -> None:
+    assert (
+        detect_page_disposition(
+            _BROKER_SALE,
+            content_type="text/html",
+            site_host="examplename.test",
+            truncated=True,
+        ).reason_code
+        is None
+    )
+
+
+def test_broker_lander_triage_uses_original_target_after_redirect() -> None:
+    class BrokerFetcher:
+        def fetch(self, root_url: str) -> Snapshot:
+            assert root_url == "https://examplename.test/"
+            return Snapshot(
+                _BROKER_SALE.encode(),
+                "text/html",
+                "https://broker-landing.test/domain/examplename.test",
+                False,
+            )
+
+    triager = DomainTriager(
+        BrokerFetcher(),
+        lambda: ExplorationPolicy(
+            "policy", 1, {"name": "policy", "default_action": "RECHECK", "rules": []}
+        ),
+        lambda _frontier, _digest, _at: {
+            "last_change_interval_hours": None,
+            "unchanged_for_days": None,
+        },
+    )
+    result = triager.triage(
+        FrontierLease("frontier", "https://examplename.test/", "examplename.test", 0)
+    )
+    assert result.state == "SKIP"
+    assert result.reason_codes == ("TECHNICAL_PARKING_CONFIRMED",)
+    assert (
+        result.extracted_features["page_disposition_detector_version"]
+        == "parking-evidence-v3"
+    )
+    assert result.extracted_features["page_disposition_evidence"] == [
+        "DOMAIN_SALE_TARGET_HEADING",
+        "DOMAIN_SALE_BADGE",
+        "DOMAIN_TARGET_PURCHASE_ACTION",
+    ]

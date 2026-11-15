@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "environment": "local",
+  "delivery": "spire-file-v1",
+  "server_spiffe_id": "spiffe://platform.example/deep-screening/compute/installation-1",
+  "client_spiffe_id": "spiffe://platform.example/deep-screening/control/installation-1"
+}

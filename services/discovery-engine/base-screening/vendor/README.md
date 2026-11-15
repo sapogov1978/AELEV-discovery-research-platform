@@ -1,6 +1,6 @@
 # Закреплённые Python-артефакты
 
-Текущий `aelev_platform_ui_client-1.1.1-py3-none-any.whl` содержит выпущенную лёгкую локальную пробу; SHA-256 `6137c8f99afcbf317f9313b4ea739490564c8fe3a68892a811d323b0e29fb61b`. Выбор определяется собственными Poetry manifest/lock; прежний 1.1.0 не переупаковывается и не выбирается.
+Текущий `aelev_platform_ui_client-1.1.2-py3-none-any.whl` содержит выпущенную лёгкую локальную пробу; SHA-256 `d7fc03eee7df98d906a5390505a15e67c008fbeccd856f73ac0d5c67f62efb86`. Выбор определяется собственными Poetry manifest/lock; прежний 1.1.0 не переупаковывается и не выбирается.
 
 Текущий `aelev_service_support-1.2.0-py3-none-any.whl` содержит общий компилятор поисковых масок и канонические маршруты Deep Screening; SHA-256 `73c7cf5da5d2499cabe1020197bd4a266aebafb63c93cf03d2e64fcbaa0636b5`. Предыдущие артефакты не изменяются.
 

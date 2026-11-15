@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
+import type Keycloak from "keycloak-js";
 import { PlatformPage } from "@aelev/operator-ui-kit/PlatformPage";
+import { ComputeRequestJournal } from "./ComputeRequestJournal";
 import { REFRESH_POLL_SECONDS, reportRefresh } from "./platformBridge";
 
 export type Gate = { id: string; state: string; reason: string };
@@ -65,7 +67,7 @@ export type Overview = {
     packages: number;
   };
   model: {
-    compute_mode: "LOCAL_RELEASE" | "REMOTE_PILOT";
+    compute_mode: "OPAQUE_PROVIDER";
     state: string;
     blocker: string | null;
     release_digest: string | null;
@@ -83,9 +85,16 @@ const empty: Overview = {
   input: { contracts: ["AdvanceScreeningSiteAccepted", "UserResearchTargetAdmittedV2"], scope_mode: "INTERNET", scope_revision: 0, queue_depth: 0, received: 0, user_list_domains: 0, active: 0, review: 0, enrichment_pending: 0, technical_failures: 0, connected: false, error: "Ожидание Kafka", items: [] },
   surface: { sensor_candidates: 0, suitable: 0, unsuitable: 0, sections: 0, pages: 0, packages: 0 },
   activity: { completed_last_hour: 0, completed_last_24_hours: 0, observed_at: "" },
-  model: { compute_mode: "LOCAL_RELEASE", state: "NOT_CONFIGURED", blocker: "DSS_MODEL_NOT_CONFIGURED", release_digest: null, capabilities: ["INFERENCE", "LORA_ADAPTER"], observed_at: null },
+  model: { compute_mode: "OPAQUE_PROVIDER", state: "NOT_CONFIGURED", blocker: "DSS_MODEL_NOT_CONFIGURED", release_digest: null, capabilities: ["INFERENCE"], observed_at: null },
   gates: [],
 };
+
+export async function bearer(keycloak: Keycloak | undefined): Promise<Record<string, string>> {
+  if (!keycloak) throw new Error("DSS_UI_IDENTITY_REQUIRED");
+  await keycloak.updateToken(30);
+  if (!keycloak.token) throw new Error("DSS_UI_TOKEN_REQUIRED");
+  return { Authorization: `Bearer ${keycloak.token}` };
+}
 
 function displayCount(value: number) {
   return Number.isSafeInteger(value) && value >= 0 ? value.toLocaleString("ru-RU") : "—";
@@ -112,7 +121,7 @@ function Metric({ label, value, note, children }: { label: string; value: number
   return <div className={children ? "metric queue-depth-metric" : "metric"}><label>{label}</label><strong className="metric-value">{rendered}</strong>{note && <small>{note}</small>}{children}</div>;
 }
 
-export function QueueProcessingControl({ processing }: { processing: Processing }) {
+export function QueueProcessingControl({ processing, keycloak }: { processing: Processing; keycloak?: Keycloak }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const active = processing.requested;
@@ -132,9 +141,10 @@ export function QueueProcessingControl({ processing }: { processing: Processing 
     setBusy(true);
     setError("");
     try {
+      const authorization = await bearer(keycloak);
       const response = await fetch("/api/processes/worker/commands", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { ...authorization, "Content-Type": "application/json" },
         body: JSON.stringify({ action: active ? "PAUSE" : "RESUME", expected_revision: processing.revision, rationale: "Команда из интерфейса Deep Screening" }),
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -170,8 +180,7 @@ function GateList({ gates }: { gates: Gate[] }) {
 
 export function ModelSummary({ model }: { model: Overview["model"] }) {
   const ready = model.state === "READY";
-  const remotePilot = model.compute_mode === "REMOTE_PILOT";
-  const modeLabel = remotePilot ? "Удалённый пилот" : "Собственный выпуск";
+  const modeLabel = "Непрозрачный поставщик";
   const release = model.release_digest ? `${model.release_digest.slice(0, 18)}…` : "Не подключён";
   const stateLabel = model.state === "READY" ? "Модель готова"
     : model.state === "NOT_CONFIGURED" ? "Модель не настроена"
@@ -186,7 +195,7 @@ export function ModelSummary({ model }: { model: Overview["model"] }) {
       <details className="inline-details"><summary>Подробнее о модели</summary><dl className="details"><dt>Режим</dt><dd>{modeLabel}</dd><dt>Выпуск</dt><dd>{model.release_digest ?? "—"}</dd><dt>Состояние</dt><dd>{model.state}</dd><dt>Причина</dt><dd>{model.blocker ?? "—"}</dd><dt>Последнее наблюдение</dt><dd>{model.observed_at ?? "—"}</dd></dl></details>
     </div>
     <div className="metric model-card"><span>Режим вычисления</span><strong className="model-value">{modeLabel}</strong>
-      <small>{remotePilot ? "Последовательный пилот через отдельный владельческий шлюз; LoRA не заявляется." : "Точный локальный выпуск с отдельной LoRA Глубокого скрининга."}</small>
+      <small>Реализация, модель и параметры принадлежат поставщику; сервис видит только контракт задачи и точный выпуск.</small>
       <span className={`processing-state ${ready ? "processing-enabled" : "processing-unavailable"}`}><span className="processing-state-indicator" aria-hidden="true" />{ready ? "Возможность подтверждена" : "Готовность не подтверждена"}</span>
     </div>
   </section>;
@@ -227,8 +236,8 @@ const queueScopes: Array<{ id: QueueScope; label: string }> = [
 
 type OperatorLocation = { url: string; semantic_role: string };
 
-export function OperatorDecisionDialog({ item, onClose, onApplied }: {
-  item: QueueItem; onClose: () => void; onApplied: () => void;
+export function OperatorDecisionDialog({ item, onClose, onApplied, keycloak }: {
+  item: QueueItem; onClose: () => void; onApplied: () => void; keycloak?: Keycloak;
 }) {
   const reasonDefaults = {
     SUITABLE: "Значимая поверхность подтверждена оператором",
@@ -252,9 +261,10 @@ export function OperatorDecisionDialog({ item, onClose, onApplied }: {
   const submit = async () => {
     setBusy(true); setError(""); setValidationMessage("");
     try {
+      const authorization = await bearer(keycloak);
       const response = await fetch(`/api/jobs/${encodeURIComponent(item.job_id)}/decision`, {
         method: "POST", cache: "no-store", signal: AbortSignal.timeout(10000),
-        headers: { "Content-Type": "application/json", "X-AELEV-Command-Id": crypto.randomUUID() },
+        headers: { ...authorization, "Content-Type": "application/json" },
         body: JSON.stringify({ action, reason, comment, unknown_scope: unknownScope,
           expected_revision: item.revision ?? 0,
           locations: action === "SUITABLE" ? locations : [] }),
@@ -318,7 +328,7 @@ export function OperatorDecisionDialog({ item, onClose, onApplied }: {
   </dialog>;
 }
 
-export function QueuePanel({ input }: { input: Overview["input"] }) {
+export function QueuePanel({ input, keycloak, onReconciled }: { input: Overview["input"]; keycloak?: Keycloak; onReconciled?: () => void }) {
   const [scope, setScope] = useState<QueueScope>("incoming");
   const [search, setSearch] = useState("");
   const [decision, setDecision] = useState<QueueItem | null>(null);
@@ -331,6 +341,7 @@ export function QueuePanel({ input }: { input: Overview["input"] }) {
     || hostname(item.target_url ?? item.site_url).toLocaleLowerCase("ru-RU").includes(query)
     || (item.target_url ?? item.site_url).toLocaleLowerCase("ru-RU").includes(query));
   return <section className="panel queue-overview" aria-label="Очереди заданий"><h2>Работа сервиса</h2>
+    <ComputeRequestJournal keycloak={keycloak} onApplied={onReconciled} />
     <div className="tabs" aria-label="Категории заданий">{queueScopes.map(choice => <button type="button" key={choice.id}
       aria-pressed={scope === choice.id} onClick={() => setScope(choice.id)}>{choice.label}</button>)}</div>
     <p className="hint">Положительное решение оператора отбирает домен и передаёт модели директиву. Пакет публикуется только после проверенного модельного обогащения.</p>
@@ -347,12 +358,12 @@ export function QueuePanel({ input }: { input: Overview["input"] }) {
     {!items.length && <p className="empty">{query ? "В этой категории совпадений нет." : "В этой категории заданий нет."}</p>}</div>
     <nav className="pagination" aria-label="Навигация по страницам списка"><button className="quiet compact" type="button" disabled>Назад</button>
       <span>Страница 1 из 1 · Всего: {displayCount(items.length)}</span><button className="quiet compact" type="button" disabled>Далее</button></nav>
-    {decision && <OperatorDecisionDialog item={decision} onClose={() => setDecision(null)} onApplied={() => window.location.reload()} />}
+    {decision && <OperatorDecisionDialog item={decision} keycloak={keycloak} onClose={() => setDecision(null)} onApplied={() => window.location.reload()} />}
   </section>;
 }
 
-export function Dashboard({ data, error = "", stateView = false, onToggleView = () => undefined }: {
-  data: Overview; error?: string; stateView?: boolean; onToggleView?: () => void;
+export function Dashboard({ data, error = "", stateView = false, onToggleView = () => undefined, keycloak, onReconciled }: {
+  data: Overview; error?: string; stateView?: boolean; onToggleView?: () => void; keycloak?: Keycloak; onReconciled?: () => void;
 }) {
   const [detailsOpen, setDetailsOpen] = useState(false);
   const detailsRef = useRef<HTMLDialogElement>(null);
@@ -373,7 +384,7 @@ export function Dashboard({ data, error = "", stateView = false, onToggleView = 
     {error && <div className="error" role="alert">Не удалось обновить данные; сохранён последний подтверждённый снимок: {error}</div>}
     {!stateView && <>
     <section className="summary queue-summary" data-layout="three-by-two" aria-label="Показатели очереди">
-      <Metric label="Домены в очереди" value={data.input.queue_depth}><QueueProcessingControl processing={data.processing} /></Metric>
+      <Metric label="Домены в очереди" value={data.input.queue_depth}><QueueProcessingControl processing={data.processing} keycloak={keycloak} /></Metric>
       <Metric label="Из пользовательского списка" value={data.input.user_list_domains} />
       <Metric label="Отобранные домены" value={data.surface.suitable} />
       <Metric label="Отсеяно" value={data.surface.unsuitable} />
@@ -387,7 +398,7 @@ export function Dashboard({ data, error = "", stateView = false, onToggleView = 
     </section>
     <p className="metric-note">Очередь и исходы считают только текущие активные допуски. «Из пользовательского списка» показывает их часть, поступившую из действующей версии списка. «Отобранные домены» учитывает положительное решение оператора сразу. Обработанным домен считается только после завершённого модельного обогащения или окончательного отрицательного решения; ожидание модели обработкой не считается. Срок рассчитан для текущей автоматической очереди без новых поступлений.</p>
     <ModelSummary model={data.model} />
-    <QueuePanel input={data.input} />
+    <QueuePanel input={data.input} keycloak={keycloak} onReconciled={onReconciled} />
     </>}
     {stateView && <>
       <section className="panel"><h2>Процессы</h2><p className="hint">Приём, обработка и публикация независимы. Отсутствующая реализация не показывается как остановленный процесс.</p><GateList gates={data.gates} /></section>
@@ -398,17 +409,19 @@ export function Dashboard({ data, error = "", stateView = false, onToggleView = 
   </PlatformPage>;
 }
 
-export function App() {
+export function App({ keycloak }: { keycloak: Keycloak }) {
   const [data, setData] = useState<Overview>(empty);
   const [error, setError] = useState("");
   const [stateView, setStateView] = useState(false);
+  const [revision, setRevision] = useState(0);
   useEffect(() => {
     let stopped = false;
     let timer: ReturnType<typeof setTimeout>;
     const poll = async () => {
       reportRefresh("LOADING");
       try {
-        const response = await fetch("/api/overview", { cache: "no-store", signal: AbortSignal.timeout(5000) });
+        const authorization = await bearer(keycloak);
+        const response = await fetch("/api/overview", { cache: "no-store", signal: AbortSignal.timeout(5000), headers: authorization });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const next = await response.json() as Overview;
         if (next.owner !== "deep-screening") throw new Error("unexpected owner");
@@ -428,6 +441,6 @@ export function App() {
     };
     void poll();
     return () => { stopped = true; clearTimeout(timer); };
-  }, []);
-  return <Dashboard data={data} error={error} stateView={stateView} onToggleView={() => setStateView(value => !value)} />;
+  }, [keycloak, revision]);
+  return <Dashboard data={data} error={error} stateView={stateView} keycloak={keycloak} onToggleView={() => setStateView(value => !value)} onReconciled={() => setRevision(value => value + 1)} />;
 }

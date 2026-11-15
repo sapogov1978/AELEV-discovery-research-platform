@@ -1,39 +1,27 @@
 # Advance Screening
 
-Продвинутый отсев сайтов: получает материал Base Screening через Kafka, дополняет его текстом других страниц и сравнивает сайт с тематической политикой с помощью Qwen3-8B.
+Самостоятельный этап Discovery, который получает кандидатов Base Screening через Kafka, собирает ограниченный публичный материал и принимает владельческое решение о передаче сайта в Deep Screening. Физическая группа Discovery Engine не является общим владельцем данных, модели или backend.
 
-## Основные возможности
+## Возможности
 
-- Бинарный прогноз по сайту и оценка соответствия тематике.
-- Собственная очередь неопределённых случаев для оператора.
-- Ручное принятие или отсев и публикация принятых сайтов в Kafka.
-- Цикл LoRA по собственным решениям оператора с проверкой и откатом.
-- API, самостоятельный UI, наблюдение и fail-closed управление очередью: включение доступно только при готовом отдельном вычислителе.
+- Собственные Kafka intake/outbox, PostgreSQL, очередь, Process Control, API и UI.
+- Ограждённая аренда задания, точный pause/resume и сохранение истории попыток.
+- Собственный журнал POST и удержание неопределённых отправок до явного разбора оператором через API/UI с неизменяемым аудитом; разрешение повтора не включает Process Control.
+- Чтение дополнительных публичных страниц только через Public Egress Gateway.
+- Ручное решение оператора независимо от доступности вычислителя.
+- Непрозрачный compute provider для task `SITE_RELEVANCE`.
+- Каноническая реализация provider выпускается отдельно в [`sapogov1978/AELEV-advance-screening-provider`](https://github.com/sapogov1978/AELEV-advance-screening-provider); DRP передаёт image только generic secret mount и отдельную egress-сеть, не model ID или prompt.
 
-API и ручные решения доступны без запущенной модели. Собственный status publisher показывает вычислительную модель отдельным компонентом: подтверждённые остановка, отсутствие конфигурации и ресурсная блокировка дают отрицательное состояние, а потеря связи остаётся неизвестной и не называется остановкой. Реальная проверка 8B-обучения отложена как `TODO_MVP_ASC_LORA_REAL_VALIDATION`; ограничения — в [TASKS](TASKS.md).
+По [ADR-0012](../../../docs/adr/20261109-0012-opaque-compute-providers.md) модель, веса, движок, prompts, provider SDK, model lock и обучение не входят в DRP. Owner runtime собирает материал и проверяет границы доказательства; отдельно поставляемый immutable image получает только task input и возвращает `ACCEPT`, `REJECT` или `REVIEW`. Соединитель принимает выпуск только при точном owner, task, digest, свежести и capability `INFERENCE`.
 
-## Запуск
+Обработка первоначально `PAUSED`. Отсутствующий, недопущенный или недоступный provider не останавливает API, UI, intake и outbox и не разрешает `RESUME`. Station запускает только точный `name@sha256:...`, запрещает provider overrides и никогда не включает очередь.
 
-После [подготовки](USER_MANUAL.md#подготовка), из этого каталога:
+Владелец отдельно закрепляет `owner-admission.json`, его SHA-256 и image digest. Descriptor поставщика не выдаёт допуск. Решение ограничено проверенными `policy_ref`; задания других политик остаются без аренды и не расходуют попытки. Формат, срок действия и требования к evidence описаны в [контракте admission](../../../docs/api/model-compute.md#владельческий-допуск).
 
 ```sh
-cp .env.example .env
-docker compose --env-file .env config --quiet
-docker compose --env-file .env build advance-screening-api advance-screening-ui
-docker compose --env-file .env --profile ui --profile runtime up -d
+docker compose --env-file .env --profile runtime --profile ui up -d --build
 ```
 
-Начальная обработка — `PAUSED`. Собственный status publisher независимо публикует кнопку и состояние в Platform UI; в локальном профиле он использует только объявленные маршруты к Platform UI и опубликованному Identity ingress, тогда как API сохраняет внутренний JWKS-адрес. Модель устанавливается отдельно через [host-runtime](host-runtime/README.md), в том числе на другом компьютере; контейнерные installer/compute во всех средах принимаются только как точные `name@sha256:<digest>`, а нативная Metal-ветвь использует закреплённые digests модели, движка, адаптера и поколения. Standalone local/test identity по умолчанию принадлежит trust domain `drp.local`; значение площадки в утверждённом плане имеет приоритет. Постоянный контейнер вычислителя сохраняет совместимое техническое имя `aelev_discovery_engine_advance_screening_compute_runtime`, контейнеры и Compose-проекты двух SPIRE Agent также используют прежний технический префикс и не содержат UUID, но этот префикс не является trust identity, а точный идентификатор установки остаётся в SPIFFE URI, метках и собственных ресурсах. Общий запуск стадий — в [Discovery Engine](../README.md#запуск).
+Подготовка core описана в [USER_MANUAL.md](USER_MANUAL.md), compute provider — в [compute-runtime/README.md](compute-runtime/README.md). Контракты и гарантии находятся в [SPEC.md](SPEC.md).
 
-Исправление установленного образа API/status publisher выпускается отдельным sealed installation generation через `host-runtime/asc_host_release.py`; временные Compose overlays и изменение старого рецепта на месте не являются поддерживаемым способом обновления.
-
-## Навигация
-
-- [architecture.mmd](architecture.mmd) — диаграмма границы, компонентов и основных потоков владельца.
-- [src/](src/), [ui/](ui/README.md) — backend и интерфейс.
-- [deployment/](deployment/README.md), [host-runtime/](host-runtime/README.md), [models/](models/README.md) — развёртывание и модель.
-- [training-runtime/](training-runtime/README.md), [cuda-training-runtime/](cuda-training-runtime/README.md) — обучение на Mac и NVIDIA.
-- [observability/](observability/README.md), [test/](test/) — наблюдение и проверки.
-- [USER_MANUAL.md](USER_MANUAL.md) — установка и работа оператора.
-- [SPEC.md](SPEC.md), [ENDPOINTS.md](ENDPOINTS.md) — правила и HTTP API.
-- [index.md](index.md), [TASKS.md](TASKS.md), [CHANGELOG.md](CHANGELOG.md) — карта, ограничения и история.
+HTTPS к отдельному провайдеру использует собственную immutable identity-policy и свежий SPIRE SVID перед каждым запросом; точная identity сервера проверяется до HTTP. Ротация leaf/CA не требует рестарта. Отсутствующие credentials дают диагностическое состояние; настройка и local/test PEM описаны в [общем контракте](../../../docs/api/model-compute.md#состояние).

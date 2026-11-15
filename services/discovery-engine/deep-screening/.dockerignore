@@ -1,6 +1,11 @@
-.env
+.env*
+!.env.example
+.venv
+**/secrets
+**/runtime
+*.db
+*.sqlite*
 .pytest_cache
 .ruff_cache
 **/__pycache__
 ui
-tests

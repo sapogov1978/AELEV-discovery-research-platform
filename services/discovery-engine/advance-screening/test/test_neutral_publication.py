@@ -70,11 +70,11 @@ def test_neutral_site_contract_has_no_receiver_or_build_command() -> None:
     assert resolve_recipients("advance-screening", *revoked) == ()
 
 
-def test_qwen_acceptance_preserves_site_request_confidence_and_material() -> None:
+def test_opaque_provider_acceptance_preserves_request_confidence_and_material() -> None:
     result = assessment_result()
     result.update(
         {
-            "classification_stage": "QWEN3_SITE",
+            "classification_stage": "OPAQUE_PROVIDER_SITE",
             "request": {"messages": ["exact"]},
             "model_response": {"matches_policy": True, "confidence": 94},
             "confidence": 94,
@@ -97,10 +97,10 @@ def test_qwen_acceptance_preserves_site_request_confidence_and_material() -> Non
     assert witness["confidence"] == 94 and witness["quality_admitted"] is False
 
 
-def test_qwen_positive_score_is_preserved_without_relabeling_old_confidence() -> None:
+def test_provider_positive_score_is_preserved_without_relabeling_confidence() -> None:
     result = assessment_result()
     result.update(
-        classification_stage="QWEN3_SITE",
+        classification_stage="OPAQUE_PROVIDER_SITE",
         model_response={"matches_policy": True, "relevance_score": 86},
         relevance_score=86,
         score_kind="MODEL_POSITIVE_RELEVANCE_UNCALIBRATED",

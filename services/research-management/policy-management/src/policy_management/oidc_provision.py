@@ -13,6 +13,7 @@ from typing import Any, cast
 from policy_management.environment import required
 
 OPERATOR_USERNAME = "platform-operator"
+DEFAULT_CLIENT_SCOPES = ("basic", "roles")
 
 
 def operator_username() -> str:
@@ -86,8 +87,36 @@ def client_description(client_id: str, name: str, public_url: str) -> dict[str, 
                 },
             }
         ],
-        "defaultClientScopes": ["roles"],
+        "defaultClientScopes": list(DEFAULT_CLIENT_SCOPES),
     }
+
+
+def ensure_default_client_scopes(
+    opener: urllib.request.OpenerDirector,
+    realm: str,
+    client_uuid: str,
+    token: str,
+) -> None:
+    """Reconcile mappings that Keycloak ignores in an existing client PUT."""
+    _, available = _call(opener, realm + "/client-scopes", token=token)
+    scopes = {
+        str(item.get("name")): str(item.get("id"))
+        for item in cast(list[dict[str, object]], available)
+        if item.get("name") in DEFAULT_CLIENT_SCOPES and item.get("id")
+    }
+    if set(scopes) != set(DEFAULT_CLIENT_SCOPES):
+        raise RuntimeError("PMS_OIDC_DEFAULT_CLIENT_SCOPE_MISSING")
+    for name in DEFAULT_CLIENT_SCOPES:
+        _call(
+            opener,
+            realm
+            + "/clients/"
+            + urllib.parse.quote(client_uuid, safe="")
+            + "/default-client-scopes/"
+            + urllib.parse.quote(scopes[name], safe=""),
+            method="PUT",
+            token=token,
+        )
 
 
 def provision() -> None:
@@ -172,6 +201,17 @@ def provision() -> None:
             _call(
                 opener, realm + "/clients", method="POST", token=token, body=description
             )
+        _, reconciled = _call(
+            opener,
+            realm + "/clients?clientId=" + urllib.parse.quote(client_id, safe=""),
+            token=token,
+        )
+        exact_clients = cast(list[dict[str, Any]], reconciled)
+        if len(exact_clients) != 1:
+            raise RuntimeError("PMS_OIDC_CLIENT_RECONCILIATION_FAILED")
+        ensure_default_client_scopes(
+            opener, realm, str(exact_clients[0]["id"]), token
+        )
 
     _, users = _call(
         opener,

@@ -18,6 +18,7 @@
 | `POST` | `/frontier/items/{frontier_id}/decision` | Идемпотентно принять `ACCEPT` или `REJECT` по сохранённому материалу точной страницы |
 | `POST` | `/frontier/items/{frontier_id}/reschedule` | Идемпотентно назначить повторную проверку |
 | `GET` | `/delivery` | Состояние устойчивой доставки |
+| `POST` | `/deliveries/{delivery_id}/cancellation` | Для точного ранее отменённого архивного REQUEST атомарно сохранить CANCEL и аудит; требуются ожидаемые digest/поколение и основание, HTTP 202 подтверждает локальную запись |
 | `GET` | `/events` | Бесконечный SSE-поток обновлений overview для потокового клиента; сразу возвращает `: connected`, не кэшируется и намеренно скрыт из Swagger |
 | `GET` | `/processes` | Желаемое и эффективное состояние рабочих ролей и их ревизии |
 | `POST` | `/processes/{process_name}/commands` | Выполнить `PAUSE`, `RESUME` или `RESET` для точного управляемого фонового процесса |

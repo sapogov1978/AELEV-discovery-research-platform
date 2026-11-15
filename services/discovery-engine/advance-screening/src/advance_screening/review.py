@@ -8,6 +8,7 @@ from typing import Any
 
 from sqlalchemy import Connection, Engine, text
 
+from .compute_journal import BLOCKER
 from .events import digest, encode
 from .handoff import outgoing, partition_key
 from .model_input import model_request
@@ -81,6 +82,16 @@ class OperatorReview:
                 .mappings()
                 .one()
             )
+            pending = connection.execute(
+                text(
+                    "SELECT EXISTS(SELECT 1 FROM stage_compute_submission "
+                    "WHERE job_id=:job "
+                    "AND state IN ('SENDING','RECEIVED','UNKNOWN'))"
+                ),
+                {"job": job_id},
+            ).scalar_one()
+            if pending:
+                raise ReviewConflict(BLOCKER)
             if (
                 job["attempt"] != expected_attempt
                 or not (

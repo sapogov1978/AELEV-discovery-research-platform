@@ -37,19 +37,18 @@ describe("queue processing indicator follows Base Screening", () => {
   });
 
   it("retains the model blocker instead of showing a green indicator", () => {
-    const html = render({...overview("RUNNING", "RUNNING"), activation_blocker: "ASC_MODEL_NOT_CONFIGURED"});
+    const html = render({...overview("RUNNING", "RUNNING"), activation_blocker: "ASC_COMPUTE_NOT_CONFIGURED"});
     expect(html).toContain("processing-unavailable");
-    expect(html).toContain("Обработка недоступна: модель не подключена");
+    expect(html).toContain("Обработка недоступна: поставщик не подключён");
     expect(html).not.toContain("processing-on\"");
   });
 
-  it.each(["ASC_QWEN_HOST_STOPPED", "ASC_QWEN_HOST_STATUS_UNAVAILABLE"])("does not offer resume while the model is not running: %s", blocker => {
+  it.each(["ASC_COMPUTE_STOPPED", "ASC_COMPUTE_UNREACHABLE"])("does not offer resume while compute is not running: %s", blocker => {
     const html = render({...overview("PAUSED", "PAUSED"), activation_blocker: blocker});
-    expect(html).toContain("Обработка недоступна: модель не запущена");
+    expect(html).toContain("Обработка недоступна: вычислитель не запущен");
     expect(html).toContain('aria-label="Включить обработку" disabled=""');
-    expect(html).toContain("Запустите модель");
-    expect(html).toContain("start на вычислительном компоненте Advance Screening");
-    expect(html).toContain("status и probe");
+    expect(html).toContain("black-box выпуск через station");
+    expect(html).toContain("RESUME остаётся отдельной командой");
     expect(html).not.toContain("Qwen");
   });
 
@@ -57,9 +56,8 @@ describe("queue processing indicator follows Base Screening", () => {
     const html = render({...overview("PAUSED", "PAUSED"), activation_blocker: "ASC_FUTURE_MODEL_BLOCKER"});
     expect(html).toContain("Обработка недоступна");
     expect(html).toContain("ASC_FUTURE_MODEL_BLOCKER");
-    expect(html).toContain("блоке «Состояние модели»");
-    expect(html).toContain("«Подробнее о модели»");
-    expect(html).toContain("не запускает модель");
+    expect(html).toContain("блоке состояния вычислителя");
+    expect(html).toContain("не запускает provider");
     expect(html).not.toContain("не распознал причину");
     expect(html).not.toContain("Qwen");
     expect(html).not.toContain("owner-local");

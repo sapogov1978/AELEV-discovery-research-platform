@@ -1041,6 +1041,267 @@
         "activated_at"
       ],
       "type": "object"
+    },
+    "DiscoveryDeliveryRecorded": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recorded_at",
+        "schema_version",
+        "provenance",
+        "delivery_id",
+        "sender",
+        "recipient",
+        "stream_id",
+        "sequence",
+        "original_topic",
+        "original_partition_key",
+        "original_source",
+        "original_id",
+        "payload_digest",
+        "previous_digest",
+        "chain_digest",
+        "encoding",
+        "payload"
+      ],
+      "properties": {
+        "recorded_at": {
+          "$ref": "common.schema.json#/$defs/Rfc3339"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "provenance": {
+          "$ref": "common.schema.json#/$defs/Provenance"
+        },
+        "delivery_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sender": {
+          "enum": [
+            "zone-ingestion",
+            "base-screening",
+            "advance-screening",
+            "candidate-screening",
+            "deep-screening"
+          ]
+        },
+        "recipient": {
+          "enum": [
+            "base-screening",
+            "advance-screening",
+            "candidate-screening",
+            "deep-screening",
+            "connector-builder"
+          ]
+        },
+        "stream_id": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "original_topic": {
+          "type": "string",
+          "minLength": 1
+        },
+        "original_partition_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "original_source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "original_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "payload_digest": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "previous_digest": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "chain_digest": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "encoding": {
+          "const": "GZIP_BASE64"
+        },
+        "payload": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 7800000
+        }
+      },
+      "allOf": [
+        {
+          "properties": {
+            "provenance": {
+              "allOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/Provenance"
+                },
+                {
+                  "properties": {
+                    "owner_context": {
+                      "const": "DISCOVERY_REGISTRY"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "DiscoveryDeliveryAcknowledged": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recorded_at",
+        "schema_version",
+        "provenance",
+        "delivery_id",
+        "sender",
+        "recipient",
+        "stream_id",
+        "sequence",
+        "payload_digest",
+        "chain_digest",
+        "committed_at"
+      ],
+      "properties": {
+        "recorded_at": {
+          "$ref": "common.schema.json#/$defs/Rfc3339"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "provenance": {
+          "$ref": "common.schema.json#/$defs/Provenance"
+        },
+        "delivery_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sender": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recipient": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stream_id": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "payload_digest": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "chain_digest": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "committed_at": {
+          "$ref": "common.schema.json#/$defs/Rfc3339"
+        }
+      },
+      "allOf": [
+        {
+          "properties": {
+            "provenance": {
+              "allOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/Provenance"
+                },
+                {
+                  "properties": {
+                    "owner_context": {
+                      "const": "DISCOVERY_REGISTRY"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "DiscoveryDeliveryReplayRequested": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recorded_at",
+        "schema_version",
+        "provenance",
+        "request_id",
+        "sender",
+        "recipient",
+        "stream_id",
+        "from_sequence",
+        "through_sequence"
+      ],
+      "properties": {
+        "recorded_at": {
+          "$ref": "common.schema.json#/$defs/Rfc3339"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "provenance": {
+          "$ref": "common.schema.json#/$defs/Provenance"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sender": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recipient": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stream_id": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "from_sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "through_sequence": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "allOf": [
+        {
+          "properties": {
+            "provenance": {
+              "allOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/Provenance"
+                },
+                {
+                  "properties": {
+                    "owner_context": {
+                      "const": "DISCOVERY_REGISTRY"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
     }
   },
   "$id": "https://schemas.aelev.dev/events/v1",

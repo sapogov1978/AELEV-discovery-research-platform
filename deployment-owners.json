@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "owners": [
+    "services/research-management/policy-management",
+    "services/research-management/discovery-scope",
+    "services/discovery-engine/zone-ingestion",
+    "services/discovery-engine/base-screening",
+    "services/discovery-engine/advance-screening",
+    "services/discovery-engine/deep-screening"
+  ]
+}

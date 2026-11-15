@@ -1,5 +1,6 @@
 .DS_Store
 .env
+**/compute-runtime/compute.env
 .mypy_cache/
 .pytest_cache/
 .ruff_cache/

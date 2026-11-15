@@ -150,6 +150,51 @@
       },
       "x-owner-context": "POLICY_MANAGEMENT",
       "x-partition-key": "policy_ref"
+    },
+    "DiscoveryDeliveryRecorded": {
+      "address": "discovery.deliveries.v1",
+      "messages": {
+        "DiscoveryDeliveryRecorded": {
+          "$ref": "#/components/messages/DiscoveryDeliveryRecorded"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "stream_id",
+      "x-owner-context": "DISCOVERY_REGISTRY"
+    },
+    "DiscoveryDeliveryAcknowledged": {
+      "address": "discovery.delivery-acknowledgments.v1",
+      "messages": {
+        "DiscoveryDeliveryAcknowledged": {
+          "$ref": "#/components/messages/DiscoveryDeliveryAcknowledged"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "stream_id",
+      "x-owner-context": "DISCOVERY_REGISTRY"
+    },
+    "DiscoveryDeliveryReplayRequested": {
+      "address": "discovery.delivery-replay-requests.v1",
+      "messages": {
+        "DiscoveryDeliveryReplayRequested": {
+          "$ref": "#/components/messages/DiscoveryDeliveryReplayRequested"
+        }
+      },
+      "bindings": {
+        "kafka": {
+          "bindingVersion": "0.5.0"
+        }
+      },
+      "x-partition-key": "stream_id",
+      "x-owner-context": "DISCOVERY_REGISTRY"
     }
   },
   "components": {
@@ -393,6 +438,78 @@
           ]
         },
         "title": "PolicyLocalizationProvidedV4"
+      },
+      "DiscoveryDeliveryRecorded": {
+        "name": "DiscoveryDeliveryRecorded",
+        "title": "DiscoveryDeliveryRecorded",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.discovery-delivery-recorded.v1"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/DiscoveryDeliveryRecorded"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "DiscoveryDeliveryAcknowledged": {
+        "name": "DiscoveryDeliveryAcknowledged",
+        "title": "DiscoveryDeliveryAcknowledged",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.discovery-delivery-acknowledged.v1"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/DiscoveryDeliveryAcknowledged"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "DiscoveryDeliveryReplayRequested": {
+        "name": "DiscoveryDeliveryReplayRequested",
+        "title": "DiscoveryDeliveryReplayRequested",
+        "contentType": "application/json",
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "./schemas/common.schema.json#/$defs/CloudEventBase"
+            },
+            {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "type": {
+                  "const": "com.aelev.discovery-delivery-replay-requested.v1"
+                },
+                "data": {
+                  "$ref": "./schemas/events.schema.json#/$defs/DiscoveryDeliveryReplayRequested"
+                }
+              }
+            }
+          ]
+        }
       }
     }
   },
@@ -601,6 +718,86 @@
       },
       "summary": "POLICY_MANAGEMENT publishes PolicyPublishedV4.",
       "x-context": "POLICY_MANAGEMENT"
+    },
+    "sendDiscoveryDeliveryRecordedByDiscoveryRegistry": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/DiscoveryDeliveryRecorded"
+      },
+      "summary": "DISCOVERY_REGISTRY publishes DiscoveryDeliveryRecorded.",
+      "x-context": "DISCOVERY_REGISTRY"
+    },
+    "receiveDiscoveryDeliveryRecordedByZoneIngestion": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/DiscoveryDeliveryRecorded"
+      },
+      "summary": "ZONE_INGESTION consumes DiscoveryDeliveryRecorded.",
+      "x-context": "ZONE_INGESTION"
+    },
+    "receiveDiscoveryDeliveryRecordedByWebDiscoveryCrawler": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/DiscoveryDeliveryRecorded"
+      },
+      "summary": "WEB_DISCOVERY_CRAWLER consumes DiscoveryDeliveryRecorded.",
+      "x-context": "WEB_DISCOVERY_CRAWLER"
+    },
+    "receiveDiscoveryDeliveryRecordedByConnectorBuilder": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/DiscoveryDeliveryRecorded"
+      },
+      "summary": "CONNECTOR_BUILDER consumes DiscoveryDeliveryRecorded.",
+      "x-context": "CONNECTOR_BUILDER"
+    },
+    "sendDiscoveryDeliveryAcknowledgedByDiscoveryRegistry": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/DiscoveryDeliveryAcknowledged"
+      },
+      "summary": "DISCOVERY_REGISTRY publishes DiscoveryDeliveryAcknowledged.",
+      "x-context": "DISCOVERY_REGISTRY"
+    },
+    "receiveDiscoveryDeliveryAcknowledgedByZoneIngestion": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/DiscoveryDeliveryAcknowledged"
+      },
+      "summary": "ZONE_INGESTION consumes DiscoveryDeliveryAcknowledged.",
+      "x-context": "ZONE_INGESTION"
+    },
+    "receiveDiscoveryDeliveryAcknowledgedByWebDiscoveryCrawler": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/DiscoveryDeliveryAcknowledged"
+      },
+      "summary": "WEB_DISCOVERY_CRAWLER consumes DiscoveryDeliveryAcknowledged.",
+      "x-context": "WEB_DISCOVERY_CRAWLER"
+    },
+    "sendDiscoveryDeliveryReplayRequestedByDiscoveryRegistry": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/DiscoveryDeliveryReplayRequested"
+      },
+      "summary": "DISCOVERY_REGISTRY publishes DiscoveryDeliveryReplayRequested.",
+      "x-context": "DISCOVERY_REGISTRY"
+    },
+    "receiveDiscoveryDeliveryReplayRequestedByZoneIngestion": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/DiscoveryDeliveryReplayRequested"
+      },
+      "summary": "ZONE_INGESTION consumes DiscoveryDeliveryReplayRequested.",
+      "x-context": "ZONE_INGESTION"
+    },
+    "receiveDiscoveryDeliveryReplayRequestedByWebDiscoveryCrawler": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/DiscoveryDeliveryReplayRequested"
+      },
+      "summary": "WEB_DISCOVERY_CRAWLER consumes DiscoveryDeliveryReplayRequested.",
+      "x-context": "WEB_DISCOVERY_CRAWLER"
     }
   },
   "servers": {

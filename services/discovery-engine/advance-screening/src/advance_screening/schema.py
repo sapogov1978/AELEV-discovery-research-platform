@@ -7,6 +7,7 @@ from sqlalchemy import (
     CheckConstraint,
     Column,
     DateTime,
+    ForeignKey,
     Integer,
     LargeBinary,
     MetaData,
@@ -15,13 +16,99 @@ from sqlalchemy import (
     Text,
     func,
 )
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import JSONB, UUID
 
 
-def queue_metadata(*, schema_version: int = 11) -> MetaData:
+def queue_metadata(*, schema_version: int = 13) -> MetaData:
     """Canonical head; version one is frozen for its original migration."""
     metadata = MetaData()
     tables_v1(metadata)
+    if schema_version >= 12:
+        Table(
+            "stage_compute_submission",
+            metadata,
+            Column(
+                "job_id", String(160), ForeignKey("stage_job.job_id"), primary_key=True
+            ),
+            Column("generation", BigInteger, primary_key=True),
+            Column("attempt", Integer, primary_key=True),
+            Column("worker_id", String(255), nullable=False),
+            Column("request_id", String(256), nullable=False),
+            Column("release_digest", String(71), nullable=False),
+            Column("request_body", LargeBinary, nullable=False),
+            Column("request_digest", String(71), nullable=False),
+            Column("state", String(24), nullable=False),
+            Column("response_body", LargeBinary),
+            Column("response_digest", String(71)),
+            Column("code", String(120)),
+            Column(
+                "recorded_at",
+                DateTime(timezone=True),
+                nullable=False,
+                server_default=func.now(),
+            ),
+            Column("received_at", DateTime(timezone=True)),
+            Column("completed_at", DateTime(timezone=True)),
+            *(
+                [
+                    Column(
+                        "submission_id",
+                        UUID(as_uuid=True),
+                        nullable=False,
+                        unique=True,
+                        server_default=func.gen_random_uuid(),
+                    )
+                ]
+                if schema_version >= 13
+                else []
+            ),
+            CheckConstraint("attempt>0"),
+            CheckConstraint("octet_length(request_body)<=1048576"),
+            CheckConstraint(
+                "request_digest='sha256:'||encode(sha256(request_body),'hex')"
+            ),
+            CheckConstraint(
+                "state IN ('SENDING','RECEIVED','UNKNOWN',"
+                "'COMPLETED','NOT_SENT','RECONCILED')"
+            ),
+            CheckConstraint("octet_length(response_body)<=1048576"),
+            CheckConstraint(
+                "(response_body IS NULL AND response_digest IS NULL) OR "
+                "(response_body IS NOT NULL AND response_digest IS NOT NULL AND "
+                "response_digest='sha256:'||encode(sha256(response_body),'hex'))"
+            ),
+        )
+    if schema_version >= 13:
+        Table(
+            "stage_compute_reconciliation",
+            metadata,
+            Column("command_id", String(160), primary_key=True),
+            Column(
+                "submission_id",
+                UUID(as_uuid=True),
+                ForeignKey("stage_compute_submission.submission_id"),
+                nullable=False,
+                unique=True,
+            ),
+            Column("action", String(16), nullable=False),
+            Column("actor", String(240), nullable=False),
+            Column("rationale", Text, nullable=False),
+            Column("request_body", LargeBinary, nullable=False),
+            Column("request_digest", String(71), nullable=False),
+            Column("response", JSONB, nullable=False),
+            Column(
+                "recorded_at",
+                DateTime(timezone=True),
+                nullable=False,
+                server_default=func.now(),
+            ),
+            CheckConstraint("action IN ('RETRY','ABANDON')"),
+            CheckConstraint("length(btrim(rationale)) BETWEEN 1 AND 1000"),
+            CheckConstraint("octet_length(request_body)<=16384"),
+            CheckConstraint(
+                "request_digest='sha256:'||encode(sha256(request_body),'hex')"
+            ),
+        )
     if schema_version >= 11:
         Table(
             "stage_training_cycle",

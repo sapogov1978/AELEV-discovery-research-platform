@@ -1,0 +1,2626 @@
+{
+  "schema_version": 1,
+  "product": "discovery-research-platform",
+  "sources": {
+    "deployment-owners.json": "8ac4ae2964fcce336531030004ecb2df79b40cbac361754cea6133f13e21b8f7",
+    "services/discovery-engine/advance-screening/compose.source.yml": "da265453a1c440af7ed1811d89bd070ebefbc1c8aaa71956ae76e1d12a67bb3c",
+    "services/discovery-engine/advance-screening/compose.yml": "82ab3dcb1d7606928bf93dc02490a2fa4217d8b89b60291ee5ecbe6e8607bb38",
+    "services/discovery-engine/advance-screening/deployment/compose.compute-client.spire.yml": "1734e40b6ad7923c29f2682e624d9852c47395d917c312b8240e412e7659738d",
+    "services/discovery-engine/advance-screening/deployment/compose.compute.spire.yml": "ff5302a3c2491b7dbea0e48b053fc9bf4672526d8a33f6097d147055824a7909",
+    "services/discovery-engine/advance-screening/deployment/compose.compute.yml": "4b2e05c3773baa2d20892cda6f71912b9de6fbdda4250bdd0785d9d5b6db7ed5",
+    "services/discovery-engine/base-screening/compose.yml": "316d59e4ffe8485803a4e477757774fc8e0007d242f1ef589aac96f499ada404",
+    "services/discovery-engine/deep-screening/compose.compute.spire.yml": "00210ad7e2b97006de5bdde5a5e61b09df76acb8a2d15d346c489fa296f753a8",
+    "services/discovery-engine/deep-screening/compose.compute.yml": "c13e5e244ac8f6c1f16d5dd26c10ad6de059e2e2c5a13c49ec9704f92989a13a",
+    "services/discovery-engine/deep-screening/compose.model-connector.yml": "39d6e129cd344b9b94ff7311e17c727c07ac3c87c230b64c32e3f64441a1719a",
+    "services/discovery-engine/deep-screening/compose.yml": "05825c277dbbc34bf740ca78e6bcd155471bd55f9593c715209fa11f13bfa93b",
+    "services/discovery-engine/deep-screening/deployment/compose.compute-client.spire.yml": "4bc21ee75540d035711d8598befaa5f7f3fc4206a4bc3f36832a725a60329322",
+    "services/discovery-engine/zone-ingestion/compose.yml": "8967275e609335309292eef41aa1e74ac5d745dd8a549646a65ef1b9d02a72c5",
+    "services/research-management/discovery-scope/compose.yml": "cb6f25f5afef6ada77a1b4cc63a7de00b0befcb0e157a05cf1d81d4dfebce52f",
+    "services/research-management/policy-management/compose.yml": "00f3be35c2c18ea59f2a063552e7440664522889fcbbd5fba2c036b013330d66"
+  },
+  "roles": [
+    {
+      "id": "advance-screening-api",
+      "owner": "services/discovery-engine/advance-screening",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/advance-screening/compose.source.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ASC_DATABASE_SECRET_ROOT",
+        "AELEV_ASC_DELIVERY_RETRY_SECONDS",
+        "AELEV_ASC_EGRESS_SERVER_STATUS_ROOT",
+        "AELEV_ASC_EGRESS_STATUS_ROOT",
+        "AELEV_ASC_ENVIRONMENT",
+        "AELEV_ASC_HTTP_PORT",
+        "AELEV_ASC_IMAGE",
+        "AELEV_ASC_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_ASC_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_ASC_LOG_LEVEL",
+        "AELEV_ASC_MODE",
+        "AELEV_ASC_OIDC_AUDIENCE",
+        "AELEV_ASC_OIDC_CA_SOURCE",
+        "AELEV_ASC_OIDC_CLIENT_ID",
+        "AELEV_ASC_OIDC_ISSUER",
+        "AELEV_ASC_OIDC_JWKS_URL",
+        "AELEV_ASC_OTLP_HTTP_ENDPOINT",
+        "AELEV_ASC_SECRET_GID",
+        "AELEV_ASC_SQL_RENEWAL_STATUS_ROOT",
+        "AELEV_ASC_TELEMETRY_RENEWAL_STATUS_ROOT",
+        "AELEV_ASC_TELEMETRY_SECRET_ROOT"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "advance-screening-compute-provider",
+      "owner": "services/discovery-engine/advance-screening",
+      "kind": "runtime",
+      "opaque": true,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/advance-screening/deployment/compose.compute.spire.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.compute.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ASC_COMPUTE_BIND_ADDRESS",
+        "AELEV_ASC_COMPUTE_IDENTITY_FILE",
+        "AELEV_ASC_COMPUTE_IMAGE",
+        "AELEV_ASC_COMPUTE_MEMORY_LIMIT",
+        "AELEV_ASC_COMPUTE_PIDS_LIMIT",
+        "AELEV_ASC_COMPUTE_PROVIDER_SECRET_FILE",
+        "AELEV_ASC_COMPUTE_PROVIDER_SECRET_GID",
+        "AELEV_ASC_COMPUTE_PUBLIC_PORT",
+        "AELEV_ASC_COMPUTE_TLS_ROOT"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "advance-screening-consumer",
+      "owner": "services/discovery-engine/advance-screening",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/advance-screening/compose.source.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ASC_DATABASE_SECRET_ROOT",
+        "AELEV_ASC_DELIVERY_RETRY_SECONDS",
+        "AELEV_ASC_ENVIRONMENT",
+        "AELEV_ASC_IMAGE",
+        "AELEV_ASC_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_ASC_KAFKA_SECRET_ROOT",
+        "AELEV_ASC_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_ASC_LOG_LEVEL",
+        "AELEV_ASC_MODE",
+        "AELEV_ASC_OIDC_AUDIENCE",
+        "AELEV_ASC_OIDC_CLIENT_ID",
+        "AELEV_ASC_OIDC_ISSUER",
+        "AELEV_ASC_OIDC_JWKS_URL",
+        "AELEV_ASC_OTLP_HTTP_ENDPOINT",
+        "AELEV_ASC_SECRET_GID",
+        "AELEV_ASC_TELEMETRY_SECRET_ROOT"
+      ],
+      "compose_profiles": [
+        "runtime"
+      ]
+    },
+    {
+      "id": "advance-screening-dashboard-publisher",
+      "owner": "services/discovery-engine/advance-screening",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/advance-screening/compose.source.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ASC_GRAFANA_FOLDER_UID",
+        "AELEV_ASC_GRAFANA_INSTALLATION_ID",
+        "AELEV_ASC_GRAFANA_SECRET_GID",
+        "AELEV_ASC_GRAFANA_SECRET_ROOT",
+        "AELEV_ASC_GRAFANA_URL",
+        "AELEV_ASC_IMAGE"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
+    },
+    {
+      "id": "advance-screening-durable-delivery",
+      "owner": "services/discovery-engine/advance-screening",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/advance-screening/compose.source.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ASC_DATABASE_SECRET_ROOT",
+        "AELEV_ASC_DELIVERY_RETRY_SECONDS",
+        "AELEV_ASC_ENVIRONMENT",
+        "AELEV_ASC_IMAGE",
+        "AELEV_ASC_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_ASC_KAFKA_SECRET_ROOT",
+        "AELEV_ASC_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_ASC_LOG_LEVEL",
+        "AELEV_ASC_MODE",
+        "AELEV_ASC_OIDC_AUDIENCE",
+        "AELEV_ASC_OIDC_CLIENT_ID",
+        "AELEV_ASC_OIDC_ISSUER",
+        "AELEV_ASC_OIDC_JWKS_URL",
+        "AELEV_ASC_OTLP_HTTP_ENDPOINT",
+        "AELEV_ASC_SECRET_GID",
+        "AELEV_ASC_TELEMETRY_SECRET_ROOT"
+      ],
+      "compose_profiles": [
+        "runtime"
+      ]
+    },
+    {
+      "id": "advance-screening-migrator",
+      "owner": "services/discovery-engine/advance-screening",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/advance-screening/compose.source.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ASC_DATABASE_SECRET_ROOT",
+        "AELEV_ASC_DELIVERY_RETRY_SECONDS",
+        "AELEV_ASC_ENVIRONMENT",
+        "AELEV_ASC_IMAGE",
+        "AELEV_ASC_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_ASC_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_ASC_LOG_LEVEL",
+        "AELEV_ASC_MODE",
+        "AELEV_ASC_OIDC_AUDIENCE",
+        "AELEV_ASC_OIDC_CLIENT_ID",
+        "AELEV_ASC_OIDC_ISSUER",
+        "AELEV_ASC_OIDC_JWKS_URL",
+        "AELEV_ASC_OTLP_HTTP_ENDPOINT",
+        "AELEV_ASC_SECRET_GID"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "advance-screening-oidc-provision",
+      "owner": "services/discovery-engine/advance-screening",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/advance-screening/compose.source.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ASC_IMAGE",
+        "AELEV_ASC_OIDC_ADMIN_URL",
+        "AELEV_ASC_OIDC_AUDIENCE",
+        "AELEV_ASC_OIDC_CLIENT_ID",
+        "AELEV_ASC_OPERATOR_USER",
+        "AELEV_ASC_PRESENTATION_UI_ADMIN_ROOT",
+        "AELEV_ASC_PRESENTATION_UI_PROVISION_UID",
+        "AELEV_ASC_PRESENTATION_UI_PUBLIC_URL",
+        "AELEV_ASC_PRESENTATION_UI_SECRET_ROOT",
+        "AELEV_ASC_PRESENTATION_UI_SWAGGER_URL",
+        "AELEV_ASC_SECRET_GID",
+        "AELEV_ASC_UI_IDENTITY_REALM",
+        "AELEV_ASC_UI_OIDC_CLIENT_ID"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
+    },
+    {
+      "id": "advance-screening-outbox",
+      "owner": "services/discovery-engine/advance-screening",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/advance-screening/compose.source.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ASC_DATABASE_SECRET_ROOT",
+        "AELEV_ASC_DELIVERY_RETRY_SECONDS",
+        "AELEV_ASC_ENVIRONMENT",
+        "AELEV_ASC_IMAGE",
+        "AELEV_ASC_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_ASC_KAFKA_SECRET_ROOT",
+        "AELEV_ASC_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_ASC_LOG_LEVEL",
+        "AELEV_ASC_MODE",
+        "AELEV_ASC_OIDC_AUDIENCE",
+        "AELEV_ASC_OIDC_CLIENT_ID",
+        "AELEV_ASC_OIDC_ISSUER",
+        "AELEV_ASC_OIDC_JWKS_URL",
+        "AELEV_ASC_OTLP_HTTP_ENDPOINT",
+        "AELEV_ASC_SECRET_GID",
+        "AELEV_ASC_TELEMETRY_SECRET_ROOT"
+      ],
+      "compose_profiles": [
+        "runtime"
+      ]
+    },
+    {
+      "id": "advance-screening-status-provision",
+      "owner": "services/discovery-engine/advance-screening",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/advance-screening/compose.source.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ASC_IMAGE",
+        "AELEV_ASC_PRESENTATION_UI_ADMIN_ROOT",
+        "AELEV_ASC_PRESENTATION_UI_AUDIENCE",
+        "AELEV_ASC_PRESENTATION_UI_CLIENT_ID",
+        "AELEV_ASC_PRESENTATION_UI_DESCRIPTION_REVISION",
+        "AELEV_ASC_PRESENTATION_UI_IDENTITY_URL",
+        "AELEV_ASC_PRESENTATION_UI_INTERVAL_SECONDS",
+        "AELEV_ASC_PRESENTATION_UI_MODULE_ID",
+        "AELEV_ASC_PRESENTATION_UI_PROVISION_UID",
+        "AELEV_ASC_PRESENTATION_UI_PUBLIC_URL",
+        "AELEV_ASC_PRESENTATION_UI_REALM",
+        "AELEV_ASC_PRESENTATION_UI_SECRET_ROOT",
+        "AELEV_ASC_PRESENTATION_UI_SWAGGER_URL",
+        "AELEV_ASC_PRESENTATION_UI_TIMEOUT_SECONDS",
+        "AELEV_ASC_PRESENTATION_UI_URL",
+        "AELEV_ASC_SECRET_GID"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
+    },
+    {
+      "id": "advance-screening-status-publisher",
+      "owner": "services/discovery-engine/advance-screening",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/advance-screening/compose.source.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ASC_IMAGE",
+        "AELEV_ASC_PRESENTATION_UI_AUDIENCE",
+        "AELEV_ASC_PRESENTATION_UI_CLIENT_ID",
+        "AELEV_ASC_PRESENTATION_UI_DESCRIPTION_REVISION",
+        "AELEV_ASC_PRESENTATION_UI_IDENTITY_URL",
+        "AELEV_ASC_PRESENTATION_UI_INTERVAL_SECONDS",
+        "AELEV_ASC_PRESENTATION_UI_MODULE_ID",
+        "AELEV_ASC_PRESENTATION_UI_PUBLIC_URL",
+        "AELEV_ASC_PRESENTATION_UI_REALM",
+        "AELEV_ASC_PRESENTATION_UI_SECRET_ROOT",
+        "AELEV_ASC_PRESENTATION_UI_SWAGGER_URL",
+        "AELEV_ASC_PRESENTATION_UI_TIMEOUT_SECONDS",
+        "AELEV_ASC_PRESENTATION_UI_URL",
+        "AELEV_ASC_SECRET_GID",
+        "AELEV_ASC_STATUS_IMAGE",
+        "AELEV_ASC_STATUS_RESTART_POLICY"
+      ],
+      "compose_profiles": [
+        "ui"
+      ]
+    },
+    {
+      "id": "advance-screening-telemetry-data-init",
+      "owner": "services/discovery-engine/advance-screening",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": false,
+      "recipes": [
+        "services/discovery-engine/advance-screening/compose.source.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ASC_TELEMETRY_SENDER_IMAGE"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
+    },
+    {
+      "id": "advance-screening-telemetry-sender",
+      "owner": "services/discovery-engine/advance-screening",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/advance-screening/compose.source.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ASC_SECRET_GID",
+        "AELEV_ASC_TELEMETRY_MEMORY_LIMIT",
+        "AELEV_ASC_TELEMETRY_RESTART_POLICY",
+        "AELEV_ASC_TELEMETRY_SECRET_ROOT",
+        "AELEV_ASC_TELEMETRY_SENDER_IMAGE"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "advance-screening-topic-provisioner",
+      "owner": "services/discovery-engine/advance-screening",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/advance-screening/compose.source.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ASC_ENVIRONMENT",
+        "AELEV_ASC_KAFKA_ADMIN_SECRET_ROOT",
+        "AELEV_ASC_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_ASC_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_ASC_KAFKA_TOPIC_MAX_MESSAGE_BYTES",
+        "AELEV_ASC_KAFKA_TOPIC_MIN_INSYNC_REPLICAS",
+        "AELEV_ASC_KAFKA_TOPIC_PARTITIONS",
+        "AELEV_ASC_KAFKA_TOPIC_REPLICATION_FACTOR",
+        "AELEV_ASC_SECRET_GID",
+        "AELEV_ASC_TOPIC_PROVISIONER_IMAGE"
+      ],
+      "compose_profiles": [
+        "provisioning"
+      ]
+    },
+    {
+      "id": "advance-screening-ui",
+      "owner": "services/discovery-engine/advance-screening",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": false,
+      "recipes": [
+        "services/discovery-engine/advance-screening/compose.source.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ASC_PLATFORM_UI_ORIGIN",
+        "AELEV_ASC_UI_IDENTITY_ORIGIN",
+        "AELEV_ASC_UI_IDENTITY_REALM",
+        "AELEV_ASC_UI_IDENTITY_URL",
+        "AELEV_ASC_UI_IMAGE",
+        "AELEV_ASC_UI_OIDC_CLIENT_ID",
+        "AELEV_ASC_UI_PUBLIC_PORT"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "advance-screening-worker",
+      "owner": "services/discovery-engine/advance-screening",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/advance-screening/compose.source.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.compute-client.spire.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ASC_COMPUTE_ADMISSION_DIGEST",
+        "AELEV_ASC_COMPUTE_CLIENT_IDENTITY_FILE",
+        "AELEV_ASC_COMPUTE_CLIENT_SECRET_ROOT",
+        "AELEV_ASC_COMPUTE_ENDPOINT",
+        "AELEV_ASC_COMPUTE_IMAGE_DIGEST",
+        "AELEV_ASC_COMPUTE_INFERENCE_TIMEOUT_SECONDS",
+        "AELEV_ASC_COMPUTE_STATUS_TTL_SECONDS",
+        "AELEV_ASC_COMPUTE_TIMEOUT_SECONDS",
+        "AELEV_ASC_DATABASE_SECRET_ROOT",
+        "AELEV_ASC_DELIVERY_RETRY_SECONDS",
+        "AELEV_ASC_EGRESS_GATEWAY_URL",
+        "AELEV_ASC_EGRESS_SECRET_ROOT",
+        "AELEV_ASC_ENVIRONMENT",
+        "AELEV_ASC_IMAGE",
+        "AELEV_ASC_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_ASC_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_ASC_LOG_LEVEL",
+        "AELEV_ASC_MODE",
+        "AELEV_ASC_MODEL_DIGEST",
+        "AELEV_ASC_MODEL_FILE",
+        "AELEV_ASC_MODEL_ROOT",
+        "AELEV_ASC_OIDC_AUDIENCE",
+        "AELEV_ASC_OIDC_CLIENT_ID",
+        "AELEV_ASC_OIDC_ISSUER",
+        "AELEV_ASC_OIDC_JWKS_URL",
+        "AELEV_ASC_OTLP_HTTP_ENDPOINT",
+        "AELEV_ASC_SECRET_GID",
+        "AELEV_ASC_TELEMETRY_SECRET_ROOT"
+      ],
+      "compose_profiles": [
+        "runtime"
+      ]
+    },
+    {
+      "id": "base-screening-api",
+      "owner": "services/discovery-engine/base-screening",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/base-screening/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_BSS_API_IMAGE",
+        "AELEV_BSS_API_RESTART_POLICY",
+        "AELEV_BSS_DATABASE_SECRET_ROOT",
+        "AELEV_BSS_EGRESS_CLIENT_CERT_PATH",
+        "AELEV_BSS_EGRESS_GATEWAY_CA_PATH",
+        "AELEV_BSS_EGRESS_GATEWAY_URL",
+        "AELEV_BSS_ENVIRONMENT",
+        "AELEV_BSS_FRONTIER_RECHECK_SECONDS",
+        "AELEV_BSS_FRONTIER_TRIAGE_FALLBACK_MAX_BYTES",
+        "AELEV_BSS_FRONTIER_TRIAGE_MAX_BYTES",
+        "AELEV_BSS_HANDOFF_ENABLED",
+        "AELEV_BSS_HTTP_PORT",
+        "AELEV_BSS_IMAGE",
+        "AELEV_BSS_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_BSS_KAFKA_GROUP_ID",
+        "AELEV_BSS_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_BSS_LEASE_SECONDS",
+        "AELEV_BSS_LOG_LEVEL",
+        "AELEV_BSS_MAX_ATTEMPTS",
+        "AELEV_BSS_MAX_REDIRECTS",
+        "AELEV_BSS_OIDC_AUDIENCE",
+        "AELEV_BSS_OIDC_CA_SOURCE",
+        "AELEV_BSS_OIDC_CLIENT_ID",
+        "AELEV_BSS_OIDC_ISSUER",
+        "AELEV_BSS_OIDC_JWKS_URL",
+        "AELEV_BSS_OPERATOR_UI_ORIGINS",
+        "AELEV_BSS_OTLP_HTTP_ENDPOINT",
+        "AELEV_BSS_RETRY_SECONDS",
+        "AELEV_BSS_ROBOTS_MAX_BYTES",
+        "AELEV_BSS_SECRET_GID",
+        "AELEV_BSS_TECHNICAL_RECHECK_SECONDS",
+        "AELEV_BSS_TELEMETRY_SECRET_ROOT",
+        "AELEV_BSS_TIMEOUT_SECONDS",
+        "AELEV_BSS_TRIAGE_CONCURRENCY",
+        "AELEV_BSS_TRIAGE_ZONE_SCOPE",
+        "AELEV_BSS_WORKER_ID"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "base-screening-dashboard-publisher",
+      "owner": "services/discovery-engine/base-screening",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/base-screening/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_BSS_GRAFANA_FOLDER_UID",
+        "AELEV_BSS_GRAFANA_SECRET_GID",
+        "AELEV_BSS_GRAFANA_SECRET_ROOT",
+        "AELEV_BSS_GRAFANA_URL",
+        "AELEV_BSS_IMAGE"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
+    },
+    {
+      "id": "base-screening-delivery-worker",
+      "owner": "services/discovery-engine/base-screening",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/base-screening/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_BSS_DATABASE_SECRET_ROOT",
+        "AELEV_BSS_DELIVERY_IMAGE",
+        "AELEV_BSS_DELIVERY_RESTART_POLICY",
+        "AELEV_BSS_DELIVERY_RETRY_SECONDS",
+        "AELEV_BSS_EGRESS_CLIENT_CERT_PATH",
+        "AELEV_BSS_EGRESS_GATEWAY_CA_PATH",
+        "AELEV_BSS_EGRESS_GATEWAY_URL",
+        "AELEV_BSS_ENVIRONMENT",
+        "AELEV_BSS_FRONTIER_RECHECK_SECONDS",
+        "AELEV_BSS_FRONTIER_TRIAGE_FALLBACK_MAX_BYTES",
+        "AELEV_BSS_FRONTIER_TRIAGE_MAX_BYTES",
+        "AELEV_BSS_HANDOFF_ENABLED",
+        "AELEV_BSS_IMAGE",
+        "AELEV_BSS_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_BSS_KAFKA_GROUP_ID",
+        "AELEV_BSS_KAFKA_SECRET_ROOT",
+        "AELEV_BSS_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_BSS_LEASE_SECONDS",
+        "AELEV_BSS_LOG_LEVEL",
+        "AELEV_BSS_MAX_ATTEMPTS",
+        "AELEV_BSS_MAX_REDIRECTS",
+        "AELEV_BSS_OIDC_AUDIENCE",
+        "AELEV_BSS_OIDC_CLIENT_ID",
+        "AELEV_BSS_OIDC_ISSUER",
+        "AELEV_BSS_OIDC_JWKS_URL",
+        "AELEV_BSS_OPERATOR_UI_ORIGINS",
+        "AELEV_BSS_OTLP_HTTP_ENDPOINT",
+        "AELEV_BSS_RETRY_SECONDS",
+        "AELEV_BSS_ROBOTS_MAX_BYTES",
+        "AELEV_BSS_SECRET_GID",
+        "AELEV_BSS_TECHNICAL_RECHECK_SECONDS",
+        "AELEV_BSS_TELEMETRY_SECRET_ROOT",
+        "AELEV_BSS_TIMEOUT_SECONDS",
+        "AELEV_BSS_TRIAGE_CONCURRENCY",
+        "AELEV_BSS_TRIAGE_ZONE_SCOPE",
+        "AELEV_BSS_WORKER_ID"
+      ],
+      "compose_profiles": [
+        "active"
+      ]
+    },
+    {
+      "id": "base-screening-delta-consumer",
+      "owner": "services/discovery-engine/base-screening",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/base-screening/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_BSS_CONSUMER_IMAGE",
+        "AELEV_BSS_CONSUMER_RESTART_POLICY",
+        "AELEV_BSS_DATABASE_SECRET_ROOT",
+        "AELEV_BSS_EGRESS_CLIENT_CERT_PATH",
+        "AELEV_BSS_EGRESS_GATEWAY_CA_PATH",
+        "AELEV_BSS_EGRESS_GATEWAY_URL",
+        "AELEV_BSS_ENVIRONMENT",
+        "AELEV_BSS_FRONTIER_RECHECK_SECONDS",
+        "AELEV_BSS_FRONTIER_TRIAGE_FALLBACK_MAX_BYTES",
+        "AELEV_BSS_FRONTIER_TRIAGE_MAX_BYTES",
+        "AELEV_BSS_HANDOFF_ENABLED",
+        "AELEV_BSS_IMAGE",
+        "AELEV_BSS_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_BSS_KAFKA_GROUP_ID",
+        "AELEV_BSS_KAFKA_SECRET_ROOT",
+        "AELEV_BSS_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_BSS_LEASE_SECONDS",
+        "AELEV_BSS_LOG_LEVEL",
+        "AELEV_BSS_MAX_ATTEMPTS",
+        "AELEV_BSS_MAX_REDIRECTS",
+        "AELEV_BSS_OIDC_AUDIENCE",
+        "AELEV_BSS_OIDC_CLIENT_ID",
+        "AELEV_BSS_OIDC_ISSUER",
+        "AELEV_BSS_OIDC_JWKS_URL",
+        "AELEV_BSS_OPERATOR_UI_ORIGINS",
+        "AELEV_BSS_OTLP_HTTP_ENDPOINT",
+        "AELEV_BSS_RETRY_SECONDS",
+        "AELEV_BSS_ROBOTS_MAX_BYTES",
+        "AELEV_BSS_SECRET_GID",
+        "AELEV_BSS_TECHNICAL_RECHECK_SECONDS",
+        "AELEV_BSS_TELEMETRY_SECRET_ROOT",
+        "AELEV_BSS_TIMEOUT_SECONDS",
+        "AELEV_BSS_TRIAGE_CONCURRENCY",
+        "AELEV_BSS_TRIAGE_ZONE_SCOPE",
+        "AELEV_BSS_WORKER_ID"
+      ],
+      "compose_profiles": [
+        "active",
+        "intake"
+      ]
+    },
+    {
+      "id": "base-screening-migrator",
+      "owner": "services/discovery-engine/base-screening",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/base-screening/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_BSS_DATABASE_SECRET_ROOT",
+        "AELEV_BSS_EGRESS_CLIENT_CERT_PATH",
+        "AELEV_BSS_EGRESS_GATEWAY_CA_PATH",
+        "AELEV_BSS_EGRESS_GATEWAY_URL",
+        "AELEV_BSS_ENVIRONMENT",
+        "AELEV_BSS_FRONTIER_RECHECK_SECONDS",
+        "AELEV_BSS_FRONTIER_TRIAGE_FALLBACK_MAX_BYTES",
+        "AELEV_BSS_FRONTIER_TRIAGE_MAX_BYTES",
+        "AELEV_BSS_HANDOFF_ENABLED",
+        "AELEV_BSS_IMAGE",
+        "AELEV_BSS_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_BSS_KAFKA_GROUP_ID",
+        "AELEV_BSS_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_BSS_LEASE_SECONDS",
+        "AELEV_BSS_LOG_LEVEL",
+        "AELEV_BSS_MAX_ATTEMPTS",
+        "AELEV_BSS_MAX_REDIRECTS",
+        "AELEV_BSS_OIDC_AUDIENCE",
+        "AELEV_BSS_OIDC_CLIENT_ID",
+        "AELEV_BSS_OIDC_ISSUER",
+        "AELEV_BSS_OIDC_JWKS_URL",
+        "AELEV_BSS_OPERATOR_UI_ORIGINS",
+        "AELEV_BSS_OTLP_HTTP_ENDPOINT",
+        "AELEV_BSS_RETRY_SECONDS",
+        "AELEV_BSS_ROBOTS_MAX_BYTES",
+        "AELEV_BSS_SECRET_GID",
+        "AELEV_BSS_TECHNICAL_RECHECK_SECONDS",
+        "AELEV_BSS_TELEMETRY_SECRET_ROOT",
+        "AELEV_BSS_TIMEOUT_SECONDS",
+        "AELEV_BSS_TRIAGE_CONCURRENCY",
+        "AELEV_BSS_TRIAGE_ZONE_SCOPE",
+        "AELEV_BSS_WORKER_ID"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "base-screening-oidc-provision",
+      "owner": "services/discovery-engine/base-screening",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/base-screening/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_BSS_IMAGE",
+        "AELEV_BSS_OIDC_ADMIN_URL",
+        "AELEV_BSS_OIDC_AUDIENCE",
+        "AELEV_BSS_OIDC_CLIENT_ID",
+        "AELEV_BSS_OPERATOR_USER",
+        "AELEV_BSS_PRESENTATION_UI_ADMIN_ROOT",
+        "AELEV_BSS_PRESENTATION_UI_PROVISION_UID",
+        "AELEV_BSS_PRESENTATION_UI_PUBLIC_URL",
+        "AELEV_BSS_PRESENTATION_UI_SECRET_ROOT",
+        "AELEV_BSS_PRESENTATION_UI_SWAGGER_URL",
+        "AELEV_BSS_SECRET_GID",
+        "AELEV_BSS_UI_IDENTITY_REALM",
+        "AELEV_BSS_UI_OIDC_CLIENT_ID"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
+    },
+    {
+      "id": "base-screening-outbox-publisher",
+      "owner": "services/discovery-engine/base-screening",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/base-screening/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_BSS_DATABASE_SECRET_ROOT",
+        "AELEV_BSS_EGRESS_CLIENT_CERT_PATH",
+        "AELEV_BSS_EGRESS_GATEWAY_CA_PATH",
+        "AELEV_BSS_EGRESS_GATEWAY_URL",
+        "AELEV_BSS_ENVIRONMENT",
+        "AELEV_BSS_FRONTIER_RECHECK_SECONDS",
+        "AELEV_BSS_FRONTIER_TRIAGE_FALLBACK_MAX_BYTES",
+        "AELEV_BSS_FRONTIER_TRIAGE_MAX_BYTES",
+        "AELEV_BSS_HANDOFF_ENABLED",
+        "AELEV_BSS_IMAGE",
+        "AELEV_BSS_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_BSS_KAFKA_GROUP_ID",
+        "AELEV_BSS_KAFKA_SECRET_ROOT",
+        "AELEV_BSS_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_BSS_LEASE_SECONDS",
+        "AELEV_BSS_LOG_LEVEL",
+        "AELEV_BSS_MAX_ATTEMPTS",
+        "AELEV_BSS_MAX_REDIRECTS",
+        "AELEV_BSS_OIDC_AUDIENCE",
+        "AELEV_BSS_OIDC_CLIENT_ID",
+        "AELEV_BSS_OIDC_ISSUER",
+        "AELEV_BSS_OIDC_JWKS_URL",
+        "AELEV_BSS_OPERATOR_UI_ORIGINS",
+        "AELEV_BSS_OTLP_HTTP_ENDPOINT",
+        "AELEV_BSS_OUTBOX_IMAGE",
+        "AELEV_BSS_OUTBOX_RESTART_POLICY",
+        "AELEV_BSS_RETRY_SECONDS",
+        "AELEV_BSS_ROBOTS_MAX_BYTES",
+        "AELEV_BSS_SECRET_GID",
+        "AELEV_BSS_TECHNICAL_RECHECK_SECONDS",
+        "AELEV_BSS_TELEMETRY_SECRET_ROOT",
+        "AELEV_BSS_TIMEOUT_SECONDS",
+        "AELEV_BSS_TRIAGE_CONCURRENCY",
+        "AELEV_BSS_TRIAGE_ZONE_SCOPE",
+        "AELEV_BSS_WORKER_ID"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "base-screening-policy-projection-consumer",
+      "owner": "services/discovery-engine/base-screening",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/base-screening/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_BSS_DATABASE_SECRET_ROOT",
+        "AELEV_BSS_EGRESS_CLIENT_CERT_PATH",
+        "AELEV_BSS_EGRESS_GATEWAY_CA_PATH",
+        "AELEV_BSS_EGRESS_GATEWAY_URL",
+        "AELEV_BSS_ENVIRONMENT",
+        "AELEV_BSS_FRONTIER_RECHECK_SECONDS",
+        "AELEV_BSS_FRONTIER_TRIAGE_FALLBACK_MAX_BYTES",
+        "AELEV_BSS_FRONTIER_TRIAGE_MAX_BYTES",
+        "AELEV_BSS_HANDOFF_ENABLED",
+        "AELEV_BSS_IMAGE",
+        "AELEV_BSS_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_BSS_KAFKA_GROUP_ID",
+        "AELEV_BSS_KAFKA_SECRET_ROOT",
+        "AELEV_BSS_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_BSS_LEASE_SECONDS",
+        "AELEV_BSS_LOG_LEVEL",
+        "AELEV_BSS_MAX_ATTEMPTS",
+        "AELEV_BSS_MAX_REDIRECTS",
+        "AELEV_BSS_OIDC_AUDIENCE",
+        "AELEV_BSS_OIDC_CLIENT_ID",
+        "AELEV_BSS_OIDC_ISSUER",
+        "AELEV_BSS_OIDC_JWKS_URL",
+        "AELEV_BSS_OPERATOR_UI_ORIGINS",
+        "AELEV_BSS_OTLP_HTTP_ENDPOINT",
+        "AELEV_BSS_POLICY_PROJECTION_IMAGE",
+        "AELEV_BSS_POLICY_PROJECTION_RESTART_POLICY",
+        "AELEV_BSS_RETRY_SECONDS",
+        "AELEV_BSS_ROBOTS_MAX_BYTES",
+        "AELEV_BSS_SECRET_GID",
+        "AELEV_BSS_TECHNICAL_RECHECK_SECONDS",
+        "AELEV_BSS_TELEMETRY_SECRET_ROOT",
+        "AELEV_BSS_TIMEOUT_SECONDS",
+        "AELEV_BSS_TRIAGE_CONCURRENCY",
+        "AELEV_BSS_TRIAGE_ZONE_SCOPE",
+        "AELEV_BSS_WORKER_ID"
+      ],
+      "compose_profiles": [
+        "active",
+        "intake"
+      ]
+    },
+    {
+      "id": "base-screening-snapshot-recovery-worker",
+      "owner": "services/discovery-engine/base-screening",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/base-screening/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_BSS_DATABASE_SECRET_ROOT",
+        "AELEV_BSS_EGRESS_CLIENT_CERT_PATH",
+        "AELEV_BSS_EGRESS_GATEWAY_CA_PATH",
+        "AELEV_BSS_EGRESS_GATEWAY_URL",
+        "AELEV_BSS_ENVIRONMENT",
+        "AELEV_BSS_FRONTIER_RECHECK_SECONDS",
+        "AELEV_BSS_FRONTIER_TRIAGE_FALLBACK_MAX_BYTES",
+        "AELEV_BSS_FRONTIER_TRIAGE_MAX_BYTES",
+        "AELEV_BSS_HANDOFF_ENABLED",
+        "AELEV_BSS_IMAGE",
+        "AELEV_BSS_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_BSS_KAFKA_GROUP_ID",
+        "AELEV_BSS_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_BSS_LEASE_SECONDS",
+        "AELEV_BSS_LOG_LEVEL",
+        "AELEV_BSS_MAX_ATTEMPTS",
+        "AELEV_BSS_MAX_REDIRECTS",
+        "AELEV_BSS_OIDC_AUDIENCE",
+        "AELEV_BSS_OIDC_CLIENT_ID",
+        "AELEV_BSS_OIDC_ISSUER",
+        "AELEV_BSS_OIDC_JWKS_URL",
+        "AELEV_BSS_OPERATOR_UI_ORIGINS",
+        "AELEV_BSS_OTLP_HTTP_ENDPOINT",
+        "AELEV_BSS_RETRY_SECONDS",
+        "AELEV_BSS_ROBOTS_MAX_BYTES",
+        "AELEV_BSS_SECRET_GID",
+        "AELEV_BSS_SNAPSHOT_RECOVERY_IMAGE",
+        "AELEV_BSS_SNAPSHOT_RECOVERY_RESTART_POLICY",
+        "AELEV_BSS_TECHNICAL_RECHECK_SECONDS",
+        "AELEV_BSS_TELEMETRY_SECRET_ROOT",
+        "AELEV_BSS_TIMEOUT_SECONDS",
+        "AELEV_BSS_TRIAGE_CONCURRENCY",
+        "AELEV_BSS_TRIAGE_ZONE_SCOPE",
+        "AELEV_BSS_WORKER_ID"
+      ],
+      "compose_profiles": [
+        "active"
+      ]
+    },
+    {
+      "id": "base-screening-status-provision",
+      "owner": "services/discovery-engine/base-screening",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/base-screening/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_BSS_IMAGE",
+        "AELEV_BSS_PRESENTATION_UI_ADMIN_ROOT",
+        "AELEV_BSS_PRESENTATION_UI_AUDIENCE",
+        "AELEV_BSS_PRESENTATION_UI_CLIENT_ID",
+        "AELEV_BSS_PRESENTATION_UI_DESCRIPTION_REVISION",
+        "AELEV_BSS_PRESENTATION_UI_IDENTITY_URL",
+        "AELEV_BSS_PRESENTATION_UI_INTERVAL_SECONDS",
+        "AELEV_BSS_PRESENTATION_UI_MODULE_ID",
+        "AELEV_BSS_PRESENTATION_UI_PROVISION_UID",
+        "AELEV_BSS_PRESENTATION_UI_PUBLIC_URL",
+        "AELEV_BSS_PRESENTATION_UI_REALM",
+        "AELEV_BSS_PRESENTATION_UI_SECRET_ROOT",
+        "AELEV_BSS_PRESENTATION_UI_SWAGGER_URL",
+        "AELEV_BSS_PRESENTATION_UI_TIMEOUT_SECONDS",
+        "AELEV_BSS_PRESENTATION_UI_URL",
+        "AELEV_BSS_SECRET_GID"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
+    },
+    {
+      "id": "base-screening-status-publisher",
+      "owner": "services/discovery-engine/base-screening",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/base-screening/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_BSS_IMAGE",
+        "AELEV_BSS_PRESENTATION_UI_AUDIENCE",
+        "AELEV_BSS_PRESENTATION_UI_CLIENT_ID",
+        "AELEV_BSS_PRESENTATION_UI_DESCRIPTION_REVISION",
+        "AELEV_BSS_PRESENTATION_UI_IDENTITY_URL",
+        "AELEV_BSS_PRESENTATION_UI_INTERVAL_SECONDS",
+        "AELEV_BSS_PRESENTATION_UI_MEMORY_LIMIT",
+        "AELEV_BSS_PRESENTATION_UI_MODULE_ID",
+        "AELEV_BSS_PRESENTATION_UI_PUBLIC_URL",
+        "AELEV_BSS_PRESENTATION_UI_REALM",
+        "AELEV_BSS_PRESENTATION_UI_SECRET_ROOT",
+        "AELEV_BSS_PRESENTATION_UI_SWAGGER_URL",
+        "AELEV_BSS_PRESENTATION_UI_TIMEOUT_SECONDS",
+        "AELEV_BSS_PRESENTATION_UI_URL",
+        "AELEV_BSS_SECRET_GID",
+        "AELEV_BSS_STATUS_IMAGE",
+        "AELEV_BSS_STATUS_RESTART_POLICY"
+      ],
+      "compose_profiles": [
+        "ui"
+      ]
+    },
+    {
+      "id": "base-screening-telemetry-data-init",
+      "owner": "services/discovery-engine/base-screening",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": false,
+      "recipes": [
+        "services/discovery-engine/base-screening/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_BSS_TELEMETRY_SENDER_IMAGE"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
+    },
+    {
+      "id": "base-screening-telemetry-sender",
+      "owner": "services/discovery-engine/base-screening",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/base-screening/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_BSS_SECRET_GID",
+        "AELEV_BSS_TELEMETRY_MEMORY_LIMIT",
+        "AELEV_BSS_TELEMETRY_RESTART_POLICY",
+        "AELEV_BSS_TELEMETRY_SECRET_ROOT",
+        "AELEV_BSS_TELEMETRY_SENDER_IMAGE"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "base-screening-topic-provisioner",
+      "owner": "services/discovery-engine/base-screening",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/base-screening/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_BSS_EGRESS_CLIENT_CERT_PATH",
+        "AELEV_BSS_EGRESS_GATEWAY_CA_PATH",
+        "AELEV_BSS_EGRESS_GATEWAY_URL",
+        "AELEV_BSS_ENVIRONMENT",
+        "AELEV_BSS_FRONTIER_RECHECK_SECONDS",
+        "AELEV_BSS_FRONTIER_TRIAGE_FALLBACK_MAX_BYTES",
+        "AELEV_BSS_FRONTIER_TRIAGE_MAX_BYTES",
+        "AELEV_BSS_HANDOFF_ENABLED",
+        "AELEV_BSS_IMAGE",
+        "AELEV_BSS_KAFKA_ADMIN_SECRET_ROOT",
+        "AELEV_BSS_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_BSS_KAFKA_GROUP_ID",
+        "AELEV_BSS_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_BSS_LEASE_SECONDS",
+        "AELEV_BSS_LOG_LEVEL",
+        "AELEV_BSS_MAX_ATTEMPTS",
+        "AELEV_BSS_MAX_REDIRECTS",
+        "AELEV_BSS_OIDC_AUDIENCE",
+        "AELEV_BSS_OIDC_CLIENT_ID",
+        "AELEV_BSS_OIDC_ISSUER",
+        "AELEV_BSS_OIDC_JWKS_URL",
+        "AELEV_BSS_OPERATOR_UI_ORIGINS",
+        "AELEV_BSS_OTLP_HTTP_ENDPOINT",
+        "AELEV_BSS_RETRY_SECONDS",
+        "AELEV_BSS_ROBOTS_MAX_BYTES",
+        "AELEV_BSS_SECRET_GID",
+        "AELEV_BSS_TECHNICAL_RECHECK_SECONDS",
+        "AELEV_BSS_TELEMETRY_SECRET_ROOT",
+        "AELEV_BSS_TIMEOUT_SECONDS",
+        "AELEV_BSS_TOPIC_MAX_MESSAGE_BYTES",
+        "AELEV_BSS_TOPIC_MIN_INSYNC_REPLICAS",
+        "AELEV_BSS_TOPIC_PARTITIONS",
+        "AELEV_BSS_TOPIC_PROVISIONER_IMAGE",
+        "AELEV_BSS_TOPIC_REPLICATION_FACTOR",
+        "AELEV_BSS_TRIAGE_CONCURRENCY",
+        "AELEV_BSS_TRIAGE_ZONE_SCOPE",
+        "AELEV_BSS_WORKER_ID"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "base-screening-triage-worker",
+      "owner": "services/discovery-engine/base-screening",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/base-screening/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_BSS_DATABASE_SECRET_ROOT",
+        "AELEV_BSS_EGRESS_CLIENT_CERT_PATH",
+        "AELEV_BSS_EGRESS_GATEWAY_CA_PATH",
+        "AELEV_BSS_EGRESS_GATEWAY_URL",
+        "AELEV_BSS_EGRESS_SECRET_ROOT",
+        "AELEV_BSS_ENVIRONMENT",
+        "AELEV_BSS_FRONTIER_RECHECK_SECONDS",
+        "AELEV_BSS_FRONTIER_TRIAGE_FALLBACK_MAX_BYTES",
+        "AELEV_BSS_FRONTIER_TRIAGE_MAX_BYTES",
+        "AELEV_BSS_HANDOFF_ENABLED",
+        "AELEV_BSS_IMAGE",
+        "AELEV_BSS_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_BSS_KAFKA_GROUP_ID",
+        "AELEV_BSS_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_BSS_LEASE_SECONDS",
+        "AELEV_BSS_LOG_LEVEL",
+        "AELEV_BSS_MAX_ATTEMPTS",
+        "AELEV_BSS_MAX_REDIRECTS",
+        "AELEV_BSS_OIDC_AUDIENCE",
+        "AELEV_BSS_OIDC_CLIENT_ID",
+        "AELEV_BSS_OIDC_ISSUER",
+        "AELEV_BSS_OIDC_JWKS_URL",
+        "AELEV_BSS_OPERATOR_UI_ORIGINS",
+        "AELEV_BSS_OTLP_HTTP_ENDPOINT",
+        "AELEV_BSS_RETRY_SECONDS",
+        "AELEV_BSS_ROBOTS_MAX_BYTES",
+        "AELEV_BSS_SECRET_GID",
+        "AELEV_BSS_TECHNICAL_RECHECK_SECONDS",
+        "AELEV_BSS_TELEMETRY_SECRET_ROOT",
+        "AELEV_BSS_TIMEOUT_SECONDS",
+        "AELEV_BSS_TRIAGE_CONCURRENCY",
+        "AELEV_BSS_TRIAGE_IMAGE",
+        "AELEV_BSS_TRIAGE_RESTART_POLICY",
+        "AELEV_BSS_TRIAGE_ZONE_SCOPE",
+        "AELEV_BSS_WORKER_ID"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "base-screening-ui",
+      "owner": "services/discovery-engine/base-screening",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": false,
+      "recipes": [
+        "services/discovery-engine/base-screening/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_BSS_PLATFORM_UI_ORIGIN",
+        "AELEV_BSS_UI_IDENTITY_ORIGIN",
+        "AELEV_BSS_UI_IDENTITY_REALM",
+        "AELEV_BSS_UI_IDENTITY_URL",
+        "AELEV_BSS_UI_IMAGE",
+        "AELEV_BSS_UI_OIDC_CLIENT_ID",
+        "AELEV_BSS_UI_PUBLIC_PORT",
+        "AELEV_BSS_UI_RESTART_POLICY"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "deep-screening-api",
+      "owner": "services/discovery-engine/deep-screening",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/deep-screening/compose.model-connector.yml",
+        "services/discovery-engine/deep-screening/compose.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.compute-client.spire.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSS_COMPUTE_ADMISSION_DIGEST",
+        "AELEV_DSS_COMPUTE_ADMISSION_ROOT",
+        "AELEV_DSS_COMPUTE_IMAGE_DIGEST",
+        "AELEV_DSS_ENVIRONMENT",
+        "AELEV_DSS_HTTP_PORT",
+        "AELEV_DSS_IMAGE",
+        "AELEV_DSS_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_DSS_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_DSS_MODEL_CLIENT_IDENTITY_FILE",
+        "AELEV_DSS_MODEL_CLIENT_SECRET_ROOT",
+        "AELEV_DSS_MODEL_ENDPOINT",
+        "AELEV_DSS_MODEL_INFERENCE_TIMEOUT_SECONDS",
+        "AELEV_DSS_MODEL_RELEASE_DIGEST",
+        "AELEV_DSS_MODEL_STATUS_TTL_SECONDS",
+        "AELEV_DSS_MODEL_TIMEOUT_SECONDS",
+        "AELEV_DSS_OIDC_AUDIENCE",
+        "AELEV_DSS_OIDC_ISSUER",
+        "AELEV_DSS_OIDC_JWKS_URL",
+        "AELEV_DSS_OIDC_SECRET_ROOT",
+        "AELEV_DSS_OPERATOR_DRY_RUN_JOB_IDS"
+      ],
+      "compose_profiles": [
+        "ui"
+      ]
+    },
+    {
+      "id": "deep-screening-consumer",
+      "owner": "services/discovery-engine/deep-screening",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/deep-screening/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSS_COMPUTE_ADMISSION_DIGEST",
+        "AELEV_DSS_COMPUTE_IMAGE_DIGEST",
+        "AELEV_DSS_ENVIRONMENT",
+        "AELEV_DSS_IMAGE",
+        "AELEV_DSS_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_DSS_KAFKA_SECRET_ROOT",
+        "AELEV_DSS_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_DSS_MODEL_ENDPOINT",
+        "AELEV_DSS_MODEL_INFERENCE_TIMEOUT_SECONDS",
+        "AELEV_DSS_MODEL_RELEASE_DIGEST",
+        "AELEV_DSS_MODEL_STATUS_TTL_SECONDS",
+        "AELEV_DSS_MODEL_TIMEOUT_SECONDS"
+      ],
+      "compose_profiles": [
+        "ui"
+      ]
+    },
+    {
+      "id": "deep-screening-database-identity-preparer",
+      "owner": "services/discovery-engine/deep-screening",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/deep-screening/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSS_DATABASE_SECRET_ROOT",
+        "AELEV_DSS_IMAGE"
+      ],
+      "compose_profiles": [
+        "provision",
+        "ui"
+      ]
+    },
+    {
+      "id": "deep-screening-migrator",
+      "owner": "services/discovery-engine/deep-screening",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/deep-screening/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSS_COMPUTE_ADMISSION_DIGEST",
+        "AELEV_DSS_COMPUTE_IMAGE_DIGEST",
+        "AELEV_DSS_ENVIRONMENT",
+        "AELEV_DSS_IMAGE",
+        "AELEV_DSS_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_DSS_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_DSS_MODEL_ENDPOINT",
+        "AELEV_DSS_MODEL_INFERENCE_TIMEOUT_SECONDS",
+        "AELEV_DSS_MODEL_RELEASE_DIGEST",
+        "AELEV_DSS_MODEL_STATUS_TTL_SECONDS",
+        "AELEV_DSS_MODEL_TIMEOUT_SECONDS"
+      ],
+      "compose_profiles": [
+        "ui"
+      ]
+    },
+    {
+      "id": "deep-screening-model-module",
+      "owner": "services/discovery-engine/deep-screening",
+      "kind": "runtime",
+      "opaque": true,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/deep-screening/compose.compute.spire.yml",
+        "services/discovery-engine/deep-screening/compose.compute.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSS_MODEL_MODULE_BIND_ADDRESS",
+        "AELEV_DSS_MODEL_MODULE_IDENTITY_FILE",
+        "AELEV_DSS_MODEL_MODULE_IMAGE",
+        "AELEV_DSS_MODEL_MODULE_MEMORY_LIMIT",
+        "AELEV_DSS_MODEL_MODULE_PIDS_LIMIT",
+        "AELEV_DSS_MODEL_MODULE_PROVIDER_SECRET_FILE",
+        "AELEV_DSS_MODEL_MODULE_PROVIDER_SECRET_GID",
+        "AELEV_DSS_MODEL_MODULE_PUBLIC_PORT",
+        "AELEV_DSS_MODEL_MODULE_TLS_ROOT"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "deep-screening-oidc-provision",
+      "owner": "services/discovery-engine/deep-screening",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/deep-screening/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSS_IMAGE",
+        "AELEV_DSS_OIDC_ADMIN_URL",
+        "AELEV_DSS_OIDC_AUDIENCE",
+        "AELEV_DSS_OPERATOR_USER",
+        "AELEV_DSS_PRESENTATION_UI_ADMIN_ROOT",
+        "AELEV_DSS_PRESENTATION_UI_PROVISION_UID",
+        "AELEV_DSS_PRESENTATION_UI_PUBLIC_URL",
+        "AELEV_DSS_PRESENTATION_UI_SECRET_ROOT",
+        "AELEV_DSS_SECRET_GID",
+        "AELEV_DSS_UI_IDENTITY_REALM",
+        "AELEV_DSS_UI_OIDC_CLIENT_ID"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
+    },
+    {
+      "id": "deep-screening-outbox",
+      "owner": "services/discovery-engine/deep-screening",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/deep-screening/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSS_COMPUTE_ADMISSION_DIGEST",
+        "AELEV_DSS_COMPUTE_IMAGE_DIGEST",
+        "AELEV_DSS_ENVIRONMENT",
+        "AELEV_DSS_IMAGE",
+        "AELEV_DSS_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_DSS_KAFKA_SECRET_ROOT",
+        "AELEV_DSS_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_DSS_MODEL_ENDPOINT",
+        "AELEV_DSS_MODEL_INFERENCE_TIMEOUT_SECONDS",
+        "AELEV_DSS_MODEL_RELEASE_DIGEST",
+        "AELEV_DSS_MODEL_STATUS_TTL_SECONDS",
+        "AELEV_DSS_MODEL_TIMEOUT_SECONDS"
+      ],
+      "compose_profiles": [
+        "ui"
+      ]
+    },
+    {
+      "id": "deep-screening-status-provision",
+      "owner": "services/discovery-engine/deep-screening",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/deep-screening/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSS_IMAGE",
+        "AELEV_DSS_PRESENTATION_UI_ADMIN_ROOT",
+        "AELEV_DSS_PRESENTATION_UI_AUDIENCE",
+        "AELEV_DSS_PRESENTATION_UI_CLIENT_ID",
+        "AELEV_DSS_PRESENTATION_UI_DESCRIPTION_REVISION",
+        "AELEV_DSS_PRESENTATION_UI_IDENTITY_URL",
+        "AELEV_DSS_PRESENTATION_UI_INTERVAL_SECONDS",
+        "AELEV_DSS_PRESENTATION_UI_MODULE_ID",
+        "AELEV_DSS_PRESENTATION_UI_PROVISION_UID",
+        "AELEV_DSS_PRESENTATION_UI_PUBLIC_URL",
+        "AELEV_DSS_PRESENTATION_UI_REALM",
+        "AELEV_DSS_PRESENTATION_UI_SECRET_ROOT",
+        "AELEV_DSS_PRESENTATION_UI_TIMEOUT_SECONDS",
+        "AELEV_DSS_PRESENTATION_UI_URL",
+        "AELEV_DSS_SECRET_GID"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
+    },
+    {
+      "id": "deep-screening-status-publisher",
+      "owner": "services/discovery-engine/deep-screening",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/deep-screening/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSS_IMAGE",
+        "AELEV_DSS_PRESENTATION_UI_AUDIENCE",
+        "AELEV_DSS_PRESENTATION_UI_CLIENT_ID",
+        "AELEV_DSS_PRESENTATION_UI_DESCRIPTION_REVISION",
+        "AELEV_DSS_PRESENTATION_UI_IDENTITY_URL",
+        "AELEV_DSS_PRESENTATION_UI_INTERVAL_SECONDS",
+        "AELEV_DSS_PRESENTATION_UI_MODULE_ID",
+        "AELEV_DSS_PRESENTATION_UI_PUBLIC_URL",
+        "AELEV_DSS_PRESENTATION_UI_REALM",
+        "AELEV_DSS_PRESENTATION_UI_SECRET_ROOT",
+        "AELEV_DSS_PRESENTATION_UI_TIMEOUT_SECONDS",
+        "AELEV_DSS_PRESENTATION_UI_URL"
+      ],
+      "compose_profiles": [
+        "ui"
+      ]
+    },
+    {
+      "id": "deep-screening-telemetry-data-init",
+      "owner": "services/discovery-engine/deep-screening",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": false,
+      "recipes": [
+        "services/discovery-engine/deep-screening/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSS_TELEMETRY_SENDER_IMAGE"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
+    },
+    {
+      "id": "deep-screening-telemetry-sender",
+      "owner": "services/discovery-engine/deep-screening",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/deep-screening/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSS_SECRET_GID",
+        "AELEV_DSS_TELEMETRY_MEMORY_LIMIT",
+        "AELEV_DSS_TELEMETRY_SECRET_ROOT",
+        "AELEV_DSS_TELEMETRY_SENDER_IMAGE"
+      ],
+      "compose_profiles": [
+        "ui"
+      ]
+    },
+    {
+      "id": "deep-screening-topic-provisioner",
+      "owner": "services/discovery-engine/deep-screening",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/deep-screening/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSS_ENVIRONMENT",
+        "AELEV_DSS_KAFKA_ADMIN_SECRET_ROOT",
+        "AELEV_DSS_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_DSS_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_DSS_TOPIC_MAX_MESSAGE_BYTES",
+        "AELEV_DSS_TOPIC_MIN_INSYNC_REPLICAS",
+        "AELEV_DSS_TOPIC_PARTITIONS",
+        "AELEV_DSS_TOPIC_PROVISIONER_IMAGE",
+        "AELEV_DSS_TOPIC_REPLICATION_FACTOR"
+      ],
+      "compose_profiles": [
+        "provisioning"
+      ]
+    },
+    {
+      "id": "deep-screening-ui",
+      "owner": "services/discovery-engine/deep-screening",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": false,
+      "recipes": [
+        "services/discovery-engine/deep-screening/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSS_KEYCLOAK_ORIGIN",
+        "AELEV_DSS_KEYCLOAK_REALM",
+        "AELEV_DSS_KEYCLOAK_URL",
+        "AELEV_DSS_PLATFORM_UI_ORIGIN",
+        "AELEV_DSS_UI_IMAGE",
+        "AELEV_DSS_UI_OIDC_CLIENT_ID",
+        "AELEV_DSS_UI_PUBLIC_PORT"
+      ],
+      "compose_profiles": [
+        "ui"
+      ]
+    },
+    {
+      "id": "deep-screening-worker",
+      "owner": "services/discovery-engine/deep-screening",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/deep-screening/compose.model-connector.yml",
+        "services/discovery-engine/deep-screening/compose.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.compute-client.spire.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSS_COMPUTE_ADMISSION_DIGEST",
+        "AELEV_DSS_COMPUTE_ADMISSION_ROOT",
+        "AELEV_DSS_COMPUTE_IMAGE_DIGEST",
+        "AELEV_DSS_EGRESS_CLIENT_SECRET_ROOT",
+        "AELEV_DSS_EGRESS_ENDPOINT",
+        "AELEV_DSS_EGRESS_SECRET_ROOT",
+        "AELEV_DSS_EGRESS_TIMEOUT_SECONDS",
+        "AELEV_DSS_ENVIRONMENT",
+        "AELEV_DSS_IMAGE",
+        "AELEV_DSS_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_DSS_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_DSS_MODEL_CLIENT_IDENTITY_FILE",
+        "AELEV_DSS_MODEL_CLIENT_SECRET_ROOT",
+        "AELEV_DSS_MODEL_ENDPOINT",
+        "AELEV_DSS_MODEL_INFERENCE_TIMEOUT_SECONDS",
+        "AELEV_DSS_MODEL_RELEASE_DIGEST",
+        "AELEV_DSS_MODEL_STATUS_TTL_SECONDS",
+        "AELEV_DSS_MODEL_TIMEOUT_SECONDS",
+        "AELEV_DSS_SECRET_GID"
+      ],
+      "compose_profiles": [
+        "ui"
+      ]
+    },
+    {
+      "id": "discovery-scope-api",
+      "owner": "services/research-management/discovery-scope",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/research-management/discovery-scope/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSC_DATABASE_SECRET_ROOT",
+        "AELEV_DSC_ENVIRONMENT",
+        "AELEV_DSC_HTTP_PORT",
+        "AELEV_DSC_IMAGE",
+        "AELEV_DSC_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_DSC_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_DSC_OIDC_AUDIENCE",
+        "AELEV_DSC_OIDC_ISSUER",
+        "AELEV_DSC_OIDC_JWKS_URL",
+        "AELEV_DSC_OIDC_SECRET_ROOT"
+      ],
+      "compose_profiles": [
+        "ui"
+      ]
+    },
+    {
+      "id": "discovery-scope-database",
+      "owner": "services/research-management/discovery-scope",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/research-management/discovery-scope/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSC_DATABASE_SECRET_ROOT"
+      ],
+      "compose_profiles": [
+        "ui"
+      ]
+    },
+    {
+      "id": "discovery-scope-migrator",
+      "owner": "services/research-management/discovery-scope",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/research-management/discovery-scope/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSC_DATABASE_SECRET_ROOT",
+        "AELEV_DSC_ENVIRONMENT",
+        "AELEV_DSC_IMAGE",
+        "AELEV_DSC_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_DSC_KAFKA_SECURITY_PROTOCOL"
+      ],
+      "compose_profiles": [
+        "ui"
+      ]
+    },
+    {
+      "id": "discovery-scope-oidc-provision",
+      "owner": "services/research-management/discovery-scope",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/research-management/discovery-scope/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSC_IMAGE",
+        "AELEV_DSC_OIDC_ADMIN_URL",
+        "AELEV_DSC_OIDC_AUDIENCE",
+        "AELEV_DSC_OPERATOR_USER",
+        "AELEV_DSC_PRESENTATION_UI_ADMIN_ROOT",
+        "AELEV_DSC_PRESENTATION_UI_PROVISION_UID",
+        "AELEV_DSC_PRESENTATION_UI_PUBLIC_URL",
+        "AELEV_DSC_PRESENTATION_UI_SECRET_ROOT",
+        "AELEV_DSC_SECRET_GID",
+        "AELEV_DSC_UI_IDENTITY_REALM",
+        "AELEV_DSC_UI_OIDC_CLIENT_ID"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
+    },
+    {
+      "id": "discovery-scope-outbox",
+      "owner": "services/research-management/discovery-scope",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/research-management/discovery-scope/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSC_DATABASE_SECRET_ROOT",
+        "AELEV_DSC_ENVIRONMENT",
+        "AELEV_DSC_IMAGE",
+        "AELEV_DSC_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_DSC_KAFKA_SECRET_ROOT",
+        "AELEV_DSC_KAFKA_SECURITY_PROTOCOL"
+      ],
+      "compose_profiles": [
+        "ui"
+      ]
+    },
+    {
+      "id": "discovery-scope-status-provision",
+      "owner": "services/research-management/discovery-scope",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/research-management/discovery-scope/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSC_IMAGE",
+        "AELEV_DSC_PRESENTATION_UI_ADMIN_ROOT",
+        "AELEV_DSC_PRESENTATION_UI_AUDIENCE",
+        "AELEV_DSC_PRESENTATION_UI_CLIENT_ID",
+        "AELEV_DSC_PRESENTATION_UI_DESCRIPTION_REVISION",
+        "AELEV_DSC_PRESENTATION_UI_IDENTITY_URL",
+        "AELEV_DSC_PRESENTATION_UI_INTERVAL_SECONDS",
+        "AELEV_DSC_PRESENTATION_UI_MODULE_ID",
+        "AELEV_DSC_PRESENTATION_UI_PROVISION_UID",
+        "AELEV_DSC_PRESENTATION_UI_PUBLIC_URL",
+        "AELEV_DSC_PRESENTATION_UI_REALM",
+        "AELEV_DSC_PRESENTATION_UI_SECRET_ROOT",
+        "AELEV_DSC_PRESENTATION_UI_TIMEOUT_SECONDS",
+        "AELEV_DSC_PRESENTATION_UI_URL",
+        "AELEV_DSC_SECRET_GID"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
+    },
+    {
+      "id": "discovery-scope-status-publisher",
+      "owner": "services/research-management/discovery-scope",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/research-management/discovery-scope/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSC_IMAGE",
+        "AELEV_DSC_PRESENTATION_UI_AUDIENCE",
+        "AELEV_DSC_PRESENTATION_UI_CLIENT_ID",
+        "AELEV_DSC_PRESENTATION_UI_DESCRIPTION_REVISION",
+        "AELEV_DSC_PRESENTATION_UI_IDENTITY_URL",
+        "AELEV_DSC_PRESENTATION_UI_INTERVAL_SECONDS",
+        "AELEV_DSC_PRESENTATION_UI_MODULE_ID",
+        "AELEV_DSC_PRESENTATION_UI_PUBLIC_URL",
+        "AELEV_DSC_PRESENTATION_UI_REALM",
+        "AELEV_DSC_PRESENTATION_UI_SECRET_ROOT",
+        "AELEV_DSC_PRESENTATION_UI_TIMEOUT_SECONDS",
+        "AELEV_DSC_PRESENTATION_UI_URL"
+      ],
+      "compose_profiles": [
+        "ui"
+      ]
+    },
+    {
+      "id": "discovery-scope-telemetry-data-init",
+      "owner": "services/research-management/discovery-scope",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": false,
+      "recipes": [
+        "services/research-management/discovery-scope/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSC_TELEMETRY_SENDER_IMAGE"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
+    },
+    {
+      "id": "discovery-scope-telemetry-sender",
+      "owner": "services/research-management/discovery-scope",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/research-management/discovery-scope/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSC_SECRET_GID",
+        "AELEV_DSC_TELEMETRY_MEMORY_LIMIT",
+        "AELEV_DSC_TELEMETRY_SECRET_ROOT",
+        "AELEV_DSC_TELEMETRY_SENDER_IMAGE"
+      ],
+      "compose_profiles": [
+        "ui"
+      ]
+    },
+    {
+      "id": "discovery-scope-topic-provisioner",
+      "owner": "services/research-management/discovery-scope",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/research-management/discovery-scope/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSC_ENVIRONMENT",
+        "AELEV_DSC_KAFKA_ADMIN_SECRET_ROOT",
+        "AELEV_DSC_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_DSC_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_DSC_TOPIC_MAX_MESSAGE_BYTES",
+        "AELEV_DSC_TOPIC_MIN_INSYNC_REPLICAS",
+        "AELEV_DSC_TOPIC_PARTITIONS",
+        "AELEV_DSC_TOPIC_PROVISIONER_IMAGE",
+        "AELEV_DSC_TOPIC_REPLICATION_FACTOR"
+      ],
+      "compose_profiles": [
+        "provisioning"
+      ]
+    },
+    {
+      "id": "discovery-scope-ui",
+      "owner": "services/research-management/discovery-scope",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": false,
+      "recipes": [
+        "services/research-management/discovery-scope/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSC_KEYCLOAK_ORIGIN",
+        "AELEV_DSC_KEYCLOAK_REALM",
+        "AELEV_DSC_KEYCLOAK_URL",
+        "AELEV_DSC_PLATFORM_UI_ORIGIN",
+        "AELEV_DSC_UI_IMAGE",
+        "AELEV_DSC_UI_OIDC_CLIENT_ID",
+        "AELEV_DSC_UI_PUBLIC_PORT"
+      ],
+      "compose_profiles": [
+        "ui"
+      ]
+    },
+    {
+      "id": "policy-management-api",
+      "owner": "services/research-management/policy-management",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/research-management/policy-management/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_PMS_ALEMBIC_CONFIG",
+        "AELEV_PMS_API_PUBLIC_PORT",
+        "AELEV_PMS_CONTRACT_ROOT",
+        "AELEV_PMS_DATABASE_CA_FILE",
+        "AELEV_PMS_DATABASE_CLIENT_CERT_FILE",
+        "AELEV_PMS_DATABASE_CLIENT_KEY_FILE",
+        "AELEV_PMS_DATABASE_HOST",
+        "AELEV_PMS_DATABASE_NAME",
+        "AELEV_PMS_DATABASE_PASSWORD_FILE",
+        "AELEV_PMS_DATABASE_PORT",
+        "AELEV_PMS_DATABASE_SSLMODE",
+        "AELEV_PMS_DATABASE_USER",
+        "AELEV_PMS_ENVIRONMENT",
+        "AELEV_PMS_IMAGE",
+        "AELEV_PMS_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_PMS_KAFKA_CA_FILE",
+        "AELEV_PMS_KAFKA_CLIENT_CERT_FILE",
+        "AELEV_PMS_KAFKA_CLIENT_KEY_FILE",
+        "AELEV_PMS_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_PMS_LOCALIZATION_CONSUMER_GROUP",
+        "AELEV_PMS_LOCALIZATION_RETRY_INTERVAL_SECONDS",
+        "AELEV_PMS_LOG_LEVEL",
+        "AELEV_PMS_OIDC_AUDIENCE",
+        "AELEV_PMS_OIDC_CA_FILE",
+        "AELEV_PMS_OIDC_CLIENT_ID",
+        "AELEV_PMS_OIDC_ISSUER",
+        "AELEV_PMS_OIDC_JWKS_URL",
+        "AELEV_PMS_OTLP_HTTP_ENDPOINT",
+        "AELEV_PMS_RESTART_POLICY",
+        "AELEV_PMS_TELEMETRY_SECRET_GID",
+        "AELEV_PMS_TELEMETRY_SECRET_ROOT",
+        "AELEV_PMS_TOPIC_MAX_MESSAGE_BYTES",
+        "AELEV_PMS_TRANSLATION_CONSUMER_GROUP",
+        "AELEV_PMS_UI_ORIGINS",
+        "AELEV_PMS_UNSUPPORTED_LANGUAGE_RECHECK_SECONDS"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "policy-management-dashboard-publisher",
+      "owner": "services/research-management/policy-management",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/research-management/policy-management/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_PMS_GRAFANA_FOLDER_UID",
+        "AELEV_PMS_GRAFANA_SECRET_GID",
+        "AELEV_PMS_GRAFANA_SECRET_ROOT",
+        "AELEV_PMS_GRAFANA_URL",
+        "AELEV_PMS_IMAGE"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
+    },
+    {
+      "id": "policy-management-database",
+      "owner": "services/research-management/policy-management",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": false,
+      "recipes": [
+        "services/research-management/policy-management/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_PMS_DATABASE_IMAGE",
+        "AELEV_PMS_DATABASE_NAME",
+        "AELEV_PMS_DATABASE_RESTART_POLICY",
+        "AELEV_PMS_DATABASE_USER"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "policy-management-localization-consumer",
+      "owner": "services/research-management/policy-management",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/research-management/policy-management/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_PMS_ALEMBIC_CONFIG",
+        "AELEV_PMS_CONTRACT_ROOT",
+        "AELEV_PMS_DATABASE_CA_FILE",
+        "AELEV_PMS_DATABASE_CLIENT_CERT_FILE",
+        "AELEV_PMS_DATABASE_CLIENT_KEY_FILE",
+        "AELEV_PMS_DATABASE_HOST",
+        "AELEV_PMS_DATABASE_NAME",
+        "AELEV_PMS_DATABASE_PASSWORD_FILE",
+        "AELEV_PMS_DATABASE_PORT",
+        "AELEV_PMS_DATABASE_SSLMODE",
+        "AELEV_PMS_DATABASE_USER",
+        "AELEV_PMS_ENVIRONMENT",
+        "AELEV_PMS_IMAGE",
+        "AELEV_PMS_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_PMS_KAFKA_CA_FILE",
+        "AELEV_PMS_KAFKA_CLIENT_CERT_FILE",
+        "AELEV_PMS_KAFKA_CLIENT_KEY_FILE",
+        "AELEV_PMS_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_PMS_LOCALIZATION_CONSUMER_GROUP",
+        "AELEV_PMS_LOCALIZATION_RETRY_INTERVAL_SECONDS",
+        "AELEV_PMS_LOG_LEVEL",
+        "AELEV_PMS_OIDC_AUDIENCE",
+        "AELEV_PMS_OIDC_CA_FILE",
+        "AELEV_PMS_OIDC_CLIENT_ID",
+        "AELEV_PMS_OIDC_ISSUER",
+        "AELEV_PMS_OIDC_JWKS_URL",
+        "AELEV_PMS_OTLP_HTTP_ENDPOINT",
+        "AELEV_PMS_RESTART_POLICY",
+        "AELEV_PMS_TELEMETRY_SECRET_GID",
+        "AELEV_PMS_TELEMETRY_SECRET_ROOT",
+        "AELEV_PMS_TOPIC_MAX_MESSAGE_BYTES",
+        "AELEV_PMS_TRANSLATION_CONSUMER_GROUP",
+        "AELEV_PMS_UI_ORIGINS",
+        "AELEV_PMS_UNSUPPORTED_LANGUAGE_RECHECK_SECONDS"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "policy-management-localization-retry",
+      "owner": "services/research-management/policy-management",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/research-management/policy-management/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_PMS_ALEMBIC_CONFIG",
+        "AELEV_PMS_CONTRACT_ROOT",
+        "AELEV_PMS_DATABASE_CA_FILE",
+        "AELEV_PMS_DATABASE_CLIENT_CERT_FILE",
+        "AELEV_PMS_DATABASE_CLIENT_KEY_FILE",
+        "AELEV_PMS_DATABASE_HOST",
+        "AELEV_PMS_DATABASE_NAME",
+        "AELEV_PMS_DATABASE_PASSWORD_FILE",
+        "AELEV_PMS_DATABASE_PORT",
+        "AELEV_PMS_DATABASE_SSLMODE",
+        "AELEV_PMS_DATABASE_USER",
+        "AELEV_PMS_ENVIRONMENT",
+        "AELEV_PMS_IMAGE",
+        "AELEV_PMS_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_PMS_KAFKA_CA_FILE",
+        "AELEV_PMS_KAFKA_CLIENT_CERT_FILE",
+        "AELEV_PMS_KAFKA_CLIENT_KEY_FILE",
+        "AELEV_PMS_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_PMS_LOCALIZATION_CONSUMER_GROUP",
+        "AELEV_PMS_LOCALIZATION_RETRY_INTERVAL_SECONDS",
+        "AELEV_PMS_LOG_LEVEL",
+        "AELEV_PMS_OIDC_AUDIENCE",
+        "AELEV_PMS_OIDC_CA_FILE",
+        "AELEV_PMS_OIDC_CLIENT_ID",
+        "AELEV_PMS_OIDC_ISSUER",
+        "AELEV_PMS_OIDC_JWKS_URL",
+        "AELEV_PMS_OTLP_HTTP_ENDPOINT",
+        "AELEV_PMS_RESTART_POLICY",
+        "AELEV_PMS_TELEMETRY_SECRET_GID",
+        "AELEV_PMS_TELEMETRY_SECRET_ROOT",
+        "AELEV_PMS_TOPIC_MAX_MESSAGE_BYTES",
+        "AELEV_PMS_TRANSLATION_CONSUMER_GROUP",
+        "AELEV_PMS_UI_ORIGINS",
+        "AELEV_PMS_UNSUPPORTED_LANGUAGE_RECHECK_SECONDS"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "policy-management-migrator",
+      "owner": "services/research-management/policy-management",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/research-management/policy-management/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_PMS_ALEMBIC_CONFIG",
+        "AELEV_PMS_CONTRACT_ROOT",
+        "AELEV_PMS_DATABASE_CA_FILE",
+        "AELEV_PMS_DATABASE_CLIENT_CERT_FILE",
+        "AELEV_PMS_DATABASE_CLIENT_KEY_FILE",
+        "AELEV_PMS_DATABASE_HOST",
+        "AELEV_PMS_DATABASE_NAME",
+        "AELEV_PMS_DATABASE_PASSWORD_FILE",
+        "AELEV_PMS_DATABASE_PORT",
+        "AELEV_PMS_DATABASE_SSLMODE",
+        "AELEV_PMS_DATABASE_USER",
+        "AELEV_PMS_ENVIRONMENT",
+        "AELEV_PMS_IMAGE",
+        "AELEV_PMS_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_PMS_KAFKA_CA_FILE",
+        "AELEV_PMS_KAFKA_CLIENT_CERT_FILE",
+        "AELEV_PMS_KAFKA_CLIENT_KEY_FILE",
+        "AELEV_PMS_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_PMS_LOCALIZATION_CONSUMER_GROUP",
+        "AELEV_PMS_LOCALIZATION_RETRY_INTERVAL_SECONDS",
+        "AELEV_PMS_LOG_LEVEL",
+        "AELEV_PMS_OIDC_AUDIENCE",
+        "AELEV_PMS_OIDC_CA_FILE",
+        "AELEV_PMS_OIDC_CLIENT_ID",
+        "AELEV_PMS_OIDC_ISSUER",
+        "AELEV_PMS_OIDC_JWKS_URL",
+        "AELEV_PMS_OTLP_HTTP_ENDPOINT",
+        "AELEV_PMS_TELEMETRY_SECRET_GID",
+        "AELEV_PMS_TELEMETRY_SECRET_ROOT",
+        "AELEV_PMS_TOPIC_MAX_MESSAGE_BYTES",
+        "AELEV_PMS_TRANSLATION_CONSUMER_GROUP",
+        "AELEV_PMS_UI_ORIGINS",
+        "AELEV_PMS_UNSUPPORTED_LANGUAGE_RECHECK_SECONDS"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "policy-management-oidc-provision",
+      "owner": "services/research-management/policy-management",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/research-management/policy-management/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_PMS_API_PUBLIC_URL",
+        "AELEV_PMS_IMAGE",
+        "AELEV_PMS_OIDC_ADMIN_URL",
+        "AELEV_PMS_OIDC_CLIENT_ID",
+        "AELEV_PMS_OIDC_REALM",
+        "AELEV_PMS_OPERATOR_USER",
+        "AELEV_PMS_PRESENTATION_UI_ADMIN_ROOT",
+        "AELEV_PMS_PRESENTATION_UI_PROVISION_UID",
+        "AELEV_PMS_PRESENTATION_UI_SECRET_GID",
+        "AELEV_PMS_PRESENTATION_UI_SECRET_ROOT",
+        "AELEV_PMS_UI_OIDC_CLIENT_ID",
+        "AELEV_PMS_UI_PUBLIC_URL"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
+    },
+    {
+      "id": "policy-management-outbox",
+      "owner": "services/research-management/policy-management",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/research-management/policy-management/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_PMS_ALEMBIC_CONFIG",
+        "AELEV_PMS_CONTRACT_ROOT",
+        "AELEV_PMS_DATABASE_CA_FILE",
+        "AELEV_PMS_DATABASE_CLIENT_CERT_FILE",
+        "AELEV_PMS_DATABASE_CLIENT_KEY_FILE",
+        "AELEV_PMS_DATABASE_HOST",
+        "AELEV_PMS_DATABASE_NAME",
+        "AELEV_PMS_DATABASE_PASSWORD_FILE",
+        "AELEV_PMS_DATABASE_PORT",
+        "AELEV_PMS_DATABASE_SSLMODE",
+        "AELEV_PMS_DATABASE_USER",
+        "AELEV_PMS_ENVIRONMENT",
+        "AELEV_PMS_IMAGE",
+        "AELEV_PMS_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_PMS_KAFKA_CA_FILE",
+        "AELEV_PMS_KAFKA_CLIENT_CERT_FILE",
+        "AELEV_PMS_KAFKA_CLIENT_KEY_FILE",
+        "AELEV_PMS_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_PMS_LOCALIZATION_CONSUMER_GROUP",
+        "AELEV_PMS_LOCALIZATION_RETRY_INTERVAL_SECONDS",
+        "AELEV_PMS_LOG_LEVEL",
+        "AELEV_PMS_OIDC_AUDIENCE",
+        "AELEV_PMS_OIDC_CA_FILE",
+        "AELEV_PMS_OIDC_CLIENT_ID",
+        "AELEV_PMS_OIDC_ISSUER",
+        "AELEV_PMS_OIDC_JWKS_URL",
+        "AELEV_PMS_OTLP_HTTP_ENDPOINT",
+        "AELEV_PMS_RESTART_POLICY",
+        "AELEV_PMS_TELEMETRY_SECRET_GID",
+        "AELEV_PMS_TELEMETRY_SECRET_ROOT",
+        "AELEV_PMS_TOPIC_MAX_MESSAGE_BYTES",
+        "AELEV_PMS_TRANSLATION_CONSUMER_GROUP",
+        "AELEV_PMS_UI_ORIGINS",
+        "AELEV_PMS_UNSUPPORTED_LANGUAGE_RECHECK_SECONDS"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "policy-management-status-provision",
+      "owner": "services/research-management/policy-management",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/research-management/policy-management/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_PMS_IMAGE",
+        "AELEV_PMS_PRESENTATION_UI_ADMIN_ROOT",
+        "AELEV_PMS_PRESENTATION_UI_AUDIENCE",
+        "AELEV_PMS_PRESENTATION_UI_CLIENT_ID",
+        "AELEV_PMS_PRESENTATION_UI_DESCRIPTION_REVISION",
+        "AELEV_PMS_PRESENTATION_UI_IDENTITY_URL",
+        "AELEV_PMS_PRESENTATION_UI_INTERVAL_SECONDS",
+        "AELEV_PMS_PRESENTATION_UI_MODULE_ID",
+        "AELEV_PMS_PRESENTATION_UI_PROVISION_UID",
+        "AELEV_PMS_PRESENTATION_UI_PUBLIC_URL",
+        "AELEV_PMS_PRESENTATION_UI_REALM",
+        "AELEV_PMS_PRESENTATION_UI_SECRET_GID",
+        "AELEV_PMS_PRESENTATION_UI_SECRET_ROOT",
+        "AELEV_PMS_PRESENTATION_UI_SWAGGER_URL",
+        "AELEV_PMS_PRESENTATION_UI_TIMEOUT_SECONDS",
+        "AELEV_PMS_PRESENTATION_UI_URL"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
+    },
+    {
+      "id": "policy-management-status-publisher",
+      "owner": "services/research-management/policy-management",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/research-management/policy-management/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_PMS_IMAGE",
+        "AELEV_PMS_PRESENTATION_UI_AUDIENCE",
+        "AELEV_PMS_PRESENTATION_UI_CLIENT_ID",
+        "AELEV_PMS_PRESENTATION_UI_DESCRIPTION_REVISION",
+        "AELEV_PMS_PRESENTATION_UI_IDENTITY_URL",
+        "AELEV_PMS_PRESENTATION_UI_INTERVAL_SECONDS",
+        "AELEV_PMS_PRESENTATION_UI_MEMORY_LIMIT",
+        "AELEV_PMS_PRESENTATION_UI_MODULE_ID",
+        "AELEV_PMS_PRESENTATION_UI_PUBLIC_URL",
+        "AELEV_PMS_PRESENTATION_UI_REALM",
+        "AELEV_PMS_PRESENTATION_UI_SECRET_GID",
+        "AELEV_PMS_PRESENTATION_UI_SECRET_ROOT",
+        "AELEV_PMS_PRESENTATION_UI_SWAGGER_URL",
+        "AELEV_PMS_PRESENTATION_UI_TIMEOUT_SECONDS",
+        "AELEV_PMS_PRESENTATION_UI_URL",
+        "AELEV_PMS_STATUS_IMAGE",
+        "AELEV_PMS_STATUS_RESTART_POLICY"
+      ],
+      "compose_profiles": [
+        "ui"
+      ]
+    },
+    {
+      "id": "policy-management-telemetry-data-init",
+      "owner": "services/research-management/policy-management",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": false,
+      "recipes": [
+        "services/research-management/policy-management/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_PMS_TELEMETRY_SENDER_IMAGE"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
+    },
+    {
+      "id": "policy-management-telemetry-sender",
+      "owner": "services/research-management/policy-management",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/research-management/policy-management/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_PMS_TELEMETRY_MEMORY_LIMIT",
+        "AELEV_PMS_TELEMETRY_RESTART_POLICY",
+        "AELEV_PMS_TELEMETRY_SECRET_GID",
+        "AELEV_PMS_TELEMETRY_SECRET_ROOT",
+        "AELEV_PMS_TELEMETRY_SENDER_IMAGE"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "policy-management-topic-provisioner",
+      "owner": "services/research-management/policy-management",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/research-management/policy-management/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_PMS_ALEMBIC_CONFIG",
+        "AELEV_PMS_CONTRACT_ROOT",
+        "AELEV_PMS_DATABASE_CA_FILE",
+        "AELEV_PMS_DATABASE_CLIENT_CERT_FILE",
+        "AELEV_PMS_DATABASE_CLIENT_KEY_FILE",
+        "AELEV_PMS_DATABASE_HOST",
+        "AELEV_PMS_DATABASE_NAME",
+        "AELEV_PMS_DATABASE_PASSWORD_FILE",
+        "AELEV_PMS_DATABASE_PORT",
+        "AELEV_PMS_DATABASE_SSLMODE",
+        "AELEV_PMS_DATABASE_USER",
+        "AELEV_PMS_ENVIRONMENT",
+        "AELEV_PMS_IMAGE",
+        "AELEV_PMS_KAFKA_ADMIN_CA_FILE",
+        "AELEV_PMS_KAFKA_ADMIN_CLIENT_CERT_FILE",
+        "AELEV_PMS_KAFKA_ADMIN_CLIENT_KEY_FILE",
+        "AELEV_PMS_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_PMS_KAFKA_CA_FILE",
+        "AELEV_PMS_KAFKA_CLIENT_CERT_FILE",
+        "AELEV_PMS_KAFKA_CLIENT_KEY_FILE",
+        "AELEV_PMS_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_PMS_LOCALIZATION_CONSUMER_GROUP",
+        "AELEV_PMS_LOCALIZATION_RETRY_INTERVAL_SECONDS",
+        "AELEV_PMS_LOG_LEVEL",
+        "AELEV_PMS_OIDC_AUDIENCE",
+        "AELEV_PMS_OIDC_CA_FILE",
+        "AELEV_PMS_OIDC_CLIENT_ID",
+        "AELEV_PMS_OIDC_ISSUER",
+        "AELEV_PMS_OIDC_JWKS_URL",
+        "AELEV_PMS_OTLP_HTTP_ENDPOINT",
+        "AELEV_PMS_TELEMETRY_SECRET_GID",
+        "AELEV_PMS_TELEMETRY_SECRET_ROOT",
+        "AELEV_PMS_TOPIC_MAX_MESSAGE_BYTES",
+        "AELEV_PMS_TOPIC_MIN_INSYNC_REPLICAS",
+        "AELEV_PMS_TOPIC_PARTITIONS",
+        "AELEV_PMS_TOPIC_REPLICATION_FACTOR",
+        "AELEV_PMS_TOPIC_RETENTION_BYTES",
+        "AELEV_PMS_TOPIC_RETENTION_MS",
+        "AELEV_PMS_TRANSLATION_CONSUMER_GROUP",
+        "AELEV_PMS_UI_ORIGINS",
+        "AELEV_PMS_UNSUPPORTED_LANGUAGE_RECHECK_SECONDS"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "policy-management-translation-consumer",
+      "owner": "services/research-management/policy-management",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/research-management/policy-management/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_PMS_ALEMBIC_CONFIG",
+        "AELEV_PMS_CONTRACT_ROOT",
+        "AELEV_PMS_DATABASE_CA_FILE",
+        "AELEV_PMS_DATABASE_CLIENT_CERT_FILE",
+        "AELEV_PMS_DATABASE_CLIENT_KEY_FILE",
+        "AELEV_PMS_DATABASE_HOST",
+        "AELEV_PMS_DATABASE_NAME",
+        "AELEV_PMS_DATABASE_PASSWORD_FILE",
+        "AELEV_PMS_DATABASE_PORT",
+        "AELEV_PMS_DATABASE_SSLMODE",
+        "AELEV_PMS_DATABASE_USER",
+        "AELEV_PMS_ENVIRONMENT",
+        "AELEV_PMS_IMAGE",
+        "AELEV_PMS_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_PMS_KAFKA_CA_FILE",
+        "AELEV_PMS_KAFKA_CLIENT_CERT_FILE",
+        "AELEV_PMS_KAFKA_CLIENT_KEY_FILE",
+        "AELEV_PMS_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_PMS_LOCALIZATION_CONSUMER_GROUP",
+        "AELEV_PMS_LOCALIZATION_RETRY_INTERVAL_SECONDS",
+        "AELEV_PMS_LOG_LEVEL",
+        "AELEV_PMS_OIDC_AUDIENCE",
+        "AELEV_PMS_OIDC_CA_FILE",
+        "AELEV_PMS_OIDC_CLIENT_ID",
+        "AELEV_PMS_OIDC_ISSUER",
+        "AELEV_PMS_OIDC_JWKS_URL",
+        "AELEV_PMS_OTLP_HTTP_ENDPOINT",
+        "AELEV_PMS_RESTART_POLICY",
+        "AELEV_PMS_TELEMETRY_SECRET_GID",
+        "AELEV_PMS_TELEMETRY_SECRET_ROOT",
+        "AELEV_PMS_TOPIC_MAX_MESSAGE_BYTES",
+        "AELEV_PMS_TRANSLATION_CONSUMER_GROUP",
+        "AELEV_PMS_UI_ORIGINS",
+        "AELEV_PMS_UNSUPPORTED_LANGUAGE_RECHECK_SECONDS"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "policy-management-ui",
+      "owner": "services/research-management/policy-management",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/research-management/policy-management/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_PMS_API_PUBLIC_URL",
+        "AELEV_PMS_OIDC_ISSUER",
+        "AELEV_PMS_PLATFORM_UI_ORIGIN",
+        "AELEV_PMS_UI_CONTAINER_PORT",
+        "AELEV_PMS_UI_IDENTITY_ORIGIN",
+        "AELEV_PMS_UI_IMAGE",
+        "AELEV_PMS_UI_OIDC_CLIENT_ID",
+        "AELEV_PMS_UI_PUBLIC_PORT",
+        "AELEV_PMS_UI_RESTART_POLICY",
+        "AELEV_PMS_UI_SECRET_GID",
+        "AELEV_PMS_UI_TLS_DIRECTORY_SOURCE"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "zone-ingestion-api",
+      "owner": "services/discovery-engine/zone-ingestion",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/zone-ingestion/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ZIS_API_IMAGE",
+        "AELEV_ZIS_ENVIRONMENT",
+        "AELEV_ZIS_IMAGE",
+        "AELEV_ZIS_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_ZIS_KAFKA_READER_SECRET_ROOT",
+        "AELEV_ZIS_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_ZIS_LOG_LEVEL",
+        "AELEV_ZIS_OIDC_AUDIENCE",
+        "AELEV_ZIS_OIDC_CA_SOURCE",
+        "AELEV_ZIS_OIDC_CLIENT_ID",
+        "AELEV_ZIS_OIDC_ISSUER",
+        "AELEV_ZIS_OIDC_JWKS_URL",
+        "AELEV_ZIS_OPERATOR_UI_ORIGINS",
+        "AELEV_ZIS_OTLP_HTTP_ENDPOINT",
+        "AELEV_ZIS_RESTART_POLICY",
+        "AELEV_ZIS_SECRET_GID",
+        "AELEV_ZIS_TELEMETRY_SECRET_ROOT"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "zone-ingestion-dashboard-publisher",
+      "owner": "services/discovery-engine/zone-ingestion",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/zone-ingestion/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ZIS_GRAFANA_FOLDER_UID",
+        "AELEV_ZIS_GRAFANA_SECRET_GID",
+        "AELEV_ZIS_GRAFANA_SECRET_ROOT",
+        "AELEV_ZIS_GRAFANA_URL",
+        "AELEV_ZIS_IMAGE"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
+    },
+    {
+      "id": "zone-ingestion-database-identity-preparer",
+      "owner": "services/discovery-engine/zone-ingestion",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/zone-ingestion/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ZIS_DATABASE_SECRET_ROOT",
+        "AELEV_ZIS_IMAGE"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "zone-ingestion-migrator",
+      "owner": "services/discovery-engine/zone-ingestion",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/zone-ingestion/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ZIS_IMAGE",
+        "AELEV_ZIS_SECRET_GID"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "zone-ingestion-oidc-provision",
+      "owner": "services/discovery-engine/zone-ingestion",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/zone-ingestion/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ZIS_IMAGE",
+        "AELEV_ZIS_OIDC_ADMIN_URL",
+        "AELEV_ZIS_OIDC_AUDIENCE",
+        "AELEV_ZIS_OIDC_CLIENT_ID",
+        "AELEV_ZIS_OPERATOR_USER",
+        "AELEV_ZIS_PRESENTATION_UI_ADMIN_ROOT",
+        "AELEV_ZIS_PRESENTATION_UI_PROVISION_UID",
+        "AELEV_ZIS_PRESENTATION_UI_PUBLIC_URL",
+        "AELEV_ZIS_PRESENTATION_UI_SECRET_GID",
+        "AELEV_ZIS_PRESENTATION_UI_SECRET_ROOT",
+        "AELEV_ZIS_PRESENTATION_UI_SWAGGER_URL",
+        "AELEV_ZIS_UI_IDENTITY_REALM",
+        "AELEV_ZIS_UI_OIDC_CLIENT_ID"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
+    },
+    {
+      "id": "zone-ingestion-operator-ingress",
+      "owner": "services/discovery-engine/zone-ingestion",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": false,
+      "recipes": [
+        "services/discovery-engine/zone-ingestion/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ZIS_OPERATOR_HTTP_PORT",
+        "AELEV_ZIS_RESTART_POLICY"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "zone-ingestion-publisher",
+      "owner": "services/discovery-engine/zone-ingestion",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/zone-ingestion/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ZIS_ARTIFACT_MODE",
+        "AELEV_ZIS_ENVIRONMENT",
+        "AELEV_ZIS_IMAGE",
+        "AELEV_ZIS_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_ZIS_KAFKA_SECRET_ROOT",
+        "AELEV_ZIS_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_ZIS_LOG_LEVEL",
+        "AELEV_ZIS_OTLP_HTTP_ENDPOINT",
+        "AELEV_ZIS_OUTBOX_PAYLOAD_RETENTION_SECONDS",
+        "AELEV_ZIS_OUTBOX_POLL_SECONDS",
+        "AELEV_ZIS_RESTART_POLICY",
+        "AELEV_ZIS_S3_BUCKET",
+        "AELEV_ZIS_S3_ENDPOINT",
+        "AELEV_ZIS_S3_SECRET_ROOT",
+        "AELEV_ZIS_SECRET_GID",
+        "AELEV_ZIS_STORAGE_MAINTENANCE_SECONDS",
+        "AELEV_ZIS_TELEMETRY_SECRET_ROOT"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "zone-ingestion-status-provision",
+      "owner": "services/discovery-engine/zone-ingestion",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/zone-ingestion/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ZIS_IMAGE",
+        "AELEV_ZIS_PRESENTATION_UI_ADMIN_ROOT",
+        "AELEV_ZIS_PRESENTATION_UI_AUDIENCE",
+        "AELEV_ZIS_PRESENTATION_UI_CLIENT_ID",
+        "AELEV_ZIS_PRESENTATION_UI_DESCRIPTION_REVISION",
+        "AELEV_ZIS_PRESENTATION_UI_IDENTITY_URL",
+        "AELEV_ZIS_PRESENTATION_UI_INTERVAL_SECONDS",
+        "AELEV_ZIS_PRESENTATION_UI_MODULE_ID",
+        "AELEV_ZIS_PRESENTATION_UI_PROVISION_UID",
+        "AELEV_ZIS_PRESENTATION_UI_PUBLIC_URL",
+        "AELEV_ZIS_PRESENTATION_UI_REALM",
+        "AELEV_ZIS_PRESENTATION_UI_SECRET_GID",
+        "AELEV_ZIS_PRESENTATION_UI_SECRET_ROOT",
+        "AELEV_ZIS_PRESENTATION_UI_SWAGGER_URL",
+        "AELEV_ZIS_PRESENTATION_UI_TIMEOUT_SECONDS",
+        "AELEV_ZIS_PRESENTATION_UI_URL"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
+    },
+    {
+      "id": "zone-ingestion-status-publisher",
+      "owner": "services/discovery-engine/zone-ingestion",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/zone-ingestion/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ZIS_IMAGE",
+        "AELEV_ZIS_PRESENTATION_UI_AUDIENCE",
+        "AELEV_ZIS_PRESENTATION_UI_CLIENT_ID",
+        "AELEV_ZIS_PRESENTATION_UI_DESCRIPTION_REVISION",
+        "AELEV_ZIS_PRESENTATION_UI_IDENTITY_URL",
+        "AELEV_ZIS_PRESENTATION_UI_INTERVAL_SECONDS",
+        "AELEV_ZIS_PRESENTATION_UI_MEMORY_LIMIT",
+        "AELEV_ZIS_PRESENTATION_UI_MODULE_ID",
+        "AELEV_ZIS_PRESENTATION_UI_PUBLIC_URL",
+        "AELEV_ZIS_PRESENTATION_UI_REALM",
+        "AELEV_ZIS_PRESENTATION_UI_SECRET_GID",
+        "AELEV_ZIS_PRESENTATION_UI_SECRET_ROOT",
+        "AELEV_ZIS_PRESENTATION_UI_SWAGGER_URL",
+        "AELEV_ZIS_PRESENTATION_UI_TIMEOUT_SECONDS",
+        "AELEV_ZIS_PRESENTATION_UI_URL",
+        "AELEV_ZIS_RESTART_POLICY",
+        "AELEV_ZIS_STATUS_IMAGE"
+      ],
+      "compose_profiles": [
+        "ui"
+      ]
+    },
+    {
+      "id": "zone-ingestion-telemetry-data-init",
+      "owner": "services/discovery-engine/zone-ingestion",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": false,
+      "recipes": [
+        "services/discovery-engine/zone-ingestion/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ZIS_TELEMETRY_SENDER_IMAGE"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
+    },
+    {
+      "id": "zone-ingestion-telemetry-sender",
+      "owner": "services/discovery-engine/zone-ingestion",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/zone-ingestion/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ZIS_TELEMETRY_MEMORY_LIMIT",
+        "AELEV_ZIS_TELEMETRY_RESTART_POLICY",
+        "AELEV_ZIS_TELEMETRY_SECRET_GID",
+        "AELEV_ZIS_TELEMETRY_SECRET_ROOT",
+        "AELEV_ZIS_TELEMETRY_SENDER_IMAGE"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "zone-ingestion-temporary-zone-consumer",
+      "owner": "services/discovery-engine/zone-ingestion",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/zone-ingestion/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ZIS_ARTIFACT_MODE",
+        "AELEV_ZIS_DELTA_BATCH_SIZE",
+        "AELEV_ZIS_ENVIRONMENT",
+        "AELEV_ZIS_IMAGE",
+        "AELEV_ZIS_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_ZIS_KAFKA_SECRET_ROOT",
+        "AELEV_ZIS_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_ZIS_LOG_LEVEL",
+        "AELEV_ZIS_NORMALIZE_CHUNK_RECORDS",
+        "AELEV_ZIS_OTLP_HTTP_ENDPOINT",
+        "AELEV_ZIS_RESTART_POLICY",
+        "AELEV_ZIS_S3_BUCKET",
+        "AELEV_ZIS_S3_ENDPOINT",
+        "AELEV_ZIS_S3_SECRET_ROOT",
+        "AELEV_ZIS_SECRET_GID",
+        "AELEV_ZIS_TELEMETRY_SECRET_ROOT",
+        "AELEV_ZIS_TEMPORARY_ZONE_GROUP_ID",
+        "AELEV_ZIS_TEMPORARY_ZONE_MAX_EVENT_BYTES",
+        "AELEV_ZIS_TEMPORARY_ZONE_POLL_SECONDS"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "zone-ingestion-topic-provisioner",
+      "owner": "services/discovery-engine/zone-ingestion",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/zone-ingestion/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ZIS_ENVIRONMENT",
+        "AELEV_ZIS_IMAGE",
+        "AELEV_ZIS_KAFKA_ADMIN_SECRET_ROOT",
+        "AELEV_ZIS_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_ZIS_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_ZIS_LOG_LEVEL",
+        "AELEV_ZIS_SECRET_GID",
+        "AELEV_ZIS_TOPIC_MAX_MESSAGE_BYTES",
+        "AELEV_ZIS_TOPIC_MIN_INSYNC_REPLICAS",
+        "AELEV_ZIS_TOPIC_PARTITIONS",
+        "AELEV_ZIS_TOPIC_REPLICATION_FACTOR"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "zone-ingestion-ui",
+      "owner": "services/discovery-engine/zone-ingestion",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": false,
+      "credentials_required": false,
+      "recipes": [
+        "services/discovery-engine/zone-ingestion/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ZIS_PLATFORM_UI_ORIGIN",
+        "AELEV_ZIS_RESTART_POLICY",
+        "AELEV_ZIS_SERVICE_UI_PORT",
+        "AELEV_ZIS_UI_IDENTITY_ORIGIN",
+        "AELEV_ZIS_UI_IDENTITY_REALM",
+        "AELEV_ZIS_UI_IDENTITY_URL",
+        "AELEV_ZIS_UI_IMAGE",
+        "AELEV_ZIS_UI_OIDC_CLIENT_ID"
+      ],
+      "compose_profiles": []
+    },
+    {
+      "id": "zone-ingestion-worker",
+      "owner": "services/discovery-engine/zone-ingestion",
+      "kind": "runtime",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/zone-ingestion/compose.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ZIS_ARTIFACT_MODE",
+        "AELEV_ZIS_CZDS_METADATA_MAX_BYTES",
+        "AELEV_ZIS_CZDS_TIMEOUT_SECONDS",
+        "AELEV_ZIS_CZDS_ZONE_MAX_BYTES",
+        "AELEV_ZIS_DELTA_BATCH_SIZE",
+        "AELEV_ZIS_EGRESS_CLIENT_CERT_PATH",
+        "AELEV_ZIS_EGRESS_CLIENT_KEY_PATH",
+        "AELEV_ZIS_EGRESS_GATEWAY_CA_PATH",
+        "AELEV_ZIS_EGRESS_SECRET_ROOT",
+        "AELEV_ZIS_ENVIRONMENT",
+        "AELEV_ZIS_ICANN_SECRET_ROOT",
+        "AELEV_ZIS_IMAGE",
+        "AELEV_ZIS_KAFKA_BOOTSTRAP_SERVERS",
+        "AELEV_ZIS_KAFKA_SECRET_ROOT",
+        "AELEV_ZIS_KAFKA_SECURITY_PROTOCOL",
+        "AELEV_ZIS_LOG_LEVEL",
+        "AELEV_ZIS_NORMALIZE_CHUNK_RECORDS",
+        "AELEV_ZIS_OTLP_HTTP_ENDPOINT",
+        "AELEV_ZIS_OUTBOX_PAYLOAD_RETENTION_SECONDS",
+        "AELEV_ZIS_REGULAR_EGRESS_GATEWAY_URL",
+        "AELEV_ZIS_RESTART_POLICY",
+        "AELEV_ZIS_S3_BUCKET",
+        "AELEV_ZIS_S3_ENDPOINT",
+        "AELEV_ZIS_S3_SECRET_ROOT",
+        "AELEV_ZIS_SECRET_GID",
+        "AELEV_ZIS_STORAGE_MAINTENANCE_SECONDS",
+        "AELEV_ZIS_SYNC_RETRY_BASE_SECONDS",
+        "AELEV_ZIS_SYNC_RETRY_MAX_SECONDS",
+        "AELEV_ZIS_TELEMETRY_SECRET_ROOT",
+        "AELEV_ZIS_WORKERS",
+        "AELEV_ZIS_WORKER_POLL_SECONDS"
+      ],
+      "compose_profiles": [
+        "czds"
+      ]
+    }
+  ]
+}

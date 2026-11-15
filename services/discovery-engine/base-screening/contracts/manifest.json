@@ -1,5 +1,5 @@
 {
-  "artifact_version": "1.0.0",
+  "artifact_version": "1.0.2",
   "canonical_source": "service-owned standalone contract snapshot",
   "catalog_source": "tools/prune_contract_artifacts.py",
   "events": [
@@ -12,13 +12,28 @@
     "PolicyLocalizationProvidedV3",
     "PolicyPublishedV4",
     "PolicyLocalizationRequestedV4",
-    "PolicyLocalizationProvidedV4"
+    "PolicyLocalizationProvidedV4",
+    "DiscoveryDeliveryRecorded",
+    "DiscoveryDeliveryAcknowledged",
+    "DiscoveryDeliveryReplayRequested"
   ],
   "files": {
-    "asyncapi.json": "abd41a6b7c9511bfb3cc36e0040d95552f044ab764dbddd4afb127aadbd6516e",
+    "asyncapi.json": "ec649c6a0db2ad93173e5e29249a9cd851496f1babac921bda1c6a8431c52f58",
     "examples/DomainDelegationDeltaBatch.json": "66fcb4fd405fd75fa6ea1e628401cd8f49a3568aa44e3f45208e8519ac74c9d0",
-    "schemas/common.schema.json": "38c411af36b7953522f449b7859d921dad53cfa425987a21e8081b718c9bb8cd",
+    "schemas/common.schema.json": "752a95134977146aac085fcc78dbcbed109415f80e291cb8bd8b01db8fe863c2",
     "schemas/discovery-cascade.schema.json": "66d07c5bb162c059b42d5702e8267bdcbc5e9dad69cc4381f93f22407a0b3148",
-    "schemas/events.schema.json": "2bad8ce4f0308b1813c285b7baa188d1e5ca301edb50d58525ea3581fe45e266"
+    "schemas/events.schema.json": "61306d61acd97c9b9dbf809d88b7b63c970754b1cfe2c80161660bf0cf1b5f4f"
+  },
+  "required_events": [
+    "DiscoveryDeliveryRecorded",
+    "DiscoveryDeliveryAcknowledged",
+    "DiscoveryDeliveryReplayRequested",
+    "DomainDelegationSnapshot"
+  ],
+  "required_events_provenance": {
+    "source_commit": "f090391c63e4d1c006032b7922b59144615cb70b",
+    "source_artifact_path": "services/discovery-engine/advance-screening/contracts/",
+    "source_manifest_sha256": "b6237e7f51d5df5590af7a0e993fa8c12c2c5353ba1c991a21743216727c268f",
+    "purpose": "Preserve the declared durable delivery runtime and immutable addressed history"
   }
 }

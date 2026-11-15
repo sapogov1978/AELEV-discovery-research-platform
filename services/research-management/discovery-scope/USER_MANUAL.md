@@ -2,13 +2,14 @@
 
 ## Подготовка
 
-Скопируйте `.env.example` в локальный `.env`, создайте отдельные каталоги секретов БД, рабочего Kafka-клиента, административной Kafka-задачи, status publisher и telemetry sender, затем подготовьте собственные OIDC-клиент Platform UI и mTLS-удостоверения доставки метрик. Runtime получает только публичные цепочки и конечные `sender`, `local-query`, `local-write` и `central-write` identities; закрытые ключи CA остаются у оператора и удостоверения соседних сервисов не переиспользуются. `.env` и секреты не добавляются в Git. Для локального PLAINTEXT-брокера каталоги Kafka остаются пустыми, но не заменяются фиктивными ключами.
+Скопируйте `.env.example` в локальный `.env`, создайте отдельные каталоги секретов БД, рабочего Kafka-клиента, административной Kafka-задачи, status publisher, OIDC CA и telemetry sender, затем подготовьте mTLS-удостоверения доставки метрик. Runtime получает только публичную CA Keycloak и конечные `sender`, `local-query`, `local-write` и `central-write` identities; административные реквизиты Keycloak доступны только одноразовой provision-задаче, закрытые ключи CA остаются у оператора, удостоверения соседних сервисов не переиспользуются. `.env` и секреты не добавляются в Git. Для локального PLAINTEXT-брокера каталоги Kafka остаются пустыми, но не заменяются фиктивными ключами.
 
 Для новой установки оставьте `AELEV_DSC_EXISTING_VOLUMES_EXTERNAL=false`. При повторном подключении уже созданных владельческих томов задайте `true`; это использует те же физические имена и не создаёт пустую замену данным.
 
 ## Запуск
 
 ```sh
+docker compose --env-file .env --profile provision run --rm discovery-scope-oidc-provision
 docker compose --env-file .env --profile provision run --rm discovery-scope-status-provision
 docker compose --env-file .env --profile provision run --rm discovery-scope-telemetry-data-init
 docker compose --env-file .env --profile provisioning build discovery-scope-topic-provisioner
@@ -17,7 +18,7 @@ docker compose --env-file .env --profile ui config --quiet
 docker compose --env-file .env --profile ui up -d --build
 ```
 
-Интерфейс по умолчанию доступен на `http://127.0.0.1:18089`, API — на `http://127.0.0.1:18187`. Начальное состояние `INTERNET` не меняет прежний маршрут Discovery.
+Первая задача создаёт или сверяет только публичный клиент `discovery-scope-ui`, PKCE S256, audience `discovery-scope` и роль `discovery.scope.operator` для существующего `platform-operator`. Интерфейс по умолчанию доступен на `http://127.0.0.1:18089`, API — на `http://127.0.0.1:18187`. UI выполняет собственный OIDC-flow; Platform UI использует общую SSO-сессию, но не передаёт свой token. Начальное состояние `INTERNET` не меняет прежний маршрут Discovery.
 
 ## Изменение настройки
 
@@ -27,7 +28,7 @@ docker compose --env-file .env --profile ui up -d --build
 
 ```sh
 curl --fail http://127.0.0.1:18187/readyz
-curl --fail http://127.0.0.1:18187/scope
+curl -i http://127.0.0.1:18187/scope  # ожидается 401 без владельческого token
 ```
 
-Ненулевой `unpublished_events` допустим только кратковременно. Если outbox недоступен, команды остаются сохранёнными, но новое состояние нельзя считать доставленным в Deep Screening.
+Предметный снимок проверяйте через вошедший UI либо авторизованный клиент с точной audience и ролью. Ненулевой `unpublished_events` допустим только кратковременно. Если outbox недоступен, команды остаются сохранёнными, но новое состояние нельзя считать доставленным в Deep Screening.

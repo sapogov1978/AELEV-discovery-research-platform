@@ -129,51 +129,6 @@ services:
     group_add: ["${AELEV_ASC_SECRET_GID:?set secret group}"]
     restart: "no"
 
-  advance-screening-trainer:
-    <<: *queue-role
-    extends:
-      file: compose.compute-${AELEV_ASC_COMPUTE_CONNECTION_PROFILE:-local}.yml
-      service: advance-screening-trainer-connection
-    command: [trainer]
-    environment:
-      <<: *environment
-      AELEV_ASC_HEALTH_ROLE: trainer
-      AELEV_ASC_QWEN_ROOT: /run/qwen
-      AELEV_ASC_MODEL_FILE: ${AELEV_ASC_MODEL_FILE:-/run/model/qwen-review.json}
-      AELEV_ASC_MODEL_DIGEST: ${AELEV_ASC_MODEL_DIGEST:?set immutable release digest or UNCONFIGURED}
-      AELEV_ASC_TRAINING_REQUEST_ROOT: /run/training/requests
-      AELEV_ASC_TRAINING_RESULT_ROOT: /run/training/results
-      AELEV_ASC_LORA_VALIDATION_CONFIRMED: ${AELEV_ASC_LORA_VALIDATION_CONFIRMED:-false}
-    volumes:
-      - *database
-      - *telemetry
-      - type: bind
-        source: ${AELEV_ASC_QWEN_CLIENT_ROOT:-./secrets/qwen}
-        target: /run/qwen
-        read_only: true
-        bind: {create_host_path: false}
-      - type: bind
-        source: ${AELEV_ASC_MODEL_ROOT:?set own model directory}
-        target: /run/model
-        read_only: true
-        bind: {create_host_path: false}
-      - type: bind
-        source: ${AELEV_ASC_TRAINING_REQUEST_SOURCE:-./models/host-runtime/learning/requests}
-        target: /run/training/requests
-        bind: {create_host_path: false}
-      - type: bind
-        source: ${AELEV_ASC_TRAINING_RESULT_SOURCE:-./models/host-runtime/learning/results}
-        target: /run/training/results
-        read_only: true
-        bind: {create_host_path: false}
-    cpus: 1.0
-    mem_limit: 640m
-    healthcheck:
-      test: [CMD, python, -S, -m, advance_screening.health_signal]
-      interval: 10s
-      timeout: 5s
-      retries: 6
-
   advance-screening-consumer:
     <<: *queue-role
     networks: *queue-networks
@@ -189,17 +144,21 @@ services:
 
   advance-screening-worker:
     <<: *queue-role
-    extends:
-      file: compose.compute-${AELEV_ASC_COMPUTE_CONNECTION_PROFILE:-local}.yml
-      service: advance-screening-worker-connection
+    networks: [advance-screening-data, advance-screening-events, advance-screening-telemetry, advance-screening-egress, advance-screening-compute-access]
     command: [worker]
     environment:
       <<: *environment
       AELEV_ASC_HEALTH_ROLE: worker
-      AELEV_ASC_MODEL_FILE: ${AELEV_ASC_MODEL_FILE:-/run/model/qwen-review.json}
+      AELEV_ASC_MODEL_FILE: ${AELEV_ASC_MODEL_FILE:-/run/model/provider-release.json}
       AELEV_ASC_MODEL_DIGEST: ${AELEV_ASC_MODEL_DIGEST:?set immutable release digest or UNCONFIGURED}
-      AELEV_ASC_QWEN_ROOT: /run/qwen
-      AELEV_ASC_QWEN_SOCKET: /run/qwen-socket/model.sock
+      AELEV_ASC_COMPUTE_ENDPOINT: ${AELEV_ASC_COMPUTE_ENDPOINT:-}
+      AELEV_ASC_COMPUTE_CLIENT_SECRET_ROOT: /run/secrets/compute-client
+      AELEV_ASC_COMPUTE_TIMEOUT_SECONDS: ${AELEV_ASC_COMPUTE_TIMEOUT_SECONDS:-30}
+      AELEV_ASC_COMPUTE_INFERENCE_TIMEOUT_SECONDS: ${AELEV_ASC_COMPUTE_INFERENCE_TIMEOUT_SECONDS:-90}
+      AELEV_ASC_COMPUTE_STATUS_TTL_SECONDS: ${AELEV_ASC_COMPUTE_STATUS_TTL_SECONDS:-30}
+      AELEV_ASC_COMPUTE_ADMISSION_FILE: /run/model/owner-admission.json
+      AELEV_ASC_COMPUTE_ADMISSION_DIGEST: ${AELEV_ASC_COMPUTE_ADMISSION_DIGEST:-}
+      AELEV_ASC_COMPUTE_IMAGE_DIGEST: ${AELEV_ASC_COMPUTE_IMAGE_DIGEST:-}
       AELEV_ASC_EGRESS_GATEWAY_URL: ${AELEV_ASC_EGRESS_GATEWAY_URL:-https://public-egress-gateway:8080}
       AELEV_ASC_EGRESS_CA_FILE: /run/secrets/egress/ca.crt
       AELEV_ASC_EGRESS_CERT_FILE: /run/secrets/egress/client.crt
@@ -208,13 +167,8 @@ services:
       - *database
       - *telemetry
       - type: bind
-        source: ${AELEV_ASC_QWEN_CLIENT_ROOT:-./secrets/qwen}
-        target: /run/qwen
-        read_only: true
-        bind: {create_host_path: false}
-      - type: bind
-        source: ${AELEV_ASC_QWEN_SOCKET_ROOT:-./secrets/qwen}
-        target: /run/qwen-socket
+        source: ${AELEV_ASC_COMPUTE_CLIENT_SECRET_ROOT:-./secrets/compute-client}
+        target: /run/secrets/compute-client
         read_only: true
         bind: {create_host_path: false}
       - type: bind
@@ -265,6 +219,7 @@ services:
     environment:
       <<: *environment
       AELEV_ASC_EGRESS_STATUS_FILE: /run/egress-status/status.json
+      AELEV_ASC_EGRESS_SERVER_STATUS_FILE: /run/egress-server-status/server-status.json
       AELEV_ASC_SQL_RENEWAL_STATUS_FILE: /run/sql-renewal/status.json
       AELEV_ASC_TELEMETRY_RENEWAL_STATUS_FILE: /run/telemetry-renewal/status.json
       AELEV_ASC_HEALTH_ROLE: api
@@ -275,6 +230,11 @@ services:
       - type: bind
         source: ${AELEV_ASC_EGRESS_STATUS_ROOT:-./observability/egress}
         target: /run/egress-status
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_ASC_EGRESS_SERVER_STATUS_ROOT:-${AELEV_ASC_EGRESS_STATUS_ROOT:-./observability/egress}}
+        target: /run/egress-server-status
         read_only: true
         bind: {create_host_path: false}
       - type: bind

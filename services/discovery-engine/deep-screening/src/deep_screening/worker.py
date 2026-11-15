@@ -5,8 +5,10 @@ from __future__ import annotations
 import os
 import socket
 import time
+from dataclasses import replace
 from typing import cast
 
+from .compute_journal import Submission
 from .contracts import validate_model_output
 from .health_heartbeat import monitor, operation, progress
 from .model_connector import ModelConnector, ModelConnectorError
@@ -45,10 +47,29 @@ def run_once(
                 "decision_id": lease.selection_id,
                 "guidance": lease.operator_guidance,
             }
-        research = research_site(gateway, lease.target_url, preferred_urls)
-        response = connector.infer(
+        research = research_site(
+            gateway,
+            lease.target_url,
+            preferred_urls,
+            snapshot_sink=lambda document, kind: repository.save_document(
+                lease, document, kind
+            ),
+            operator_selection=operator_selection,
+        )
+        task_input = research.model_input(lease.target_url, operator_selection)
+        dispatched = replace(
+            connector,
+            submission=Submission(
+                repository.engine,
+                lease.job_id,
+                lease.attempt,
+                lease.worker_id,
+                cast(str, status["release_digest"]),
+            ),
+        )
+        response = dispatched.infer(
             f"{lease.job_id}:attempt-{lease.attempt}",
-            research.model_input(lease.target_url, operator_selection),
+            task_input,
         )
         result = validate_model_output(response["output"], site_url=lease.target_url)
         if operator_selection is not None and result["decision"] == "UNSUITABLE":
@@ -60,6 +81,20 @@ def run_once(
             coverage=research.coverage(cast(str, result["unknown_scope"])),
             model_release_digest=cast(str, status["release_digest"]),
             instruction_digest=INSTRUCTION_DIGEST,
+            execution_evidence={
+                "admission": {
+                    key: status[key]
+                    for key in (
+                        "admission_id",
+                        "admission_digest",
+                        "image_digest",
+                        "release_digest",
+                    )
+                },
+                "research": research.evidence(),
+                "task_input": task_input,
+                "task_response": response,
+            },
         )
     except (ModelConnectorError, ResearchError, ValueError) as error:
         repository.fail(lease, str(error) or "DSS_PROCESSING_FAILED")

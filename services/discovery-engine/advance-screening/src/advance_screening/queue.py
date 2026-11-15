@@ -7,6 +7,7 @@ from typing import Any
 
 from sqlalchemy import Connection, Engine, text
 
+from . import compute_journal
 from .events import COMMAND_TOPIC, LIFECYCLE_TOPIC, digest, encode, parse, unwrap
 
 
@@ -403,17 +404,10 @@ class Queue:
         model_digest: str | None = None,
         *,
         job_id: str | None = None,
+        policy_refs: tuple[str, ...] | None = None,
     ) -> Lease | None:
         # Select candidates without locks; then acquire domain before row lock.
-        eligible = """
-            ((j.state IN ('PENDING','RETRY') AND j.available_at<=now()) OR
-             (j.state='RUNNING' AND j.lease_until<now()) OR
-             (j.review_pending AND j.state IN ('OPERATOR_REVIEW','FAILED') AND
-              CAST(:model_digest AS text) IS NOT NULL AND
-              NOT EXISTS (SELECT 1 FROM stage_assessment a WHERE
-                  a.job_id=j.job_id AND a.model_digest=:model_digest AND
-                  a.outcome IN ('ACCEPT','REJECT','REVIEW','FAILED'))))
-        """
+        compute_journal.hold_expired(self.engine)
         with self.engine.begin() as connection:
             Queue.lock(connection, "advance-screening:training-request")
             hold = connection.execute(
@@ -430,16 +424,26 @@ class Queue:
             ).scalar_one()
             if hold not in {None, "RECHECK"} or (active_training and hold != "RECHECK"):
                 return None
-            if hold == "RECHECK":
-                eligible += " AND j.review_pending"
             candidates = (
                 connection.execute(
-                    text(f"""
+                    text("""
                 SELECT j.job_id,j.context FROM stage_job j
                 LEFT JOIN domain_delegation_lifecycle d
                   ON d.domain_name=j.context->'delegation_guard'->>'domain_name'
-                WHERE j.stage='SCREENING' AND
-                {eligible}
+                WHERE j.stage='SCREENING' AND NOT EXISTS(
+                    SELECT 1 FROM stage_compute_submission s WHERE s.job_id=j.job_id
+                    AND s.state IN ('SENDING','RECEIVED','UNKNOWN')) AND
+                ((j.state IN ('PENDING','RETRY') AND j.available_at<=now()) OR
+                 (j.state='RUNNING' AND j.lease_until<now()) OR
+                 (j.review_pending AND j.state IN ('OPERATOR_REVIEW','FAILED') AND
+                  CAST(:model_digest AS text) IS NOT NULL AND
+                  NOT EXISTS (SELECT 1 FROM stage_assessment a WHERE
+                      a.job_id=j.job_id AND a.model_digest=:model_digest AND
+                      a.outcome IN ('ACCEPT','REJECT','REVIEW','FAILED'))))
+                AND (NOT CAST(:policy_scoped AS boolean) OR j.context->>'policy_ref'
+                     IN (SELECT jsonb_array_elements_text(
+                         CAST(:policy_refs AS jsonb))))
+                AND (NOT CAST(:recheck_only AS boolean) OR j.review_pending)
                 AND (CAST(:job_id AS text) IS NULL OR j.job_id=:job_id)
                 AND (NOT (j.context ? 'delegation_guard') OR
                     (d.domain_name IS NULL AND
@@ -448,7 +452,13 @@ class Queue:
                      (j.context->'delegation_guard'->>'delegation_generation')::bigint))
                 ORDER BY j.review_pending DESC,j.created_at,j.job_id LIMIT 100
             """),
-                    {"model_digest": model_digest, "job_id": job_id},
+                    {
+                        "model_digest": model_digest,
+                        "job_id": job_id,
+                        "policy_refs": encode(list(policy_refs or ())).decode(),
+                        "policy_scoped": policy_refs is not None,
+                        "recheck_only": hold == "RECHECK",
+                    },
                 )
                 .mappings()
                 .all()
@@ -458,11 +468,25 @@ class Queue:
                     continue
                 row = (
                     connection.execute(
-                        text(f"""
+                        text("""
                     WITH candidate AS (SELECT j.job_id FROM stage_job j
-                        WHERE j.job_id=:id AND
-                        {eligible} FOR UPDATE SKIP
-                         LOCKED)
+                        WHERE j.job_id=:id AND NOT EXISTS(
+                            SELECT 1 FROM stage_compute_submission s
+                            WHERE s.job_id=j.job_id AND
+                            s.state IN ('SENDING','RECEIVED','UNKNOWN')) AND
+                        ((j.state IN ('PENDING','RETRY') AND j.available_at<=now()) OR
+                         (j.state='RUNNING' AND j.lease_until<now()) OR
+                         (j.review_pending AND j.state IN ('OPERATOR_REVIEW','FAILED')
+                          AND CAST(:model_digest AS text) IS NOT NULL AND
+                          NOT EXISTS (SELECT 1 FROM stage_assessment a WHERE
+                              a.job_id=j.job_id AND a.model_digest=:model_digest AND
+                              a.outcome IN ('ACCEPT','REJECT','REVIEW','FAILED'))))
+                        AND (NOT CAST(:policy_scoped AS boolean) OR
+                             j.context->>'policy_ref' IN
+                             (SELECT jsonb_array_elements_text(
+                                 CAST(:policy_refs AS jsonb))))
+                        AND (NOT CAST(:recheck_only AS boolean) OR j.review_pending)
+                        FOR UPDATE SKIP LOCKED)
                     UPDATE stage_job SET
                     state='RUNNING',attempt=attempt+1,worker_id=:worker,
                         failure_count=CASE WHEN state='FAILED' AND review_pending
@@ -474,6 +498,9 @@ class Queue:
                             "id": candidate["job_id"],
                             "worker": worker_id,
                             "model_digest": model_digest,
+                            "policy_refs": encode(list(policy_refs or ())).decode(),
+                            "policy_scoped": policy_refs is not None,
+                            "recheck_only": hold == "RECHECK",
                         },
                     )
                     .mappings()
@@ -528,6 +555,9 @@ class Queue:
             ).scalar_one_or_none()
             if row is None:
                 return False
+            compute_journal.completed(
+                connection, lease.job_id, lease.generation, lease.attempt
+            )
             connection.execute(
                 text("""
                 INSERT INTO stage_assessment(job_id,attempt,model_digest,outcome,result)
@@ -571,18 +601,44 @@ class Queue:
         model_attempts: list[dict[str, Any]] | None = None,
     ) -> None:
         with self.engine.begin() as connection:
+            # The job row fences both dispatch and its outcome.  Holding this
+            # lock first keeps the same ordering as before_send/completion.
+            valid = connection.execute(
+                text("""SELECT job_id FROM stage_job WHERE job_id=:job AND
+                    generation=:generation AND attempt=:attempt AND worker_id=:worker
+                    AND state='RUNNING' AND lease_until>=now() FOR UPDATE"""),
+                {
+                    "job": lease.job_id,
+                    "generation": lease.generation,
+                    "attempt": lease.attempt,
+                    "worker": lease.worker_id,
+                },
+            ).scalar_one_or_none()
+            if valid is None:
+                return
+            pending = connection.execute(
+                text("""SELECT EXISTS(SELECT 1 FROM stage_compute_submission
+                    WHERE job_id=:job AND
+                    state IN ('SENDING','RECEIVED','UNKNOWN'))"""),
+                {"job": lease.job_id},
+            ).scalar_one()
             state = connection.execute(
                 text("""
-                UPDATE stage_job SET state=CASE WHEN failure_count>=2 THEN 'FAILED'
+                UPDATE stage_job SET state=CASE WHEN :pending THEN 'OPERATOR_REVIEW'
+                WHEN failure_count>=2 THEN 'FAILED'
                 ELSE 'RETRY' END,
-                    failure_count=failure_count+1,error_code=:code,available_at=now()+interval
+                    review_pending=CASE WHEN :pending THEN false
+                        ELSE review_pending END,
+                    failure_count=failure_count+CASE WHEN :pending THEN 0 ELSE 1 END,
+                    error_code=:code,available_at=now()+interval
                     '30 seconds',
                     worker_id=NULL,lease_until=NULL WHERE job_id=:id AND state='RUNNING'
                     AND worker_id=:worker AND attempt=:attempt AND
                     generation=:generation AND lease_until>=now() RETURNING state
             """),
                 {
-                    "code": code,
+                    "code": compute_journal.BLOCKER if pending else code,
+                    "pending": pending,
                     "id": lease.job_id,
                     "worker": lease.worker_id,
                     "attempt": lease.attempt,
@@ -590,6 +646,13 @@ class Queue:
                 },
             ).scalar_one_or_none()
             if state is not None:
+                if pending:
+                    connection.execute(
+                        text("""UPDATE stage_compute_submission
+                            SET state='UNKNOWN',code=:code
+                            WHERE job_id=:job AND state IN ('SENDING','RECEIVED')"""),
+                        {"job": lease.job_id, "code": compute_journal.BLOCKER},
+                    )
                 connection.execute(
                     text("""
                     INSERT INTO stage_assessment(
@@ -600,7 +663,11 @@ class Queue:
                         "job": lease.job_id,
                         "attempt": lease.attempt,
                         "model": lease.model_digest,
-                        "outcome": "FAILED" if state == "FAILED" else "TECHNICAL_ERROR",
+                        "outcome": "COMPUTE_RECONCILIATION"
+                        if pending
+                        else "FAILED"
+                        if state == "FAILED"
+                        else "TECHNICAL_ERROR",
                         "result": encode(
                             {
                                 "error_code": code,

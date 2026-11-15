@@ -63,7 +63,7 @@ def _evaluate(tmp_path: Path, *, fixed_version: str) -> dict[str, object]:
         report_path=_report(tmp_path, fixed_version=fixed_version),
         sbom_path=sbom,
         provenance_path=provenance,
-        image_name="ghcr.io/sapogov1978/discovery-research-platform-base-screening",
+        image_name="ghcr.io/sapogov1978/AELEV-discovery-research-platform-base-screening",
         image_digest="sha256:" + "1" * 64,
         platform="linux/arm64",
         scanner_version="0.74.0",
@@ -81,9 +81,9 @@ def test_unfixed_finding_requires_protected_review(tmp_path: Path) -> None:
     final = finalize_release(
         decision,
         environment="base-screening-production-release",
-        repository="sapogov1978/discovery-research-platform",
+        repository="sapogov1978/AELEV-discovery-research-platform",
         workflow_ref=(
-            "sapogov1978/discovery-research-platform/.github/workflows/"
+            "sapogov1978/AELEV-discovery-research-platform/.github/workflows/"
             "base-screening-release.yml@refs/tags/base-screening-v1.0.0"
         ),
         run_id="123",
@@ -98,7 +98,7 @@ def test_review_cannot_bypass_protected_environment(tmp_path: Path) -> None:
         finalize_release(
             decision,
             environment="unprotected",
-            repository="sapogov1978/discovery-research-platform",
+            repository="sapogov1978/AELEV-discovery-research-platform",
             workflow_ref="workflow-ref",
             run_id="123",
         )
@@ -115,7 +115,7 @@ def test_scanner_and_platform_are_pinned(tmp_path: Path) -> None:
             report_path=report,
             sbom_path=sbom,
             provenance_path=provenance,
-            image_name="ghcr.io/sapogov1978/discovery-research-platform-base-screening",
+            image_name="ghcr.io/sapogov1978/AELEV-discovery-research-platform-base-screening",
             image_digest="sha256:" + "1" * 64,
             platform="linux/arm64",
             scanner_version="0.73.0",
@@ -126,7 +126,7 @@ def test_scanner_and_platform_are_pinned(tmp_path: Path) -> None:
             report_path=report,
             sbom_path=sbom,
             provenance_path=provenance,
-            image_name="ghcr.io/sapogov1978/discovery-research-platform-base-screening",
+            image_name="ghcr.io/sapogov1978/AELEV-discovery-research-platform-base-screening",
             image_digest="sha256:" + "1" * 64,
             platform="linux/amd64",
             scanner_version="0.74.0",
@@ -135,13 +135,13 @@ def test_scanner_and_platform_are_pinned(tmp_path: Path) -> None:
 
 def test_provenance_binds_exact_source_build_and_digest() -> None:
     predicate = build_provenance(
-        image_name="ghcr.io/sapogov1978/discovery-research-platform-base-screening",
+        image_name="ghcr.io/sapogov1978/AELEV-discovery-research-platform-base-screening",
         image_digest="sha256:" + "1" * 64,
-        repository="sapogov1978/discovery-research-platform",
+        repository="sapogov1978/AELEV-discovery-research-platform",
         commit_sha="2" * 40,
         source_ref="refs/tags/base-screening-v1.0.0",
         workflow_ref=(
-            "sapogov1978/discovery-research-platform/.github/workflows/"
+            "sapogov1978/AELEV-discovery-research-platform/.github/workflows/"
             "base-screening-release.yml@refs/tags/base-screening-v1.0.0"
         ),
         run_id="123",
@@ -153,7 +153,7 @@ def test_provenance_binds_exact_source_build_and_digest() -> None:
     assert definition["resolvedDependencies"] == [
         {
             "uri": (
-                "git+https://github.com/sapogov1978/discovery-research-platform@"
+                "git+https://github.com/sapogov1978/AELEV-discovery-research-platform@"
                 "refs/tags/base-screening-v1.0.0"
             ),
             "digest": {"gitCommit": "2" * 40},

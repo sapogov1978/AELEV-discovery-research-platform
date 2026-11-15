@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass
 from html.parser import HTMLParser
 
-DETECTOR_VERSION = "parking-evidence-v2"
+DETECTOR_VERSION = "parking-evidence-v3"
 _SPACE = re.compile(r"\s+")
 _IGNORED = {"script", "style", "template", "noscript", "pre", "code", "blockquote"}
 _VOID = {
@@ -53,6 +53,11 @@ _BUY = re.compile(
     r"(?:buy|purchase|get) (?:this |the )?domain|contact (?:the )?(?:owner|seller))\b"
     r"|купить домен|связаться с (?:владельцем|продавцом)|предложить цену"
     r"|jetzt kaufen|angebot abgeben|faire une offre|acheter|comprar",
+    re.I,
+)
+_SALE_BADGE = re.compile(
+    r"(?:premium )?domain(?: name)?\s*(?:[·|:–—-]\s*)?for sale"
+    r"|expired \.[a-z]{2,63} domain for sale",
     re.I,
 )
 _RENEW = re.compile(
@@ -103,8 +108,11 @@ class _Markup(HTMLParser):
         self.stack: list[tuple[str, bool]] = []
         self.text: list[str] = []
         self.headlines: list[str] = []
+        self.primary_headlines: list[str] = []
         self.headline_parts: list[str] = []
         self.actions: list[str] = []
+        self.action_parts: list[str] = []
+        self.sale_badge = False
         self.scripts: list[str] = []
         self.parking_resource = False
         self.default_redirect = False
@@ -135,6 +143,14 @@ class _Markup(HTMLParser):
         if not hidden:
             if tag in {"title", "h1", "h2"}:
                 self.headline_parts = []
+            if tag in {"a", "button"}:
+                self.action_parts = []
+            if tag == "br":
+                tags = {item[0] for item in self.stack}
+                if tags & {"title", "h1", "h2"}:
+                    self.headline_parts.append(" ")
+                if tags & {"a", "button"}:
+                    self.action_parts.append(" ")
             if tag == "article":
                 self.has_article = True
             if tag == "img":
@@ -163,9 +179,16 @@ class _Markup(HTMLParser):
             self.handle_endtag(tag)
 
     def handle_endtag(self, tag: str) -> None:
-        if tag in {"title", "h1", "h2"} and self.headline_parts:
-            self.headlines.append(_normalize(" ".join(self.headline_parts)))
+        visible = not any(item[1] for item in self.stack)
+        if tag in {"title", "h1", "h2"} and self.headline_parts and visible:
+            headline = _normalize("".join(self.headline_parts))
+            self.headlines.append(headline)
+            if tag == "h1":
+                self.primary_headlines.append(headline)
             self.headline_parts = []
+        if tag in {"a", "button"} and self.action_parts and visible:
+            self.actions.append(_normalize("".join(self.action_parts)))
+            self.action_parts = []
         for index in range(len(self.stack) - 1, -1, -1):
             if self.stack[index][0] == tag:
                 del self.stack[index:]
@@ -185,7 +208,9 @@ class _Markup(HTMLParser):
         if tags & {"title", "h1", "h2"}:
             self.headline_parts.append(data)
         if tags & {"a", "button"}:
-            self.actions.append(data)
+            self.action_parts.append(data)
+        if "title" not in tags:
+            self.sale_badge |= bool(_SALE_BADGE.fullmatch(_normalize(data)))
 
 
 @dataclass(frozen=True, slots=True)
@@ -233,8 +258,8 @@ def detect_page_disposition(
     ]
     # Split domain/name and status headings are common on sale landers. Match
     # the exact requested host, not any domain listed in a public directory.
-    if site_host:
-        host = site_host.lower().rstrip(".")
+    host = site_host.casefold().rstrip(".") if site_host else None
+    if host:
         local_headings = [value for value in headlines if value == host]
         if local_headings:
             headlines.extend(
@@ -274,6 +299,25 @@ def detect_page_disposition(
         parked = markup.parking_resource and bool(
             {"GODADDY_PARKING_FLAG", "GODADDY_LANDER_SYSTEM_PW"} & set(matched)
         )
+        # A broker lander can split the domain over inline elements, put the
+        # sale notice in a badge, and label its action with the domain itself.
+        if (
+            host
+            and markup.primary_headlines == [host]
+            and markup.sale_badge
+            and any(
+                action in {"buy " + host, "purchase " + host}
+                for action in markup.actions
+            )
+        ):
+            matched.extend(
+                (
+                    "DOMAIN_SALE_TARGET_HEADING",
+                    "DOMAIN_SALE_BADGE",
+                    "DOMAIN_TARGET_PURCHASE_ACTION",
+                )
+            )
+            parked = True
         for notice, support, signature in (
             (
                 "DOMAIN_SALE_NOTICE",

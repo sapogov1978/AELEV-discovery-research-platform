@@ -15,6 +15,10 @@
 - `DRP-ADR-0009` — [порядок навигации](20261102-0009-functional-navigation-sequence.md)
 - `DRP-ADR-0010` — [локальный quickstart](20261102-0010-local-product-quickstart.md)
 - `DRP-ADR-0011` — [независимая инфраструктурная зависимость](20261105-0011-independent-infrastructure-dependency.md)
+- `DRP-ADR-0012` — [непрозрачные поставщики вычислительных задач](20261109-0012-opaque-compute-providers.md)
+- `DRP-ADR-0013` — [исходящая сеть и секрет compute provider](20261109-0013-opaque-provider-runtime-egress.md)
+- `DRP-ADR-0014` — [исходные документы и доказательства Deep](20261111-0014-deep-research-source-evidence.md)
+- `DRP-ADR-0015` — [независимое физическое размещение компонентов и реплик](20261113-0015-independent-component-placement.md)
 - `INFRA-ADR-0001` — [проекция решения владельца инфраструктуры](20261105-0001-independent-infrastructure-product.md); канонический источник закреплён в реестре происхождения.
 
 ## Основной маршрут чтения

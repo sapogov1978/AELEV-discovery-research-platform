@@ -4,7 +4,6 @@
 .filter-app .model-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .filter-app .summary.model-summary > div > strong.model-value { font-size: 1rem; line-height: 1.4; overflow-wrap: anywhere; }
 .filter-app .model-summary small { display: block; margin-top: .5rem; color: #9bb0a8; font-size: .76rem; overflow-wrap: anywhere; }
-.model-summary .training-toggle { margin-top: .75rem; max-width: 100%; white-space: normal; }
 .filter-app .model-details-link { display: block; margin-top: .6rem; padding: 0; border: 0; border-radius: 0; background: transparent; color: #65dfb5; font-size: .8rem; text-decoration: underline; text-underline-offset: .2em; }
 .filter-app .model-details-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .filter-app .model-details-link:disabled { color: #83908b; cursor: not-allowed; }

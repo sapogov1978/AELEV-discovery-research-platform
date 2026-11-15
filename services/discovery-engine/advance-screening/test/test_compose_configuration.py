@@ -162,10 +162,7 @@ def test_default_compose_cannot_start_domain_roles() -> None:
     assert sender["restart"] == "on-failure:3"
 
 
-@pytest.mark.parametrize("connection_profile", ["local", "remote"])
-def test_all_permanent_roles_have_a_finite_default_restart_policy(
-    connection_profile: str,
-) -> None:
+def test_all_permanent_roles_have_a_finite_default_restart_policy() -> None:
     if not shutil.which("docker"):
         pytest.skip("Docker Compose CLI is checked on the host")
     result = subprocess.run(
@@ -183,12 +180,9 @@ def test_all_permanent_roles_have_a_finite_default_restart_policy(
         ],
         cwd=ROOT,
         env={
-            **{
-                key: value
-                for key, value in os.environ.items()
-                if not key.startswith(("AELEV_", "COMPOSE_", "VITE_"))
-            },
-            "AELEV_ASC_COMPUTE_CONNECTION_PROFILE": connection_profile,
+            key: value
+            for key, value in os.environ.items()
+            if not key.startswith(("AELEV_", "COMPOSE_", "VITE_"))
         },
         capture_output=True,
         text=True,
@@ -200,7 +194,6 @@ def test_all_permanent_roles_have_a_finite_default_restart_policy(
         "ui",
         "consumer",
         "worker",
-        "trainer",
         "outbox",
         "durable-delivery",
         "status-publisher",
@@ -246,7 +239,7 @@ def test_publisher_preserves_its_smaller_restart_budget(policy: str) -> None:
     assert services["api"]["restart"] == "on-failure:3"
 
 
-def test_trainer_is_explicit_runtime_with_no_kafka_identity_or_model_write() -> None:
+def test_worker_uses_opaque_provider_and_no_training_role() -> None:
     if not shutil.which("docker"):
         pytest.skip("Docker Compose CLI is checked on the host")
     result = subprocess.run(
@@ -273,24 +266,17 @@ def test_trainer_is_explicit_runtime_with_no_kafka_identity_or_model_write() -> 
         },
     )
     services = _logical_model(json.loads(result.stdout))["services"]
-    trainer = services["trainer"]
-    assert trainer["command"] == ["trainer"]
-    assert set(trainer["networks"]) == {"data", "telemetry"}
-    assert {volume["target"] for volume in trainer["volumes"]} == {
-        "/run/secrets/database",
-        "/run/secrets/telemetry/client",
+    assert "trainer" not in services
+    worker = services["worker"]
+    assert worker["environment"]["AELEV_ASC_COMPUTE_ENDPOINT"] == ""
+    assert {volume["target"] for volume in worker["volumes"]} >= {
+        "/run/secrets/compute-client",
         "/run/model",
-        "/run/qwen",
-        "/run/training/requests",
-        "/run/training/results",
     }
-    assert all(
-        volume.get("read_only", False) == (volume["target"] != "/run/training/requests")
-        for volume in trainer["volumes"]
-    )
-    assert trainer["environment"]["AELEV_ASC_LORA_VALIDATION_CONFIRMED"] == "false"
-    assert trainer["read_only"] is True
-    for role in ("consumer", "worker", "outbox", "durable-delivery", "trainer"):
+    serialized = json.dumps(worker).upper()
+    for forbidden in ("QWEN", "LORA", "/RUN/TRAINING"):
+        assert forbidden not in serialized
+    for role in ("consumer", "worker", "outbox", "durable-delivery"):
         probe = services[role]["healthcheck"]
         assert probe["test"] == [
             "CMD",
@@ -303,13 +289,14 @@ def test_trainer_is_explicit_runtime_with_no_kafka_identity_or_model_write() -> 
         assert services[role]["environment"]["AELEV_ASC_HEALTH_ROLE"] == role
 
 
-def test_model_mount_excludes_private_native_runtime() -> None:
+def test_release_mount_contains_no_provider_implementation() -> None:
     settings = dict(
         line.split("=", 1)
         for line in (ROOT / ".env.example").read_text().splitlines()
         if line and not line.startswith("#")
     )
     model_root = (ROOT / settings["AELEV_ASC_MODEL_ROOT"]).resolve()
-    native_root = (ROOT / "models" / "host-runtime").resolve()
-    assert model_root == ROOT / "models" / "releases"
-    assert model_root not in native_root.parents
+    assert model_root == ROOT / "runtime" / "provider-releases"
+    assert not (ROOT / "host-runtime").exists()
+    assert not (ROOT / "training-runtime").exists()
+    assert not (ROOT / "cuda-training-runtime").exists()

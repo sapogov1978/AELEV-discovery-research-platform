@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import type Keycloak from "keycloak-js";
 import { PlatformPage } from "@aelev/operator-ui-kit/PlatformPage";
 import { REFRESH_POLL_SECONDS, reportRefresh } from "./platformBridge";
 
@@ -6,6 +7,7 @@ type Mode = "INTERNET" | "USER_LIST" | "INTERNET_AND_USER_LIST";
 export type Scope = { owner: "discovery-scope"; revision: number; mode: Mode; list_version: number;
   list_digest: string; updated_at: string; entry_count: number; delivered_entries: number; unpublished_events: number;
   entries: Array<{ entry_id: string; target_url?: string; site_url: string }> };
+export type AuthorizedRequest = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
 
 const labels: Record<Mode, { title: string; detail: string }> = {
   INTERNET: { title: "Весь интернет", detail: "В Глубокий скрининг поступают домены, принятые Продвинутым отсевом." },
@@ -39,7 +41,25 @@ export function refreshTimestamp(now: number = Date.now()): string {
   return new Date(now).toISOString();
 }
 
-export function ScopeEditor({ initial, onSaved }: { initial: Scope; onSaved: () => void }) {
+export async function authorizedFetch(
+  keycloak: Keycloak,
+  input: RequestInfo | URL,
+  init: RequestInit = {},
+): Promise<Response> {
+  const send = async (minimumValidity: number) => {
+    await keycloak.updateToken(minimumValidity);
+    if (!keycloak.token) throw new Error("DSC_UI_TOKEN_REQUIRED");
+    const headers = new Headers(init.headers);
+    headers.set("Authorization", `Bearer ${keycloak.token}`);
+    return fetch(input, { ...init, headers });
+  };
+  const response = await send(30);
+  return response.status === 401 || response.status === 403 ? send(-1) : response;
+}
+
+export function ScopeEditor({ initial, onSaved, request = fetch }: {
+  initial: Scope; onSaved: () => void; request?: AuthorizedRequest;
+}) {
   const [mode, setMode] = useState<Mode>(initial.mode);
   const [domains, setDomains] = useState(initial.entries.map(entry => entry.target_url ?? entry.site_url).join("\n"));
   const [rationale, setRationale] = useState("Изменение области исследования оператором");
@@ -49,7 +69,7 @@ export function ScopeEditor({ initial, onSaved }: { initial: Scope; onSaved: () 
     setBusy(true); setError("");
     try {
       const normalizedDomains = normalizeDomainLines(domains);
-      const response = await fetch("/api/scope", { method: "PUT", cache: "no-store",
+      const response = await request("/api/scope", { method: "PUT", cache: "no-store",
         signal: AbortSignal.timeout(15000),
         headers: { "Content-Type": "application/json", "X-AELEV-Command-Id": crypto.randomUUID() },
         body: JSON.stringify({ mode, targets: normalizedDomains,
@@ -82,19 +102,23 @@ export function ScopeSummary({ scope }: { scope: Scope }) {
   </section>;
 }
 
-export function App() {
+export function App({ keycloak }: { keycloak: Keycloak }) {
   const [scope, setScope] = useState<Scope | null>(null);
   const [error, setError] = useState("");
-  const load = async () => {
+  const request = useCallback<AuthorizedRequest>(
+    (input, init) => authorizedFetch(keycloak, input, init),
+    [keycloak],
+  );
+  const load = useCallback(async () => {
     reportRefresh("LOADING");
     try {
-      const response = await fetch("/api/scope", { cache: "no-store", signal: AbortSignal.timeout(5000) });
+      const response = await request("/api/scope", { cache: "no-store", signal: AbortSignal.timeout(5000) });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const value = await response.json() as Scope;
       if (value.owner !== "discovery-scope") throw new Error("DSC_OWNER_INVALID");
       setScope(value); setError(""); reportRefresh("READY", refreshTimestamp());
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Ошибка обновления"); reportRefresh("ERROR"); }
-  };
+  }, [request]);
   useEffect(() => {
     let stopped = false;
     let timer: number | undefined;
@@ -107,11 +131,11 @@ export function App() {
       stopped = true;
       if (timer !== undefined) window.clearTimeout(timer);
     };
-  }, []);
+  }, [load]);
   return <PlatformPage layout="filter" className="scope-app" title="Область исследования"
     description="Определяет, какие сайты и точные пространства Глубокий скрининг получает для дальнейшего исследования.">
     {error && <p className="error" role="alert">Не удалось обновить состояние: {error}</p>}
-    {scope ? <><ScopeSummary scope={scope} /><ScopeEditor key={scope.revision} initial={scope} onSaved={() => void load()} />
+    {scope ? <><ScopeSummary scope={scope} /><ScopeEditor key={scope.revision} initial={scope} request={request} onSaved={() => void load()} />
       <footer>Редакция {scope.revision} · версия списка {scope.list_version} · {new Date(scope.updated_at).toLocaleString("ru-RU")}</footer></> : <p className="empty">Данные ещё не получены</p>}
   </PlatformPage>;
 }

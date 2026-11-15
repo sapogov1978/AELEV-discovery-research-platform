@@ -73,3 +73,22 @@ def test_oidc_requires_exact_issuer_audience_and_signed_token(
         "issuer": "https://identity.example/realms/aelev",
         "options": {"require": ["exp", "iat", "iss", "sub"]},
     }
+
+
+def test_oidc_normalizes_invalid_token_errors(monkeypatch: pytest.MonkeyPatch) -> None:
+    class Keys:
+        def __init__(self, *_args: object, **_kwargs: object) -> None:
+            pass
+
+        def get_signing_key_from_jwt(self, _token: str) -> SimpleNamespace:
+            raise auth.jwt.MissingRequiredClaimError("sub")
+
+    monkeypatch.setattr(auth, "PyJWKClient", Keys)
+    authenticator = auth.OidcAuthenticator(
+        issuer="https://identity.example/realms/aelev",
+        audience="policy-management",
+        jwks_url="https://identity.example/jwks",
+    )
+
+    with pytest.raises(ValueError, match="invalid bearer token"):
+        authenticator.authenticate("token-without-sub")

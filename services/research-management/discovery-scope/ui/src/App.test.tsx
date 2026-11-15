@@ -1,7 +1,17 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
-import { App, normalizeDomainLine, normalizeDomainLines, refreshTimestamp, ScopeEditor, ScopeSummary, type Scope } from "./App";
+import type Keycloak from "keycloak-js";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { App, authorizedFetch, normalizeDomainLine, normalizeDomainLines, refreshTimestamp, ScopeEditor, ScopeSummary, type Scope } from "./App";
 import styles from "./styles.css?raw";
+
+const identity = {
+  token: "scope-token",
+  updateToken: vi.fn().mockResolvedValue(false),
+} as unknown as Keycloak;
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 describe("Discovery Scope editor", () => {
   it("preserves an exact path as the research target", () => {
@@ -41,12 +51,33 @@ describe("Discovery Scope editor", () => {
   });
 
   it("uses the shared filter page spacing and control primitives", () => {
-    const html = renderToStaticMarkup(<App />);
+    const html = renderToStaticMarkup(<App keycloak={identity} />);
     expect(html).toContain('class="app-shell filter-app aelev-owner-ui scope-app"');
     expect(html).toContain('class="filter-content"');
     expect(html.indexOf('class="page-intro"')).toBeLessThan(html.indexOf('class="filter-content"'));
     expect(styles).not.toMatch(/(?:^|\n)\s*\.scope-app\s*\{/);
     expect(styles).not.toMatch(/(?:^|\n)\s*button\s*\{/);
     expect(styles).not.toMatch(/(?:^|\n)\s*(?::root|body)\s*\{/);
+  });
+
+  it("refreshes the owner token and retries one authorization failure", async () => {
+    const keycloak = {
+      token: "first-token",
+      updateToken: vi.fn().mockImplementation(async (minimumValidity: number) => {
+        if (minimumValidity === -1) keycloak.token = "fresh-token";
+        return minimumValidity === -1;
+      }),
+    } as unknown as Keycloak;
+    const fetchMock = vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(new Response(null, { status: 401 }))
+      .mockResolvedValueOnce(new Response(null, { status: 200 }));
+
+    const response = await authorizedFetch(keycloak, "/api/scope");
+
+    expect(response.status).toBe(200);
+    expect(keycloak.updateToken).toHaveBeenNthCalledWith(1, 30);
+    expect(keycloak.updateToken).toHaveBeenNthCalledWith(2, -1);
+    expect((fetchMock.mock.calls[1][1]?.headers as Headers).get("Authorization"))
+      .toBe("Bearer fresh-token");
   });
 });

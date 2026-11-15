@@ -27,13 +27,52 @@ from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 
 from base_screening.zone_snapshot import tables_v1 as snapshot_tables
 
-SCHEMA_HEAD = "20261018_0077"
+SCHEMA_HEAD = "20261112_0078"
 metadata = MetaData()
 tables_v1(metadata)
 delivery_tables(metadata)
 count_tables(metadata)
 snapshot_tables(metadata)
 projection_tables(metadata)
+
+delivery_cancellation_command = Table(
+    "delivery_cancellation_command",
+    metadata,
+    Column("command_id", String(160), primary_key=True),
+    Column("actor_id", String(255), nullable=False),
+    Column("idempotency_key", String(200), nullable=False),
+    Column("request_digest", String(71), nullable=False),
+    Column("request_payload", JSONB, nullable=False),
+    Column(
+        "delivery_id",
+        String(160),
+        ForeignKey("delivery_archive.delivery_id"),
+        nullable=False,
+    ),
+    Column(
+        "job_id", String(160), ForeignKey("cascade_dispatch.job_id"), nullable=False
+    ),
+    Column("generation", Integer, nullable=False),
+    Column(
+        "cancel_event_id",
+        String(160),
+        ForeignKey("outbox_event.event_id"),
+        nullable=False,
+    ),
+    Column("rationale", Text, nullable=False),
+    Column(
+        "recorded_at",
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=func.now(),
+    ),
+    UniqueConstraint(
+        "actor_id",
+        "idempotency_key",
+        name="uq_delivery_cancellation_command_idempotency",
+    ),
+    CheckConstraint("generation >= 1", name="ck_delivery_cancellation_generation"),
+)
 
 
 cascade_dispatch = Table(

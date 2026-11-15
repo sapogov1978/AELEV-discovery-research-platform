@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from collections.abc import Generator
 from datetime import UTC, datetime
 
@@ -309,8 +310,19 @@ def test_operator_can_accept_reject_and_accept_the_same_saved_page(
                     "WHERE state='PENDING' AND topic='discovery.stage-commands.v1'"
                 )
             ).scalar_one()
-            == 1
+            == 2
         )
+        pending = connection.execute(
+            text(
+                "SELECT payload FROM outbox_event "
+                "WHERE state='PENDING' AND topic='discovery.stage-commands.v1'"
+            )
+        ).scalars()
+        assert {
+            (body["data"]["action"], body["data"]["generation"])
+            for raw in pending
+            for body in [json.loads(bytes(raw))]
+        } == {("CANCEL", 1), ("REQUEST", 2)}
 
 
 def test_operator_can_reject_or_accept_before_page_material_is_saved(

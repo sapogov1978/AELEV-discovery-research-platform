@@ -15,14 +15,14 @@ from typing import Any
 from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError
 
+from .compute_journal import Submission
+from .compute_provider import OpaqueComputeProvider, ProviderFailure, safe_code
 from .database_retry import DatabaseRetries, transient_database_error
 from .events import encode
 from .handoff import outgoing
 from .health import publish, withdraw
 from .model_runtime import ModelUnavailable, Predictor, PredictorLoader
 from .queue import Lease, Queue
-from .qwen import QwenScreener
-from .qwen_failures import QwenFailure, safe_code
 from .repository import Repository
 from .site_gateway import GatewayError
 
@@ -66,7 +66,7 @@ class Worker:
         model_path: Path,
         model_digest: str,
         *,
-        loader: PredictorLoader = QwenScreener,
+        loader: PredictorLoader = OpaqueComputeProvider,
     ) -> None:
         self.repository = repository
         self.queue = Queue(repository.engine)
@@ -78,8 +78,8 @@ class Worker:
         self.next_load = 0.0
 
     def once(self) -> bool:
-        if self.loader is QwenScreener:
-            if isinstance(self.screener, QwenScreener):
+        if self.loader is OpaqueComputeProvider:
+            if isinstance(self.screener, OpaqueComputeProvider):
                 try:
                     if not self.screener.client.configuration_current():
                         self.screener = None
@@ -104,7 +104,7 @@ class Worker:
                 or self.screener.bundle_digest != selected["digest"]
             ):
                 try:
-                    self.screener = QwenScreener.selected(
+                    self.screener = OpaqueComputeProvider.selected(
                         encode(selected["release"]), selected["digest"]
                     )
                     self.blocker = None
@@ -126,7 +126,7 @@ class Worker:
                 self.blocker = safe_code(error)
             except (OSError, ValueError, KeyError, TypeError):
                 self.blocker = "ASC_MODEL_ADMISSION_INVALID"
-        if isinstance(self.screener, QwenScreener):
+        if isinstance(self.screener, OpaqueComputeProvider):
             try:
                 self.screener.ready()
                 self.blocker = None
@@ -147,7 +147,15 @@ class Worker:
         ) as allowed:
             if not allowed:
                 return False
-            lease = self.queue.claim(self.worker_id, self.screener.bundle_digest)
+            lease = self.queue.claim(
+                self.worker_id,
+                self.screener.bundle_digest,
+                policy_refs=(
+                    self.screener.policy_refs
+                    if isinstance(self.screener, OpaqueComputeProvider)
+                    else None
+                ),
+            )
             if lease is None:
                 return False
             return self.execute(lease)
@@ -181,7 +189,15 @@ class Worker:
         thread = threading.Thread(target=heartbeat, daemon=True)
         thread.start()
         try:
-            if isinstance(self.screener, QwenScreener):
+            if isinstance(self.screener, OpaqueComputeProvider):
+                self.screener.client.submission = Submission(
+                    self.repository.engine,
+                    lease.job_id,
+                    lease.generation,
+                    lease.attempt,
+                    lease.worker_id,
+                    self.screener.client.release_digest,
+                )
                 self.screener.client.retry_allowed = lambda: not lost.is_set()
                 self.screener.snapshot_sink = (
                     lambda url, response: self.queue.save_snapshot(
@@ -205,7 +221,7 @@ class Worker:
                 lease,
                 safe_code(error),
                 model_attempts=(
-                    error.attempts if isinstance(error, QwenFailure) else None
+                    error.attempts if isinstance(error, ProviderFailure) else None
                 ),
             )
             return False
@@ -215,7 +231,7 @@ class Worker:
                 lease,
                 (
                     code
-                    if code != "ASC_QWEN_RUNTIME_UNAVAILABLE"
+                    if code != "ASC_COMPUTE_UNAVAILABLE"
                     else "ASC_MATERIAL_OR_INFERENCE_INVALID"
                 ),
             )

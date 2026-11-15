@@ -1,5 +1,11 @@
 # Changelog
 
+- 2026-11-14: собственная зависимость Platform UI client обновлена до immutable SDK 1.1.2 (SHA-256 d7fc03eee7df98d906a5390505a15e67c008fbeccd856f73ac0d5c67f62efb86): operator prepare явно задаёт SKI/AKI. Runtime/protocol Python-модули побайтно совместимы с 1.1.1; существующие credentials, UUID/sequence, журналы и восстановительные бюджеты этим handoff не меняются.
+
+- 2026-11-09: локальный quickstart включает владельческий transactional outbox в обычный runtime вместе с API/UI/status publisher. После общего запуска карточка больше не остаётся `OFFLINE` при живых API и UI; история, PostgreSQL и Kafka-состояние сохраняются.
+
+- 2026-11-09: Discovery Scope приведён к общему owner-service контуру: отдельный публичный `discovery-scope-ui` использует Authorization Code + PKCE, API проверяет точную audience `discovery-scope` и роль `discovery.scope.operator`, actor берётся из подписанного `sub`, а quickstart готовит CA и выполняет одноразовую владельческую OIDC-задачу.
+
 - 2026-10-29: операторский UI закрепляет SDK Platform UI 0.1.4, принимает фактический SHA-256 `/presentation/v6.css` из SDK и восстанавливает канонический порядок оформления; режимы, цели и API не изменены.
 
 - 2026-10-29: операторский UI переведён на единый `PlatformPage` и presentation CSS из SDK Platform UI 0.1.3; режимы, метрики и API области исследования не изменены.

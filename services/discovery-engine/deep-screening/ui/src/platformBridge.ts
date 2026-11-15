@@ -1,11 +1,12 @@
 import { PLATFORM_PRESENTATION_PATH, PLATFORM_PRESENTATION_SHA256 } from "@aelev/operator-ui-kit/presentation";
 
 type RefreshPhase = "LOADING" | "READY" | "ERROR";
+export type PlatformLanguage = "ru" | "en";
 
 type PlatformContext = {
   type: "AELEV_UI_CONTEXT";
   version: 1;
-  language: "ru" | "en";
+  language: PlatformLanguage;
   stylesheet_url: string;
   stylesheet_sha256: string;
 };
@@ -22,6 +23,24 @@ let sequence = 0;
 let phase: RefreshPhase = "LOADING";
 let updatedAt: string | null = null;
 let stylesheetPromise: Promise<void> | undefined;
+let platformLanguage: PlatformLanguage = typeof document !== "undefined" && document.documentElement.lang === "en" ? "en" : "ru";
+const languageListeners = new Set<() => void>();
+
+export function getPlatformLanguage(): PlatformLanguage {
+  return platformLanguage;
+}
+
+export function subscribePlatformLanguage(listener: () => void): () => void {
+  languageListeners.add(listener);
+  return () => languageListeners.delete(listener);
+}
+
+export function setPlatformLanguage(language: PlatformLanguage): void {
+  document.documentElement.lang = language;
+  if (platformLanguage === language) return;
+  platformLanguage = language;
+  languageListeners.forEach(listener => listener());
+}
 
 function sriDigest(hex: string): string {
   const bytes = hex.match(/.{2}/g)?.map(value => String.fromCharCode(Number.parseInt(value, 16))).join("") ?? "";
@@ -79,7 +98,7 @@ export function startPlatformBridge(): boolean {
   if (!embedded || !shellOrigin || new URL(shellOrigin).protocol !== "https:") return embedded;
   const listener = (event: MessageEvent) => {
     if (!isPlatformContext(event, window.parent)) return;
-    document.documentElement.lang = event.data.language;
+    setPlatformLanguage(event.data.language);
     void installStylesheet().then(() => {
       connected = true;
       reportRefresh(phase, updatedAt);

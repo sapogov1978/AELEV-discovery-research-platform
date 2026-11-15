@@ -150,11 +150,11 @@ def test_model_failure_history_survives_restart_and_terminal_retry_limit(
 ) -> None:
     queue = Queue(repository.engine)
     queue.accept(COMMAND_TOPIC, "", stage_command("model-failure", context()))
-    trail = [{"attempt": 1, "code": "ASC_QWEN_TIMEOUT", "retry_after_seconds": 0}]
+    trail = [{"attempt": 1, "code": "ASC_COMPUTE_TIMEOUT", "retry_after_seconds": 0}]
     for index in range(3):
         lease = queue.claim("model-worker", "model-digest")
         assert lease is not None
-        queue.fail(lease, "ASC_QWEN_TIMEOUT", model_attempts=trail)
+        queue.fail(lease, "ASC_COMPUTE_TIMEOUT", model_attempts=trail)
         # A fresh adapter observes the same durable history, not in-memory state.
         queue = Queue(repository.engine)
         with repository.engine.begin() as connection:
@@ -167,7 +167,7 @@ def test_model_failure_history_survives_restart_and_terminal_retry_limit(
             assert row == (
                 "FAILED" if index == 2 else "RETRY",
                 index + 1,
-                "ASC_QWEN_TIMEOUT",
+                "ASC_COMPUTE_TIMEOUT",
                 True,
             )
             connection.execute(
@@ -189,7 +189,8 @@ def test_model_failure_history_survives_restart_and_terminal_retry_limit(
             .all()
         )
         assert (
-            rows == [{"error_code": "ASC_QWEN_TIMEOUT", "runtime_attempts": trail}] * 3
+            rows
+            == [{"error_code": "ASC_COMPUTE_TIMEOUT", "runtime_attempts": trail}] * 3
         )
         assert (
             connection.execute(text("SELECT count(*) FROM stage_outbox")).scalar_one()
@@ -278,12 +279,14 @@ def test_published_handoffs_count_jobs_not_decisions_retries_or_cancellations(
     assert repository.jobs()["handoffs"] == {"published_jobs": 0}
     with repository.engine.begin() as connection:
         connection.execute(text("UPDATE stage_outbox SET published_at=now()"))
-        connection.execute(text("""
+        connection.execute(
+            text("""
             INSERT INTO stage_outbox(event_id,topic,partition_key,payload,job_id,
                                      published_at)
             SELECT event_id||'-duplicate',topic,partition_key,payload,job_id,now()
             FROM stage_outbox
-        """))
+        """)
+        )
     assert repository.jobs()["handoffs"] == {"published_jobs": 1}
     assert repository.jobs(selection="rejected", search="absent")["handoffs"] == {
         "published_jobs": 1
@@ -327,7 +330,7 @@ def test_missing_model_does_not_claim_or_count_jobs(
     worker = Worker(repository, tmp_path / "absent", "UNCONFIGURED")
     assert worker.once() is False
     assert repository.details("one")["attempt"] == 0
-    assert repository.processing()["activation_blocker"] == "ASC_MODEL_NOT_CONFIGURED"
+    assert repository.processing()["activation_blocker"] == "ASC_COMPUTE_NOT_CONFIGURED"
 
 
 def test_pause_drains_current_unit_and_prevents_the_next_unit(

@@ -45,6 +45,25 @@
         }
       }
     },
+    "StructuredValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_ref",
+        "digest",
+        "value"
+      ],
+      "properties": {
+        "schema_ref": {
+          "type": "string",
+          "format": "uri"
+        },
+        "digest": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "value": {}
+      }
+    },
     "Provenance": {
       "type": "object",
       "additionalProperties": false,

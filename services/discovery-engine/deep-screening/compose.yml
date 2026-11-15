@@ -18,10 +18,23 @@ x-status-secrets: &status-secrets
   target: /run/secrets/status
   bind: {create_host_path: false}
 
+x-identity-secrets: &identity-secrets
+  type: bind
+  source: ${AELEV_DSS_OIDC_SECRET_ROOT:?set operator identity root}
+  target: /run/secrets/identity
+  read_only: true
+  bind: {create_host_path: false}
+
 x-database-secret: &database-secret
+  type: volume
+  source: deep-screening-database-identity
+  target: /run/secrets/database
+  read_only: true
+
+x-database-source: &database-source
   type: bind
   source: ${AELEV_DSS_DATABASE_SECRET_ROOT:?set database secret root}
-  target: /run/secrets/database
+  target: /run/source/database
   read_only: true
   bind: {create_host_path: false}
 
@@ -32,19 +45,39 @@ x-kafka-secret: &kafka-secret
   read_only: true
   bind: {create_host_path: false}
 
+x-compute-admission: &compute-admission
+  type: bind
+  source: ${AELEV_DSS_COMPUTE_ADMISSION_ROOT:-./runtime/compute-admission}
+  target: /run/compute-admission
+  read_only: true
+  bind: {create_host_path: false}
+
+x-model-client: &model-client
+  type: bind
+  source: ${AELEV_DSS_MODEL_CLIENT_SECRET_ROOT:-./secrets/model-client}
+  target: /run/secrets/model-client
+  read_only: true
+  bind: {create_host_path: false}
+
+x-egress-client: &egress-client
+  type: bind
+  source: ${AELEV_DSS_EGRESS_CLIENT_SECRET_ROOT:-./secrets/egress}
+  target: /run/secrets/egress
+  read_only: true
+  bind: {create_host_path: false}
+
 x-runtime-environment: &runtime-environment
   AELEV_DSS_ENVIRONMENT: ${AELEV_DSS_ENVIRONMENT:-local}
-  AELEV_DSS_DATABASE_PASSWORD_FILE: /run/secrets/database/password
-  AELEV_DSS_DATABASE_HOST: deep-screening-database
-  AELEV_DSS_DATABASE_USER: deep_screening
-  AELEV_DSS_DATABASE_NAME: deep_screening
-  AELEV_DSS_COMPUTE_MODE: ${AELEV_DSS_COMPUTE_MODE:-LOCAL_RELEASE}
+  AELEV_DSS_DATABASE_URL_FILE: /run/secrets/database/url
   AELEV_DSS_MODEL_ENDPOINT: ${AELEV_DSS_MODEL_ENDPOINT:-}
   AELEV_DSS_MODEL_RELEASE_DIGEST: ${AELEV_DSS_MODEL_RELEASE_DIGEST:-}
   AELEV_DSS_MODEL_TIMEOUT_SECONDS: ${AELEV_DSS_MODEL_TIMEOUT_SECONDS:-5}
   AELEV_DSS_MODEL_INFERENCE_TIMEOUT_SECONDS: ${AELEV_DSS_MODEL_INFERENCE_TIMEOUT_SECONDS:-150}
   AELEV_DSS_MODEL_STATUS_TTL_SECONDS: ${AELEV_DSS_MODEL_STATUS_TTL_SECONDS:-30}
   AELEV_DSS_MODEL_CLIENT_SECRET_ROOT: /run/secrets/model-client
+  AELEV_DSS_COMPUTE_ADMISSION_FILE: /run/compute-admission/owner-admission.json
+  AELEV_DSS_COMPUTE_ADMISSION_DIGEST: ${AELEV_DSS_COMPUTE_ADMISSION_DIGEST:-}
+  AELEV_DSS_COMPUTE_IMAGE_DIGEST: ${AELEV_DSS_COMPUTE_IMAGE_DIGEST:-}
   AELEV_DSS_KAFKA_BOOTSTRAP_SERVERS: ${AELEV_DSS_KAFKA_BOOTSTRAP_SERVERS:-kafka:9092}
   AELEV_DSS_KAFKA_SECURITY_PROTOCOL: ${AELEV_DSS_KAFKA_SECURITY_PROTOCOL:-PLAINTEXT}
   AELEV_DSS_KAFKA_CA_FILE: /run/secrets/kafka/ca.crt
@@ -63,7 +96,7 @@ x-runtime: &runtime
   security_opt: [no-new-privileges:true]
   volumes:
     - *database-secret
-  networks: [deep-screening-data, deep-screening-events]
+  networks: [deep-screening-data, deep-screening-events, deep-screening-database]
   mem_limit: 192m
   stop_grace_period: 30s
 
@@ -97,30 +130,26 @@ services:
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
 
-  deep-screening-database:
-    image: postgres:17.6-bookworm@sha256:f3bd19c606e442c3d7bdfa8002e03fe260a1023351e0ea4598032022b68dd6e3
-    profiles: [ui]
-    environment:
-      POSTGRES_DB: deep_screening
-      POSTGRES_USER: deep_screening
-      POSTGRES_PASSWORD_FILE: /run/secrets/database/password
+  deep-screening-database-identity-preparer:
+    image: ${AELEV_DSS_IMAGE:-aelev/deep-screening:local}
+    build: .
+    profiles: [ui, provision]
+    user: "0:0"
+    entrypoint: [python, -m, deep_screening.database_identity]
+    command: []
+    network_mode: none
+    read_only: true
+    tmpfs: ["/tmp:size=8m,mode=1777"]
     volumes:
-      - *database-secret
-      - deep-screening-database-data:/var/lib/postgresql/data
-    networks:
-      deep-screening-data:
-        aliases: [deep-screening-database]
+      - *database-source
+      - type: volume
+        source: deep-screening-database-identity
+        target: /run/secrets/database
     restart: "no"
-    labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
     cap_drop: [ALL]
-    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    cap_add: [CHOWN, DAC_OVERRIDE, DAC_READ_SEARCH, FOWNER]
     security_opt: [no-new-privileges:true]
-    mem_limit: 384m
-    healthcheck:
-      test: [CMD-SHELL, "pg_isready -U deep_screening -d deep_screening"]
-      interval: 5s
-      timeout: 3s
-      retries: 20
+    mem_limit: 64m
 
   deep-screening-migrator:
     <<: *runtime
@@ -128,7 +157,7 @@ services:
     command: [-c, /opt/aelev/alembic.ini, upgrade, head]
     restart: "no"
     depends_on:
-      deep-screening-database: {condition: service_healthy}
+      deep-screening-database-identity-preparer: {condition: service_completed_successfully}
 
   deep-screening-consumer:
     <<: *runtime
@@ -150,6 +179,7 @@ services:
   deep-screening-worker:
     <<: *runtime
     command: [worker]
+    group_add: ["${AELEV_DSS_SECRET_GID:?set secret group}"]
     labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
     environment:
       <<: *runtime-environment
@@ -157,10 +187,12 @@ services:
       AELEV_DSS_EGRESS_ENDPOINT: ${AELEV_DSS_EGRESS_ENDPOINT:-https://public-egress-gateway:8080}
       AELEV_DSS_EGRESS_CLIENT_SECRET_ROOT: /run/secrets/egress
       AELEV_DSS_EGRESS_TIMEOUT_SECONDS: ${AELEV_DSS_EGRESS_TIMEOUT_SECONDS:-15}
+    volumes: [*database-secret, *model-client, *compute-admission, *egress-client]
     depends_on:
       deep-screening-migrator: {condition: service_completed_successfully}
     networks:
       - deep-screening-data
+      - deep-screening-database
       - deep-screening-events
       - deep-screening-egress
     healthcheck:
@@ -190,12 +222,15 @@ services:
   deep-screening-api:
     image: ${AELEV_DSS_IMAGE:-aelev/deep-screening:local}
     build: .
-    container_name: aelev_discovery_engine_deep_screening_api
     profiles: [ui]
     command: [api]
     environment:
       AELEV_DSS_HTTP_PORT: "8080"
       AELEV_DSS_OPERATOR_DRY_RUN_JOB_IDS: ${AELEV_DSS_OPERATOR_DRY_RUN_JOB_IDS:-}
+      AELEV_DSS_OIDC_ISSUER: ${AELEV_DSS_OIDC_ISSUER:?set operator issuer}
+      AELEV_DSS_OIDC_JWKS_URL: ${AELEV_DSS_OIDC_JWKS_URL:?set operator JWKS URL}
+      AELEV_DSS_OIDC_AUDIENCE: ${AELEV_DSS_OIDC_AUDIENCE:?set exact operator audience}
+      AELEV_DSS_OIDC_CA_FILE: /run/secrets/identity/ca.crt
       <<: *runtime-environment
     restart: "no"
     labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
@@ -208,8 +243,13 @@ services:
       deep-screening-migrator: {condition: service_completed_successfully}
     volumes:
       - *database-secret
+      - *identity-secrets
+      - *model-client
+      - *compute-admission
     networks:
       deep-screening-data: {}
+      deep-screening-database: {}
+      deep-screening-identity: {}
       deep-screening-operator:
         aliases: [deep-screening-api]
       deep-screening-telemetry:
@@ -227,7 +267,10 @@ services:
       context: ./ui
       args:
         AELEV_DSS_PLATFORM_UI_ORIGIN: ${AELEV_DSS_PLATFORM_UI_ORIGIN:?set Platform UI origin}
-    container_name: aelev_discovery_engine_deep_screening_ui
+        AELEV_DSS_KEYCLOAK_URL: ${AELEV_DSS_KEYCLOAK_URL:?set browser identity URL}
+        AELEV_DSS_KEYCLOAK_REALM: ${AELEV_DSS_KEYCLOAK_REALM:?set browser identity realm}
+        AELEV_DSS_KEYCLOAK_CLIENT_ID: ${AELEV_DSS_UI_OIDC_CLIENT_ID:?set owner UI client}
+        AELEV_DSS_KEYCLOAK_ORIGIN: ${AELEV_DSS_KEYCLOAK_ORIGIN:?set browser identity origin}
     profiles: [ui]
     restart: "no"
     labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
@@ -302,6 +345,35 @@ services:
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
 
+  deep-screening-oidc-provision:
+    image: ${AELEV_DSS_IMAGE:-aelev/deep-screening:local}
+    build: .
+    profiles: [provision]
+    entrypoint: [python, -m, deep_screening.oidc_provision]
+    environment:
+      AELEV_DSS_OPERATOR_USER: ${AELEV_DSS_OPERATOR_USER:?set platform operator}
+      AELEV_DSS_OIDC_ADMIN_URL: ${AELEV_DSS_OIDC_ADMIN_URL:?set identity admin URL}
+      AELEV_DSS_UI_IDENTITY_REALM: ${AELEV_DSS_UI_IDENTITY_REALM:?set identity realm}
+      AELEV_DSS_OIDC_AUDIENCE: ${AELEV_DSS_OIDC_AUDIENCE:?set exact operator audience}
+      AELEV_DSS_UI_OIDC_CLIENT_ID: ${AELEV_DSS_UI_OIDC_CLIENT_ID:?set owner UI client}
+      AELEV_DSS_PRESENTATION_UI_PUBLIC_URL: ${AELEV_DSS_PRESENTATION_UI_PUBLIC_URL:?set public UI URL}
+    user: "${AELEV_DSS_PRESENTATION_UI_PROVISION_UID:?set provision UID}:${AELEV_DSS_SECRET_GID:?set secret group}"
+    restart: "no"
+    extra_hosts: ["host.docker.internal:host-gateway", "keycloak:host-gateway"]
+    volumes:
+      - <<: *status-secrets
+        read_only: true
+      - type: bind
+        source: ${AELEV_DSS_PRESENTATION_UI_ADMIN_ROOT:?set deployment admin secret root}
+        target: /run/secrets/status-admin
+        read_only: true
+        bind: {create_host_path: false}
+    networks: [deep-screening-operator]
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+
   deep-screening-telemetry-data-init:
     image: ${AELEV_DSS_TELEMETRY_SENDER_IMAGE:?set sender image}
     profiles: [provision]
@@ -355,6 +427,12 @@ services:
       retries: 6
 
 networks:
+  deep-screening-identity:
+    external: true
+    name: ${AELEV_DSS_IDENTITY_NETWORK:?set identity provider network}
+  deep-screening-database:
+    external: true
+    name: ${AELEV_DSS_DATABASE_NETWORK:?set PostgreSQL capability network}
   deep-screening-data:
     internal: true
     ipam:
@@ -380,12 +458,12 @@ networks:
     name: ${AELEV_DSS_EGRESS_NETWORK:-aelev-infrastructure-public-egress-gateway-access}
 
 volumes:
-  deep-screening-database-data:
-    name: ${AELEV_DSS_COMPOSE_PROJECT:-aelev_deep_screening}_database-data
-    external: ${AELEV_DSS_EXISTING_VOLUMES_EXTERNAL:-false}
+  deep-screening-database-identity:
+    name: ${AELEV_DSS_DATABASE_IDENTITY_VOLUME:?set owner SQL identity volume}
+    external: ${AELEV_DSS_DATABASE_IDENTITY_EXTERNAL:-false}
   deep-screening-status-data:
-    name: ${AELEV_DSS_COMPOSE_PROJECT:-aelev_deep_screening}_status-data
+    name: ${AELEV_DSS_STATUS_DATA_VOLUME:-${AELEV_DSS_COMPOSE_PROJECT:-aelev_deep_screening}_status-data}
     external: ${AELEV_DSS_EXISTING_VOLUMES_EXTERNAL:-false}
   deep-screening-telemetry-data:
-    name: ${AELEV_DSS_COMPOSE_PROJECT:-aelev_deep_screening}_telemetry-data
+    name: ${AELEV_DSS_TELEMETRY_DATA_VOLUME:-${AELEV_DSS_COMPOSE_PROJECT:-aelev_deep_screening}_telemetry-data}
     external: ${AELEV_DSS_EXISTING_VOLUMES_EXTERNAL:-false}

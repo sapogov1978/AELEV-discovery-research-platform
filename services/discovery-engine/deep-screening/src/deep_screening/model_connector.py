@@ -8,17 +8,27 @@ import re
 import ssl
 from dataclasses import dataclass
 from datetime import UTC, datetime
-from enum import StrEnum
+from http.client import HTTPException
+from pathlib import Path
 from typing import Any, cast
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import (
     HTTPRedirectHandler,
-    HTTPSHandler,
     ProxyHandler,
     Request,
     build_opener,
 )
+
+from . import compute_admission
+from .compute_identity import (
+    ClientIdentity,
+    IdentityHTTPSHandler,
+    IdentityUnavailable,
+    PeerIdentityRejected,
+)
+from .compute_journal import Submission
+from .contracts import encode
 
 OWNER = "deep-screening"
 TASK = "SENSOR_SURFACE"
@@ -31,21 +41,8 @@ class ModelConnectorError(RuntimeError):
     """The configured model module did not satisfy the owned contract."""
 
 
-class ComputeMode(StrEnum):
-    """Explicit Deep Screening compute placement selected by its owner."""
-
-    LOCAL_RELEASE = "LOCAL_RELEASE"
-    REMOTE_PILOT = "REMOTE_PILOT"
-
-
-REQUIRED_CAPABILITIES = {
-    ComputeMode.LOCAL_RELEASE: frozenset({"INFERENCE", "LORA_ADAPTER"}),
-    ComputeMode.REMOTE_PILOT: frozenset({"INFERENCE", "REMOTE_PILOT"}),
-}
-FORBIDDEN_CAPABILITIES = {
-    ComputeMode.LOCAL_RELEASE: frozenset({"REMOTE_PILOT"}),
-    ComputeMode.REMOTE_PILOT: frozenset({"LORA_ADAPTER"}),
-}
+REQUIRED_CAPABILITIES = frozenset({"INFERENCE"})
+COMPUTE_MODE = "OPAQUE_PROVIDER"
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -59,24 +56,17 @@ class ModelConnector:
     release_digest: str | None
     timeout_seconds: float
     max_status_age_seconds: float
-    compute_mode: ComputeMode = ComputeMode.LOCAL_RELEASE
     context: ssl.SSLContext | None = None
     inference_timeout_seconds: float | None = None
+    identity: ClientIdentity | None = None
+    submission: Submission | None = None
 
     @classmethod
     def environment(cls) -> ModelConnector:
-        try:
-            compute_mode = ComputeMode(
-                os.environ.get(
-                    "AELEV_DSS_COMPUTE_MODE", ComputeMode.LOCAL_RELEASE
-                ).strip()
-            )
-        except ValueError as error:
-            raise ValueError("DSS_COMPUTE_MODE_INVALID") from error
         endpoint = os.environ.get("AELEV_DSS_MODEL_ENDPOINT", "").strip()
         release = os.environ.get("AELEV_DSS_MODEL_RELEASE_DIGEST", "").strip()
         if not endpoint:
-            return cls(None, None, 2.0, 30.0, compute_mode)
+            return cls(None, None, 2.0, 30.0)
         if not DIGEST.fullmatch(release):
             raise ValueError("DSS_MODEL_RELEASE_DIGEST_INVALID")
         parsed = urlsplit(endpoint)
@@ -97,15 +87,10 @@ class ModelConnector:
             or (parsed.scheme == "http" and not local_http)
         ):
             raise ValueError("DSS_MODEL_ENDPOINT_INVALID")
-        context: ssl.SSLContext | None = None
+        identity: ClientIdentity | None = None
         if parsed.scheme == "https":
-            root = os.environ["AELEV_DSS_MODEL_CLIENT_SECRET_ROOT"]
-            context = ssl.create_default_context(cafile=os.path.join(root, "ca.crt"))
-            context.minimum_version = ssl.TLSVersion.TLSv1_2
-            context.load_cert_chain(
-                os.path.join(root, "client.crt"),
-                os.path.join(root, "client.key"),
-            )
+            root = os.environ.get("AELEV_DSS_MODEL_CLIENT_SECRET_ROOT", "").strip()
+            identity = ClientIdentity(Path(root) if root else None, environment)
         return cls(
             endpoint=endpoint.rstrip("/"),
             release_digest=release,
@@ -115,8 +100,7 @@ class ModelConnector:
             max_status_age_seconds=float(
                 os.environ.get("AELEV_DSS_MODEL_STATUS_TTL_SECONDS", "30")
             ),
-            compute_mode=compute_mode,
-            context=context,
+            identity=identity,
             inference_timeout_seconds=float(
                 os.environ.get(
                     "AELEV_DSS_MODEL_INFERENCE_TIMEOUT_SECONDS",
@@ -127,15 +111,21 @@ class ModelConnector:
 
     @property
     def required_capabilities(self) -> frozenset[str]:
-        """Return the closed capability set for the configured mode."""
-        return REQUIRED_CAPABILITIES[self.compute_mode]
+        """Return the provider-neutral task capabilities exposed to DRP."""
+        return REQUIRED_CAPABILITIES
 
     def _request(self, path: str, body: bytes | None = None) -> dict[str, object]:
         if self.endpoint is None:
             raise ModelConnectorError("DSS_MODEL_NOT_CONFIGURED")
         handlers: list[Any] = [ProxyHandler({}), NoRedirect()]
-        if self.context is not None:
-            handlers.append(HTTPSHandler(context=self.context))
+        if urlsplit(self.endpoint).scheme == "https":
+            if self.identity is None:
+                raise ModelConnectorError("DSS_MODEL_CREDENTIALS_UNAVAILABLE")
+            try:
+                context, peer_id = self.identity.current()
+            except IdentityUnavailable:
+                raise ModelConnectorError("DSS_MODEL_CREDENTIALS_UNAVAILABLE") from None
+            handlers.append(IdentityHTTPSHandler(context, peer_id))
         request = Request(
             self.endpoint + path,
             data=body,
@@ -151,12 +141,19 @@ class ModelConnector:
             response = build_opener(*handlers).open(request, timeout=timeout)
         except HTTPError as error:
             response = error
-        except (OSError, URLError) as error:
+        except URLError as error:
+            if isinstance(error.reason, PeerIdentityRejected):
+                raise ModelConnectorError("DSS_MODEL_PEER_IDENTITY_REJECTED") from None
             raise ModelConnectorError("DSS_MODEL_UNREACHABLE") from error
-        with response:
-            payload = response.read(MAX_RESPONSE_BYTES + 1)
-            if response.status != 200 or len(payload) > MAX_RESPONSE_BYTES:
-                raise ModelConnectorError("DSS_MODEL_RESPONSE_INVALID")
+        except (OSError, HTTPException) as error:
+            raise ModelConnectorError("DSS_MODEL_UNREACHABLE") from error
+        try:
+            with response:
+                payload = response.read(MAX_RESPONSE_BYTES + 1)
+                if response.status != 200 or len(payload) > MAX_RESPONSE_BYTES:
+                    raise ModelConnectorError("DSS_MODEL_RESPONSE_INVALID")
+        except (OSError, HTTPException) as error:
+            raise ModelConnectorError("DSS_MODEL_UNREACHABLE") from error
         try:
             decoded = cast(object, json.loads(payload))
         except (UnicodeDecodeError, json.JSONDecodeError) as error:
@@ -170,9 +167,36 @@ class ModelConnector:
             return self._unavailable("NOT_CONFIGURED", "DSS_MODEL_NOT_CONFIGURED")
         try:
             value = self._request("/v1/status")
-            return self._validate_status(value)
+            validated = self._validate_status(value)
         except ModelConnectorError as error:
             return self._unavailable("UNREACHABLE", str(error))
+        if validated["state"] != "READY":
+            return validated
+        try:
+            admission = self._admission()
+        except compute_admission.AdmissionError as error:
+            return {
+                **validated,
+                "provider_state": "READY",
+                "state": "BLOCKED",
+                "blocker": str(error),
+                "admission_status": "NOT_ADMITTED",
+            }
+        return {
+            **validated,
+            "provider_state": "READY",
+            "admission_status": "QUALITY_ADMITTED",
+            "admission_id": admission.admission_id,
+            "admission_digest": admission.digest,
+            "image_digest": admission.image_digest,
+        }
+
+    def _admission(self) -> compute_admission.Admission:
+        from .research import INSTRUCTION_DIGEST
+
+        admission = compute_admission.environment(self.release_digest or "")
+        admission.require_scope(INSTRUCTION_DIGEST)
+        return admission
 
     def _validate_status(self, value: dict[str, object]) -> dict[str, object]:
         capabilities = value.get("capabilities")
@@ -189,10 +213,7 @@ class ModelConnector:
             or value.get("state") not in STATES
             or not isinstance(capabilities, list)
             or len(typed_capabilities) != len(cast(list[object], capabilities))
-            or not self.required_capabilities.issubset(typed_capabilities)
-            or not FORBIDDEN_CAPABILITIES[self.compute_mode].isdisjoint(
-                typed_capabilities
-            )
+            or frozenset(typed_capabilities) != self.required_capabilities
             or not isinstance(value.get("observed_at"), str)
         ):
             raise ModelConnectorError("DSS_MODEL_IDENTITY_OR_CAPABILITY_INVALID")
@@ -203,11 +224,13 @@ class ModelConnector:
             observed = datetime.fromisoformat(observed_at.replace("Z", "+00:00"))
         except ValueError as error:
             raise ModelConnectorError("DSS_MODEL_STATUS_INVALID") from error
+        if observed.tzinfo is None:
+            raise ModelConnectorError("DSS_MODEL_STATUS_INVALID")
         age = (datetime.now(UTC) - observed).total_seconds()
-        if observed.tzinfo is None or age < -5 or age > self.max_status_age_seconds:
+        if age < -5 or age > self.max_status_age_seconds:
             raise ModelConnectorError("DSS_MODEL_STATUS_STALE")
         return {
-            "compute_mode": self.compute_mode.value,
+            "compute_mode": COMPUTE_MODE,
             "state": value["state"],
             "blocker": value.get("blocker"),
             "release_digest": value["release_digest"],
@@ -217,7 +240,7 @@ class ModelConnector:
 
     def _unavailable(self, state: str, blocker: str) -> dict[str, object]:
         return {
-            "compute_mode": self.compute_mode.value,
+            "compute_mode": COMPUTE_MODE,
             "state": state,
             "blocker": blocker,
             "release_digest": None,
@@ -229,6 +252,10 @@ class ModelConnector:
         status = self.status()
         if status["state"] != "READY":
             raise ModelConnectorError(str(status["blocker"] or "DSS_MODEL_NOT_READY"))
+        try:
+            self._admission().require_scope(payload.get("instruction_digest"))
+        except compute_admission.AdmissionError as error:
+            raise ModelConnectorError(str(error)) from None
         request = {
             "schema_version": 1,
             "owner": OWNER,
@@ -237,10 +264,22 @@ class ModelConnector:
             "release_digest": self.release_digest,
             "input": payload,
         }
-        value = self._request(
-            "/v1/infer",
-            json.dumps(request, sort_keys=True, separators=(",", ":")).encode(),
-        )
+        body = encode(request)
+        if len(body) > 1024 * 1024:
+            raise ModelConnectorError("DSS_MODEL_REQUEST_TOO_LARGE")
+        if self.submission is not None:
+            self.submission.before_send(body)
+        try:
+            value = self._request("/v1/infer", body)
+        except ModelConnectorError as error:
+            if self.submission is not None and str(error) in {
+                "DSS_MODEL_CREDENTIALS_UNAVAILABLE",
+                "DSS_MODEL_PEER_IDENTITY_REJECTED",
+            }:
+                self.submission.not_sent(str(error))
+            raise
+        if self.submission is not None:
+            self.submission.received(value)
         if (
             value.get("schema_version") != 1
             or value.get("owner") != OWNER

@@ -36,6 +36,7 @@ from base_screening.skip_rechecks import (
 
 _LANGUAGE = re.compile(r"^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$")
 _INCOMING_ROUTE_STATES = ("DISCOVERED", "RUNNING", "RETRY_SCHEDULED")
+_WAITING_ROUTE_REASONS = ("POLICY_LOCALIZATION_PENDING",)
 
 
 class InputConflictError(RuntimeError):
@@ -189,12 +190,13 @@ class Repository:
             raise RuntimeError(f"schema is {version}, expected {SCHEMA_HEAD}")
 
     @staticmethod
-    def _reschedule_localization_waiters(
+    def reschedule_localization_waiters(
         connection: Connection,
         *,
         policy_id: str,
         version: int,
         language: str,
+        frontier_id: str | None = None,
     ) -> int:
         return int(
             connection.execute(
@@ -218,10 +220,14 @@ class Repository:
                     ), eligible AS (
                         SELECT latest.frontier_id
                         FROM latest_decision AS latest
-                        WHERE latest.reason_codes && ARRAY[
+                        WHERE (latest.reason_codes && ARRAY[
                                   'POLICY_CHANGED',
                                   'POLICY_LOCALIZATION_PENDING'
                               ]::text[]
+                              OR COALESCE(
+                                  latest.features ->> 'localization_status',
+                                  'NOT_REQUIRED'
+                              ) NOT IN ('READY', 'NOT_REQUIRED'))
                           AND EXISTS (
                               SELECT 1
                               FROM jsonb_array_elements_text(
@@ -244,14 +250,25 @@ class Repository:
                         updated_at = now()
                     FROM eligible
                     WHERE item.frontier_id = eligible.frontier_id
+                      AND (CAST(:frontier_id AS text) IS NULL
+                           OR item.frontier_id = :frontier_id)
                       AND item.state IN (
                           'SKIP', 'RECHECK', 'EXPLORE', 'EXPANDED'
                       )
+                      AND COALESCE((
+                          SELECT command.command_type
+                          FROM frontier_operator_command AS command
+                          WHERE command.frontier_id = item.frontier_id
+                            AND command.command_type IN ('ACCEPT', 'REJECT')
+                          ORDER BY command.recorded_at DESC, command.command_id DESC
+                          LIMIT 1
+                      ), '') <> 'REJECT'
                 """),
                 {
                     "policy_id": policy_id,
                     "version": version,
                     "language": language,
+                    "frontier_id": frontier_id,
                 },
             ).rowcount
         )
@@ -911,6 +928,7 @@ class Repository:
                     text("""
                         WITH routed AS MATERIALIZED (
                             SELECT item.state, item.skip_recheck_stage,
+                                   item.last_reason_code,
                                    item.processing_completed_at,
                                    EXISTS (
                                        SELECT 1
@@ -941,13 +959,19 @@ class Repository:
                             count(*) FILTER (
                                 WHERE NOT active_dispatch
                                   AND skip_recheck_stage IS NULL
-                                  AND state = ANY(:incoming_states)
+                                  AND (state = ANY(:incoming_states)
+                                       OR (state = 'RECHECK' AND COALESCE(
+                                           last_reason_code, ''
+                                       ) = ANY(:waiting_reasons)))
                             ) AS incoming,
                             count(*) FILTER (
                                 WHERE NOT active_dispatch
                                   AND (
                                       skip_recheck_stage IS NOT NULL
-                                      OR NOT state = ANY(:incoming_states)
+                                      OR NOT (state = ANY(:incoming_states)
+                                          OR (state = 'RECHECK' AND COALESCE(
+                                              last_reason_code, ''
+                                          ) = ANY(:waiting_reasons)))
                                   )
                             ) AS rejected,
                             count(*) FILTER (
@@ -958,7 +982,10 @@ class Repository:
                             count(*) FILTER (
                                 WHERE NOT active_dispatch
                                   AND (skip_recheck_stage IS NOT NULL
-                                       OR NOT state = ANY(:incoming_states))
+                                       OR NOT (state = ANY(:incoming_states)
+                                           OR (state = 'RECHECK' AND COALESCE(
+                                               last_reason_code, ''
+                                           ) = ANY(:waiting_reasons))))
                                   AND processing_completed_at
                                       >= now() - interval '1 hour'
                             ) AS rejected_last_hour,
@@ -970,13 +997,19 @@ class Repository:
                             count(*) FILTER (
                                 WHERE NOT active_dispatch
                                   AND (skip_recheck_stage IS NOT NULL
-                                       OR NOT state = ANY(:incoming_states))
+                                       OR NOT (state = ANY(:incoming_states)
+                                           OR (state = 'RECHECK' AND COALESCE(
+                                               last_reason_code, ''
+                                           ) = ANY(:waiting_reasons))))
                                   AND processing_completed_at
                                       >= now() - interval '24 hours'
                             ) AS rejected_last_24_hours
                         FROM routed
                     """),
-                    {"incoming_states": list(_INCOMING_ROUTE_STATES)},
+                    {
+                        "incoming_states": list(_INCOMING_ROUTE_STATES),
+                        "waiting_reasons": list(_WAITING_ROUTE_REASONS),
+                    },
                 )
                 .mappings()
                 .one()
@@ -1338,6 +1371,28 @@ class Repository:
                     )
         return self.frontier_details(frontier_id)
 
+    def reconcile_cancelled_delivery(
+        self,
+        delivery_id: str,
+        *,
+        actor_id: str,
+        idempotency_key: str,
+        expected_generation: int,
+        expected_payload_digest: str,
+        rationale: str,
+    ) -> dict[str, object]:
+        from base_screening.delivery_cancellation import reconcile
+
+        return reconcile(
+            self._engine,
+            delivery_id,
+            actor_id=actor_id,
+            idempotency_key=idempotency_key,
+            expected_generation=expected_generation,
+            expected_payload_digest=expected_payload_digest,
+            rationale=rationale,
+        )
+
     def record_operator_decision(
         self,
         frontier_id: str,
@@ -1510,13 +1565,17 @@ class Repository:
                 from base_screening.handoff_dispatch import dispatch_operator_accept
 
                 if basis_decision_id is not None:
-                    dispatch_operator_accept(
+                    job_id = dispatch_operator_accept(
                         connection,
                         decision_id=str(basis_decision_id),
                         command_id=command_id,
                     )
-                    next_state = "EXPLORE"
-                    reason_code = "OPERATOR_ACCEPTED"
+                    next_state = "EXPLORE" if job_id is not None else "RECHECK"
+                    reason_code = (
+                        "OPERATOR_ACCEPTED"
+                        if job_id is not None
+                        else "POLICY_LOCALIZATION_PENDING"
+                    )
                 elif item["state"] == "RUNNING":
                     preserve_active_read = True
                     next_state = "RUNNING"
@@ -1579,7 +1638,8 @@ class Repository:
                     """),
                     {
                         "state": next_state,
-                        "schedule_now": next_state == "RECHECK",
+                        "schedule_now": next_state == "RECHECK"
+                        and reason_code != "POLICY_LOCALIZATION_PENDING",
                         "skip_recheck_stage": operator_skip_stage,
                         "skip_recheck_seconds": operator_skip_seconds,
                         "reason_code": reason_code,
@@ -1657,7 +1717,10 @@ class Repository:
                    CASE
                        WHEN active_dispatch.active THEN 'FORWARDED'
                        WHEN item.skip_recheck_stage IS NULL
-                            AND item.state = ANY(:incoming_states) THEN 'INCOMING'
+                            AND (item.state = ANY(:incoming_states)
+                                 OR (item.state = 'RECHECK' AND COALESCE(
+                                     item.last_reason_code, ''
+                                 ) = ANY(:waiting_reasons))) THEN 'INCOMING'
                        ELSE 'REJECTED'
                    END AS route,
                    EXISTS (
@@ -1717,14 +1780,20 @@ class Repository:
                     :scope = 'incoming'
                     AND active_dispatch.active IS NULL
                     AND item.skip_recheck_stage IS NULL
-                    AND item.state = ANY(:incoming_states)
+                    AND (item.state = ANY(:incoming_states)
+                         OR (item.state = 'RECHECK' AND COALESCE(
+                             item.last_reason_code, ''
+                         ) = ANY(:waiting_reasons)))
                 )
                 OR (
                     :scope = 'rejected'
                     AND active_dispatch.active IS NULL
                     AND (
                         item.skip_recheck_stage IS NOT NULL
-                        OR NOT item.state = ANY(:incoming_states)
+                        OR NOT (item.state = ANY(:incoming_states)
+                            OR (item.state = 'RECHECK' AND COALESCE(
+                                item.last_reason_code, ''
+                            ) = ANY(:waiting_reasons)))
                     )
                 )
               )
@@ -1753,6 +1822,7 @@ class Repository:
                     "search": search_pattern(search),
                     "scope": scope,
                     "incoming_states": list(_INCOMING_ROUTE_STATES),
+                    "waiting_reasons": list(_WAITING_ROUTE_REASONS),
                     "limit": limit,
                     "offset": offset,
                 },
@@ -1818,7 +1888,10 @@ class Repository:
                 OR (
                     :scope = 'incoming'
                     AND item.skip_recheck_stage IS NULL
-                    AND item.state = ANY(:incoming_states)
+                    AND (item.state = ANY(:incoming_states)
+                         OR (item.state = 'RECHECK' AND COALESCE(
+                             item.last_reason_code, ''
+                         ) = ANY(:waiting_reasons)))
                     AND NOT EXISTS (
                         SELECT 1 FROM cascade_dispatch AS dispatch
                         WHERE dispatch.frontier_id = item.frontier_id
@@ -1831,7 +1904,10 @@ class Repository:
                     :scope = 'rejected'
                     AND (
                         item.skip_recheck_stage IS NOT NULL
-                        OR NOT item.state = ANY(:incoming_states)
+                        OR NOT (item.state = ANY(:incoming_states)
+                            OR (item.state = 'RECHECK' AND COALESCE(
+                                item.last_reason_code, ''
+                            ) = ANY(:waiting_reasons)))
                     )
                     AND NOT EXISTS (
                         SELECT 1 FROM cascade_dispatch AS dispatch
@@ -1861,6 +1937,7 @@ class Repository:
                         "search": search_pattern(search),
                         "scope": scope,
                         "incoming_states": list(_INCOMING_ROUTE_STATES),
+                        "waiting_reasons": list(_WAITING_ROUTE_REASONS),
                     },
                 ).scalar_one()
             )
@@ -1882,7 +1959,10 @@ class Repository:
                            CASE
                                WHEN active_dispatch.active THEN 'FORWARDED'
                                WHEN item.skip_recheck_stage IS NULL
-                                    AND item.state = ANY(:incoming_states)
+                                    AND (item.state = ANY(:incoming_states)
+                                         OR (item.state = 'RECHECK' AND COALESCE(
+                                             item.last_reason_code, ''
+                                         ) = ANY(:waiting_reasons)))
                                    THEN 'INCOMING'
                                ELSE 'REJECTED'
                            END AS route,
@@ -1928,6 +2008,7 @@ class Repository:
                     {
                         "frontier_id": frontier_id,
                         "incoming_states": list(_INCOMING_ROUTE_STATES),
+                        "waiting_reasons": list(_WAITING_ROUTE_REASONS),
                     },
                 )
                 .mappings()
@@ -2275,6 +2356,9 @@ class Repository:
     ) -> None:
         if result.state not in {"SKIP", "RECHECK", "EXPLORE"}:
             raise ValueError("triage result state is invalid")
+        localization_waiting = "POLICY_LOCALIZATION_PENDING" in result.reason_codes
+        if localization_waiting:
+            recheck_seconds = None
         effective_skip_stage = (
             next_skip_recheck_stage(lease.skip_recheck_stage)
             if result.state == "SKIP"
@@ -2290,6 +2374,40 @@ class Repository:
         with self._engine.begin() as connection:
             connection.execute(text("SET LOCAL statement_timeout = '1500ms'"))
             connection.execute(text("SET LOCAL lock_timeout = '1s'"))
+            ready_localizations = []
+            if localization_waiting:
+                languages = sorted(
+                    {
+                        canonical_language(language)
+                        for field in ("detected_languages", "declared_languages")
+                        for language in _string_sequence(
+                            result.extracted_features.get(field)
+                        )
+                    }
+                )
+                # Lock localization before frontier, matching the event consumer.
+                # READY either commits before this read or wakes the saved waiter.
+                localizations = connection.execute(
+                    text("""
+                        SELECT localized.policy_id, localized.version,
+                               localized.language, localized.state
+                        FROM localized_subject_profile AS localized
+                        JOIN exploration_policy AS policy
+                          ON policy.policy_id = localized.policy_id
+                         AND policy.version = localized.version
+                        WHERE policy.pms_policy_ref = :policy_ref
+                          AND localized.language = ANY(:languages)
+                        ORDER BY localized.language
+                        FOR SHARE OF localized
+                    """),
+                    {
+                        "policy_ref": result.policy_version,
+                        "languages": languages,
+                    },
+                ).mappings()
+                ready_localizations = [
+                    row for row in localizations if row["state"] == "READY"
+                ]
             owned = connection.execute(
                 text("""
                     SELECT frontier_id FROM frontier_item
@@ -2588,10 +2706,13 @@ class Repository:
                         """),
                         {
                             "state": "EXPLORE" if job_id is not None else "RECHECK",
-                            "schedule_later": job_id is None,
+                            "schedule_later": job_id is None
+                            and not localization_waiting,
                             "reason_code": (
                                 "OPERATOR_ACCEPTED"
                                 if job_id is not None
+                                else "POLICY_LOCALIZATION_PENDING"
+                                if localization_waiting
                                 else "OPERATOR_ACCEPT_PENDING_MATERIAL"
                             ),
                             "frontier_id": lease.frontier_id,
@@ -2625,7 +2746,7 @@ class Repository:
                             ),
                         },
                     )
-            elif result.state == "SKIP":
+            elif result.state == "SKIP" or localization_waiting:
                 from base_screening.handoff_dispatch import cancel_dispatches
 
                 cancel_dispatches(
@@ -2637,6 +2758,14 @@ class Repository:
                 from base_screening.handoff_dispatch import dispatch_decision
 
                 dispatch_decision(connection, decision_id)
+            for localization in ready_localizations:
+                self.reschedule_localization_waiters(
+                    connection,
+                    policy_id=str(localization["policy_id"]),
+                    version=int(localization["version"]),
+                    language=str(localization["language"]),
+                    frontier_id=lease.frontier_id,
+                )
 
     def heartbeat_frontier(
         self,

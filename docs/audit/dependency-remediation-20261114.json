@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "status": "NATIVE_REGRESSION_PASS_RELEASE_PENDING",
+  "date": "2026-11-14",
+  "advisory": "https://github.com/advisories/GHSA-mf5v-w3w3-f6cg",
+  "package": "opentelemetry-api",
+  "before": "1.45.1",
+  "after": "1.45.2",
+  "compatible_sdk_and_exporter_updated": true,
+  "lock_scope": {"changed_opentelemetry_packages_per_owner": 8, "unrelated_package_records_and_artifact_hashes_unchanged": true, "poetry_check_lock": "PASS"},
+  "native_checks": {
+    "source": "public working-tree snapshots; no working credentials or runtime data",
+    "platform": "linux/arm64",
+    "python": "3.13.7",
+    "os": "Debian Bookworm",
+    "installed_api_sdk_otlp_http_exporter": "1.45.2",
+    "network": "none",
+    "cases": [
+      {"owner": "advance-screening", "passed": 324, "skipped": 92, "failures": 0, "errors": 0, "image": "sha256:a6e5f8d12ecd830408028cbb15156a17163e78e27e5aca1ba1ae95b90f0ea355"},
+      {"owner": "base-screening", "passed": 409, "skipped": 103, "failures": 0, "errors": 0, "image": "sha256:a207f1969e92c39416fa612e22fe914ec23d99f303d7487aa5c37eff9396afff"},
+      {"owner": "zone-ingestion", "passed": 149, "skipped": 7, "failures": 0, "errors": 0, "image": "sha256:2cd531463c5077ea82b2c0953cc246251fb5dd963b49c7058666c7467538b1e5"},
+      {"owner": "policy-management", "passed": 67, "skipped": 13, "failures": 0, "errors": 0, "image": "sha256:84e7e57f1c17c582d2b5b5e9eb79d4c7e546a20331abd59c60006be44dbcb81e"}
+    ],
+    "passed": 949,
+    "skipped": 215,
+    "skip_scope": "Docker/Compose or external database acceptance; not counted as passed"
+  },
+  "hosted_drp_audit": "PENDING",
+  "infrastructure_dependency_upgrade": "PENDING_PUBLISHED_INFRASTRUCTURE_RELEASE",
+  "working_runtime_switched": false,
+  "queue_resume_issued": false,
+  "inference_requested": false,
+  "whole_platform_ready": false
+}

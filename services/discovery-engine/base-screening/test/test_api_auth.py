@@ -116,6 +116,7 @@ def test_swagger_groups_routes_by_operator_area() -> None:
         "frontier",
         "workers",
         "metrics",
+        "delivery",
     ]
     assert schema["paths"]["/healthz"]["get"]["tags"] == ["default"]
     assert schema["paths"]["/readyz"]["get"]["tags"] == ["default"]
@@ -136,6 +137,8 @@ def test_swagger_groups_routes_by_operator_area() -> None:
                 expected_tag = "processes"
             elif path.startswith("/workers"):
                 expected_tag = "workers"
+            elif path.startswith("/deliveries/"):
+                expected_tag = "delivery"
             else:
                 raise AssertionError(f"route has no operator area: {path}")
             assert operation["tags"] == [expected_tag]

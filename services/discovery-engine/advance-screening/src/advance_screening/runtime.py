@@ -175,26 +175,14 @@ def run_role(repository: Repository, role: str) -> None:
     from .transport import Intake, Outbox
     from .worker import Worker, run
 
-    if role == "trainer":
-        from .trainer import Trainer
-
-        trainer = Trainer(repository, qwen_only=True)
-        run(
-            repository,
-            role,
-            trainer.once,
-            controlled=False,
-            worker_id=trainer.worker_id,
-        )
-        return
     if role == "worker":
-        from .qwen import QwenScreener
+        from .compute_provider import OpaqueComputeProvider
 
         worker = Worker(
             repository,
             Path(getenv("AELEV_ASC_MODEL_FILE", "/run/model/release.json")),
             getenv("AELEV_ASC_MODEL_DIGEST", ""),
-            loader=QwenScreener,
+            loader=OpaqueComputeProvider,
         )
         run(repository, role, worker.once, controlled=False, worker_id=worker.worker_id)
         return

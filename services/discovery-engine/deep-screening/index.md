@@ -4,9 +4,8 @@
 |---|---|
 | Назначение, состав и быстрый запуск | [README.md](README.md) |
 | Предметный конвейер, вычислительный контракт и запрет исполнения снятой модели | [SPEC.md](SPEC.md) |
-| Требуемые возможности провайдера, состояние допуска выпуска и собственная LoRA | [model-selection.json](model-selection.json) |
+| Нейтральный контракт задачи и состояние допуска непрозрачного провайдера | [model-selection.json](model-selection.json) |
 | Самостоятельная вычислительная станция | [compute-runtime/README.md](compute-runtime/README.md), `compose.compute.yml` |
-| Точный шлюз режима `REMOTE_PILOT` | [compute-module/remote-pilot/README.md](compute-module/remote-pilot/README.md) |
 | Текущее состояние, сохранение данных и ворота нового запуска | [USER_MANUAL.md](USER_MANUAL.md) |
 | Незавершённые работы | [TASKS.md](TASKS.md) |
 | История изменений | [CHANGELOG.md](CHANGELOG.md) |

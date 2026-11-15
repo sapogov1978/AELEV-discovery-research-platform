@@ -23,7 +23,7 @@ flowchart LR
     Workers -->|exact mTLS grant| Egress["Public Egress Gateway"]
     Egress -->|validated DNS/IP + HTTPS| Public["Public Web"]
     Workers -->|owner credentials| Stores["PostgreSQL / MinIO / owner SQLite"]
-    Workers -->|bounded model protocol| Compute["External model station"]
+    Workers -->|bounded task protocol| Compute["Opaque compute provider"]
     Workload["Service workload"] -->|Workload API| SPIRE["SPIRE"]
     SPIRE -->|short-lived X.509-SVID| Workload
     Secrets["Owner secret mechanism"] -->|read-only files| Workload
@@ -35,7 +35,7 @@ flowchart LR
 | Сервис → Kafka | event key, headers, schema, offset | exact topic ACL, schema compatibility, owner, idempotency, `read_committed` | quarantine либо отсутствие commit |
 | Worker → Public Egress Gateway | URL, DNS answer, redirect, client identity | exact grant, URI SAN, scheme, DNS/IP after every resolution and redirect, special-use deny | deny без прямого обхода egress |
 | Сервис → хранилище | SQL/object key/path | owner credentials, bound values, quoted closed identifiers, digest and generation | transaction rollback или blocked readiness |
-| Control → model station | release descriptor, input package, response | exact release/model/config digest, mTLS identity, timeout and reconciliation | dependent work remains unavailable |
+| Control → compute provider | release descriptor, bounded task input, response | exact release digest, mTLS identity, timeout and reconciliation | dependent work remains unavailable |
 | Operator helper → Docker | exact local daemon and owner objects | explicit root-equivalent approval, immutable helper image, exact labels/volumes, no network | refuse before first daemon call |
 
 ## STRIDE и защитные меры
@@ -55,7 +55,7 @@ flowchart LR
 
 - Оператор с root-equivalent доступом к Docker может обойти контейнерные ограничения; такие операции допустимы только на доверенной административной машине и не становятся runtime API.
 - Локальный quickstart создаёт локальную PKI и не доказывает защищённость внешнего issuer, HSM/KMS, registry или multi-host сети.
-- Внешняя model station остаётся отдельной зоной доверия; отсутствие закреплённого выпуска, identity или bounded live test блокирует зависимую обработку.
+- Внешний opaque compute provider остаётся отдельной зоной доверия; отсутствие закреплённого выпуска, identity или bounded live test блокирует зависимую обработку.
 - Текущий продукт поддерживает только изолированную установку одного владельца; совместное multi-tenant размещение не допускается без нового ADR и контрактов tenant isolation.
 - До появления подписанных SBOM и image-scan evidence release не проходит supply-chain gate независимо от результата unit tests.
 

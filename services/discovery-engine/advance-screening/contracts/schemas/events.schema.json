@@ -2392,6 +2392,168 @@
           }
         }
       ]
+    },
+    "ConnectorBuildRequestRevoked": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recorded_at",
+        "schema_version",
+        "provenance",
+        "revocation_id",
+        "connector_build_request_id",
+        "source_candidate_id",
+        "source_candidate_revision",
+        "policy_decision_id",
+        "reason"
+      ],
+      "properties": {
+        "recorded_at": {
+          "$ref": "common.schema.json#/$defs/Rfc3339"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "provenance": {
+          "$ref": "common.schema.json#/$defs/Provenance"
+        },
+        "revocation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "connector_build_request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_candidate_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_candidate_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "policy_decision_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operator_relevance_decision_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "properties": {
+            "provenance": {
+              "allOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/Provenance"
+                },
+                {
+                  "properties": {
+                    "owner_context": {
+                      "const": "WEB_DISCOVERY_CRAWLER"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "ConnectorBuildRequestedV4": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recorded_at",
+        "schema_version",
+        "provenance",
+        "connector_build_request_id",
+        "source_candidate_id",
+        "source_candidate_revision",
+        "frontier_id",
+        "page_url",
+        "policy_decision_id",
+        "admission_basis",
+        "page_evidence"
+      ],
+      "properties": {
+        "recorded_at": {
+          "$ref": "common.schema.json#/$defs/Rfc3339"
+        },
+        "schema_version": {
+          "const": "4.0.0"
+        },
+        "provenance": {
+          "$ref": "common.schema.json#/$defs/Provenance"
+        },
+        "connector_build_request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_candidate_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_candidate_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "frontier_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "page_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "policy_decision_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operator_relevance_decision_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "admission_basis": {
+          "enum": [
+            "AUTOMATIC_POLICY",
+            "OPERATOR_ACCEPT"
+          ]
+        },
+        "page_evidence": {
+          "$ref": "common.schema.json#/$defs/StructuredValue"
+        },
+        "delegation_guard": {
+          "$ref": "discovery-cascade.schema.json#/$defs/DelegationGuard"
+        }
+      },
+      "allOf": [
+        {
+          "properties": {
+            "provenance": {
+              "allOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/Provenance"
+                },
+                {
+                  "properties": {
+                    "owner_context": {
+                      "const": "WEB_DISCOVERY_CRAWLER"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
     }
   }
 }

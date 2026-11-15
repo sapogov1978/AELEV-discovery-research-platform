@@ -51,10 +51,10 @@ def test_description_declares_only_owner_controlled_functional_section(
         ],
         "components": [
             {
-                "id": "api",
+                "id": "api-storage",
                 "title": {
-                    "ru": "API и входная проекция",
-                    "en": "API and input projection",
+                    "ru": "API и собственное хранилище",
+                    "en": "API and owned storage",
                 },
             },
             {
@@ -96,7 +96,7 @@ def test_probe_uses_only_owner_private_endpoints() -> None:
 
     assert state == "ONLINE"
     assert [component["id"] for component in components] == [
-        "api",
+        "api-storage",
         "model-connector",
         "ui",
     ]

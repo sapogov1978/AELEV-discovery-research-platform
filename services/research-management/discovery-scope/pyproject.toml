@@ -8,10 +8,11 @@ version = "0.1.0"
 description = "AELEV owner of the Discovery research scope and exact user targets"
 requires-python = ">=3.13"
 dependencies = [
-    "aelev-platform-ui-client==1.1.1",
+    "aelev-platform-ui-client==1.1.2",
     "alembic==1.16.5",
     "confluent-kafka==2.11.1",
     "psycopg[binary]==3.2.9",
+    "PyJWT[crypto]==2.15.1",
     "SQLAlchemy==2.0.43",
 ]
 
@@ -19,7 +20,7 @@ dependencies = [
 package-mode = false
 
 [tool.poetry.dependencies]
-aelev-platform-ui-client = {path = "vendor/aelev_platform_ui_client-1.1.1-py3-none-any.whl"}
+aelev-platform-ui-client = {path = "vendor/aelev_platform_ui_client-1.1.2-py3-none-any.whl"}
 
 [tool.poetry.group.dev.dependencies]
 pyright = "1.1.414"

@@ -1,5 +1,7 @@
 # История изменений Advance Screening UI
 
+- 2026-11-09: карточка вычисления показывает только opaque provider status, task, capability и exact release digest. Удалены состояние/команда обучения, provider/model family, quantization и старые Qwen blockers; `ASC_COMPUTE_*` закрыто блокирует `RESUME`, а недостоверная связь отображается как `UNKNOWN`.
+
 - 2026-10-29: исправлена регрессия каскада `PlatformPage`: SDK 0.1.4 предоставляет фактический digest `/presentation/v6.css`, а платформенный слой применяется после предметных стилей и снова проходит встроенный handshake.
 
 - 2026-10-29: отдельный `FilterOwnerPage` заменён единым `PlatformPage` и `/presentation/v6.css` из SDK Platform UI 0.1.3; модель, очереди, решения, диалог и API не изменены.

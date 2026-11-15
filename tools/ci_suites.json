@@ -2,23 +2,11 @@
   "schema_version": 1,
   "python": [
     {
-      "path": "services/discovery-engine/advance-screening/cuda-training-runtime",
-      "mode": "lock-only"
-    },
-    {
       "path": "services/discovery-engine/advance-screening",
       "mode": "pytest"
     },
     {
-      "path": "services/discovery-engine/advance-screening/training-runtime",
-      "mode": "lock-only"
-    },
-    {
       "path": "services/discovery-engine/base-screening",
-      "mode": "pytest"
-    },
-    {
-      "path": "services/discovery-engine/deep-screening/compute-module/remote-pilot",
       "mode": "pytest"
     },
     {

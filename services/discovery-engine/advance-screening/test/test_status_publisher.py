@@ -58,12 +58,12 @@ def test_model_component_state_distinguishes_stopped_from_unknown() -> None:
     assert model_component_state({"status": "ADMITTED", "blocker": None}) == "ONLINE"
     assert (
         model_component_state(
-            {"status": "BLOCKED", "blocker": "ASC_QWEN_HOST_STATUS_UNAVAILABLE"}
+            {"status": "BLOCKED", "blocker": "ASC_COMPUTE_UNREACHABLE"}
         )
-        == "OFFLINE"
+        == "UNKNOWN"
     )
     assert (
-        model_component_state({"status": "BLOCKED", "blocker": "ASC_QWEN_HOST_STOPPED"})
+        model_component_state({"status": "BLOCKED", "blocker": "ASC_COMPUTE_STOPPED"})
         == "OFFLINE"
     )
     assert (

@@ -146,6 +146,12 @@ def test_swagger_groups_all_job_operations_in_one_section() -> None:
         ("/jobs/{job_id}", "get"),
         ("/jobs/{job_id}/evidence", "get"),
         ("/jobs/{job_id}/decision", "post"),
+        ("/jobs/{job_id}/compute-submissions", "get"),
+        ("/jobs/{job_id}/compute-submissions/{submission_id}", "get"),
+        (
+            "/jobs/{job_id}/compute-submissions/{submission_id}/reconciliation",
+            "post",
+        ),
     }
     actual: set[tuple[str, str]] = set()
     for path, operations in schema["paths"].items():
@@ -198,7 +204,7 @@ def test_legacy_delivery_is_separate_from_current_publication_in_swagger() -> No
 
 
 @pytest.mark.parametrize(
-    "path", ["/jobs/{job_id}/decision", "/model/training", "/processes/{role}/commands"]
+    "path", ["/jobs/{job_id}/decision", "/processes/{role}/commands"]
 )
 def test_command_key_is_not_operator_input_in_openapi(path: str) -> None:
     browser, _ = client(frozenset())
@@ -279,67 +285,6 @@ def test_process_command_without_key_requires_operator_permission() -> None:
         == 403
     )
     repository.processes.command.assert_not_called()
-
-
-def test_training_generates_a_backend_key_and_preserves_saved_client_key(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    browser, repository = client(frozenset({"discovery.web.operator"}))
-    repository.mode = "SERVICE"
-    repository.engine = Mock()
-    training = Mock()
-    training.request.return_value = {"state": "PENDING", "job_id": "training"}
-    monkeypatch.setattr(
-        "advance_screening.api.TrainingService", Mock(return_value=training)
-    )
-    body = {"expected_corpus_digest": "sha256:" + "a" * 64}
-    headers = {"Authorization": "Bearer opaque"}
-    assert browser.post("/model/training", json=body).status_code == 401
-    training.request.assert_not_called()
-    assert (
-        browser.post("/model/training", headers=headers, json=body).status_code == 202
-    )
-    generated = training.request.call_args.kwargs["idempotency_key"]
-    assert UUID(generated).version == 4
-    assert training.request.call_args.kwargs["actor"] == "operator"
-    assert (
-        training.request.call_args.kwargs["expected_corpus_digest"]
-        == body["expected_corpus_digest"]
-    )
-    assert (
-        browser.post(
-            "/model/training",
-            headers={**headers, "Idempotency-Key": "saved-training-key"},
-            json=body,
-        ).status_code
-        == 202
-    )
-    assert training.request.call_args.kwargs["idempotency_key"] == "saved-training-key"
-
-
-@pytest.mark.parametrize("key", ["", "x" * 161])
-def test_invalid_optional_training_key_is_rejected(key: str) -> None:
-    browser, repository = client(frozenset({"discovery.web.operator"}))
-    repository.mode = "SERVICE"
-    assert (
-        browser.post(
-            "/model/training",
-            headers={"Authorization": "Bearer opaque", "Idempotency-Key": key},
-            json={"expected_corpus_digest": "sha256:" + "a" * 64},
-        ).status_code
-        == 422
-    )
-
-
-def test_headerless_training_keeps_preview_and_permission_guards() -> None:
-    body = {"expected_corpus_digest": "sha256:" + "a" * 64}
-    headers = {"Authorization": "Bearer opaque"}
-    denied, _ = client(frozenset({"foreign.operator"}))
-    assert denied.post("/model/training", headers=headers, json=body).status_code == 403
-    preview, _ = client(frozenset({"discovery.web.operator"}))
-    assert (
-        preview.post("/model/training", headers=headers, json=body).status_code == 409
-    )
 
 
 def test_decision_generates_a_backend_key_and_preserves_saved_client_key(

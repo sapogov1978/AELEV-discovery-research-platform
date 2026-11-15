@@ -1,1 +1,1 @@
-"""Expert screening; execution awaits the service-owned Qwen provider."""
+"""Expert screening with a service-owned opaque compute boundary."""

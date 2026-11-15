@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-14",
+  "status": "THREE_RELEASED_PROVIDERS_NATIVE_SVID_TRANSPORT_VERIFIED",
+  "environment": "test",
+  "physical_nodes": 1,
+  "native_spire_source_identical_between_attempts": true,
+  "results": [
+    {
+      "owner": "translator-service",
+      "provider_image": "ghcr.io/sapogov1978/aelev-translation-provider@sha256:9d1929bbf30c510f902b3ff2a80a905025ffe42ec915102d316385c02a9bcd9a",
+      "provider_source": "846381021f53421d6046d8622c2b12e61277ffd7",
+      "client_image": "sha256:6079e5f808c796c13bde1349e0edfc4037bba57b0096f0ed1cab37f416866f81",
+      "client_signed_release": false,
+      "owner_status": {
+        "state": "READY",
+        "http_status": 200
+      },
+      "native_svid_environment": "test",
+      "delivery": "spire-file-v1",
+      "native_registration_and_export": true,
+      "separate_agents_and_networks": true,
+      "provider_worker_shared_volume": false,
+      "anonymous_rejected": true,
+      "same_ca_foreign_identity_rejected": true,
+      "native_renewal_pass": true,
+      "before_serial": "202622615022906855782140812204376827451",
+      "after_serial": "213140925695734290170183589711570144428",
+      "delivery_withdrawal_rejected": true,
+      "delivery_recovery_pass": true,
+      "provider_container_preserved": true,
+      "inference_requested": false,
+      "queue_resume_issued": false,
+      "permanent_production_identity_admitted": false,
+      "physical_multihost_proven": false,
+      "status": "PASS"
+    },
+    {
+      "owner": "advance-screening",
+      "provider_image": "ghcr.io/sapogov1978/aelev-advance-screening-provider@sha256:e39ff8422fd0dcdea3d947c28d2db41e9618713b1a43c3118554b361a4db8662",
+      "provider_source": "e7fb2530bb2e2b3ef187501b33c715a836cc1f9e",
+      "client_image": "sha256:a6e5f8d12ecd830408028cbb15156a17163e78e27e5aca1ba1ae95b90f0ea355",
+      "client_signed_release": false,
+      "owner_status": {
+        "schema_version": 1,
+        "owner": "advance-screening",
+        "task": "SITE_RELEVANCE",
+        "release_digest": "sha256:86f668d8bbf64a0eb88127e2740f1f94fbec0514f99d607494509661acbed982",
+        "state": "READY",
+        "blocker": null,
+        "capabilities": [
+          "INFERENCE"
+        ],
+        "observed_at": "2026-11-14T04:16:31.640364Z"
+      },
+      "native_svid_environment": "test",
+      "delivery": "spire-file-v1",
+      "native_registration_and_export": true,
+      "separate_agents_and_networks": true,
+      "provider_worker_shared_volume": false,
+      "anonymous_rejected": true,
+      "same_ca_foreign_identity_rejected": true,
+      "native_renewal_pass": true,
+      "before_serial": "335242962335137196662509863767136969284",
+      "after_serial": "79049331887962089150630487609538247720",
+      "delivery_withdrawal_rejected": true,
+      "delivery_recovery_pass": true,
+      "provider_container_preserved": true,
+      "inference_requested": false,
+      "queue_resume_issued": false,
+      "permanent_production_identity_admitted": false,
+      "physical_multihost_proven": false,
+      "status": "PASS"
+    },
+    {
+      "owner": "deep-screening",
+      "provider_image": "ghcr.io/sapogov1978/aelev-deep-screening-provider@sha256:f9f732515f66855d4b3744b682276e1d99ff3f2f9fa1d327e0353109a22ab213",
+      "provider_source": "af4968b7cca397261a98d1b2c5d22cff6e3b1260",
+      "client_image": "sha256:c00020bf7d945aa2090a52f575d59e487c30b0ea8ae91db42b20c7f41e74b6fb",
+      "client_signed_release": false,
+      "owner_status": {
+        "compute_mode": "OPAQUE_PROVIDER",
+        "state": "BLOCKED",
+        "blocker": "DSS_COMPUTE_ADMISSION_MISSING",
+        "release_digest": "sha256:f979b5590a85d75741c2382b4be299ab9cdcd6c0cf3c578394b1046fdc8437b7",
+        "capabilities": [
+          "INFERENCE"
+        ],
+        "observed_at": "2026-11-14T04:45:09.543305Z",
+        "provider_state": "READY",
+        "admission_status": "NOT_ADMITTED"
+      },
+      "native_svid_environment": "test",
+      "delivery": "spire-file-v1",
+      "native_registration_and_export": true,
+      "separate_agents_and_networks": true,
+      "provider_worker_shared_volume": false,
+      "anonymous_rejected": true,
+      "same_ca_foreign_identity_rejected": true,
+      "native_renewal_pass": true,
+      "before_serial": "44060940498190564437697113060795839655",
+      "after_serial": "61906881356446508241155914166155430896",
+      "delivery_withdrawal_rejected": true,
+      "delivery_recovery_pass": true,
+      "provider_container_preserved": true,
+      "inference_requested": false,
+      "queue_resume_issued": false,
+      "permanent_production_identity_admitted": false,
+      "physical_multihost_proven": false,
+      "status": "PASS"
+    }
+  ],
+  "evidence_sha256": {
+    "attempt1": "2e05fab730a9920f49c048780728626f00efbe04ec3da04eb64941f6b180a9b8",
+    "attempt2": "23471ca299a2d34f0450c8f5c322a1b502395ec5f21e6fcc56af28a76230d7ab"
+  },
+  "failed_attempt_retained": {
+    "owner": "deep-screening",
+    "cause": "MACOS_IDLE_SLEEP_EXCEEDED_TEST_NODE_SVID_TTL",
+    "sleep_local": "2026-11-14T05:21:27+01:00",
+    "wake_local": "2026-11-14T05:26:27+01:00",
+    "ttl_seconds": 300,
+    "retry": "Deep only, process-scoped caffeinate, unchanged TTL"
+  },
+  "inference_requested": false,
+  "working_runtime_switched": false,
+  "queue_resume_issued": false,
+  "production_ready": false,
+  "open_gates": [
+    "signed final worker and infrastructure releases",
+    "permanent production identities and grants",
+    "owner quality admission for actual policy scopes",
+    "current policy and queue E2E",
+    "two independent physical nodes",
+    "complete five repository installation and recovery acceptance"
+  ]
+}
