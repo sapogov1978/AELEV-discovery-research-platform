@@ -154,6 +154,56 @@ class InfrastructureUpgradeTest(unittest.TestCase):
                     path.write_bytes(previous)
         self.assertEqual(self.private_state(), self.private)
 
+    @unittest.skipIf(os.name == "nt", "POSIX permission bits are required")
+    def test_mode_only_change_and_rollback_preserve_public_inode(self) -> None:
+        path = self.home / "stable.txt"
+        path.chmod(0o600)
+        original = path.stat()
+        self.run_upgrade()
+        self.assertEqual(path.stat().st_mode & 0o777, 0o644)
+        self.assertEqual(path.stat().st_ino, original.st_ino)
+        self.assertEqual(path.stat().st_mtime_ns, original.st_mtime_ns)
+        self.run_upgrade(rollback=True)
+        self.assertEqual(path.stat().st_mode & 0o777, 0o600)
+        self.assertEqual(path.stat().st_ino, original.st_ino)
+        self.assertEqual(path.stat().st_mtime_ns, original.st_mtime_ns)
+        self.assertEqual(path.read_bytes(), b"stable\n")
+        self.assertEqual(self.private_state(), self.private)
+
+    @unittest.skipIf(os.name == "nt", "POSIX permission bits are required")
+    def test_interrupted_mode_change_replays_or_rolls_back_without_download(
+        self,
+    ) -> None:
+        for rollback in (False, True):
+            with self.subTest(rollback=rollback):
+                path = self.home / "stable.txt"
+                path.chmod(0o600)
+                original = path.stat()
+                update_mode = migration.update_public_mode
+
+                def interrupt(target: Path, mode: int) -> None:
+                    update_mode(target, mode)
+                    if target == path:
+                        raise OSError("injected after mode change")
+
+                with mock.patch.object(
+                    migration, "update_public_mode", side_effect=interrupt
+                ):
+                    with self.assertRaisesRegex(OSError, "injected"):
+                        self.run_upgrade()
+                with self.assertRaisesRegex(ValueError, "UPGRADE_PENDING"):
+                    dependency.ensure(self.root)
+                with mock.patch.object(dependency, "download") as download:
+                    dependency.upgrade(self.root, self.previous, rollback=rollback)
+                    download.assert_not_called()
+                expected = 0o600 if rollback else 0o644
+                self.assertEqual(path.stat().st_mode & 0o777, expected)
+                self.assertEqual(path.stat().st_ino, original.st_ino)
+                self.assertEqual(path.stat().st_mtime_ns, original.st_mtime_ns)
+                self.assertEqual(self.private_state(), self.private)
+                if not rollback:
+                    self.run_upgrade(rollback=True)
+
     def test_invalid_archive_cannot_change_any_public_file(self) -> None:
         with mock.patch.object(dependency, "download", return_value=b"broken"):
             with self.assertRaises(zipfile.BadZipFile):

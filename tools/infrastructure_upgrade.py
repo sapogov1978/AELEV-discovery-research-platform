@@ -53,6 +53,15 @@ def write_json(path: Path, value: dict) -> None:
     atomic_write(path, (json.dumps(value, indent=2) + "\n").encode())
 
 
+def update_public_mode(path: Path, mode: int) -> None:
+    """Persist a journaled mode change without replacing unchanged public bytes."""
+    with path.open("rb") as stream:
+        target = stream.fileno() if os.chmod in os.supports_fd else path
+        os.chmod(target, mode)
+        os.fsync(stream.fileno())
+    sync_directory(path.parent)
+
+
 def inventory(lock: dict) -> dict:
     result = {}
     for name, record in lock["files"].items():
@@ -223,6 +232,8 @@ def migrate(root: Path, previous_lock: Path, *, rollback: bool = False) -> Path:
             if desired is None:
                 path.unlink()
                 sync_directory(path.parent)
+            elif actual is not None and content(actual) == content(desired):
+                update_public_mode(path, desired["mode"])
             else:
                 atomic_write(path, content(desired), desired["mode"])
         if dependency.verify(root, target):

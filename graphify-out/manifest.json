@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1794706065.056025,
-    "seen": 1794706075.7637272,
-    "ast_hash": "a48c8cdca6e32be8015a28ac815eaa1d",
+    "mtime": 1794777758.877502,
+    "seen": 1794777960.869837,
+    "ast_hash": "ecee69862fe2cd98c1970d0fb8b3243f",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -6241,9 +6241,9 @@
     "semantic_hash": ""
   },
   "docs/operations/multiple-repositories.md": {
-    "mtime": 1794419729.7875104,
-    "seen": 1794419869.8690162,
-    "ast_hash": "b108ef7054f2c8eac1421e5bc85bc10c",
+    "mtime": 1794777758.8760228,
+    "seen": 1794777960.8731048,
+    "ast_hash": "301976ea1e93260181b7725ee73a2432",
     "semantic_hash": ""
   },
   "tools/test_infrastructure_ci.py": {
@@ -6403,15 +6403,15 @@
     "semantic_hash": ""
   },
   "tools/infrastructure_upgrade.py": {
-    "mtime": 1794360644.8663862,
-    "seen": 1794360803.166552,
-    "ast_hash": "67593def05be9f6a55f14930188ef890",
+    "mtime": 1794777758.8743193,
+    "seen": 1794777960.8696718,
+    "ast_hash": "c47d3c7744b75eb5bc36d2aeaae6bbb6",
     "semantic_hash": ""
   },
   "tools/test_infrastructure_upgrade.py": {
-    "mtime": 1794360644.8673856,
-    "seen": 1794360803.166559,
-    "ast_hash": "7b368912e7dc01d083c98d99c1fe1df0",
+    "mtime": 1794777950.6208556,
+    "seen": 1794777960.869788,
+    "ast_hash": "a0cc294f366394c5c4ecbf08ba6b045b",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/src/advance_screening/compute_admission.py": {
@@ -6859,9 +6859,9 @@
     "semantic_hash": ""
   },
   "docs/audit/goal-review-20261115.md": {
-    "mtime": 1794706065.0549908,
-    "seen": 1794706075.766127,
-    "ast_hash": "5e1b5364acee792b979993ccbad48f55",
+    "mtime": 1794777904.2941222,
+    "seen": 1794777960.8730628,
+    "ast_hash": "75747052fb2eea0862071997a46bc745",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {
