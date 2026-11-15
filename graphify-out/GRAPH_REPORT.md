@@ -1,7 +1,7 @@
 # Graph Report - DiscoveryResearchPlatform  (2026-11-15)
 
 ## Corpus Check
-- 1129 files · ~697,103 words
+- 1129 files · ~697,123 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 148 file(s) not represented in the graph (top: (none) 37, .whl 22, .mmd 19)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `322fd65b`
+- Built from commit: `94020324`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2813,11 +2813,11 @@ _Questions this graph is uniquely positioned to answer:_
   _52 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `base-screening/USER_MANUAL.md` be split into smaller, more focused modules?**
   _Cohesion score 0.02819272038712392 - nodes in this community are weakly interconnected._
-- **Why does `История advance-screening` connect `consumer` to `site_id`, `worker`, `advance-screening/CHANGELOG.md`?**
+- **Why does `event_id()` connect `.replace` to `json`, `ADR-0051: Ограниченное хранение нормализованных ревизий зон`, `intake`?**
   _High betweenness centrality (0.036) - this node is a cross-community bridge._
 - **Should `uuid` be split into smaller, more focused modules?**
   _Cohesion score 0.07088989441930618 - nodes in this community are weakly interconnected._
-- **Why does `event_id()` connect `.replace` to `json`, `ADR-0051: Ограниченное хранение нормализованных ревизий зон`, `intake`?**
-  _High betweenness centrality (0.032) - this node is a cross-community bridge._
+- **Why does `История advance-screening` connect `consumer` to `site_id`, `worker`, `advance-screening/CHANGELOG.md`?**
+  _High betweenness centrality (0.036) - this node is a cross-community bridge._
 - **Should `policy_management/runtime.py` be split into smaller, more focused modules?**
   _Cohesion score 0.07966457023060797 - nodes in this community are weakly interconnected._

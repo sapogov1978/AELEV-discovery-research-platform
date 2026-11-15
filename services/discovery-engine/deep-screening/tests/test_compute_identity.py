@@ -414,14 +414,18 @@ def test_explicit_pem_is_a_local_fixture_not_a_production_fallback(
     metadata = json.loads((root / "current.json").read_text())
     directory = root / "generations" / metadata["generation"]
     raw = (directory / "tls.pem").read_bytes()
-    key = re.search(
-        rb"-----BEGIN PRIVATE KEY-----.*?-----END PRIVATE KEY-----", raw, re.S
-    )
+    key = serialization.load_pem_private_key(raw, password=None)
     certificate = re.search(
         rb"-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----", raw, re.S
     )
-    assert key is not None and certificate is not None
-    (root / "client.key").write_bytes(key.group(0) + b"\n")
+    assert certificate is not None
+    (root / "client.key").write_bytes(
+        key.private_bytes(
+            serialization.Encoding.PEM,
+            serialization.PrivateFormat.PKCS8,
+            serialization.NoEncryption(),
+        )
+    )
     (root / "client.key").chmod(0o600)
     (root / "client.crt").write_bytes(certificate.group(0) + b"\n")
     (root / "ca.crt").write_bytes((directory / "bundle.pem").read_bytes())
