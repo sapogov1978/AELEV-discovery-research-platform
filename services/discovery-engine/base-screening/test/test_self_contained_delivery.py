@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -20,8 +21,22 @@ def test_backend_delivery_has_no_parent_tree_dependency() -> None:
     assert "shared/python" not in dockerfile
     assert "shared/contracts" not in dockerfile
     assert "../../" not in pyproject
-    assert "aelev_service_support-1.2.0-py3-none-any.whl" in pyproject
-    assert "aelev_platform_ui_client-1.1.1-py3-none-any.whl" in pyproject
+
+
+@pytest.mark.parametrize("name", ["aelev-service-support", "aelev-platform-ui-client"])
+def test_active_sdk_wheel_matches_exact_project_and_lock_pin(name: str) -> None:
+    project = tomllib.loads((SERVICE_ROOT / "pyproject.toml").read_text())
+    lock = tomllib.loads((SERVICE_ROOT / "poetry.lock").read_text())
+    packages = [package for package in lock["package"] if package["name"] == name]
+    assert len(packages) == 1
+    package = packages[0]
+    relative = project["tool"]["poetry"]["dependencies"][name]["path"]
+    wheel = Path(relative)
+    assert wheel.parent == Path("vendor") and wheel.suffix == ".whl"
+    assert f"{name}=={package['version']}" in project["project"]["dependencies"]
+    assert package["source"] == {"type": "file", "url": relative}
+    digest = hashlib.sha256((SERVICE_ROOT / wheel).read_bytes()).hexdigest()
+    assert package["files"] == [{"file": wheel.name, "hash": f"sha256:{digest}"}]
 
 
 def test_delivery_keeps_only_the_required_kafka_typing_stub() -> None:
