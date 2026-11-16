@@ -1,7 +1,7 @@
 # Graph Report - installer-source  (2026-11-16)
 
 ## Corpus Check
-- 1142 files · ~720,843 words
+- 1142 files · ~720,886 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 149 file(s) not represented in the graph (top: (none) 38, .whl 22, .mmd 19)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4a4665aa`
+- Built from commit: `ae0a8d05`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2899,16 +2899,16 @@ Nodes (3): Graphify, Repository Instructions, RMS Memory MCP Guide
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `worker()` connect `worker` to `target_url`, `Repository`, `Подключение публичного SPIRE installer — 22 октября 2026`, `test_technical_rechecks.py`, `advance-screening/deployment/README.md`, `worker`, `Композиция и перенос Discovery Engine — 19 октября 2026`, `ADR-0087: Инфраструктурный translator-service`, `test_health.py`, `unittest_mock`, `consumer`, `DomainTriager`, `Руководство по композиции Discovery Engine`?**
-  _High betweenness centrality (0.051) - this node is a cross-community bridge._
+  _High betweenness centrality (0.052) - this node is a cross-community bridge._
 - **What connects `aelev-advance-screening`, `aelev-base-screening`, `aelev-deep-screening` to the rest of the system?**
   _52 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `test_real_consumer_sql_retry_replays_exact_record_and_commits_next` be split into smaller, more focused modules?**
   _Cohesion score 0.11764705882352941 - nodes in this community are weakly interconnected._
-- **Why does `event_id()` connect `.replace` to `json`, `ADR-0051: Ограниченное хранение нормализованных ревизий зон`, `Внутренние события`?**
-  _High betweenness centrality (0.038) - this node is a cross-community bridge._
-- **Should `21-deployment.md` be split into smaller, more focused modules?**
-  _Cohesion score 0.05921325051759834 - nodes in this community are weakly interconnected._
 - **Why does `site_id()` connect `site_id` to `target_url`, `.replace`, `ADR-0168: Устойчивый конвейер пакетов сенсорной поверхности Deep Screening`, `Каскад Discovery`, `ADR-0142: Advance Screening публикует принятие сайта без выбора получателя`, `Внутренние события`, `consumer`?**
   _High betweenness centrality (0.035) - this node is a cross-community bridge._
+- **Should `21-deployment.md` be split into smaller, more focused modules?**
+  _Cohesion score 0.05921325051759834 - nodes in this community are weakly interconnected._
+- **Why does `event_id()` connect `.replace` to `json`, `ADR-0051: Ограниченное хранение нормализованных ревизий зон`, `Внутренние события`?**
+  _High betweenness centrality (0.033) - this node is a cross-community bridge._
 - **Should `test_technical_rechecks.py` be split into smaller, more focused modules?**
   _Cohesion score 0.125 - nodes in this community are weakly interconnected._

@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "docs/audit/adr-lineage.json": {
-    "mtime": 1794828289.279942,
-    "seen": 1794832009.060141,
-    "ast_hash": "b40461c0f1131511cec6de06ada46364",
+    "mtime": 1794839311.9457822,
+    "seen": 1794839673.147119,
+    "ast_hash": "1c0a7e2f18ea7c700e7e08ff0e9180f2",
     "semantic_hash": ""
   },
   "docs/audit/traceability.json": {
@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1794837625.772107,
-    "seen": 1794838759.590561,
-    "ast_hash": "73040f8e23b9c57b1701bb30922948bf",
+    "mtime": 1794839311.9468277,
+    "seen": 1794839673.173475,
+    "ast_hash": "420f4e04d3c3533fdbc3e5333eb0a0c8",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
