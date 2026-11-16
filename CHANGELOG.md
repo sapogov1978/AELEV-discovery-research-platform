@@ -2,6 +2,12 @@
 
 ## 2026-11-16
 
+- Обзор текущей реализации отражает завершённые три AMD64 и один ARM PostgreSQL HA/restore, свежий ARM security scan и локальный объединённый infrastructure candidate с проверкой сохранения source и каталогом 94 ролей. Root SPIRE уже ONLINE; общий root gate остаётся FAIL из-за центральной Delivery, для которой отдельно запущена ограниченная mTLS status-диагностика. Выпуск, согласование состава SSH и рабочее переключение не заявлены выполненными.
+
+- Native ARM `474d69f` завершил HA/crash/replay/replacement/physical restore с source-hash verification, прежним baseline и четырьмя пустыми cleanup inventories. Свежий ARM Trivy scan exact image — ноль находок; три AMD64 PASS и audit 26/26 сохраняются отдельно от pending composition approval/release/physical gates. Read-only merge preflight root/HA нашёл пересечение только changelog и generated graph, без code/config conflicts; интеграция ещё не выполнена.
+
+- Пятый failed root artifact подтвердил работающие Sender worker/renewal и TLS-отказ трёх сигналов. В fresh fixture исправлен issuer central-write по каноническому ingestion trust; настоящий DeliveryServer проверил TLS-отказ старого issuer, durable ACK и байты записи нового. 94 root tests прошли, native source `77c7006` проверяется отдельно. Для прежнего ARM observer timeout выполняется один trial `474d69f` с внешним read-only startup наблюдением; source/таймауты не меняются.
+
 - Единственный ограниченный повтор GHCR-blocked jobs завершил оба exact-source audit (`c489633`, `474d69f`) 26/26 без изменения кода, image pins или прав пакета. Первые отказы и неизвестная внешняя причина сохранены; отдельные root/ARM/physical gates не объявлены закрытыми.
 
 - Три native AMD64 HA trials `474d69f` прошли с independently verified source/ZIP hashes, crash point, одной попыткой возврата, пересозданием первой копии, physical restore 1000 строк и четырьмя пустыми cleanup inventories. ARM timeout и physical/site gates остаются открыты. Новые audit 24/26 остановились на GHCR job-token access; один ограниченный повтор двух failed jobs сохранён отдельно от успешных source tests и прежних 26/26.

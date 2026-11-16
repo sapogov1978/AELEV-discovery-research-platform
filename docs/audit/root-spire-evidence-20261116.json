@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "status": "PUBLIC_UP_REPEAT_PASSED_UI_TELEMETRY_OFFLINE",
-  "current_source": "80f7527f5c6e12e714792e541f0ca169b683c3b0",
+  "status": "SPIRE_ONLINE_CENTRAL_DELIVERY_DIAGNOSTIC_RUNNING",
+  "current_source": "093baaaaea845e6ddcc0e1e2ca9528a019684b7f",
   "format_only_followup_source": "2fdcfb6d5ca7560e3ceb6e7f5b6e5cafad669b02",
   "diagnostic_followup_source": "c4896332d37681c25c394bf06fe77b275b548008",
   "diagnostic_followup_audit": {
@@ -14,8 +14,24 @@
     "source_or_package_permissions_changed_for_retry": false,
     "status": "PASS"
   },
-  "native_run_awaiting_result": 43799666097,
+  "tls_client_issuer_fix_source": "77c7006babe039e9084af48979c0b5cb1949b517",
+  "real_delivery_tls_boundary": {
+    "wrong_internal_ca_client_rejected": true,
+    "publisher_ca_client_accepted": true,
+    "server_trust_remains_internal_ca": true,
+    "durable_ack_verified_against_record": true,
+    "accepted_records": 1,
+    "request": "valid empty OTLP logs envelope",
+    "projection_or_live_telemetry_proven": false
+  },
+  "native_run_awaiting_result": 43807517399,
   "current_source_audit": {
+    "run_id": 43807516818,
+    "status": "PASS",
+    "jobs_passed": 26,
+    "jobs_total": 26
+  },
+  "export_source_audit": {
     "run_id": 43794335165,
     "status": "FAILED_FORMAT_CHECK",
     "jobs_passed": 25,
@@ -84,6 +100,49 @@
       "offline_module": "infrastructure-spire",
       "offline_component": "telemetry",
       "failed_native_phase": "ui-state",
+      "public_reason": "PLATFORM_UI_EXPECTED_MODULES_NOT_ONLINE",
+      "cleanup_preserved": true,
+      "source_clean": true
+    },
+    {
+      "source": "c4896332d37681c25c394bf06fe77b275b548008",
+      "run_id": 43799666097,
+      "artifact_id": 14196626191,
+      "zip_sha256": "6342ea39ead613c73697d07660a906e33c252e01de85d1632ab9a7af4219a5c8",
+      "public_initial_repeat_up_passed": true,
+      "coordinated_roles_verified": 57,
+      "worker_alive": 1,
+      "certificate_renewal_ready": 1,
+      "sender_pending_records": 199,
+      "blocking_errors": {
+        "logs": "tls_failure",
+        "metrics": "tls_failure",
+        "traces": "tls_failure"
+      },
+      "failure_cause_verified_by_real_tls_boundary": "WRONG_CLIENT_ISSUER_FOR_DELIVERY_INGESTION",
+      "public_reason": "PLATFORM_UI_EXPECTED_MODULES_NOT_ONLINE",
+      "cleanup_preserved": true,
+      "source_clean": true
+    },
+    {
+      "source": "77c7006babe039e9084af48979c0b5cb1949b517",
+      "run_id": 43802945756,
+      "artifact_id": 14198650631,
+      "zip_sha256": "998d1d39e09032df890f4979492508310bc3637c45a5045409791dce9d7510f1",
+      "audit_run_id": 43802944345,
+      "audit_jobs_passed": 26,
+      "public_initial_repeat_up_passed": true,
+      "coordinated_roles_verified": 57,
+      "spire_components_online": 5,
+      "worker_alive": 1,
+      "certificate_renewal_ready": 1,
+      "sender_failed_records": 0,
+      "blocking_errors": {},
+      "ui_modules_online": 14,
+      "offline_module": "central-delivery",
+      "offline_component": "server",
+      "publisher_online": true,
+      "publisher_connection": "CONNECTED",
       "public_reason": "PLATFORM_UI_EXPECTED_MODULES_NOT_ONLINE",
       "cleanup_preserved": true,
       "source_clean": true
