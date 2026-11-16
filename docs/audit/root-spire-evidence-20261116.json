@@ -3,6 +3,18 @@
   "status": "PUBLIC_UP_REPEAT_PASSED_UI_TELEMETRY_OFFLINE",
   "current_source": "80f7527f5c6e12e714792e541f0ca169b683c3b0",
   "format_only_followup_source": "2fdcfb6d5ca7560e3ceb6e7f5b6e5cafad669b02",
+  "diagnostic_followup_source": "c4896332d37681c25c394bf06fe77b275b548008",
+  "diagnostic_followup_audit": {
+    "run_id": 43799660775,
+    "jobs_passed": 26,
+    "jobs_total": 26,
+    "completed_attempt": 2,
+    "initial_attempt_failed_jobs": 2,
+    "initial_failure_layer": "GHCR_AUTHORIZATION",
+    "source_or_package_permissions_changed_for_retry": false,
+    "status": "PASS"
+  },
+  "native_run_awaiting_result": 43799666097,
   "current_source_audit": {
     "run_id": 43794335165,
     "status": "FAILED_FORMAT_CHECK",

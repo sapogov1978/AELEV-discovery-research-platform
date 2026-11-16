@@ -2,6 +2,8 @@
 
 ## 2026-11-16
 
+- Единственный ограниченный повтор GHCR-blocked jobs завершил оба exact-source audit (`c489633`, `474d69f`) 26/26 без изменения кода, image pins или прав пакета. Первые отказы и неизвестная внешняя причина сохранены; отдельные root/ARM/physical gates не объявлены закрытыми.
+
 - Три native AMD64 HA trials `474d69f` прошли с independently verified source/ZIP hashes, crash point, одной попыткой возврата, пересозданием первой копии, physical restore 1000 строк и четырьмя пустыми cleanup inventories. ARM timeout и physical/site gates остаются открыты. Новые audit 24/26 остановились на GHCR job-token access; один ограниченный повтор двух failed jobs сохранён отдельно от успешных source tests и прежних 26/26.
 
 - Root source `80f7527` доказал public export, initial/repeat всех 57 ролей и renewal delivery; поздний UI failure локализован в SPIRE telemetry при ONLINE остальных 14 модулей. В отчёте сохранены четвёртый failed artifact и bounded Sender diagnostic следующего source. HA AMD64 подтвердил crash/recovery и выявил необходимость снять test barrier для replacement; исправление прошло 9 native Linux checks. Отдельный ARM observer timeout сохранён с успешным cleanup без приписанной причины.

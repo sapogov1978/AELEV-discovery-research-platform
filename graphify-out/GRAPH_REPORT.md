@@ -1,7 +1,7 @@
 # Graph Report - DiscoveryResearchPlatform  (2026-11-16)
 
 ## Corpus Check
-- 1135 files · ~702,169 words
+- 1135 files · ~702,286 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 148 file(s) not represented in the graph (top: (none) 37, .whl 22, .mmd 19)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1d5a25f5`
+- Built from commit: `df8d4ad7`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2875,16 +2875,16 @@ Nodes (3): Graphify, Repository Instructions, RMS Memory MCP Guide
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `site_id()` connect `site_id` to `target_id`, `.replace`, `ADR-0142: Advance Screening публикует принятие сайта без выбора получателя`, `Проверка готовности Advance Screening — 19 октября 2026`, `consumer`, `Каскад Discovery`?**
-  _High betweenness centrality (0.044) - this node is a cross-community bridge._
+  _High betweenness centrality (0.043) - this node is a cross-community bridge._
 - **What connects `aelev-advance-screening`, `aelev-base-screening`, `aelev-deep-screening` to the rest of the system?**
   _52 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `hashlib` be split into smaller, more focused modules?**
   _Cohesion score 0.03557085484796328 - nodes in this community are weakly interconnected._
 - **Why does `event_id()` connect `.replace` to `json`, `ADR-0051: Ограниченное хранение нормализованных ревизий зон`, `intake`?**
-  _High betweenness centrality (0.032) - this node is a cross-community bridge._
+  _High betweenness centrality (0.036) - this node is a cross-community bridge._
 - **Should `zone_worker.py` be split into smaller, more focused modules?**
   _Cohesion score 0.060451977401129946 - nodes in this community are weakly interconnected._
-- **Why does `worker()` connect `Руководство оператора Zone Ingestion` to `Connection`, `Подключение публичного SPIRE installer — 22 октября 2026`, `Repository`, `Композиция и перенос Discovery Engine — 19 октября 2026`, `ADR-0087: Инфраструктурный translator-service`, `advance-screening/test/test_health.py`, `Нормативная спецификация Deep Screening`, `Руководство по композиции Discovery Engine`, `test_database_retry.py`, `consumer`, `policy.py`, `Подготовка распределённой установки: проверка 20 октября 2026 года`, `Changelog`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+- **Why does `Решение` connect `ADR-0051: Ограниченное хранение нормализованных ревизий зон` to `.replace`?**
+  _High betweenness centrality (0.035) - this node is a cross-community bridge._
 - **Should `Connection` be split into smaller, more focused modules?**
   _Cohesion score 0.03567493112947658 - nodes in this community are weakly interconnected._

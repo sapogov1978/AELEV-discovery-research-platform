@@ -71,6 +71,8 @@ Source `c4896332d37681c25c394bf06fe77b275b548008` добавляет тольк�
 
 Новые audit `c489633` и `474d69f` первоначально прошли 24/26: SPIRE/Grafana native build получили GHCR `denied` для прежних Sender digests после успешного login с `packages:read`. Source tests/SAST не стали причиной этих двух отказов. Package API подтверждает прежний private package/linked repository, локальный manifest обоих CPU читается; точная причина отказа job-token пока не установлена. Выполнен один ограниченный повтор только этих jobs на тех же source с новыми tokens, без изменения visibility/permissions/versions. [GHCR authentication](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry) и [Actions access](https://docs.github.com/en/packages/learn-github-packages/configuring-a-packages-access-control-and-visibility) отделяют успешный login от права чтения конкретного пакета. Повтор рассматривается как диагностика слоя доступа, не замена failed history успешным результатом.
 
+Единственный повтор завершён успешно: audit [c489633](https://github.com/sapogov1978/AELEV-platform-infrastructure/actions/runs/43799660775) и [474d69f](https://github.com/sapogov1978/AELEV-platform-infrastructure/actions/runs/43799665643) — 26/26 каждый на тех же source, включая native Grafana/SPIRE. Права пакета и workflow не менялись; первоначальный GHCR отказ не воспроизвёлся, его точная внешняя причина не установлена. Доступ коннектора к rerun был недостаточен (403); сам разрешённый повтор выполнен настроенным `gh`, без нового credentials setup. Это не результат полного root/clean-room или ARM HA.
+
 ## Следующие шаги
 
 | Шаг | Условие завершения | Прогноз |
