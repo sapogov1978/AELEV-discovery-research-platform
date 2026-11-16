@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "status": "PUBLIC_UP_REPEAT_PASSED_UI_TELEMETRY_OFFLINE",
+  "current_source": "80f7527f5c6e12e714792e541f0ca169b683c3b0",
+  "format_only_followup_source": "2fdcfb6d5ca7560e3ceb6e7f5b6e5cafad669b02",
+  "current_source_audit": {
+    "run_id": 43794335165,
+    "status": "FAILED_FORMAT_CHECK",
+    "jobs_passed": 25,
+    "jobs_total": 26,
+    "followup_local_format_check_passed": true,
+    "export_entrypoint_tests_passed": 10
+  },
+  "format_followup_audit": {
+    "source": "2fdcfb6d5ca7560e3ceb6e7f5b6e5cafad669b02",
+    "run_id": 43795091950,
+    "jobs_passed": 26,
+    "jobs_total": 26,
+    "status": "PASS"
+  },
+  "preserved_failed_runs": [
+    {
+      "source": "c18a4a180b38e154f83ce552b00c725c79418223",
+      "run_id": 43781199951,
+      "artifact_id": 14187764784,
+      "zip_sha256": "00c90f5b490b5e892796cb8a4c8bac15e8181c0cd71cf3569033f1eb7e617568",
+      "core_roles_ready": 53,
+      "public_reason": "COMPOSE_UP_FAILED",
+      "cleanup_preserved": true,
+      "source_clean": true
+    },
+    {
+      "source": "2cfc728b67863de26839c700a44f0a4ff6ba56b7",
+      "run_id": 43787035119,
+      "artifact_id": 14191660167,
+      "zip_sha256": "98cc817c33ac42c362d510d34c9e57388a193b1ffbd451c6b82810023eb74b1d",
+      "audit_run_id": 43786972754,
+      "audit_jobs_passed": 26,
+      "core_roles_ready": 53,
+      "public_reason": "FULL_RUNTIME_SPIRE_BOOTSTRAP_NATIVE_OPERATION_FAILED",
+      "cleanup_preserved": true,
+      "source_clean": true
+    },
+    {
+      "source": "161a45c2ce5adff00362e9928af843cda5b83f1a",
+      "run_id": 43789487414,
+      "artifact_id": 14191473775,
+      "zip_sha256": "dde2a46e7827411188a2a50fdd70166662cb934557f1b203104b13b53935b65e",
+      "audit_run_id": 43789416300,
+      "audit_jobs_passed": 26,
+      "core_roles_ready": 53,
+      "observed_spire_roles_healthy": 4,
+      "failed_native_phase": "export",
+      "public_reason": "FULL_RUNTIME_SPIRE_BOOTSTRAP_NATIVE_OPERATION_FAILED",
+      "spire_diagnostic_sha256": "343fce5c998a6801e3611d5c60dba9e29e1919120af7b59fcb2a8d26edcec4e8",
+      "cleanup_preserved": true,
+      "source_clean": true
+    },
+    {
+      "source": "80f7527f5c6e12e714792e541f0ca169b683c3b0",
+      "run_id": 43794423572,
+      "artifact_id": 14194741539,
+      "zip_sha256": "28f756893c0c96e57e7dcf4f5bde0392b8de19cca1e8c3ba0b85593973514037",
+      "core_roles_ready": 53,
+      "observed_spire_roles_healthy": 4,
+      "public_export_passed": true,
+      "public_initial_repeat_up_passed": true,
+      "coordinated_roles_verified": 57,
+      "real_renewal_delivery_passed": true,
+      "ui_modules_online": 14,
+      "ui_modules_offline": 1,
+      "offline_module": "infrastructure-spire",
+      "offline_component": "telemetry",
+      "failed_native_phase": "ui-state",
+      "public_reason": "PLATFORM_UI_EXPECTED_MODULES_NOT_ONLINE",
+      "cleanup_preserved": true,
+      "source_clean": true
+    }
+  ],
+  "scoped_native_permission_probe": {
+    "image": "sha256:2a6685950d695e20076e3056cc86102eb4ebd6c0152b778c1d55b451146ecad3",
+    "proof_sha256": "d756da1cee1d6ec6de7192d8769ce82936ed3e26abe52216a5aae22ccb3a33a3",
+    "root_without_capabilities_private_foreign_uid_output": "PERMISSION_DENIED",
+    "host_uid_with_read_search": "PERMISSION_DENIED",
+    "root_with_host_primary_gid_and_group_output": "PASS",
+    "host_uid_can_read_public_output": true,
+    "working_state_mounted": false,
+    "docker_socket_mounted": false,
+    "remaining_owned_volumes": [],
+    "complete_native_export_proven": false
+  },
+  "compose_selection_probe": {
+    "proof_sha256": "5f7412f98e6434f5f3b9f95a1f3aa83e56e7b0b1e6c110d525883d7fb8be0e40",
+    "unselected_service_volume_created": false,
+    "processes_started": false,
+    "remaining_owned_volumes": [],
+    "remaining_owned_containers": []
+  },
+  "whole_root_acceptance_passed": false,
+  "full_clean_room_passed": false,
+  "physical_distribution_verified": false,
+  "stable_release_admitted": false,
+  "working_runtime_switched": false,
+  "process_control_changed": false,
+  "inference_requested": false,
+  "production_ready": false
+}

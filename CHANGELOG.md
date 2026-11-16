@@ -2,6 +2,16 @@
 
 ## 2026-11-16
 
+- Три native AMD64 HA trials `474d69f` прошли с independently verified source/ZIP hashes, crash point, одной попыткой возврата, пересозданием первой копии, physical restore 1000 строк и четырьмя пустыми cleanup inventories. ARM timeout и physical/site gates остаются открыты. Новые audit 24/26 остановились на GHCR job-token access; один ограниченный повтор двух failed jobs сохранён отдельно от успешных source tests и прежних 26/26.
+
+- Root source `80f7527` доказал public export, initial/repeat всех 57 ролей и renewal delivery; поздний UI failure локализован в SPIRE telemetry при ONLINE остальных 14 модулей. В отчёте сохранены четвёртый failed artifact и bounded Sender diagnostic следующего source. HA AMD64 подтвердил crash/recovery и выявил необходимость снять test barrier для replacement; исправление прошло 9 native Linux checks. Отдельный ARM observer timeout сохранён с успешным cleanup без приписанной причины.
+
+- Source audit POSIX export исправления после owner formatter завершён 26/26. В отдельной HA-ветке реализован доэффектный SSH barrier первого controller: 9/9 настоящих Linux/ARM signal checks, 84 host regressions и Linux strict typing прошли; полные ARM/AMD64 trials проверяются отдельно. Официальные signal/proc/pidfd основания, прогнозы и ограничения добавлены в сегодняшний отчёт.
+
+- Продолжение сегодняшнего плана закреплено в [отчёте исполнения](docs/audit/implementation-20261116.md): root/SPIRE caller, обе области cleanup, CI routes до BOM и совместимость initial leaf/issuer с renewal window. Указаны официальные основания, прогнозы, failed native artifact и отдельная успешная source-проверка; PKI/layout success не подменяет native или production admission.
+
+- Новая машиночитаемая опись сохраняет три failed native root runs с independently checked ZIP hashes, 53 готовые core-роли и четыре healthy SPIRE роли перед export failure. Файловый PermissionError воспроизведён отдельным реальным publisher probe и исправляется host-GID/public-output контрактом без новых capabilities; отрицательная Compose-selection гипотеза сохранена отдельно. Полный native результат текущего source остаётся отдельным gate.
+
 - Отчёт продолжения связывает девять ограниченных изменений с официальными документациями, прогнозами и проверкой совместного применения. Зафиксированы DRP CI 22/23, infrastructure audit 26/26, чистый DRP init/repeat/plan с сохранением 224 private files и HA AMD64 3/3 с независимо проверенным cleanup. Отдельные квитанции сохраняют прежний source и новый `99e6d40`: его ARM trial завершился `CRASH_FAULT_POINT_MISSED` с успешной очисткой, общая ARM-квалификация не заявлена. Canonical Go pins прежних MinIO commits восстановили cold build; root diagnostic подтвердил `FULL_RUNTIME_SPIRE_PUBLIC_EXPORT_REQUIRED`. Единственный прямой S3-потребитель DRP — Zone Ingestion. Полный production-ready статус не заявлен.
 
 ## 2026-11-15
