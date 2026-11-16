@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1794823182.9605303,
-    "seen": 1794823273.545296,
-    "ast_hash": "6fabae4e8b0fb6355b0c2a7b97e76900",
+    "mtime": 1794825731.3551085,
+    "seen": 1794825796.0567648,
+    "ast_hash": "07c8c83c0bea5e10c0087898d3d0dd74",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -3385,9 +3385,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1794419729.786742,
-    "seen": 1794419869.866654,
-    "ast_hash": "2affda0ddec1b59c56829422aec8e073",
+    "mtime": 1794825567.549179,
+    "seen": 1794825796.0567849,
+    "ast_hash": "cc5e5901913da7d6535b8f4f63f91588",
     "semantic_hash": ""
   },
   "docs/00-vision.md": {
@@ -6199,9 +6199,9 @@
     "semantic_hash": ""
   },
   "dependencies/infrastructure.lock.json": {
-    "mtime": 1794419748.362453,
-    "seen": 1794419869.857992,
-    "ast_hash": "5a8e21fdf08e26a3c1a980de549acda1",
+    "mtime": 1794825567.6904027,
+    "seen": 1794825796.036549,
+    "ast_hash": "664d671023a0b6faa1e8e3daa857258f",
     "semantic_hash": ""
   },
   "tools/infrastructure_dependency.py": {
@@ -6241,9 +6241,9 @@
     "semantic_hash": ""
   },
   "docs/operations/multiple-repositories.md": {
-    "mtime": 1794777758.8760228,
-    "seen": 1794777960.8731048,
-    "ast_hash": "301976ea1e93260181b7725ee73a2432",
+    "mtime": 1794825567.5506654,
+    "seen": 1794825796.0620291,
+    "ast_hash": "61dffbf299101b5ab23c34a6ee2d60e8",
     "semantic_hash": ""
   },
   "tools/test_infrastructure_ci.py": {
@@ -6889,15 +6889,21 @@
     "semantic_hash": ""
   },
   "docs/audit/root-spire-evidence-20261116.json": {
-    "mtime": 1794823182.9594576,
-    "seen": 1794823273.522648,
-    "ast_hash": "f7a9a11c3e85998312e90618b11b73ad",
+    "mtime": 1794825731.35113,
+    "seen": 1794825796.0368881,
+    "ast_hash": "d6b1358d2980af023799fdc9085fc3e4",
     "semantic_hash": ""
   },
   "docs/audit/implementation-20261116.md": {
-    "mtime": 1794823215.9801323,
-    "seen": 1794823273.554879,
-    "ast_hash": "aed1065dfc9da6739717e2998ff0b968",
+    "mtime": 1794825731.3536851,
+    "seen": 1794825796.0619369,
+    "ast_hash": "5967b6d03cbcda57737ccf1456dc3d15",
+    "semantic_hash": ""
+  },
+  "dependencies/infrastructure/1.1.6.lock.json": {
+    "mtime": 1794825567.6873856,
+    "seen": 1794825796.036653,
+    "ast_hash": "5a8e21fdf08e26a3c1a980de549acda1",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {

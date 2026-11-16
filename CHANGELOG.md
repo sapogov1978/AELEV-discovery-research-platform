@@ -2,6 +2,10 @@
 
 ## 2026-11-16
 
+- Инфраструктура 1.1.7 опубликована после независимой сверки всех 34 assets; source остаётся `9e915e3`. Подписанный SSH-fencer `cef0751b…a573995` допущен на native AMD64/ARM64 с проверкой certificate identity/issuer/source, отрицательной пробой SHA, HA/crash/replay/restore, cleanup и нулём raw findings. Прежняя queued-попытка GitHub сохранена отдельно; нового inference, рабочего переключения и RESUME нет.
+
+- Зависимость инфраструктуры обновляется на стабильный 1.1.7/source `9e915e3`, ZIP `22a2da94…58b332f`, с 1388 file hashes и сохранённым transition lock 1.1.6. README/runbook описывают явный сохраняющий переход и rollback; signed SSH-fencer admission обеих CPU остаётся отдельным optional transport без рабочего переключения. Обновление существующей материализации и RESUME этим изменением не выполняются.
+
 - Полный infrastructure clean-room `9e915e3` и независимый verifier завершили 12/12; параллельные пять capability checks также PASS. Тот же source перенесён fast-forward в `main`, повторные audit 26/26 и HA 3/3 прошли. Владелец согласовал точный SSH-fencer composition после gates. Подготовлен проверенный архив 1.1.7 из 1388 файлов и draft; сохраняющий upgrade/repeat/rollback 1.1.6 → 1.1.7 прошёл на изолированной материализации с 303 private inputs и одной неизменной ссылкой. Registry image admission, stable publication, DRP lock и физический distributed E2E остаются отдельными gates; рабочая установка не менялась.
 
 - Для `9e915e3` проверены три exact-source AMD64 SSH HA/restore artifacts с пустыми raw vulnerability reports, сохранённым бюджетом, 1000 восстановленными строками и cleanup. PostgreSQL-дерево совпадает с ARM-qualified source; same-SHA release preconditions выполнены отдельно от package approval, подписанного registry image и общего full-local допуска. Пять независимых функций проверяются на другом runner параллельно полному gate для совместного разбора следующих контрактов.
