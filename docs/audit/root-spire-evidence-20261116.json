@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "status": "SPIRE_ONLINE_CENTRAL_DELIVERY_DIAGNOSTIC_RUNNING",
-  "current_source": "093baaaaea845e6ddcc0e1e2ca9528a019684b7f",
+  "status": "PUBLISHED_ROUTE_SCOPE_FIXED_AWAITING_COMBINED_NATIVE",
+  "current_source": "0b36c24c1018a3ae97a8ac2f728793111d4cefb9",
   "format_only_followup_source": "2fdcfb6d5ca7560e3ceb6e7f5b6e5cafad669b02",
   "diagnostic_followup_source": "c4896332d37681c25c394bf06fe77b275b548008",
   "diagnostic_followup_audit": {
@@ -24,8 +24,14 @@
     "request": "valid empty OTLP logs envelope",
     "projection_or_live_telemetry_proven": false
   },
-  "native_run_awaiting_result": 43807517399,
+  "native_run_awaiting_result": 43810811898,
   "current_source_audit": {
+    "run_id": 43810783378,
+    "status": "PASS",
+    "jobs_passed": 26,
+    "jobs_total": 26
+  },
+  "central_diagnostic_source_audit": {
     "run_id": 43807516818,
     "status": "PASS",
     "jobs_passed": 26,
@@ -146,6 +152,28 @@
       "public_reason": "PLATFORM_UI_EXPECTED_MODULES_NOT_ONLINE",
       "cleanup_preserved": true,
       "source_clean": true
+    },
+    {
+      "source": "093baaaaea845e6ddcc0e1e2ca9528a019684b7f",
+      "run_id": 43807517399,
+      "artifact_id": 14199599093,
+      "zip_sha256": "6755515e83b716b271617d14e4332702f5a19c0592c3258b6931254687606e23",
+      "audit_run_id": 43807516818,
+      "audit_jobs_passed": 26,
+      "central_worker_alive": 1,
+      "central_pending_records": 207,
+      "central_blocking_errors": {
+        "logs": "transport_failure",
+        "metrics": "transport_failure",
+        "traces": "transport_failure"
+      },
+      "sender_pending_records": 0,
+      "sender_failed_records": 0,
+      "sender_blocking_errors": {},
+      "verified_configuration_conflict": "PUBLISHED_BACKEND_LOOPBACK_NOT_REACHABLE_FROM_CONSUMER_BRIDGE",
+      "public_reason": "PLATFORM_UI_EXPECTED_MODULES_NOT_ONLINE",
+      "cleanup_preserved": true,
+      "source_clean": true
     }
   ],
   "scoped_native_permission_probe": {
@@ -166,6 +194,28 @@
     "processes_started": false,
     "remaining_owned_volumes": [],
     "remaining_owned_containers": []
+  },
+  "published_route_fix": {
+    "fresh_ephemeral_ci_only": true,
+    "owner_tls_listeners": 7,
+    "published_ports_and_urls_preserved": true,
+    "operator_only_binds_preserved": true,
+    "mtls_trust_preserved": true,
+    "root_tests_passed": 442,
+    "opt_in_recovery_docker_test_skipped": 1,
+    "combined_ha_run_id": 43810783325,
+    "combined_ha_trials_passed": 3,
+    "combined_ha_verification_sha256": "705250177eec27f45cf84c7548f257713dd5ef6ab736af168dcac767947e066b",
+    "arm_component_source_continuity_sha256": "26043cb5046687da38ac29a24c9d19162f0eb4554f52bb5abbef29ed740b99ea"
+  },
+  "local_source_bundle": {
+    "version": "1.1.7",
+    "source_commit": "0b36c24c1018a3ae97a8ac2f728793111d4cefb9",
+    "public_files_verified": 1386,
+    "archive_sha256": "bbb4b522e91799f4bec3f16a2b5b270ebe654571283895d66d80c973fa941cfb",
+    "published": false,
+    "signed_release_admitted": false,
+    "drp_lock_updated": false
   },
   "whole_root_acceptance_passed": false,
   "full_clean_room_passed": false,

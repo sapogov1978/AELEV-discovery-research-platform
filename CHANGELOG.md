@@ -2,6 +2,8 @@
 
 ## 2026-11-16
 
+- Root diagnostic `093baaa` подтвердил `transport_failure` центральной Delivery при живом worker. Обзор фиксирует согласованную CI-only публикацию семи observability TLS listeners кандидата `0b36c24`, 442 root tests, audit 26/26, три проверенных AMD64 HA/restore artifacts и неизменное ARM-qualified PostgreSQL-дерево. Проверен локальный source bundle 1.1.7; root lifecycle и release admission остаются отдельными gates. Опубликованные порты, mTLS и working defaults сохраняются.
+
 - Обзор текущей реализации отражает завершённые три AMD64 и один ARM PostgreSQL HA/restore, свежий ARM security scan и локальный объединённый infrastructure candidate с проверкой сохранения source и каталогом 94 ролей. Root SPIRE уже ONLINE; общий root gate остаётся FAIL из-за центральной Delivery, для которой отдельно запущена ограниченная mTLS status-диагностика. Выпуск, согласование состава SSH и рабочее переключение не заявлены выполненными.
 
 - Native ARM `474d69f` завершил HA/crash/replay/replacement/physical restore с source-hash verification, прежним baseline и четырьмя пустыми cleanup inventories. Свежий ARM Trivy scan exact image — ноль находок; три AMD64 PASS и audit 26/26 сохраняются отдельно от pending composition approval/release/physical gates. Read-only merge preflight root/HA нашёл пересечение только changelog и generated graph, без code/config conflicts; интеграция ещё не выполнена.

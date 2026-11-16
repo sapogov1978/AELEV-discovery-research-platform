@@ -1,7 +1,7 @@
 # Graph Report - DiscoveryResearchPlatform  (2026-11-16)
 
 ## Corpus Check
-- 1135 files · ~703,411 words
+- 1135 files · ~703,963 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 148 file(s) not represented in the graph (top: (none) 37, .whl 22, .mmd 19)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5361f0ec`
+- Built from commit: `98172edc`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2873,11 +2873,11 @@ _Questions this graph is uniquely positioned to answer:_
   _52 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `hashlib` be split into smaller, more focused modules?**
   _Cohesion score 0.04283447911158118 - nodes in this community are weakly interconnected._
-- **Why does `event_id()` connect `.replace` to `Нормативная спецификация Base Screening`, `ADR-0051: Ограниченное хранение нормализованных ревизий зон`, `json`?**
-  _High betweenness centrality (0.036) - this node is a cross-community bridge._
-- **Should `Connection` be split into smaller, more focused modules?**
-  _Cohesion score 0.03737505432420687 - nodes in this community are weakly interconnected._
 - **Why does `worker()` connect `Connection` to `target_id`, `Repository`, `Подключение публичного SPIRE installer — 22 октября 2026`, `Руководство оператора Zone Ingestion`, `advance-screening/deployment/README.md`, `Композиция и перенос Discovery Engine — 19 октября 2026`, `ADR-0087: Инфраструктурный translator-service`, `advance-screening/test/test_health.py`, `Контракты асинхронного каскада Discovery`, `Changelog`, `discovery-cascade.md`, `Руководство по композиции Discovery Engine`, `test_database_retry.py`, `consumer`, `policy.py`?**
   _High betweenness centrality (0.035) - this node is a cross-community bridge._
+- **Should `Connection` be split into smaller, more focused modules?**
+  _Cohesion score 0.03737505432420687 - nodes in this community are weakly interconnected._
+- **Why does `event_id()` connect `.replace` to `Нормативная спецификация Base Screening`, `ADR-0051: Ограниченное хранение нормализованных ревизий зон`, `json`?**
+  _High betweenness centrality (0.032) - this node is a cross-community bridge._
 - **Should `sqlalchemy` be split into smaller, more focused modules?**
   _Cohesion score 0.01495284103979756 - nodes in this community are weakly interconnected._
