@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1794825731.3551085,
-    "seen": 1794825796.0567648,
-    "ast_hash": "07c8c83c0bea5e10c0087898d3d0dd74",
+    "mtime": 1794826376.9369562,
+    "seen": 1794826715.701235,
+    "ast_hash": "87af6e63d96031113dc56c96212277e4",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -6037,9 +6037,9 @@
     "semantic_hash": ""
   },
   "docs/audit/bandit-baseline.json": {
-    "mtime": 1794370241.1322184,
-    "seen": 1794370480.355212,
-    "ast_hash": "11023e6263c3d6844a992b9d04af9814",
+    "mtime": 1794826695.872639,
+    "seen": 1794826715.677005,
+    "ast_hash": "ccc3d6f08860a922108dfb2e5d301a65",
     "semantic_hash": ""
   },
   "docs/audit/container-security-exceptions.json": {
@@ -6889,15 +6889,15 @@
     "semantic_hash": ""
   },
   "docs/audit/root-spire-evidence-20261116.json": {
-    "mtime": 1794825731.35113,
-    "seen": 1794825796.0368881,
-    "ast_hash": "d6b1358d2980af023799fdc9085fc3e4",
+    "mtime": 1794826695.8736033,
+    "seen": 1794826715.677375,
+    "ast_hash": "6955bcfae2f67f99346707b3b40a8f32",
     "semantic_hash": ""
   },
   "docs/audit/implementation-20261116.md": {
-    "mtime": 1794825731.3536851,
-    "seen": 1794825796.0619369,
-    "ast_hash": "5967b6d03cbcda57737ccf1456dc3d15",
+    "mtime": 1794826695.875044,
+    "seen": 1794826715.7056682,
+    "ast_hash": "f2a5db87877b1e85497a8b6d4900db1e",
     "semantic_hash": ""
   },
   "dependencies/infrastructure/1.1.6.lock.json": {

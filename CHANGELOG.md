@@ -2,6 +2,8 @@
 
 ## 2026-11-16
 
+- SAST consumer baseline согласован с уже проверенным инфраструктурным 1.1.7: заменён один superseded B104 fingerprint и добавлены три новых точных отпечатка. Отдельно документированы два mTLS listeners и две wildcard-rejection comparisons со ссылками на upstream review и Bandit 1.8.6. Scanner scope, запрет новых medium/любых high, published endpoints и runtime не меняются.
+
 - Инфраструктура 1.1.7 опубликована после независимой сверки всех 34 assets; source остаётся `9e915e3`. Подписанный SSH-fencer `cef0751b…a573995` допущен на native AMD64/ARM64 с проверкой certificate identity/issuer/source, отрицательной пробой SHA, HA/crash/replay/restore, cleanup и нулём raw findings. Прежняя queued-попытка GitHub сохранена отдельно; нового inference, рабочего переключения и RESUME нет.
 
 - Зависимость инфраструктуры обновляется на стабильный 1.1.7/source `9e915e3`, ZIP `22a2da94…58b332f`, с 1388 file hashes и сохранённым transition lock 1.1.6. README/runbook описывают явный сохраняющий переход и rollback; signed SSH-fencer admission обеих CPU остаётся отдельным optional transport без рабочего переключения. Обновление существующей материализации и RESUME этим изменением не выполняются.
