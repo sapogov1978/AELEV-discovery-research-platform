@@ -167,18 +167,12 @@ def load_lock(path: Path) -> dict[str, Any]:
             "PLATFORM_IMAGE_ROLE_DUPLICATE",
         )
         roles.add(row["role"])
-    fencer = next(row for row in lock["images"] if row["id"] == "postgresql-fencer")
-    infrastructure = next(
-        row for row in lock["sources"] if row["id"] == "infrastructure"
-    )
-    require(
-        fencer["source_commit"] == infrastructure["source_commit"],
-        "PLATFORM_FENCER_SOURCE_MISMATCH",
-    )
     return lock
 
 
-def verify_source(pin: dict[str, Any], source: dict[str, Any]) -> Path:
+def verify_source(
+    pin: dict[str, Any], source: dict[str, Any]
+) -> tuple[Path, dict[str, Any]]:
     require(
         set(source) == {"manifest", "archive", "admission", "root"},
         "PLATFORM_SOURCE_INPUT_INVALID",
@@ -269,7 +263,19 @@ def verify_source(pin: dict[str, Any], source: dict[str, Any]) -> Path:
         else:
             require(path.is_dir(), "PLATFORM_SOURCE_MEMBER_INVALID")
     require(actual == set(files), "PLATFORM_SOURCE_TREE_CHANGED")
-    return source_root
+    return source_root, admission
+
+
+def check_fencer_admission(lock: dict[str, Any], admission: dict[str, Any]) -> None:
+    fencer = next(row for row in lock["images"] if row["id"] == "postgresql-fencer")
+    component = admission.get("ssh_fencer_image_admission")
+    require(
+        isinstance(component, dict)
+        and component.get("status") == "COMPONENT_IMAGE_ADMITTED"
+        and component.get("image") == fencer["image"]
+        and component.get("source_commit") == fencer["source_commit"],
+        "PLATFORM_FENCER_ADMISSION_MISMATCH",
+    )
 
 
 def environment() -> dict[str, str]:
@@ -386,9 +392,11 @@ def preflight(
         read(inventory_path),
     )
     require(set(sources) == set(SOURCE_REPOSITORIES), "PLATFORM_SOURCE_SET_INVALID")
-    roots = {
+    verified_sources = {
         pin["id"]: verify_source(pin, sources[pin["id"]]) for pin in lock["sources"]
     }
+    check_fencer_admission(lock, verified_sources["infrastructure"][1])
+    roots = {name: verified[0] for name, verified in verified_sources.items()}
     opaque_roles = {
         catalog["product"] + "/" + role["id"]
         for catalog in (

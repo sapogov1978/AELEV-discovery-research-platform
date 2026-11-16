@@ -66,13 +66,62 @@ class PlatformPreflightTest(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(subject.PreflightError):
                 self.load_changed(value)
 
-    def test_fencer_cannot_use_another_source(self) -> None:
+    def fencer_admission(self, lock: dict) -> dict:
+        pin = next(row for row in lock["images"] if row["id"] == "postgresql-fencer")
+        return {
+            "ssh_fencer_image_admission": {
+                "status": "COMPONENT_IMAGE_ADMITTED",
+                "image": pin["image"],
+                "source_commit": pin["source_commit"],
+            }
+        }
+
+    def test_fencer_admission_can_bind_a_separate_component_source(self) -> None:
         value = copy.deepcopy(self.lock)
         value["images"][-1]["source_commit"] = "a" * 40
-        with self.assertRaisesRegex(
-            subject.PreflightError, "PLATFORM_FENCER_SOURCE_MISMATCH"
+        lock = self.load_changed(value)
+        subject.check_fencer_admission(lock, self.fencer_admission(lock))
+
+    def test_fencer_requires_matching_component_admission(self) -> None:
+        for change in ("missing", "status", "image", "source_commit"):
+            admission = self.fencer_admission(self.lock)
+            if change == "missing":
+                admission.clear()
+            else:
+                admission["ssh_fencer_image_admission"][change] = "different"
+            with (
+                self.subTest(change=change),
+                self.assertRaisesRegex(
+                    subject.PreflightError, "PLATFORM_FENCER_ADMISSION_MISMATCH"
+                ),
+            ):
+                subject.check_fencer_admission(self.lock, admission)
+
+    def test_preflight_rejects_wrong_component_admission_before_placement(self) -> None:
+        sources = self.root / "sources.json"
+        sources.write_text(
+            json.dumps({name: {} for name in subject.SOURCE_REPOSITORIES})
+        )
+        inventory = self.root / "inventory.json"
+        inventory.write_text('{"instances":[]}')
+        admission = self.fencer_admission(self.lock)
+        admission["ssh_fencer_image_admission"]["source_commit"] = "a" * 40
+        with (
+            mock.patch.object(
+                subject, "verify_source", return_value=(self.root, admission)
+            ),
+            mock.patch.object(subject.subprocess, "run") as run,
+            self.assertRaisesRegex(
+                subject.PreflightError, "PLATFORM_FENCER_ADMISSION_MISMATCH"
+            ),
         ):
-            self.load_changed(value)
+            subject.preflight(
+                subject.ROOT / "dependencies/platform.lock.json",
+                sources,
+                inventory,
+                Path(__file__),
+            )
+        run.assert_not_called()
 
     def test_provider_cannot_be_rebound_to_another_role(self) -> None:
         value = copy.deepcopy(self.lock)
@@ -294,7 +343,12 @@ class PlatformPreflightTest(unittest.TestCase):
 
         with (
             mock.patch.object(
-                subject, "verify_source", side_effect=lambda pin, _: roots[pin["id"]]
+                subject,
+                "verify_source",
+                side_effect=lambda pin, _: (
+                    roots[pin["id"]],
+                    self.fencer_admission(self.lock),
+                ),
             ),
             mock.patch.object(subject, "verify_signatures"),
             mock.patch.object(subject.subprocess, "run", side_effect=validator),

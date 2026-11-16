@@ -2,6 +2,8 @@
 
 ## 2026-11-16
 
+- Preflight связывает SSH-fencer с точными status/digest/component SHA из проверенного infrastructure admission вместо обязательного равенства component SHA и aggregate source SHA. Неизменённый образ может сохранять отдельное происхождение в будущих общих releases без ненужной пересборки; его собственная Cosign source/signature проверка обязательна. Добавлены отрицательные admission regressions и проверка отказа до placement; scope проверен с публичным API, lock, каталогами и прежними release receipts. Прошли 18 regressions, 71 tools tests и повторная artifact/layout проверка с отдельным receipt. Прогноз до изменения — 15–25 минут; действующие версии, контейнеры и очереди сохраняются.
+
 - Первый общий preflight проверяет lock пяти репозиториев, manifests/admission и 2704 source files, четыре точные OCI подписи и оба размещения через прежний публичный validator. Проверены 107 runtime roles и отдельная Deep replica в declared fixtures; source/image/state/route drift закрыто отклоняются. Зафиксированный inventory snapshot исключает расхождение проверок при параллельном редактировании. Прошли 16 regressions и 69 tools tests; owner execution, actual configuration/quality и полный E2E остаются открытыми, runtime/queues не переключались.
 
 - DRP `6910fda` завершил audit 23/23, перенесён fast-forward в `main` и опубликован как source prerelease `v1.0.0-rc.1` после сверки 18 assets. Начат общий installer scope: lock двух source releases и трёх OCI providers плюс инфраструктурный SSH-fencer. Точные tag/main signature identities проверены с source SHA; план preflight с официальными основаниями и прогнозом 45–60 минут сохраняет отдельные gates исполнения и полного E2E.
