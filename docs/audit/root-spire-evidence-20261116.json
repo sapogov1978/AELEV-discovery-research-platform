@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "status": "ROOT_PASSED_MINIO_FAILURE_NOT_REPRODUCED_FULL_RUNNING",
-  "checked_at_utc": "2026-11-16T07:47:26Z",
-  "current_source": "eafe330f016257fe0e96cfa5796e165aa02ad8c5",
+  "status": "QUALIFIED_ROOT_PASSED_NESTED_FULL_RUNTIME_DIAGNOSTIC_RUNNING",
+  "checked_at_utc": "2026-11-16T08:46:33Z",
+  "current_source": "9e915e3d833b46677bfc3e4ed84778f046816805",
   "qualified_root_source": "eafe330f016257fe0e96cfa5796e165aa02ad8c5",
   "format_only_followup_source": "2fdcfb6d5ca7560e3ceb6e7f5b6e5cafad669b02",
   "diagnostic_followup_source": "c4896332d37681c25c394bf06fe77b275b548008",
@@ -26,8 +26,15 @@
     "request": "valid empty OTLP logs envelope",
     "projection_or_live_telemetry_proven": false
   },
-  "native_run_awaiting_result": 43825958392,
+  "native_run_awaiting_result": 43833839892,
   "current_source_audit": {
+    "run_id": 43833786906,
+    "status": "PASS",
+    "jobs_passed": 26,
+    "jobs_total": 26
+  },
+  "qualified_root_source_audit": {
+    "source_commit": "eafe330f016257fe0e96cfa5796e165aa02ad8c5",
     "run_id": 43823638694,
     "status": "PASS",
     "jobs_passed": 26,
@@ -277,15 +284,41 @@
     "functions_required": 12,
     "forecast_minutes": [60, 120]
   },
-  "full_clean_room_run": {
+  "last_failed_full_clean_room_run": {
     "run_id": 43825958392,
     "source_commit": "eafe330f016257fe0e96cfa5796e165aa02ad8c5",
+    "status": "FAILED",
+    "artifact_id": 14207480801,
+    "zip_sha256": "7bc86aff996d175452e3a86d29cf5ad7d20923084d8e6d9de4e4f2bcf15ad231",
+    "verification_sha256": "603e611e5c9edccd1c8c5fff4089ece51ea475c9529ebb740fa1f1f1a27a9c01",
+    "minio_public_replication_task_passed": true,
+    "minio_nodes_healthy_without_oom": 8,
+    "blocking_stage": "root-lifecycle",
+    "public_reason": "FULL_RUNTIME_COMMAND_FAILED",
+    "exact_nested_cause_known": false,
+    "cleanup_preserved": true,
+    "route_settings_restored": true,
+    "functions_required": 12
+  },
+  "nested_runtime_diagnostic": {
+    "source_commit": "9e915e3d833b46677bfc3e4ed84778f046816805",
+    "root_tests_passed": 460,
+    "opt_in_recovery_test_skipped": 1,
+    "started_marker_is_not_completion": true,
+    "task_names_require_public_catalog": true,
+    "raw_private_output_exported": false,
+    "unknown_result_preserved": true,
+    "runtime_endpoints_retries_changed": false
+  },
+  "full_clean_room_run": {
+    "run_id": 43833839892,
+    "source_commit": "9e915e3d833b46677bfc3e4ed84778f046816805",
     "status": "IN_PROGRESS",
     "functions_required": 12,
     "forecast_minutes": [60, 120]
   },
   "qualified_source_root_acceptance_passed": true,
-  "current_source_root_acceptance_status": "PASS",
+  "current_source_root_acceptance_status": "AWAITING_FULL_RUN",
   "full_clean_room_passed": false,
   "physical_distribution_verified": false,
   "stable_release_admitted": false,
