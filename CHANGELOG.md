@@ -2,6 +2,8 @@
 
 ## 2026-11-16
 
+- Полный infrastructure clean-room `9e915e3` и независимый verifier завершили 12/12; параллельные пять capability checks также PASS. Тот же source перенесён fast-forward в `main`, повторные audit 26/26 и HA 3/3 прошли. Владелец согласовал точный SSH-fencer composition после gates. Подготовлен проверенный архив 1.1.7 из 1388 файлов и draft; сохраняющий upgrade/repeat/rollback 1.1.6 → 1.1.7 прошёл на изолированной материализации с 303 private inputs и одной неизменной ссылкой. Registry image admission, stable publication, DRP lock и физический distributed E2E остаются отдельными gates; рабочая установка не менялась.
+
 - Для `9e915e3` проверены три exact-source AMD64 SSH HA/restore artifacts с пустыми raw vulnerability reports, сохранённым бюджетом, 1000 восстановленными строками и cleanup. PostgreSQL-дерево совпадает с ARM-qualified source; same-SHA release preconditions выполнены отдельно от package approval, подписанного registry image и общего full-local допуска. Пять независимых функций проверяются на другом runner параллельно полному gate для совместного разбора следующих контрактов.
 
 - Продолжение плана сохранило full FAIL `eafe330` отдельно от прежнего MinIO incident: первая replication task прошла, восемь узлов healthy без OOM, затем общий CLI получил вложенный `FULL_RUNTIME_COMMAND_FAILED`. Кандидат инфраструктуры `9e915e3` с 460 root tests сохраняет объявленный этап, public-catalog task и finite metadata private command logs без raw output или изменения runtime/retry. Audit и один полный gate запущены на новом source; общий допуск остаётся открытым.
