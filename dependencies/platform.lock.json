@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "product": "discovery-research-platform",
+  "sources": [
+    {
+      "id": "infrastructure",
+      "repository": "sapogov1978/AELEV-platform-infrastructure",
+      "version": "1.1.7",
+      "source_commit": "9e915e3d833b46677bfc3e4ed84778f046816805",
+      "archive_sha256": "22a2da9426cc28c05c3abb50da526e10e16c0839ea82984d08603acb258b332f",
+      "manifest_sha256": "77a449336f17857e344685025a29a4ffd172e655da988d4d5acd7f69af7cbbf6",
+      "admission_sha256": "b3d89c9361ac96d663ff28fac94e3317650163a80440705dc7c5fe4f7968312f",
+      "admission_status": "RELEASE_ADMITTED",
+      "archive_url": "https://github.com/sapogov1978/AELEV-platform-infrastructure/releases/download/v1.1.7/AELEV-platform-infrastructure-1.1.7.zip"
+    },
+    {
+      "id": "research-platform",
+      "repository": "sapogov1978/AELEV-discovery-research-platform",
+      "version": "1.0.0-rc.1",
+      "source_commit": "6910fdac4430b4d4bde2f11aa6be3602b9c77f32",
+      "archive_sha256": "b0e3c7b9618de3628f966c90862190ca631b41bf03e4b5d7b3b9223a7c147806",
+      "manifest_sha256": "1bb21a27f8082cfd13dfc7bf13446f72d2a80442b2ccddc4a5bc44d2c4a33a9f",
+      "admission_sha256": "f64e070b2ae25a8aefbcbf9ffb545b4d41ac21c75de35667abe6d79d319b020b",
+      "admission_status": "SOURCE_RELEASE_CANDIDATE",
+      "archive_url": "https://github.com/sapogov1978/AELEV-discovery-research-platform/releases/download/v1.0.0-rc.1/AELEV-discovery-research-platform-1.0.0-rc.1.zip"
+    }
+  ],
+  "images": [
+    {
+      "id": "translation-provider",
+      "repository": "sapogov1978/AELEV-translation-provider",
+      "version": "0.2.1",
+      "source_commit": "846381021f53421d6046d8622c2b12e61277ffd7",
+      "image": "ghcr.io/sapogov1978/aelev-translation-provider@sha256:9d1929bbf30c510f902b3ff2a80a905025ffe42ec915102d316385c02a9bcd9a",
+      "role": "platform-infrastructure/translation-provider",
+      "signature_identity": "https://github.com/sapogov1978/AELEV-translation-provider/.github/workflows/release.yml@refs/tags/v0.2.1",
+      "oidc_issuer": "https://token.actions.githubusercontent.com"
+    },
+    {
+      "id": "advance-provider",
+      "repository": "sapogov1978/AELEV-advance-screening-provider",
+      "version": "0.1.5",
+      "source_commit": "e7fb2530bb2e2b3ef187501b33c715a836cc1f9e",
+      "image": "ghcr.io/sapogov1978/aelev-advance-screening-provider@sha256:e39ff8422fd0dcdea3d947c28d2db41e9618713b1a43c3118554b361a4db8662",
+      "role": "discovery-research-platform/advance-screening-compute-provider",
+      "signature_identity": "https://github.com/sapogov1978/AELEV-advance-screening-provider/.github/workflows/release.yml@refs/tags/v0.1.5",
+      "oidc_issuer": "https://token.actions.githubusercontent.com"
+    },
+    {
+      "id": "deep-provider",
+      "repository": "sapogov1978/AELEV-deep-screening-provider",
+      "version": "0.2.4",
+      "source_commit": "af4968b7cca397261a98d1b2c5d22cff6e3b1260",
+      "image": "ghcr.io/sapogov1978/aelev-deep-screening-provider@sha256:f9f732515f66855d4b3744b682276e1d99ff3f2f9fa1d327e0353109a22ab213",
+      "role": "discovery-research-platform/deep-screening-model-module",
+      "signature_identity": "https://github.com/sapogov1978/AELEV-deep-screening-provider/.github/workflows/release.yml@refs/tags/v0.2.4",
+      "oidc_issuer": "https://token.actions.githubusercontent.com"
+    },
+    {
+      "id": "postgresql-fencer",
+      "repository": "sapogov1978/AELEV-platform-infrastructure",
+      "version": "1.1.7",
+      "source_commit": "9e915e3d833b46677bfc3e4ed84778f046816805",
+      "image": "ghcr.io/sapogov1978/aelev-platform-infrastructure-postgresql-fencing@sha256:cef0751b964641f9563c9b7b4ca61bf1cae616deea5b85f857a3b5d39a573995",
+      "role": "platform-infrastructure/postgresql-fencer",
+      "signature_identity": "https://github.com/sapogov1978/AELEV-platform-infrastructure/.github/workflows/postgresql-fencing-release.yml@refs/heads/main",
+      "oidc_issuer": "https://token.actions.githubusercontent.com"
+    }
+  ]
+}

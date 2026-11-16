@@ -1,6 +1,7 @@
 # API и контракты
 
 - [Установочный интерфейс инфраструктуры](installation.md) — проекция публичного контракта владельца закреплённого выпуска; не предметный межсервисный транспорт.
+- [Проверка общей поставки и inventory](platform-preflight.md) — pinned releases, image signatures и объявленное размещение; полный startup проверяется отдельно.
 
 - [Внутренние события](internal-events.md)
 - [Каскад Discovery](discovery-cascade.md)

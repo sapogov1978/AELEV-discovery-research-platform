@@ -2,6 +2,10 @@
 
 ## 2026-11-16
 
+- Первый общий preflight проверяет lock пяти репозиториев, manifests/admission и 2704 source files, четыре точные OCI подписи и оба размещения через прежний публичный validator. Проверены 107 runtime roles и отдельная Deep replica в declared fixtures; source/image/state/route drift закрыто отклоняются. Зафиксированный inventory snapshot исключает расхождение проверок при параллельном редактировании. Прошли 16 regressions и 69 tools tests; owner execution, actual configuration/quality и полный E2E остаются открытыми, runtime/queues не переключались.
+
+- DRP `6910fda` завершил audit 23/23, перенесён fast-forward в `main` и опубликован как source prerelease `v1.0.0-rc.1` после сверки 18 assets. Начат общий installer scope: lock двух source releases и трёх OCI providers плюс инфраструктурный SSH-fencer. Точные tag/main signature identities проверены с source SHA; план preflight с официальными основаниями и прогнозом 45–60 минут сохраняет отдельные gates исполнения и полного E2E.
+
 - SAST consumer baseline согласован с уже проверенным инфраструктурным 1.1.7: заменён один superseded B104 fingerprint и добавлены три новых точных отпечатка. Отдельно документированы два mTLS listeners и две wildcard-rejection comparisons со ссылками на upstream review и Bandit 1.8.6. Scanner scope, запрет новых medium/любых high, published endpoints и runtime не меняются.
 
 - Инфраструктура 1.1.7 опубликована после независимой сверки всех 34 assets; source остаётся `9e915e3`. Подписанный SSH-fencer `cef0751b…a573995` допущен на native AMD64/ARM64 с проверкой certificate identity/issuer/source, отрицательной пробой SHA, HA/crash/replay/restore, cleanup и нулём raw findings. Прежняя queued-попытка GitHub сохранена отдельно; нового inference, рабочего переключения и RESUME нет.

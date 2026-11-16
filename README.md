@@ -36,6 +36,8 @@ cd AELEV-discovery-research-platform
 
 Opaque compute providers, зависимые worker-роли Advance/Deep Screening и Translator API/очереди/worker не запускаются. Поставщики подключаются отдельно владельцем; без них интерфейсы и управление продуктом работают, а зависящая от compute обработка остаётся недоступной. Этот профиль предназначен для локальной проверки продукта и не заменяет production-допуск, внешнюю PKI, закреплённые digest, резервное копирование и эксплуатационные grants.
 
+Общая поставка пяти репозиториев закреплена в `dependencies/platform.lock.json`. [Preflight source artifacts, подписей и inventory](docs/api/platform-preflight.md) проверяет оба каталога и объявленное local/distributed размещение на Python 3.13 с Cosign 3.1.4. Его результат сохраняет `ready_to_start=false`; выполнение всех владельческих процедур и полный E2E пока остаются отдельными незавершёнными этапами.
+
 Вычислительные провайдеры поставляются отдельно как непрозрачные immutable images и не входят в этот репозиторий. DRP хранит только владельческие task contracts, expected release digest и безопасные station entries; модель, веса, движок, prompts, SDK, обучение и provider credentials принадлежат поставщику. Порядок подключения описан в [операторском руководстве](docs/operations/model-stations.md) и не даёт автоматического `RESUME`.
 
 ## Архитектура и аудит
