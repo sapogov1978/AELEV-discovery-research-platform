@@ -2,6 +2,8 @@
 
 ## 2026-11-16
 
+- Для `9e915e3` проверены три exact-source AMD64 SSH HA/restore artifacts с пустыми raw vulnerability reports, сохранённым бюджетом, 1000 восстановленными строками и cleanup. PostgreSQL-дерево совпадает с ARM-qualified source; same-SHA release preconditions выполнены отдельно от package approval, подписанного registry image и общего full-local допуска. Пять независимых функций проверяются на другом runner параллельно полному gate для совместного разбора следующих контрактов.
+
 - Продолжение плана сохранило full FAIL `eafe330` отдельно от прежнего MinIO incident: первая replication task прошла, восемь узлов healthy без OOM, затем общий CLI получил вложенный `FULL_RUNTIME_COMMAND_FAILED`. Кандидат инфраструктуры `9e915e3` с 460 root tests сохраняет объявленный этап, public-catalog task и finite metadata private command logs без raw output или изменения runtime/retry. Audit и один полный gate запущены на новом source; общий допуск остаётся открытым.
 
 - Диагностический `eafe330` завершил audit 26/26 и root acceptance 57 ролей/15 UI-модулей с preserving cycles/cleanup. MinIO failure не воспроизведён и не объявлен исправленным; закреплённый upstream подтвердил уже существующую cluster-readiness пробу, её и timeout не меняли. Проверен отдельный source bundle `eafe330`; запущен один полный gate всех 12 функций, release/DRP lock/RESUME сохраняются отдельными шагами.

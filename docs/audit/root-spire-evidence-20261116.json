@@ -310,6 +310,27 @@
     "unknown_result_preserved": true,
     "runtime_endpoints_retries_changed": false
   },
+  "fencing_release_preconditions": {
+    "source_commit": "9e915e3d833b46677bfc3e4ed84778f046816805",
+    "audit_run_id": 43833786906,
+    "audit_jobs_passed": 26,
+    "native_ha_run_id": 43835704179,
+    "native_amd64_trials_passed": 3,
+    "verification_sha256": "2151cba5ce2e26bcc979642c121d4ee4b7b410611399420f236ff0444edc3c37",
+    "raw_vulnerability_findings": 0,
+    "arm_qualified_postgresql_tree_unchanged": "22a37e1d678929dd76a2600941ff17769b823f7b",
+    "stack_approval": "EXPLICIT_PACKAGE_COMPOSITION_RESPONSE_PENDING",
+    "registry_publication_requested": false,
+    "signed_registry_digest_admitted": false
+  },
+  "parallel_capability_diagnostic": {
+    "run_id": 43836189116,
+    "source_commit": "9e915e3d833b46677bfc3e4ed84778f046816805",
+    "status": "IN_PROGRESS",
+    "stages": ["telemetry-onboarding", "translator-lifecycle", "spire-lifecycle", "spire-observation", "recovery-lifecycle"],
+    "forecast_minutes": [30, 60],
+    "substitutes_full_clean_room": false
+  },
   "full_clean_room_run": {
     "run_id": 43833839892,
     "source_commit": "9e915e3d833b46677bfc3e4ed84778f046816805",
