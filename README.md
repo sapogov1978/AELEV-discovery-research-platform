@@ -38,6 +38,8 @@ Opaque compute providers, зависимые worker-роли Advance/Deep Screen
 
 Общая поставка пяти репозиториев закреплена в `dependencies/platform.lock.json`. [Preflight source artifacts, подписей и inventory](docs/api/platform-preflight.md) проверяет оба каталога и объявленное local/distributed размещение на Python 3.13 с Cosign 3.1.4. Его результат сохраняет `ready_to_start=false`; выполнение всех владельческих процедур и полный E2E пока остаются отдельными незавершёнными этапами.
 
+По решению владельца от 16 ноября физическая приёмка на разных компьютерах вынесена в [TODO-MVP](TODO-MVP.md#физически-распределённая-приёмка) и не блокирует текущий production-ready допуск. Требования независимого размещения, обоих автоматических режимов и остальные функциональные/recovery gates сохраняются; их завершение не заявлено одним этим уточнением.
+
 Вычислительные провайдеры поставляются отдельно как непрозрачные immutable images и не входят в этот репозиторий. DRP хранит только владельческие task contracts, expected release digest и безопасные station entries; модель, веса, движок, prompts, SDK, обучение и provider credentials принадлежат поставщику. Порядок подключения описан в [операторском руководстве](docs/operations/model-stations.md) и не даёт автоматического `RESUME`.
 
 ## Архитектура и аудит

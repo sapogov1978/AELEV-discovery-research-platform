@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1794832894.2045505,
-    "seen": 1794832913.88746,
-    "ast_hash": "d8282893dc9a41dae045e2026a474815",
+    "mtime": 1794837625.772107,
+    "seen": 1794838759.590561,
+    "ast_hash": "73040f8e23b9c57b1701bb30922948bf",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -3385,9 +3385,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1794831783.994311,
-    "seen": 1794832009.061182,
-    "ast_hash": "55296f541294691ea028d22763141f1e",
+    "mtime": 1794837625.770979,
+    "seen": 1794838759.5905778,
+    "ast_hash": "4169b14e27c7a2ad24b60fa2576e1cb5",
     "semantic_hash": ""
   },
   "docs/00-vision.md": {
@@ -6799,15 +6799,15 @@
     "semantic_hash": ""
   },
   "docs/adr/20261113-0015-independent-component-placement.md": {
-    "mtime": 1794828289.2539008,
-    "seen": 1794832009.061383,
-    "ast_hash": "472ab27220c48edd742ccd10a3163535",
+    "mtime": 1794837625.7701547,
+    "seen": 1794838759.592986,
+    "ast_hash": "91d7f6fb9da1b1f6ea753ef2becd11a0",
     "semantic_hash": ""
   },
   "docs/architecture/independent-component-placement.md": {
-    "mtime": 1794828289.2771049,
-    "seen": 1794832009.061481,
-    "ast_hash": "3ee30c45eab11a4ff398f1b0c212127d",
+    "mtime": 1794837625.7706754,
+    "seen": 1794838759.5941162,
+    "ast_hash": "ac72ce2d914776d9eedefa10987ef9d8",
     "semantic_hash": ""
   },
   "docs/audit/goal-review-20261114.md": {
@@ -6907,9 +6907,9 @@
     "semantic_hash": ""
   },
   "docs/audit/platform-preflight-20261116.json": {
-    "mtime": 1794832894.202956,
-    "seen": 1794832913.856666,
-    "ast_hash": "88e5cfb11a34ce4451d700dce562fc39",
+    "mtime": 1794838583.2608364,
+    "seen": 1794838759.576777,
+    "ast_hash": "10615bf341e40d5b2feb9ef054b5040e",
     "semantic_hash": ""
   },
   "tools/platform_preflight.py": {
@@ -6925,15 +6925,21 @@
     "semantic_hash": ""
   },
   "docs/api/platform-preflight.md": {
-    "mtime": 1794832778.9287307,
-    "seen": 1794832913.896529,
-    "ast_hash": "2c523d46e7715e381467978259945b6c",
+    "mtime": 1794837625.7715075,
+    "seen": 1794838759.593812,
+    "ast_hash": "2726c70adf5199a7dc24ee32c14557f0",
     "semantic_hash": ""
   },
   "docs/audit/installer-scope-20261116.md": {
-    "mtime": 1794832894.2033587,
-    "seen": 1794832913.8978229,
-    "ast_hash": "e778898ac49515b3fcb7a3baa80ab7b6",
+    "mtime": 1794838583.26162,
+    "seen": 1794838759.594311,
+    "ast_hash": "dcbed33e9fe3501ed8d930a8f580b9a7",
+    "semantic_hash": ""
+  },
+  "TODO-MVP.md": {
+    "mtime": 1794837625.7697623,
+    "seen": 1794838759.59058,
+    "ast_hash": "0510d7581d3b1fc3dab9913e84121f26",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {
