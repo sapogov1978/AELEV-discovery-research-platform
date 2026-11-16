@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-16
+
+- Отчёт продолжения связывает девять ограниченных изменений с официальными документациями, прогнозами и проверкой совместного применения. Зафиксированы DRP CI 22/23, infrastructure audit 26/26, чистый DRP init/repeat/plan с сохранением 224 private files и HA AMD64 3/3 с независимо проверенным cleanup. Отдельные квитанции сохраняют прежний source и новый `99e6d40`: его ARM trial завершился `CRASH_FAULT_POINT_MISSED` с успешной очисткой, общая ARM-квалификация не заявлена. Canonical Go pins прежних MinIO commits восстановили cold build; root diagnostic подтвердил `FULL_RUNTIME_SPIRE_PUBLIC_EXPORT_REQUIRED`. Единственный прямой S3-потребитель DRP — Zone Ingestion. Полный production-ready статус не заявлен.
+
 ## 2026-11-15
 
 - CI передаёт Scope и Deep UI полный набор публичных OIDC/build origins через [Docker build arguments](https://docs.docker.com/build/building/variables/), как Advance. Проверка команды сборки сопоставляет обязательные `ARG` всех шести владельческих Dockerfile с переданными значениями; проверки HTTPS/CSP в образах и рабочая конфигурация сохраняются.

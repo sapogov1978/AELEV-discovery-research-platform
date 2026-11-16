@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "source_commit": "99e6d40e5ccadb465def4904ab3d36625030de68",
+  "status": "AMD64_VERIFIED_ARM64_FAULT_POINT_NOT_PROVEN",
+  "production_ready": false,
+  "amd64": {
+    "run_url": "https://github.com/sapogov1978/AELEV-platform-infrastructure/actions/runs/43775700558",
+    "audit_url": "https://github.com/sapogov1978/AELEV-platform-infrastructure/actions/runs/43775700578",
+    "audit_jobs_passed": 26,
+    "trials_passed": 3,
+    "platform": "linux/amd64",
+    "physical_nodes_per_trial": 1,
+    "source_files_verified_per_trial": 7,
+    "committed_rows_per_trial": 1000,
+    "restored_rows_per_trial": 1000,
+    "restored_rows_sha256": "46fd7857e4c7b8f59b44e801950583585cf5e8a646c001099e834855a3cd8279",
+    "actual_synchronous_quorum_verified": true,
+    "held_kernel_fault_verified": true,
+    "coordinator_recovery_and_budget_verified": true,
+    "baseline_containers_preserved_each_trial": true,
+    "remaining_resources_each_trial": {
+      "containers": [],
+      "node_operations": [],
+      "networks": [],
+      "volumes": []
+    },
+    "artifacts": [
+      {
+        "trial": 1,
+        "id": 14186076840,
+        "zip_sha256": "6895d438a3ea920dc6c553f04e28b0e1f7cd6fec8bf4c4a8573e80323f1f2249",
+        "proof_sha256": "02d9463c8f482767cc81a64e0aa8bc5f5d8cdc678f05f49e87b47843e294c2a9"
+      },
+      {
+        "trial": 2,
+        "id": 14186711096,
+        "zip_sha256": "5b81d05c01dbeb48de97163aa98f65b7cffc44bf97ac5655b0572ca8e9a37e35",
+        "proof_sha256": "0052e22d7337c0d88fee8f342111dd1dfe72d6363a561c705c753283f231bcbd"
+      },
+      {
+        "trial": 3,
+        "id": 14186650919,
+        "zip_sha256": "cc5e5c3e6c80330b577866237e6943ee2faee9072638e361dd6450d6e8c995d8",
+        "proof_sha256": "dceb9ef0f21bb8a0031932533d8baa8683c2da067eb21f9426c5e8ee29b2aead"
+      }
+    ]
+  },
+  "arm64": {
+    "status": "FAIL",
+    "failure": "CRASH_FAULT_POINT_MISSED",
+    "platform": "linux/arm64",
+    "physical_nodes": 1,
+    "source_files_verified": 7,
+    "proof_sha256": "6f65dba7fbc53b8262b716bd502958a2fd0db82748899ad03f248d670e55929e",
+    "real_ha_failover_verified": true,
+    "committed_rows": 1000,
+    "coordinator_crash_replay_verified": false,
+    "physical_restore_reached": false,
+    "baseline_containers_preserved": true,
+    "owned_resources_removed": true,
+    "remaining_resources": {
+      "containers": [],
+      "node_operations": [],
+      "networks": [],
+      "volumes": []
+    },
+    "automatic_live_retries_stopped": true
+  },
+  "physical_distribution_verified": false,
+  "independent_backup_storage_verified": false,
+  "pitr_verified": false,
+  "exact_source_arm64_qualified": false,
+  "image_release_admitted": false,
+  "complete_public_installer_verified": false,
+  "working_runtime_switched": false,
+  "queue_resume_issued": false,
+  "inference_requested": false
+}

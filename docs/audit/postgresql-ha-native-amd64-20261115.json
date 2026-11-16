@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "source_commit": "ab478fb9040a42ee58f783fb2e3d68be785d20bc",
+  "run_url": "https://github.com/sapogov1978/AELEV-platform-infrastructure/actions/runs/43768265945",
+  "status": "THREE_NATIVE_AMD64_TRIALS_AND_SCOPED_CLEANUP_VERIFIED",
+  "platform": "linux/amd64",
+  "physical_nodes_per_trial": 1,
+  "source_files_verified_per_trial": 7,
+  "committed_rows_per_trial": 1000,
+  "restored_rows_per_trial": 1000,
+  "restored_rows_sha256": "46fd7857e4c7b8f59b44e801950583585cf5e8a646c001099e834855a3cd8279",
+  "actual_synchronous_quorum_verified": true,
+  "held_kernel_fault_verified": true,
+  "coordinator_recovery_and_budget_verified": true,
+  "baseline_containers_preserved_each_trial": true,
+  "remaining_resources_each_trial": {
+    "containers": [],
+    "node_operations": [],
+    "networks": [],
+    "volumes": []
+  },
+  "artifacts": [
+    {
+      "id": 14182439956,
+      "trial": 1,
+      "zip_sha256": "4d785cb8e8eabac5c188c83864149f545cba7f702e2cb2d45f0be49456783905",
+      "proof_sha256": "47fb46302463bf5bbac80d19b6c87dbfcaca73824f137aef0972c98fecacdd8e"
+    },
+    {
+      "id": 14183196882,
+      "trial": 2,
+      "zip_sha256": "b0abd10d7588cbdfe6ef070324c0611f8f291f2ac6c5759401b82f627a53831f",
+      "proof_sha256": "bdd51fd7c13ecfec14c16fea79c2096a99930284cf335379a003d11c7396ef35"
+    },
+    {
+      "id": 14183287938,
+      "trial": 3,
+      "zip_sha256": "5542d3bf057f16d3f87273b5968e75214259fb83f5755a043ffadbcfd8e91283",
+      "proof_sha256": "eb544f456def5bee786032f7c2c13d98a812fdc03dfe49d5f848e6bdec11fb28"
+    }
+  ],
+  "physical_distribution_verified": false,
+  "independent_backup_storage_verified": false,
+  "pitr_verified": false,
+  "exact_source_arm64_verified": false,
+  "image_release_admitted": false,
+  "complete_public_installer_verified": false,
+  "historical_local_orphan_network_removed": false,
+  "desktop_negative_cleanup_probe": {
+    "status": "EXPECTED_REJECTION_VERIFIED",
+    "scope": "ssh-ha-81c967d70e85",
+    "remaining_containers": 0,
+    "remaining_node_operations": 0,
+    "remaining_volumes": 0,
+    "remaining_networks": 1,
+    "error": "OWNED_TEST_RESOURCES_REMAIN",
+    "owned_resources_removed": false,
+    "docker_mutations_requested": false
+  },
+  "working_runtime_switched": false,
+  "queue_resume_issued": false,
+  "inference_requested": false
+}

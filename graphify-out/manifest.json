@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1794780217.5095906,
-    "seen": 1794780266.311266,
-    "ast_hash": "f1e9540bb69645d11278850c2d5191b7",
+    "mtime": 1794787582.655967,
+    "seen": 1794787613.702296,
+    "ast_hash": "23de891ffa49366170ec0d045dd16b34",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -6859,15 +6859,33 @@
     "semantic_hash": ""
   },
   "docs/audit/goal-review-20261115.md": {
-    "mtime": 1794777904.2941222,
-    "seen": 1794777960.8730628,
-    "ast_hash": "75747052fb2eea0862071997a46bc745",
+    "mtime": 1794781005.494194,
+    "seen": 1794787613.710957,
+    "ast_hash": "14a748fcbb5da5c062db94294d294a6e",
     "semantic_hash": ""
   },
   "tools/test_build_ci_ui_image.py": {
     "mtime": 1794780241.8492298,
     "seen": 1794780266.311164,
     "ast_hash": "b7c6f5460834cb174335e244c2d3326f",
+    "semantic_hash": ""
+  },
+  "docs/audit/postgresql-ha-native-amd64-20261115.json": {
+    "mtime": 1794783265.4163728,
+    "seen": 1794787613.67445,
+    "ast_hash": "84dc0654cf5c48521a8684c842d85114",
+    "semantic_hash": ""
+  },
+  "docs/audit/postgresql-ha-native-qualification-20261116.json": {
+    "mtime": 1794787528.5372174,
+    "seen": 1794787613.6744561,
+    "ast_hash": "278736115cc27fde5a08886f5a288a49",
+    "semantic_hash": ""
+  },
+  "docs/audit/resume-results-20261115.md": {
+    "mtime": 1794787582.6563954,
+    "seen": 1794787613.7109609,
+    "ast_hash": "ffe52ee1340324249f04f7bcdd6f3654",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {
