@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "status": "COMPONENT_QUALIFIED_LOCALLY",
+  "scope": "Prepared workflow controller with synthetic owners through exact infrastructure SDK",
+  "source_files_sha256": {
+    "tools/platform_preflight.py": "14beeb3a8bc637509bc9b37b6794f84d0945985b60fda5431dc45441632c0925",
+    "tools/platform_workflow.py": "5f85d23885ca1afc7104ada9deb581e2ca4337b8e4c2e75eec59d054b6865533",
+    "tools/qualify_platform_workflow.py": "f9c5c9bb555be5754832e5658eeedf241a62cf2d5ebec8a61f033fda0576e5e7"
+  },
+  "sdk_files_sha256": {
+    "tools/node_artifact.py": "6bd527e2bce3e276023961aa444101a6a1f3a4ca5d922be9940537c1f872b483",
+    "tools/node_execution.py": "62910f1bbd6b81dfc5d076f5fff09cea60acfffc1fcc9aa328f0c531d7346213",
+    "tools/owner_compose.py": "939fb20d3cb182c3efb9597bede9ca3f70ce2311589b74f534a56dbc60a65ca2"
+  },
+  "qualification": {
+    "evidence_generation": "prepared-workflow-linux-e2da4fef2f",
+    "receipt_sha256": "0e37bccf6180224d74e8da3b313fc123e4387eb2531c58ba047c86bb68aa940e",
+    "inner_receipt_sha256": "ca9d810d1eda8dec6ec26f832e8e604236352eee8dd6335d84e8140773e1a6f8",
+    "python": "3.13.7",
+    "compose": "2.40.3",
+    "platform": "Linux",
+    "architecture": "arm64",
+    "successful_task_then_worker": true,
+    "repeated_effect_count_unchanged": true,
+    "observation_did_not_execute_task": true,
+    "largest_definition_bytes": 381372,
+    "failed_dependency_blocked_worker": true,
+    "failed_task_replay_did_not_rerun": true,
+    "exact_owner_exit_code": 7,
+    "working_containers_preserved": 262,
+    "owned_resources_removed": true,
+    "platform_preflight_exercised": false,
+    "source_release_admission_exercised": false
+  },
+  "local_checks": {
+    "workflow_regressions": 18,
+    "root_tools_tests": 89,
+    "black": "PASS",
+    "ruff": "PASS",
+    "strict_mypy_modules": 2,
+    "bandit_source_files": 464,
+    "architecture_traceability": "PASS",
+    "secrets": "PASS",
+    "supply_chain": "PASS"
+  },
+  "historical_runs_retained": [
+    {"generation": "prepared-workflow-linux-0978ca2a12", "status": "FAIL", "reason": "Fixture expected COMMAND_FAILED instead of SDK OWNER_COMMAND_FAILED"},
+    {"generation": "prepared-workflow-linux-fbcbaa9417", "status": "FAIL", "reason": "Transient unrelated AutoRemove container vanished before initial baseline inspect"},
+    {"generation": "prepared-workflow-linux-1e68f89f19", "status": "PASS", "receipt_sha256": "8e42029f7341f76663f3a097890dbd04ecd76864f4c30c7c0cd5a7f96da7c9c1", "scope": "Previous controller before additional replica-slot rejection"}
+  ],
+  "current_tracked_infrastructure_lock": "1.1.7; lacks owner-compose and blocks workflow CLI",
+  "release_admitted": false,
+  "full_installer_verified": false,
+  "configuration_preparation_verified": false,
+  "owner_readiness_verified": false,
+  "owner_quality_admission_verified": false,
+  "full_platform_e2e_verified": false,
+  "physical_distribution_verified": false,
+  "inference_requested": false,
+  "queue_resume_issued": false
+}

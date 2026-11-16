@@ -1,0 +1,55 @@
+# Выполнение подготовленного owner workflow, версия 1
+
+`python3.13 tools/platform_workflow.py plan|apply|status --sources SOURCES --inventory INVENTORY --cosign COSIGN --workflow PRIVATE_WORKFLOW [--lock LOCK] [--state PRIVATE_STATE]` связывает общий inventory с публичным инфраструктурным owner-compose executor. Контроллер использует Python 3.13 и тот же обязательный [preflight](platform-preflight.md): два точных source releases, manifests/admission, обе catalog schemas, placement и четыре OCI signatures. Обхода этих проверок в CLI нет.
+
+Это этап выполнения **уже подготовленных** sources, owner inputs и images на узлах. Он не скачивает или не собирает images, не создаёт PKI/grants, не готовит конфигурации, не переносит canonical service data и не заменяет полный установщик. Действующий lock инфраструктуры 1.1.7 не содержит нового owner-compose API и закрыто получает `PLATFORM_WORKFLOW_OWNER_EXECUTOR_RELEASE_REQUIRED`. Локальный кандидат 1.1.8 ещё не опубликован; его qualification не меняет tracked release lock.
+
+## Закрытый план
+
+Workflow и binding/template files принадлежат controller UID, имеют mode `0600`, абсолютные пути без symlinks. JSON не допускает повторных keys. Корневой объект содержит ровно:
+
+| Поле | Контракт |
+|---|---|
+| `schema_version` | Целое `1` |
+| `mode` | `qualification` или `deployment`; последнее требует `RELEASE_ADMITTED` у обоих source pins |
+| `deployment_id` | Канонический UUID, постоянный для одного неизменённого deployment |
+| `bindings` | Объект `inventory executor reference → absolute private JSON file`; содержимое использует прежнюю infrastructure local/SSH binding schema |
+| `nodes` | Ровно inventory node IDs; каждый объект содержит `source_roots`, `artifact_root`, `journal_root`, `environment` |
+| `configurations` | Объект `configuration_ref → absolute private template JSON file` |
+| `steps` | Непустой список не более 10 000 явных шагов |
+
+`source_roots` связывает source IDs `infrastructure` и при необходимости `research-platform` с отдельными absolute paths **на целевом узле**. Infrastructure executor обязателен на каждом узле; owner source обязателен там, где используется его роль. Sources предварительно доставляются штатным node-artifact API. Полные manifests обоих roots проверяет узловой executor, helpers в DRP не копируются. `artifact_root` и `journal_root` — отдельные закрытые target roots для metadata generations и технических operation journals. Это не хранилище предметных данных. `environment` допускает только строковые `DOCKER_HOST`/`DOCKER_CONFIG`, если они нужны оператору; domain configuration передаётся через владельческий env/input contract.
+
+Template содержит ровно `recipes`, `project_directory`, `project`, `env_file`, `inputs`, `configuration_sha256`. Это поля публичного owner-compose definition, без возможности переопределить source, role, image, entrypoint или command. `recipes` — непустой поднабор recipes выбранной catalog role, каждый файл входит в authenticated owner manifest. `project_directory` и `env_file` — подготовленные target paths вне source generations. `project` — явное Compose project name. `inputs` отображает абсолютные private input paths в raw SHA-256 и обязательно включает `env_file`. Узловой исполнитель проверяет каждый input до команды.
+
+Inventory `configuration_sha256` — `sha256:` плюс hash **точных bytes template file**; owner operation задаёт такую же привязку прямо в step. Template `configuration_sha256` имеет другую область: raw SHA-256 **resolved Compose service model**, либо `null` для получения этого hash из свежего owner `plan`. При заданном значении расхождение отклоняется до start/task. Полученный service hash закрепляется в effect request и проверяется заново владельцем. Template bytes, bindings, workflow, lock и inventory включены в неизменяемый общий `plan_sha256`.
+
+## Шаги и зависимости
+
+Runtime step содержит ровно `id`, `action="start"`, `instance`, `needs`. Остальные поля берутся из inventory и authenticated catalog. Каждый runtime/node instance должен быть покрыт ровно один раз. Пока поддержан только готовый immutable image: build descriptor получает `PLATFORM_WORKFLOW_BUILD_RECEIPT_REQUIRED`, а не молчаливый пропуск сборки. Native image ID разрешён для подготовленной технической qualification; его наличие не означает software/security admission. Provider/fencer digest по-прежнему обязан совпадать с lock.
+
+Две runtime instances не могут занимать одну пару Compose project/service на одном объявленном узле: конфликт отклоняется до вызова SDK. Это не позволяет засчитать один контейнер как две replica. Реплики одной роли требуют отдельных явных projects либо самостоятельных узлов; проверка фактических remote failure domains остаётся в отложенном physical proof.
+
+Owner operation содержит ровно `id`, `action="task"`, `node`, `role`, `image`, `configuration_ref`, `configuration_sha256`, `needs`. Catalog kind обязан быть `operation`; runtime нельзя вызвать как task. Compatibility variants и все catalog tasks автоматически не перечисляются. Произвольные shell commands, `RESUME`, restart/down/replacement этим API не представлены.
+
+`id` уникален; `needs` содержит только уникальные IDs существующих шагов. Controller отвергает отсутствующие зависимости до [Python TopologicalSorter](https://docs.python.org/3.13/library/graphlib.html), потому что библиотека сама добавляет неизвестного predecessor. Цикл тоже отклоняется. Затем шаги выполняются последовательно в топологическом порядке. Ошибка или неопределённый результат прерывает последующие шаги.
+
+Завершение команды и состояние `running` не доказывают readiness зависимости: это прямо различает [Compose startup order](https://docs.docker.com/compose/how-tos/startup-order/). Текущий `needs` означает только порядок успешных commands. Перед использованием этого API полным установщиком нужны отдельные owner readiness/health gates и конфигурационные/quality adapters. `owner_readiness_verified` и `full_platform_e2e_verified` остаются `false`.
+
+## Журнал и повтор
+
+`apply` требует absolute controller `--state` вне обоих source roots. Directory имеет mode `0700`, files — `0600`; symlinks отклоняются до записи. Exclusive flock сериализует один controller scope. Atomic replace и fsync закрепляют plan identity до owner effects. Другая конфигурация в том же scope отклоняется: новый deployment/rollout требует отдельного явного handoff, а не замены работающих контейнеров.
+
+Для `start`/`task` operation UUID детерминирован из `deployment_id`, step ID и action через [UUIDv5](https://docs.python.org/3.13/library/uuid.html#uuid.uuid5). Повтор обращается к прежнему durable **target node journal** и не выполняет task второй раз. Controller journal содержит только производные receipts; каноническая история domain job остаётся у функционального сервиса. Известный failure сохраняется как failure; `RESULT_UNKNOWN`/`INTENT` требует reconciliation без слепого повтора. Таймаут side effect сам по себе не доказывает отсутствие результата — см. [Python TimeoutExpired](https://docs.python.org/3.13/library/subprocess.html#subprocess.TimeoutExpired) и [практику ограниченных повторов AWS](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/). AWS используется как описание практики, не как dependency.
+
+Read-only owner `plan`/`status` получают свежие UUID. Поэтому historical successful start дополняется **текущим** status; остановленный/заменённый workload не получает ложный current success. `status` не выполняет tasks/start и не возобновляет очередь, но создаёт закрытые технические observations/snapshots. Планирование, metadata delivery и чтение Docker state через operator interface являются control-plane операциями, не межсервисным domain transport.
+
+SDK запускается из точной infrastructure generation с Python `-I -S -B`; три helper hashes сверяются перед каждым вызовом. Private owner definition с manifests передаётся отдельным node-artifact package; секретные input bytes остаются в ранее подготовленных target files. Публичный результат использует только типизированную node `owner_result` projection; raw stdout/stderr и SDK requests сохраняются в private controller evidence. Это следует [OWASP data exclusion](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html#data-to-exclude); конкретную allowlist определяет инфраструктурный API.
+
+Успех `plan` — `PREPARED_WORKFLOW_VALIDATED`. Успех `apply` — `PREPARED_WORKFLOW_COMMANDS_COMPLETED`; `status` — `PREPARED_WORKFLOW_OBSERVED`. Эти ответы сохраняют `ready_to_start=false`, readiness/quality/E2E/physical flags `false`. Physical proof исключён владельцем из обязательного текущего допуска и остаётся в [TODO-MVP](../../TODO-MVP.md#физически-распределённая-приёмка). Это не снимает прочие software gates. Ошибка возвращает exit 2 и фиксированный `PLATFORM_*`/SDK code без private diagnostics. Runtime production ready и готовность всей платформы этим этапом не объявляются.
+
+## Воспроизведение технической проверки
+
+`python3.13 tools/qualify_platform_workflow.py --infrastructure-source EXACT_INFRA_SOURCE --image ALREADY_PRESENT_IMMUTABLE_PYTHON_IMAGE --output PRIVATE_EVIDENCE_OUTSIDE_SOURCES` использует Docker CLI/Compose доступного оператору Engine. Скрипт создаёт только собственные synthetic catalog/source generations, metadata files, runtime project и volume. Он не проходит общий release preflight и не фабрикует admission: это компонентный тест подготовленного workflow, что явно отражено в receipt. Root CLI `platform_workflow.py` сохраняет обязательный preflight.
+
+Проверяются реальный task→runtime, неизменный container/start effect при повторе, отсутствие task через observation, definition больше 64 KiB, failure exit 7 и отсутствие зависимого runtime/повторного эффекта failed task. Cleanup удаляет только ресурсы со своими проверенными labels, затем сравнивает постоянные контейнеры исходного baseline. Входная и выходная directories не являются production data. Полный E2E с реальными policy/queue, runtime credentials и admission не заявляется. Fixture можно запускать внутри прежнего Linux operator image; отдельная физическая машина для этого компонента не нужна.

@@ -1,0 +1,758 @@
+"""Execute a prepared inventory through pinned owner procedures and receipts."""
+
+from __future__ import annotations
+
+import argparse
+from dataclasses import dataclass
+import fcntl
+from graphlib import CycleError, TopologicalSorter
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+from typing import Any, cast
+import uuid
+
+import platform_preflight as preflight
+
+SOURCE_PRODUCTS = {
+    "platform-infrastructure": "infrastructure",
+    "discovery-research-platform": "research-platform",
+}
+TEMPLATE_FIELDS = {
+    "recipes",
+    "project_directory",
+    "project",
+    "env_file",
+    "inputs",
+    "configuration_sha256",
+}
+SDK = """import json,sys,traceback
+from pathlib import Path
+sys.path.insert(0,sys.argv[1])
+from tools import node_artifact as artifact,node_execution as execution
+value=json.load(sys.stdin)
+try:
+ if value['action']=='pack':
+  result={'manifest':artifact.pack_inputs(Path(value['root']),value['files'],value['scope'],Path(value['output']))}
+ elif value['action']=='deliver':
+  request=artifact.prepare_request('owner-input',value['scope'],value['target'],value['manifest'],Path(value['archive']))
+  result=artifact.deliver(value['binding'],request,Path(value['archive']))
+ elif value['action'] in ('execute','status'):
+  result=execution.invoke(value['binding'],value['request'],value['action'])
+ else: raise ValueError('unsupported SDK action')
+except (artifact.DeliveryError,execution.ExecutionError) as error:
+ print(json.dumps({'status':'BLOCKED','code':str(error)}));sys.exit(2)
+except Exception:
+ traceback.print_exc()
+ print(json.dumps({'status':'BLOCKED','code':'PLATFORM_SDK_CALL_UNVERIFIED'}));sys.exit(2)
+print(json.dumps(result))
+"""
+
+
+class WorkflowError(ValueError):
+    pass
+
+
+def require(value: bool, code: str) -> None:
+    if not value:
+        raise WorkflowError(code)
+
+
+def digest(value: dict[str, Any]) -> str:
+    return hashlib.sha256(preflight.canonical(value)).hexdigest()
+
+
+def absolute(value: Any) -> Path:
+    require(isinstance(value, str), "PLATFORM_WORKFLOW_PATH_INVALID")
+    path = Path(value)
+    require(
+        path.is_absolute() and ".." not in path.parts, "PLATFORM_WORKFLOW_PATH_INVALID"
+    )
+    return path
+
+
+def private(path: Path, *, directory: bool = False) -> None:
+    require(
+        not any(item.is_symlink() for item in (path, *path.parents)),
+        "PLATFORM_WORKFLOW_LINK_REFUSED",
+    )
+    info = path.stat()
+    require(
+        (path.is_dir() if directory else path.is_file())
+        and info.st_uid == os.getuid()
+        and info.st_mode & 0o077 == 0,
+        "PLATFORM_WORKFLOW_PRIVATE_PERMISSIONS_REQUIRED",
+    )
+
+
+def save(path: Path, value: dict[str, Any]) -> None:
+    require(not path.is_symlink(), "PLATFORM_WORKFLOW_LINK_REFUSED")
+    descriptor, pending = tempfile.mkstemp(dir=path.parent, prefix=".pending-")
+    try:
+        with os.fdopen(descriptor, "wb") as output:
+            output.write(preflight.canonical(value) + b"\n")
+            output.flush()
+            os.fsync(output.fileno())
+        os.replace(pending, path)
+        descriptor = os.open(path.parent, os.O_RDONLY)
+        try:
+            os.fsync(descriptor)
+        finally:
+            os.close(descriptor)
+    finally:
+        Path(pending).unlink(missing_ok=True)
+
+
+@dataclass(frozen=True)
+class Context:
+    lock: dict[str, Any]
+    inventory: dict[str, Any]
+    roots: dict[str, Path]
+    manifests: dict[str, dict[str, Any]]
+    catalogs: dict[str, dict[str, Any]]
+
+
+@dataclass(frozen=True)
+class Plan:
+    context: Context
+    workflow: dict[str, Any]
+    bindings: dict[str, dict[str, Any]]
+    templates: dict[str, dict[str, Any]]
+    steps: list[dict[str, Any]]
+    sha256: str
+
+
+def load_context(lock: Path, sources: Path, inventory: Path, cosign: Path) -> Context:
+    result = preflight.preflight(lock, sources, inventory, cosign)
+    pins, placement = preflight.load_lock(lock), preflight.read(inventory)
+    require(
+        digest(pins) == result["lock_sha256"]
+        and digest(placement) == result["inventory_sha256"],
+        "PLATFORM_WORKFLOW_INPUT_CHANGED",
+    )
+    index = preflight.read(sources)
+    roots, manifests, catalogs = {}, {}, {}
+    for pin in pins["sources"]:
+        root, _ = preflight.verify_source(pin, index[pin["id"]])
+        roots[pin["id"]] = root
+        manifests[pin["id"]] = preflight.read(Path(index[pin["id"]]["manifest"]))
+        catalogs[pin["id"]] = preflight.read(root / "deployment-catalog.json")
+    require(
+        "tools/owner_compose.py" in manifests["infrastructure"]["files"],
+        "PLATFORM_WORKFLOW_OWNER_EXECUTOR_RELEASE_REQUIRED",
+    )
+    return Context(pins, placement, roots, manifests, catalogs)
+
+
+def compile_plan(context: Context, workflow_path: Path) -> Plan:
+    private(workflow_path)
+    workflow = preflight.read(workflow_path)
+    require(
+        set(workflow)
+        == {
+            "schema_version",
+            "mode",
+            "deployment_id",
+            "bindings",
+            "nodes",
+            "configurations",
+            "steps",
+        }
+        and type(workflow["schema_version"]) is int
+        and workflow["schema_version"] == 1
+        and workflow["mode"] in {"qualification", "deployment"},
+        "PLATFORM_WORKFLOW_INVALID",
+    )
+    require(
+        str(uuid.UUID(workflow["deployment_id"])) == workflow["deployment_id"],
+        "PLATFORM_WORKFLOW_DEPLOYMENT_INVALID",
+    )
+    if workflow["mode"] == "deployment":
+        require(
+            all(
+                row["admission_status"] == "RELEASE_ADMITTED"
+                for row in context.lock["sources"]
+            ),
+            "PLATFORM_WORKFLOW_SOURCE_ADMISSION_REQUIRED",
+        )
+    nodes = {row["id"]: row for row in context.inventory["nodes"]}
+    instances = {row["id"]: row for row in context.inventory["instances"]}
+    require(
+        isinstance(workflow["nodes"], dict) and set(workflow["nodes"]) == set(nodes),
+        "PLATFORM_WORKFLOW_NODE_SET_INVALID",
+    )
+    bindings, templates, template_hashes = {}, {}, {}
+    references = {row["executor"]["reference"] for row in nodes.values()}
+    require(
+        isinstance(workflow["bindings"], dict)
+        and set(workflow["bindings"]) == references,
+        "PLATFORM_WORKFLOW_BINDINGS_INVALID",
+    )
+    for reference, filename in workflow["bindings"].items():
+        path = absolute(filename)
+        private(path)
+        bindings[reference] = preflight.read(path)
+    for name, row in workflow["nodes"].items():
+        require(
+            set(row)
+            == {"source_roots", "artifact_root", "journal_root", "environment"},
+            "PLATFORM_WORKFLOW_NODE_INVALID",
+        )
+        require(
+            isinstance(row["source_roots"], dict)
+            and "infrastructure" in row["source_roots"]
+            and set(row["source_roots"]) <= set(context.roots),
+            "PLATFORM_WORKFLOW_SOURCE_BINDING_REQUIRED",
+        )
+        for value in [
+            *row["source_roots"].values(),
+            row["artifact_root"],
+            row["journal_root"],
+        ]:
+            absolute(value)
+        require(
+            isinstance(row["environment"], dict)
+            and set(row["environment"]) <= {"DOCKER_HOST", "DOCKER_CONFIG"}
+            and all(isinstance(value, str) for value in row["environment"].values()),
+            "PLATFORM_WORKFLOW_ENVIRONMENT_INVALID",
+        )
+        binding = bindings[nodes[name]["executor"]["reference"]]
+        require(
+            binding.get("kind") == nodes[name]["executor"]["kind"],
+            "PLATFORM_WORKFLOW_EXECUTOR_MISMATCH",
+        )
+    require(
+        isinstance(workflow["configurations"], dict),
+        "PLATFORM_WORKFLOW_CONFIGURATIONS_INVALID",
+    )
+    for reference, filename in workflow["configurations"].items():
+        path = absolute(filename)
+        private(path)
+        templates[reference] = preflight.read(path)
+        template_hashes[reference] = "sha256:" + preflight.sha(path)
+        value = templates[reference]
+        require(
+            set(value) == TEMPLATE_FIELDS
+            and isinstance(value["recipes"], list)
+            and bool(value["recipes"])
+            and all(isinstance(item, str) for item in value["recipes"]),
+            "PLATFORM_WORKFLOW_TEMPLATE_INVALID",
+        )
+        absolute(value["project_directory"])
+        absolute(value["env_file"])
+        require(
+            isinstance(value["project"], str)
+            and re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,62}", value["project"]) is not None,
+            "PLATFORM_WORKFLOW_PROJECT_INVALID",
+        )
+        require(
+            isinstance(value["inputs"], dict) and value["env_file"] in value["inputs"],
+            "PLATFORM_WORKFLOW_INPUTS_INVALID",
+        )
+        for filename, checksum in value["inputs"].items():
+            absolute(filename)
+            require(
+                isinstance(checksum, str)
+                and re.fullmatch(r"[a-f0-9]{64}", checksum) is not None,
+                "PLATFORM_WORKFLOW_INPUTS_INVALID",
+            )
+        require(
+            value["configuration_sha256"] is None
+            or isinstance(value["configuration_sha256"], str)
+            and re.fullmatch(r"[a-f0-9]{64}", value["configuration_sha256"])
+            is not None,
+            "PLATFORM_WORKFLOW_CONFIGURATION_HASH_INVALID",
+        )
+    roles = {
+        catalog["product"] + "/" + role["id"]: (source, role)
+        for source, catalog in context.catalogs.items()
+        for role in catalog["roles"]
+    }
+    require(
+        isinstance(workflow["steps"], list) and 0 < len(workflow["steps"]) <= 10000,
+        "PLATFORM_WORKFLOW_STEPS_INVALID",
+    )
+    by_id, covered = {}, set()
+    runtime_slots: set[tuple[str, str, str]] = set()
+    for original in workflow["steps"]:
+        require(isinstance(original, dict), "PLATFORM_WORKFLOW_STEP_INVALID")
+        step = dict(original)
+        require(
+            isinstance(step.get("id"), str)
+            and re.fullmatch(r"[a-z][a-z0-9_.-]{0,95}", step["id"]) is not None
+            and step["id"] not in by_id,
+            "PLATFORM_WORKFLOW_STEP_DUPLICATE_OR_INVALID",
+        )
+        if step.get("action") == "start":
+            require(
+                set(step) == {"id", "action", "instance", "needs"}
+                and step["instance"] in instances,
+                "PLATFORM_WORKFLOW_INSTANCE_INVALID",
+            )
+            require(
+                step["instance"] not in covered, "PLATFORM_WORKFLOW_INSTANCE_DUPLICATE"
+            )
+            instance = instances[step["instance"]]
+            require("image" in instance, "PLATFORM_WORKFLOW_BUILD_RECEIPT_REQUIRED")
+            step.update(
+                {
+                    key: instance[key]
+                    for key in (
+                        "node",
+                        "role",
+                        "image",
+                        "configuration_ref",
+                        "configuration_sha256",
+                    )
+                }
+            )
+            covered.add(step["instance"])
+        else:
+            require(
+                step.get("action") == "task"
+                and set(step)
+                == {
+                    "id",
+                    "action",
+                    "node",
+                    "role",
+                    "image",
+                    "configuration_ref",
+                    "configuration_sha256",
+                    "needs",
+                },
+                "PLATFORM_WORKFLOW_ACTION_INVALID",
+            )
+        require(
+            step["node"] in nodes and step["role"] in roles,
+            "PLATFORM_WORKFLOW_ROLE_OR_NODE_INVALID",
+        )
+        source, role = roles[step["role"]]
+        require(
+            (step["action"] == "task" and role["kind"] == "operation")
+            or (step["action"] == "start" and role["kind"] in {"runtime", "node"}),
+            "PLATFORM_WORKFLOW_ACTION_KIND_MISMATCH",
+        )
+        require(
+            source in workflow["nodes"][step["node"]]["source_roots"],
+            "PLATFORM_WORKFLOW_SOURCE_BINDING_REQUIRED",
+        )
+        reference = step["configuration_ref"]
+        require(
+            reference in templates
+            and template_hashes[reference] == step["configuration_sha256"],
+            "PLATFORM_WORKFLOW_CONFIGURATION_CHANGED",
+        )
+        require(
+            all(
+                name in role["recipes"] and name in context.manifests[source]["files"]
+                for name in templates[reference]["recipes"]
+            ),
+            "PLATFORM_WORKFLOW_RECIPE_INVALID",
+        )
+        if step["action"] == "start":
+            slot = (step["node"], templates[reference]["project"], role["id"])
+            require(
+                slot not in runtime_slots, "PLATFORM_WORKFLOW_REPLICA_SLOT_CONFLICT"
+            )
+            runtime_slots.add(slot)
+        require(
+            isinstance(step["image"], str)
+            and re.fullmatch(
+                r"(?:sha256:[a-f0-9]{64}|[a-z0-9][a-z0-9._:/-]*@sha256:[a-f0-9]{64})",
+                step["image"],
+            )
+            is not None,
+            "PLATFORM_WORKFLOW_IMMUTABLE_IMAGE_REQUIRED",
+        )
+        require(
+            isinstance(step["needs"], list)
+            and all(isinstance(name, str) for name in step["needs"])
+            and len(step["needs"]) == len(set(step["needs"])),
+            "PLATFORM_WORKFLOW_DEPENDENCIES_INVALID",
+        )
+        step["source"] = source
+        step["owner"] = role["owner"]
+        by_id[step["id"]] = step
+    runtime = {
+        name
+        for name, row in instances.items()
+        if roles[row["role"]][1]["kind"] in {"runtime", "node"}
+    }
+    require(covered == runtime, "PLATFORM_WORKFLOW_RUNTIME_COVERAGE_INCOMPLETE")
+    require(
+        all(name in by_id for step in by_id.values() for name in step["needs"]),
+        "PLATFORM_WORKFLOW_DEPENDENCY_MISSING",
+    )
+    try:
+        order = tuple(
+            TopologicalSorter(
+                {name: row["needs"] for name, row in by_id.items()}
+            ).static_order()
+        )
+    except CycleError as error:
+        raise WorkflowError("PLATFORM_WORKFLOW_DEPENDENCY_CYCLE") from error
+    material = {
+        "workflow": workflow,
+        "templates": templates,
+        "bindings": bindings,
+        "lock_sha256": digest(context.lock),
+        "inventory_sha256": digest(context.inventory),
+    }
+    return Plan(
+        context,
+        workflow,
+        bindings,
+        templates,
+        [by_id[name] for name in order],
+        digest(material),
+    )
+
+
+def sdk(plan: Plan, value: dict[str, Any], evidence: Path) -> dict[str, Any]:
+    root = plan.context.roots["infrastructure"]
+    for name in (
+        "tools/node_artifact.py",
+        "tools/node_execution.py",
+        "tools/owner_compose.py",
+    ):
+        require(
+            preflight.sha(root / name)
+            == plan.context.manifests["infrastructure"]["files"][name]["sha256"],
+            "PLATFORM_WORKFLOW_SDK_CHANGED",
+        )
+    attempt = Path(tempfile.mkdtemp(prefix="sdk-", dir=evidence))
+    save(attempt / "request.json", value)
+    try:
+        result = subprocess.run(
+            [sys.executable, "-I", "-S", "-B", "-c", SDK, str(root)],
+            input=preflight.canonical(value),
+            capture_output=True,
+            env=preflight.environment(),
+            timeout=1020,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired) as error:
+        raise WorkflowError(
+            "PLATFORM_WORKFLOW_SDK_UNKNOWN_RECONCILE_BEFORE_RETRY"
+        ) from error
+    for name, data in (("stdout", result.stdout), ("stderr", result.stderr)):
+        path = attempt / name
+        descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(descriptor, "wb") as output:
+            output.write(data)
+    require(len(result.stdout) <= 1024**2, "PLATFORM_WORKFLOW_SDK_REPLY_INVALID")
+    try:
+        reply = json.loads(result.stdout)
+    except ValueError as error:
+        raise WorkflowError(
+            "PLATFORM_WORKFLOW_SDK_UNKNOWN_RECONCILE_BEFORE_RETRY"
+        ) from error
+    require(isinstance(reply, dict), "PLATFORM_WORKFLOW_SDK_REPLY_INVALID")
+    if result.returncode:
+        code = reply.get("code", "")
+        raise WorkflowError(
+            code
+            if isinstance(code, str)
+            and re.fullmatch(r"(?:NODE|ARTIFACT|OWNER|PLATFORM)_[A-Z_]+", code)
+            else "PLATFORM_WORKFLOW_SDK_CALL_BLOCKED"
+        )
+    return cast(dict[str, Any], reply)
+
+
+def owner_call(
+    plan: Plan,
+    step: dict[str, Any],
+    action: str,
+    configuration: str | None,
+    evidence: Path,
+) -> dict[str, Any]:
+    node = plan.workflow["nodes"][step["node"]]
+    inventory_node = next(
+        row for row in plan.context.inventory["nodes"] if row["id"] == step["node"]
+    )
+    binding = plan.bindings[inventory_node["executor"]["reference"]]
+    template = plan.templates[step["configuration_ref"]]
+    definition = {
+        "schema_version": 1,
+        "executor_root": node["source_roots"]["infrastructure"],
+        "executor_files": {
+            name: row["sha256"]
+            for name, row in plan.context.manifests["infrastructure"]["files"].items()
+        },
+        "owner_root": node["source_roots"][step["source"]],
+        "owner_files": {
+            name: row["sha256"]
+            for name, row in plan.context.manifests[step["source"]]["files"].items()
+        },
+        "catalog": "deployment-catalog.json",
+        "role": step["role"],
+        "image": step["image"],
+        **template,
+        "configuration_sha256": configuration,
+    }
+    observation = action in {"plan", "status"}
+    operation = (
+        str(uuid.uuid4())
+        if observation
+        else str(
+            uuid.uuid5(
+                uuid.UUID(plan.workflow["deployment_id"]), step["id"] + "/" + action
+            )
+        )
+    )
+    package = Path(tempfile.mkdtemp(prefix="definition-", dir=evidence))
+    save(package / "definition.json", definition)
+    archive = evidence / ("definition-" + uuid.uuid4().hex + ".zip")
+    scope = (
+        "step-" + uuid.uuid5(uuid.UUID(plan.workflow["deployment_id"]), step["id"]).hex
+    )
+    manifest = sdk(
+        plan,
+        {
+            "action": "pack",
+            "root": str(package),
+            "files": ["definition.json"],
+            "scope": scope,
+            "output": str(archive),
+        },
+        evidence,
+    )["manifest"]
+    delivered = sdk(
+        plan,
+        {
+            "action": "deliver",
+            "binding": binding,
+            "scope": scope,
+            "target": node["artifact_root"],
+            "manifest": manifest,
+            "archive": str(archive),
+        },
+        evidence,
+    )
+    require(
+        delivered.get("status") == "ARTIFACT_MATERIALIZED",
+        "PLATFORM_WORKFLOW_DEFINITION_NOT_DELIVERED",
+    )
+    request = {
+        "schema_version": 1,
+        "operation": operation,
+        "source_root": definition["executor_root"],
+        "source_files": definition["executor_files"],
+        "state_root": str(
+            absolute(node["journal_root"])
+            / hashlib.sha256(
+                (
+                    plan.workflow["deployment_id"]
+                    + "/"
+                    + step["source"]
+                    + "/"
+                    + step["owner"]
+                ).encode()
+            ).hexdigest()
+        ),
+        "procedure": "owner-compose",
+        "arguments": [
+            action,
+            "--request",
+            str(absolute(delivered["path"]) / "definition.json"),
+            "--request-sha256",
+            hashlib.sha256(preflight.canonical(definition) + b"\n").hexdigest(),
+        ],
+        "inputs": {
+            **definition["inputs"],
+            str(absolute(delivered["path"]) / "definition.json"): hashlib.sha256(
+                preflight.canonical(definition) + b"\n"
+            ).hexdigest(),
+        },
+        "environment": node["environment"],
+        "timeout_seconds": 900,
+    }
+    result = sdk(
+        plan, {"action": "execute", "binding": binding, "request": request}, evidence
+    )
+    require(
+        result.get("status") == "COMMAND_SUCCEEDED",
+        (
+            "PLATFORM_WORKFLOW_OWNER_RECONCILIATION_REQUIRED"
+            if result.get("status") in {"RESULT_UNKNOWN", "INTENT"}
+            else "PLATFORM_WORKFLOW_OWNER_STEP_FAILED"
+        ),
+    )
+    projection = result.get("owner_result")
+    require(isinstance(projection, dict), "PLATFORM_WORKFLOW_OWNER_RESULT_REQUIRED")
+    return cast(dict[str, Any], projection)
+
+
+def run_plan(plan: Plan, state: Path, *, observe_only: bool = False) -> dict[str, Any]:
+    absolute(str(state))
+    require(
+        not any(state.is_relative_to(root) for root in plan.context.roots.values()),
+        "PLATFORM_WORKFLOW_STATE_OUTSIDE_SOURCE_REQUIRED",
+    )
+    require(
+        not any(item.is_symlink() for item in (state, *state.parents)),
+        "PLATFORM_WORKFLOW_LINK_REFUSED",
+    )
+    state.mkdir(mode=0o700, parents=True, exist_ok=True)
+    private(state, directory=True)
+    lock_path = state / "scope.lock"
+    require(not lock_path.is_symlink(), "PLATFORM_WORKFLOW_LINK_REFUSED")
+    with lock_path.open("a+b") as lock:
+        os.chmod(lock_path, 0o600)
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as error:
+            raise WorkflowError("PLATFORM_WORKFLOW_BUSY") from error
+        identity = state / "deployment.json"
+        if identity.exists():
+            private(identity)
+            require(
+                preflight.read(identity).get("plan_sha256") == plan.sha256,
+                "PLATFORM_WORKFLOW_EXISTING_PLAN_CHANGED",
+            )
+        else:
+            save(
+                identity,
+                {
+                    "plan_sha256": plan.sha256,
+                    "deployment_id": plan.workflow["deployment_id"],
+                },
+            )
+        attempt = Path(
+            tempfile.mkdtemp(
+                prefix="observation-" if observe_only else "apply-", dir=state
+            )
+        )
+        rows = []
+        for step in plan.steps:
+            if observe_only and step["action"] == "task":
+                continue
+            planned = owner_call(plan, step, "plan", None, attempt)
+            require(
+                planned.get("status") == "OWNER_COMPOSE_PLANNED",
+                "PLATFORM_WORKFLOW_OWNER_PLAN_FAILED",
+            )
+            configuration = planned.get("configuration_sha256")
+            require(
+                isinstance(configuration, str)
+                and re.fullmatch(r"[a-f0-9]{64}", configuration) is not None,
+                "PLATFORM_WORKFLOW_OWNER_CONFIGURATION_UNVERIFIED",
+            )
+            expected = plan.templates[step["configuration_ref"]]["configuration_sha256"]
+            require(
+                expected is None or expected == configuration,
+                "PLATFORM_WORKFLOW_OWNER_CONFIGURATION_CHANGED",
+            )
+            projection = owner_call(
+                plan,
+                step,
+                "status" if observe_only else step["action"],
+                configuration,
+                attempt,
+            )
+            require(
+                projection.get("status")
+                == (
+                    "OWNER_TASK_COMPLETED"
+                    if step["action"] == "task"
+                    else "OWNER_ROLE_RUNNING"
+                ),
+                "PLATFORM_WORKFLOW_OWNER_OUTCOME_NOT_CONFIRMED",
+            )
+            if step["action"] == "start" and not observe_only:
+                projection = owner_call(plan, step, "status", configuration, attempt)
+                require(
+                    projection.get("status") == "OWNER_ROLE_RUNNING",
+                    "PLATFORM_WORKFLOW_CURRENT_PROCESS_NOT_RUNNING",
+                )
+            rows.append(
+                {
+                    "id": step["id"],
+                    "action": step["action"],
+                    "node": step["node"],
+                    "role": step["role"],
+                    "owner_result": projection,
+                }
+            )
+            save(attempt / "progress.json", {"plan_sha256": plan.sha256, "steps": rows})
+        result = {
+            "status": (
+                "PREPARED_WORKFLOW_OBSERVED"
+                if observe_only
+                else "PREPARED_WORKFLOW_COMMANDS_COMPLETED"
+            ),
+            "plan_sha256": plan.sha256,
+            "mode": plan.workflow["mode"],
+            "steps": rows,
+            "ready_to_start": False,
+            "owner_readiness_verified": False,
+            "owner_quality_admission_verified": False,
+            "full_platform_e2e_verified": False,
+            "physical_distribution_verified": False,
+            "queue_resume_issued": False,
+            "inference_requested_by_controller": False,
+        }
+        save(attempt / "result.json", result)
+        return result
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=("plan", "apply", "status"))
+    parser.add_argument(
+        "--lock", type=Path, default=preflight.ROOT / "dependencies/platform.lock.json"
+    )
+    parser.add_argument("--sources", type=Path, required=True)
+    parser.add_argument("--inventory", type=Path, required=True)
+    parser.add_argument("--cosign", type=Path, required=True)
+    parser.add_argument("--workflow", type=Path, required=True)
+    parser.add_argument("--state", type=Path)
+    args = parser.parse_args()
+    try:
+        require(
+            sys.version_info[:2] == (3, 13), "PLATFORM_WORKFLOW_PYTHON_313_REQUIRED"
+        )
+        context = load_context(args.lock, args.sources, args.inventory, args.cosign)
+        plan = compile_plan(context, args.workflow)
+        if args.action == "plan":
+            result = {
+                "status": "PREPARED_WORKFLOW_VALIDATED",
+                "plan_sha256": plan.sha256,
+                "steps": [
+                    {key: row[key] for key in ("id", "action", "node", "role", "needs")}
+                    for row in plan.steps
+                ],
+                "ready_to_start": False,
+            }
+        else:
+            require(args.state is not None, "PLATFORM_WORKFLOW_STATE_REQUIRED")
+            result = run_plan(
+                plan,
+                cast(Path, args.state),
+                observe_only=args.action == "status",
+            )
+    except (WorkflowError, preflight.PreflightError) as error:
+        print(json.dumps({"status": "BLOCKED", "code": str(error)}))
+        return 2
+    except (OSError, ValueError, KeyError, TypeError, IndexError):
+        print(
+            json.dumps(
+                {
+                    "status": "BLOCKED",
+                    "code": "PLATFORM_WORKFLOW_INPUT_OR_ENVIRONMENT_INVALID",
+                }
+            )
+        )
+        return 2
+    print(json.dumps(result, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

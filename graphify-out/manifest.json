@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1794839311.9468277,
-    "seen": 1794839673.173475,
-    "ast_hash": "420f4e04d3c3533fdbc3e5333eb0a0c8",
+    "mtime": 1794847263.5063417,
+    "seen": 1794847302.226939,
+    "ast_hash": "971bc4a69514d6580a41f443fc8b63ce",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -4399,9 +4399,9 @@
     "semantic_hash": ""
   },
   "docs/api/index.md": {
-    "mtime": 1794831085.551212,
-    "seen": 1794832009.0614479,
-    "ast_hash": "9bfbbc519f8653b2dcdc249336406a75",
+    "mtime": 1794846440.200365,
+    "seen": 1794847302.232918,
+    "ast_hash": "8d4540d95f5148c58fc78750b45ad2d0",
     "semantic_hash": ""
   },
   "docs/api/internal-events.md": {
@@ -6931,15 +6931,51 @@
     "semantic_hash": ""
   },
   "docs/audit/installer-scope-20261116.md": {
-    "mtime": 1794838583.26162,
-    "seen": 1794838759.594311,
-    "ast_hash": "dcbed33e9fe3501ed8d930a8f580b9a7",
+    "mtime": 1794847263.505725,
+    "seen": 1794847302.2339709,
+    "ast_hash": "70caa89900a87b05d16233c79584d24c",
     "semantic_hash": ""
   },
   "TODO-MVP.md": {
     "mtime": 1794837625.7697623,
     "seen": 1794838759.59058,
     "ast_hash": "0510d7581d3b1fc3dab9913e84121f26",
+    "semantic_hash": ""
+  },
+  "docs/audit/prepared-workflow-20261116.json": {
+    "mtime": 1794847263.505169,
+    "seen": 1794847302.1988502,
+    "ast_hash": "6980df96796adf399d4365627fdca520",
+    "semantic_hash": ""
+  },
+  "tools/platform_workflow.py": {
+    "mtime": 1794847048.0016696,
+    "seen": 1794847302.226354,
+    "ast_hash": "906e1e80866991165b21794cc0fc5133",
+    "semantic_hash": ""
+  },
+  "tools/qualify_platform_workflow.py": {
+    "mtime": 1794846918.983448,
+    "seen": 1794847302.226447,
+    "ast_hash": "f74a292724b6973ce5e5953226b9282d",
+    "semantic_hash": ""
+  },
+  "tools/test_platform_workflow.py": {
+    "mtime": 1794847047.8322284,
+    "seen": 1794847302.226717,
+    "ast_hash": "e34484b89b914cc2f188dfe0d642dd61",
+    "semantic_hash": ""
+  },
+  "docs/api/platform-workflow.md": {
+    "mtime": 1794847046.3742588,
+    "seen": 1794847302.2331111,
+    "ast_hash": "45b55b0d951dd57a073dd1920a5a9a35",
+    "semantic_hash": ""
+  },
+  "docs/audit/prepared-workflow-20261116.md": {
+    "mtime": 1794847263.5053132,
+    "seen": 1794847302.233972,
+    "ast_hash": "6aff3cd1d1e68f9cd977264c3b0822e6",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {
