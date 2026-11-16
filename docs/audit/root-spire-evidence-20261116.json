@@ -1,7 +1,8 @@
 {
   "schema_version": 1,
-  "status": "PUBLISHED_ROUTE_SCOPE_FIXED_AWAITING_COMBINED_NATIVE",
-  "current_source": "0b36c24c1018a3ae97a8ac2f728793111d4cefb9",
+  "status": "QUALIFIED_ROOT_PASSED_FULL_FAILED_MINIO_DIAGNOSTIC_RUNNING",
+  "current_source": "eafe330f016257fe0e96cfa5796e165aa02ad8c5",
+  "qualified_root_source": "0b36c24c1018a3ae97a8ac2f728793111d4cefb9",
   "format_only_followup_source": "2fdcfb6d5ca7560e3ceb6e7f5b6e5cafad669b02",
   "diagnostic_followup_source": "c4896332d37681c25c394bf06fe77b275b548008",
   "diagnostic_followup_audit": {
@@ -24,8 +25,14 @@
     "request": "valid empty OTLP logs envelope",
     "projection_or_live_telemetry_proven": false
   },
-  "native_run_awaiting_result": 43810811898,
+  "native_run_awaiting_result": 43823700625,
   "current_source_audit": {
+    "run_id": 43823638694,
+    "status": "PASS",
+    "jobs_passed": 26,
+    "jobs_total": 26
+  },
+  "qualified_root_source_audit": {
     "run_id": 43810783378,
     "status": "PASS",
     "jobs_passed": 26,
@@ -217,7 +224,36 @@
     "signed_release_admitted": false,
     "drp_lock_updated": false
   },
-  "whole_root_acceptance_passed": false,
+  "successful_root_acceptance": {
+    "source_commit": "0b36c24c1018a3ae97a8ac2f728793111d4cefb9",
+    "run_id": 43810811898,
+    "artifact_id": 14201485615,
+    "zip_sha256": "ef7938d4355dbdb1b794be93450bc8decb2c865f551fb8aa8f9593327ab44543",
+    "verification_sha256": "8e80c3531d769cee46e4a7587d76b11a3b5da9fb8c3c8ea484664ebff0cf2589",
+    "public_initial_repeat_up_roles": 57,
+    "ui_modules_online": 15,
+    "ui_screenshot_sha256": "15ec9d4d5fd89cc433870936870a0da27b87d990cbbf26dd18afe472407788e7",
+    "core_stop_up_preserved": true,
+    "core_down_up_preserved": true,
+    "cleanup_and_baseline_preserved": true,
+    "source_clean": true
+  },
+  "full_clean_room_run": {
+    "run_id": 43813318657,
+    "source_commit": "0b36c24c1018a3ae97a8ac2f728793111d4cefb9",
+    "status": "FAILED",
+    "blocking_stage": "root-lifecycle",
+    "failed_owner_task": "site-replication-applier",
+    "artifact_id": 14202170538,
+    "zip_sha256": "095f9fbd866879525944dea45c017221b7832d84add008d654210fa53e7aa24b",
+    "exact_minio_failure_cause_established": false,
+    "cleanup_preserved": true,
+    "route_settings_restored": true,
+    "functions_required": 12,
+    "forecast_minutes": [60, 120]
+  },
+  "qualified_source_root_acceptance_passed": true,
+  "current_source_root_acceptance_status": "IN_PROGRESS",
   "full_clean_room_passed": false,
   "physical_distribution_verified": false,
   "stable_release_admitted": false,

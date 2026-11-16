@@ -2,6 +2,10 @@
 
 ## 2026-11-16
 
+- Полный clean-room `0b36c24` остановился на MinIO site-replication-applier до SPIRE и общего startup; cleanup и route restoration сохранены, причина ещё не установлена. Обзор сохраняет прежний root PASS отдельно от full FAIL и ограниченной диагностики `eafe330` с 451 root test, whitelist categories и enum/exit/OOM snapshot без credentials, изменения readiness или retries. Запущен один диагностический trial, повтор full gate пока не выполнялся.
+
+- Объединённый infrastructure `0b36c24` завершил root lifecycle PASS: initial/repeat всех 57 ролей, реальные OIDC/API/DOM 15 модулей ONLINE, сохраняющие stop/up и down/up, cleanup/source/BOM проверены независимо по artifact hash. Полный clean-room 12 функций запущен на том же source; общий production-ready статус и выпуск пока не заявлены.
+
 - Root diagnostic `093baaa` подтвердил `transport_failure` центральной Delivery при живом worker. Обзор фиксирует согласованную CI-only публикацию семи observability TLS listeners кандидата `0b36c24`, 442 root tests, audit 26/26, три проверенных AMD64 HA/restore artifacts и неизменное ARM-qualified PostgreSQL-дерево. Проверен локальный source bundle 1.1.7; root lifecycle и release admission остаются отдельными gates. Опубликованные порты, mTLS и working defaults сохраняются.
 
 - Обзор текущей реализации отражает завершённые три AMD64 и один ARM PostgreSQL HA/restore, свежий ARM security scan и локальный объединённый infrastructure candidate с проверкой сохранения source и каталогом 94 ролей. Root SPIRE уже ONLINE; общий root gate остаётся FAIL из-за центральной Delivery, для которой отдельно запущена ограниченная mTLS status-диагностика. Выпуск, согласование состава SSH и рабочее переключение не заявлены выполненными.
