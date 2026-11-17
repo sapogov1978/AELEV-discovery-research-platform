@@ -581,6 +581,106 @@ class PreparedWorkflowTest(unittest.TestCase):
             sum(c.args[1]["action"] == "execute" for c in calls.call_args_list), 1
         )
 
+    def use_private_files(self) -> Path:
+        self.use_preparations()
+        source = self.root / "selected-private-key"
+        source.write_bytes(b"synthetic-private-bytes\x00\xff\n")
+        source.chmod(0o600)
+        self.workflow["preparations"]["config:owner"]["private_files"] = {
+            "secrets/client/key": {
+                "source": str(source),
+                "sha256": subject.preflight.sha(source),
+                "mode": 0o640,
+            }
+        }
+        return source
+
+    def test_private_drift_after_compile_blocks_all_delivery_and_state(self) -> None:
+        source = self.use_private_files()
+        plan = self.plan()
+        source.write_bytes(b"changed after compile")
+        with mock.patch.object(subject, "sdk") as calls:
+            with self.assertRaisesRegex(subject.WorkflowError, "PRIVATE_INPUT_CHANGED"):
+                subject.run_plan(plan, self.root / "controller", prepare_only=True)
+        calls.assert_not_called()
+        self.assertFalse((self.root / "controller").exists())
+
+    def test_private_file_scope_modes_collisions_and_public_overwrite_are_blocked(
+        self,
+    ) -> None:
+        self.use_private_files()
+        selected = self.workflow["preparations"]["config:owner"]
+        original = copy.deepcopy(selected["private_files"])
+        for name, mode in (
+            ("../key", 0o600),
+            ("config/key", 0o600),
+            ("secrets/key", 0o644),
+            ("secrets/key", True),
+        ):
+            selected["private_files"] = {
+                name: {**next(iter(original.values())), "mode": mode}
+            }
+            self.assert_blocked("PRIVATE_FILE_INVALID")
+        selected["private_files"] = original
+        selected["private_files"]["secrets/client"] = next(iter(original.values()))
+        self.assert_blocked("PRIVATE_FILE_COLLISION")
+        selected["private_files"] = original
+        self.context.manifests["research-platform"]["files"]["secrets/client/key"] = {
+            "sha256": "a" * 64
+        }
+        self.assert_blocked("PRIVATE_FILE_COLLISION")
+
+    def test_private_file_sources_must_remain_private_and_bounded(self) -> None:
+        source = self.use_private_files()
+        source.chmod(0o640)
+        self.assert_blocked("PRIVATE_PERMISSIONS_REQUIRED")
+        source.chmod(0o600)
+        source.write_bytes(b"x" * (1024**2 + 1))
+        self.assert_blocked("PRIVATE_INPUT_CHANGED")
+
+    def test_private_bridge_delivers_only_approved_bytes_with_exact_pins(self) -> None:
+        source = self.use_private_files()
+        checksum = subject.preflight.sha(source)
+        plan = self.plan()
+        evidence = self.root / "evidence"
+        evidence.mkdir(mode=0o700)
+        packages = []
+        requests = []
+
+        def sdk(plan, value, evidence):
+            if value["action"] == "pack":
+                packages.append(value)
+                return {"manifest": {}}
+            if value["action"] == "deliver":
+                return {
+                    "status": "ARTIFACT_MATERIALIZED",
+                    "path": str(self.root / "delivered"),
+                }
+            requests.append(value["request"])
+            return {"status": "COMMAND_SUCCEEDED", "owner_result": self.prepared}
+
+        with mock.patch.object(subject, "sdk", side_effect=sdk):
+            subject.configuration_call(plan, "config:owner", "prepare", evidence)
+        self.assertEqual(packages[0]["files"], ["initial.env", "private-0"])
+        self.assertEqual(
+            (Path(packages[0]["root"]) / "private-0").read_bytes(), source.read_bytes()
+        )
+        definition = json.loads(
+            (Path(packages[1]["root"]) / "definition.json").read_text()
+        )
+        self.assertEqual(
+            definition["private_files"],
+            {
+                "secrets/client/key": {
+                    "source": str(self.root / "delivered/private-0"),
+                    "mode": 0o640,
+                }
+            },
+        )
+        self.assertEqual(
+            requests[0]["inputs"][str(self.root / "delivered/private-0")], checksum
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

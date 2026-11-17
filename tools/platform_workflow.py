@@ -90,6 +90,48 @@ def private(path: Path, *, directory: bool = False) -> None:
     )
 
 
+def private_source_files(selected: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    files = selected.get("private_files", {})
+    require(
+        isinstance(files, dict) and len(files) <= 127,
+        "PLATFORM_WORKFLOW_PRIVATE_FILES_INVALID",
+    )
+    names: list[PurePosixPath] = []
+    for name, item in files.items():
+        require(isinstance(name, str), "PLATFORM_WORKFLOW_PRIVATE_FILE_INVALID")
+        target = PurePosixPath(name)
+        require(
+            name == str(target)
+            and not target.is_absolute()
+            and ".." not in target.parts
+            and len(target.parts) > 1
+            and target.parts[0] == "secrets"
+            and isinstance(item, dict)
+            and set(item) == {"source", "sha256", "mode"}
+            and type(item["mode"]) is int
+            and item["mode"] in {0o600, 0o640}
+            and isinstance(item["sha256"], str)
+            and re.fullmatch(r"[a-f0-9]{64}", item["sha256"]) is not None,
+            "PLATFORM_WORKFLOW_PRIVATE_FILE_INVALID",
+        )
+        require(
+            not any(
+                target.is_relative_to(other) or other.is_relative_to(target)
+                for other in names
+            ),
+            "PLATFORM_WORKFLOW_PRIVATE_FILE_COLLISION",
+        )
+        path = absolute(item["source"])
+        private(path)
+        require(
+            0 < path.stat().st_size <= 1024**2
+            and preflight.sha(path) == item["sha256"],
+            "PLATFORM_WORKFLOW_PRIVATE_INPUT_CHANGED",
+        )
+        names.append(target)
+    return cast(dict[str, dict[str, Any]], files)
+
+
 def save(path: Path, value: dict[str, Any]) -> None:
     require(not path.is_symlink(), "PLATFORM_WORKFLOW_LINK_REFUSED")
     descriptor, pending = tempfile.mkstemp(dir=path.parent, prefix=".pending-")
@@ -430,12 +472,27 @@ def compile_plan(context: Context, workflow_path: Path) -> Plan:
     for reference, item in preparations.items():
         require(
             isinstance(item, dict)
-            and set(item) == {"node", "role", "environment_file"}
+            and set(item) - {"private_files"} == {"node", "role", "environment_file"}
             and item["node"] in nodes
             and item["role"] in roles,
             "PLATFORM_WORKFLOW_PREPARATION_INVALID",
         )
         source, role = roles[item["role"]]
+        files = private_source_files(item)
+        public_names = [
+            PurePosixPath(name).relative_to(PurePosixPath(role["owner"]))
+            for name in context.manifests[source]["files"]
+            if PurePosixPath(name).is_relative_to(PurePosixPath(role["owner"]))
+        ]
+        require(
+            not any(
+                PurePosixPath(name).is_relative_to(public)
+                or public.is_relative_to(PurePosixPath(name))
+                for name in files
+                for public in public_names
+            ),
+            "PLATFORM_WORKFLOW_PRIVATE_FILE_COLLISION",
+        )
         require(
             all(
                 PurePosixPath(name).is_relative_to(PurePosixPath(role["owner"]))
@@ -803,12 +860,32 @@ def configuration_call(
     )
     with os.fdopen(descriptor, "wb") as stream:
         stream.write(body)
+    selected_files = private_source_files(selected)
+    packaged_files = {}
+    for index, (name, item) in enumerate(sorted(selected_files.items())):
+        relative = "private-" + str(index)
+        body = absolute(item["source"]).read_bytes()
+        require(
+            hashlib.sha256(body).hexdigest() == item["sha256"],
+            "PLATFORM_WORKFLOW_PRIVATE_INPUT_CHANGED",
+        )
+        descriptor = os.open(
+            package / relative, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600
+        )
+        with os.fdopen(descriptor, "wb") as stream:
+            stream.write(body)
+        packaged_files[name] = relative
     scope = (
         "workspace-"
         + uuid.uuid5(uuid.UUID(plan.workflow["deployment_id"]), reference).hex
     )
     environment = deliver_files(
-        plan, selected["node"], scope + "-env", package, ["initial.env"], evidence
+        plan,
+        selected["node"],
+        scope + "-env",
+        package,
+        ["initial.env", *packaged_files.values()],
+        evidence,
     )
     environment_path = str(absolute(environment["path"]) / "initial.env")
     source = next(
@@ -837,6 +914,22 @@ def configuration_call(
         "env_file": environment_path,
         "inputs": {environment_path: checksum},
     }
+    if selected_files:
+        definition["private_files"] = {
+            name: {
+                "source": str(absolute(environment["path"]) / packaged_files[name]),
+                "mode": item["mode"],
+            }
+            for name, item in selected_files.items()
+        }
+        definition["inputs"].update(
+            {
+                str(absolute(environment["path"]) / packaged_files[name]): item[
+                    "sha256"
+                ]
+                for name, item in selected_files.items()
+            }
+        )
     package = Path(tempfile.mkdtemp(prefix="workspace-definition-", dir=evidence))
     save(package / "definition.json", definition)
     definition_checksum = hashlib.sha256(
@@ -925,6 +1018,7 @@ def run_plan(
         "PLATFORM_WORKFLOW_PREPARATIONS_REQUIRED",
     )
     for reference, item in preparations.items():
+        private_source_files(item)
         path = absolute(item["environment_file"])
         private(path)
         require(

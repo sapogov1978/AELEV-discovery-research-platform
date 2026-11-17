@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1794898075.8222916,
-    "seen": 1794898169.601511,
-    "ast_hash": "86d381f4d81f8f2cc45426a72e7ef0a7",
+    "mtime": 1794900745.5857353,
+    "seen": 1794900766.269105,
+    "ast_hash": "223aa14a4f7cd8ff5e8db795571e3c45",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -6949,9 +6949,9 @@
     "semantic_hash": ""
   },
   "tools/platform_workflow.py": {
-    "mtime": 1794895813.815983,
-    "seen": 1794898169.6005702,
-    "ast_hash": "8d1830ce160133e1cd36dbcc101d444f",
+    "mtime": 1794899754.1799722,
+    "seen": 1794900766.268397,
+    "ast_hash": "4bda59d020cf92599f3dfad7ac14df34",
     "semantic_hash": ""
   },
   "tools/qualify_platform_workflow.py": {
@@ -6961,15 +6961,15 @@
     "semantic_hash": ""
   },
   "tools/test_platform_workflow.py": {
-    "mtime": 1794895813.6884744,
-    "seen": 1794898169.601344,
-    "ast_hash": "1be7041a853a0e92af016f69d595925e",
+    "mtime": 1794899792.031095,
+    "seen": 1794900766.2689779,
+    "ast_hash": "0b508d42a989258b411b6d6120ecf89f",
     "semantic_hash": ""
   },
   "docs/api/platform-workflow.md": {
-    "mtime": 1794897843.6665769,
-    "seen": 1794898169.614463,
-    "ast_hash": "fb8339b70e5acf329cbd90556e4545c4",
+    "mtime": 1794899862.7374902,
+    "seen": 1794900766.2782059,
+    "ast_hash": "1ad0834b26b1194a9bee02db577df84a",
     "semantic_hash": ""
   },
   "docs/audit/prepared-workflow-20261116.md": {
@@ -7027,9 +7027,21 @@
     "semantic_hash": ""
   },
   "docs/audit/platform-owner-prepare-20261117.md": {
-    "mtime": 1794898075.821677,
-    "seen": 1794898169.6159601,
-    "ast_hash": "11241da79944b55e1c627921bef32510",
+    "mtime": 1794899950.4383414,
+    "seen": 1794900766.2796931,
+    "ast_hash": "b3e4c817e39e3f0dfeaa29e95b3a3eb6",
+    "semantic_hash": ""
+  },
+  "docs/audit/platform-owner-inputs-20261117.json": {
+    "mtime": 1794900745.5843613,
+    "seen": 1794900766.229014,
+    "ast_hash": "1f6d4bf28cab841472be022357b5ce21",
+    "semantic_hash": ""
+  },
+  "docs/audit/platform-owner-inputs-20261117.md": {
+    "mtime": 1794900745.58468,
+    "seen": 1794900766.279689,
+    "ast_hash": "4bb5e1c4f7a172362be5ca10cb8a3027",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {
