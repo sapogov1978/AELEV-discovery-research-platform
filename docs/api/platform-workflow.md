@@ -8,7 +8,7 @@ Sources и images готовятся отдельными этапами. Доп
 
 ## Закрытый план
 
-Workflow и binding/template files принадлежат controller UID, имеют mode `0600`, абсолютные пути без symlinks. JSON не допускает повторных keys. Корневой объект содержит обязательные поля ниже и допускает только дополнительные поля `preparations` и `gates`:
+Workflow и binding/template files принадлежат controller UID, имеют mode `0600`, абсолютные пути без symlinks. JSON не допускает повторных keys. Корневой объект содержит обязательные поля ниже и допускает только дополнительные поля `preparations`, `gates` и [SPIRE `bootstraps`](platform-bootstrap.md):
 
 | Поле | Контракт |
 |---|---|
@@ -43,6 +43,8 @@ Inventory `configuration_sha256` — `sha256:` плюс hash **точных byte
 Bind paths относятся к машине Docker daemon, что прямо определено в [Docker bind mounts](https://docs.docker.com/engine/storage/bind-mounts/). Удалённый daemon не получает локальные controller files автоматически. Workspace создаётся executor на выбранном узле; локальная qualification operator/daemon использует явную одинаковую точку монтирования. Это не требует совместного размещения функциональных компонентов. Интерполяцию env выполняет Compose по его [официальным правилам](https://docs.docker.com/compose/how-tos/environment-variables/); этот bridge не объявляет env семантически проверенным или PKI выданной.
 
 ## Шаги и зависимости
+
+Optional `bootstrap` step подключает прежние SPIRE export/import к общему local/SSH workflow. Полное покрытие node identity configurations, исходные request/expiry, fresh export до и после копирования и сохранённый target journal описаны в [bootstrap API](platform-bootstrap.md). Server start предшествует bootstrap; прочие runtime starts соответствующего узла следуют за ним. Неопределённая установка блокирует последующие шаги без повторной авторизации.
 
 Runtime step содержит ровно `id`, `action="start"`, `instance`, `needs`. Остальные поля берутся из inventory и authenticated catalog. Каждый runtime/node instance должен быть покрыт ровно один раз. Пока поддержан только готовый immutable image: build descriptor получает `PLATFORM_WORKFLOW_BUILD_RECEIPT_REQUIRED`, а не молчаливый пропуск сборки. Native image ID разрешён для подготовленной технической qualification; его наличие не означает software/security admission. Provider/fencer digest по-прежнему обязан совпадать с lock.
 

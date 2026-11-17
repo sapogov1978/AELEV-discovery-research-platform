@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "status": "BOOTSTRAP_COMPONENT_QUALIFIED_LOCALLY",
+  "historical_source": "f090391c63e4d1c006032b7922b59144615cb70b",
+  "historical_removal_commit": "322fd65bc7649bfcb06174dd6f72d1e89075fa7c",
+  "infrastructure_source": "159ad921bdff85f96378a9be5cfc82a6057a608e",
+  "native_runtime_image": "sha256:177a985b6e49d736915b925690ec4ebf5db954b345d36423122377bec59e571f",
+  "native_installer_image": "sha256:3ceaf1778e3961a1ffed688ab739cd1199a17439a8ce2b3b8ff50cc8541d91a9",
+  "source_helpers": {
+    "tools/platform_workflow.py": "ca135c8b772bc76fca2651405e32be7d07202641c0792e14fde9e80a1eaca96c",
+    "tools/platform_preflight.py": "14beeb3a8bc637509bc9b37b6794f84d0945985b60fda5431dc45441632c0925",
+    "tools/platform_readiness.py": "fee5955445bb48be9ba4219799de5ec8d47aa056ae5f1ae864d61cd63bc6303b",
+    "tools/platform_bootstrap.py": "253d2bc43990f056d0aa2c444067875d32b25b6a70a47e0e9821786004d92971",
+    "tools/platform_bootstrap_source.py": "4b66b99eb419cf9ec0bc62bfd65c1db426e6d427adff025da4f583049f7c939e"
+  },
+  "proof_directory": "/Users/ksap/.local/share/aelev/evidence/infrastructure-integration-20261116/isolated-clean-engine-20261117/bootstrap-final-td06cni4",
+  "proof_artifacts": {
+    "verification.json": "a445f9e3b5cac6e1550748dc51a21c84f2dbeca743104b0a80c1dee36ea27ba7",
+    "baseline.json": "4f55663d6a803603aa2e8107c5cd7f52a8dde425e4138d33fc53a6d9f326f568",
+    "after.json": "4f55663d6a803603aa2e8107c5cd7f52a8dde425e4138d33fc53a6d9f326f568",
+    "check.py": "7b493051fd22036b20379583a1b929bc7311c7e20a3261cc73547196ec7dbccb",
+    "research-manifest.json": "b112c2967d17b310d31bdb47dc44ccbad54d6e231eeb8780ac91096de3e3b132",
+    "infra-manifest.json": "b592bd2096ec99e0874ec980c8b61076aed6d9ee71ff5407b4bb9682636c0f5c"
+  },
+  "verified": {
+    "real_agents": 2,
+    "real_svids": 2,
+    "repeat_and_observation_preserved": true,
+    "revoked_export_refused_twice": true,
+    "isolated_engine_baseline_preserved": true,
+    "local_tools_tests": 166,
+    "strict_mypy": true,
+    "ruff_black": true,
+    "architecture_links_secrets": true,
+    "bandit_scanned_files": 468,
+    "no_new_forbidden_findings": true
+  },
+  "cleanup": {
+    "containers": 3,
+    "networks": 3,
+    "volumes": 19
+  },
+  "limits": {
+    "full_platform_e2e_verified": false,
+    "owner_quality_admission_verified": false,
+    "release_preflight_exercised": false,
+    "physical_distribution_verified": false,
+    "real_ssh_transfer_exercised": false,
+    "live_ten_minute_token_expiry_exercised": false,
+    "production_pki_issued": false,
+    "queue_resume_issued": false,
+    "publication_performed": false,
+    "image_cache_recovery_claimed": false
+  },
+  "estimate_announced_before_change": "60-90 min implementation/checks plus 20-30 min native proof"
+}

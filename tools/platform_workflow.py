@@ -20,6 +20,7 @@ import uuid
 
 import platform_preflight as preflight
 import platform_readiness as readiness
+import platform_bootstrap as bootstrap
 
 SOURCE_PRODUCTS = {
     "platform-infrastructure": "infrastructure",
@@ -272,7 +273,7 @@ def compile_plan(context: Context, workflow_path: Path) -> Plan:
     private(workflow_path)
     workflow = preflight.read(workflow_path)
     require(
-        set(workflow) - {"preparations", "gates"}
+        set(workflow) - {"preparations", "gates", "bootstraps"}
         == {
             "schema_version",
             "mode",
@@ -367,6 +368,11 @@ def compile_plan(context: Context, workflow_path: Path) -> Plan:
     )
     by_id, covered = {}, set()
     runtime_slots: set[tuple[str, str, str]] = set()
+    bootstrap_nodes: set[str] = set()
+    try:
+        bootstrap_definitions = bootstrap.definitions(context, workflow, templates)
+    except (ValueError, OSError, KeyError, TypeError) as error:
+        raise WorkflowError("PLATFORM_WORKFLOW_BOOTSTRAP_DEFINITION_INVALID") from error
     for original in workflow["steps"]:
         require(isinstance(original, dict), "PLATFORM_WORKFLOW_STEP_INVALID")
         step = dict(original)
@@ -382,6 +388,16 @@ def compile_plan(context: Context, workflow_path: Path) -> Plan:
             and len(step["needs"]) == len(set(step["needs"])),
             "PLATFORM_WORKFLOW_DEPENDENCIES_INVALID",
         )
+        if step.get("action") == "bootstrap":
+            require(
+                set(step) == {"id", "action", "node", "needs"}
+                and step["node"] in bootstrap_definitions
+                and step["node"] not in bootstrap_nodes,
+                "PLATFORM_WORKFLOW_BOOTSTRAP_STEP_INVALID",
+            )
+            bootstrap_nodes.add(step["node"])
+            by_id[step["id"]] = step
+            continue
         if step.get("action") == "await":
             require(
                 set(step) == {"id", "action", "instances", "needs"}
@@ -484,6 +500,10 @@ def compile_plan(context: Context, workflow_path: Path) -> Plan:
         if roles[row["role"]][1]["kind"] in {"runtime", "node"}
     }
     require(covered == runtime, "PLATFORM_WORKFLOW_RUNTIME_COVERAGE_INCOMPLETE")
+    require(
+        bootstrap_nodes == set(bootstrap_definitions),
+        "PLATFORM_WORKFLOW_BOOTSTRAP_COVERAGE_INCOMPLETE",
+    )
     preparations = workflow.get("preparations", {})
     require(isinstance(preparations, dict), "PLATFORM_WORKFLOW_PREPARATIONS_INVALID")
     if "preparations" in workflow:
@@ -615,6 +635,37 @@ def compile_plan(context: Context, workflow_path: Path) -> Plan:
         )
     except CycleError as error:
         raise WorkflowError("PLATFORM_WORKFLOW_DEPENDENCY_CYCLE") from error
+    if bootstrap_nodes:
+        ancestors_by_id: dict[str, set[str]] = {}
+        for name in order:
+            step = by_id[name]
+            ancestors_by_id[name] = set(step["needs"])
+            for predecessor in step["needs"]:
+                ancestors_by_id[name].update(ancestors_by_id[predecessor])
+        starts = {
+            step["instance"]: step["id"]
+            for step in by_id.values()
+            if step["action"] == "start"
+        }
+        for step in by_id.values():
+            if step["action"] != "bootstrap":
+                continue
+            for registration in bootstrap_definitions[step["node"]]["registrations"]:
+                require(
+                    starts[registration["server_instance"]]
+                    in ancestors_by_id[step["id"]],
+                    "PLATFORM_WORKFLOW_BOOTSTRAP_SERVER_DEPENDENCY_REQUIRED",
+                )
+            for start in by_id.values():
+                if (
+                    start["action"] == "start"
+                    and start["node"] == step["node"]
+                    and start["role"] != "platform-infrastructure/spire-server"
+                ):
+                    require(
+                        step["id"] in ancestors_by_id[start["id"]],
+                        "PLATFORM_WORKFLOW_BOOTSTRAP_RUNTIME_DEPENDENCY_REQUIRED",
+                    )
     awaits = [step for step in by_id.values() if step["action"] == "await"]
     if awaits:
         require("gates" in workflow, "PLATFORM_WORKFLOW_AWAIT_GATES_REQUIRED")
@@ -670,6 +721,15 @@ def fingerprint(
         material["build_preparation"] = context.build_preparation
     if "gates" in workflow:
         material["probe_helper_sha256"] = preflight.sha(Path(readiness.__file__))
+    if "bootstraps" in workflow:
+        material["bootstrap_definitions"] = {
+            name: preflight.sha(absolute(filename))
+            for name, filename in workflow["bootstraps"].items()
+        }
+        material["bootstrap_helpers"] = {
+            name: preflight.sha(Path(__file__).with_name(name))
+            for name in ("platform_bootstrap.py", "platform_bootstrap_source.py")
+        }
     return digest(material)
 
 
@@ -1310,6 +1370,22 @@ def run_plan(
                 )
         for step in (() if prepare_only else plan.steps):
             if observe_only and step["action"] == "task":
+                continue
+            if step["action"] == "bootstrap":
+                try:
+                    rows.append(
+                        bootstrap.run(
+                            plan, step, attempt, state, observe_only=observe_only
+                        )
+                    )
+                except (ValueError, OSError, KeyError, TypeError) as error:
+                    raise WorkflowError(
+                        "PLATFORM_WORKFLOW_BOOTSTRAP_NOT_CONFIRMED"
+                    ) from error
+                save(
+                    attempt / "progress.json",
+                    {"plan_sha256": plan.sha256, "steps": rows},
+                )
                 continue
             if step["action"] == "await":
                 rows.append(run_await(plan, step, attempt, observe_only=observe_only))

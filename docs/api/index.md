@@ -3,6 +3,7 @@
 - [Установочный интерфейс инфраструктуры](installation.md) — проекция публичного контракта владельца закреплённого выпуска; не предметный межсервисный транспорт.
 - [Проверка общей поставки и inventory](platform-preflight.md) — pinned releases, image signatures и объявленное размещение; полный startup проверяется отдельно.
 - [Подготовленный owner workflow](platform-workflow.md) — порядок явных owner operations/runtime steps и сохранённые receipts; конфигурационная подготовка и owner readiness проверяются отдельно.
+- [SPIRE bootstrap в общем workflow](platform-bootstrap.md) — повторное использование прежних export/import и node local/SSH SDK без model installer.
 - [Объявленные runtime gates](platform-readiness.md) — fresh Docker health и bounded HTTP/TLS/mTLS probes перед зависимыми шагами; quality/admission остаются отдельными.
 - [Подготовка нативных owner images](platform-build.md) — build descriptors inventory через pinned infrastructure builder; native receipts отделены от image admission и старта.
 - [Подготовка нативных образов](platform-build.md) — source descriptors inventory, exact owner contexts и node build receipts через закреплённый инфраструктурный API.
