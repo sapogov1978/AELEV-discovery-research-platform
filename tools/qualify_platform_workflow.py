@@ -72,7 +72,9 @@ def main() -> None:
     parser.add_argument("--image", required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--with-gates", action="store_true")
+    parser.add_argument("--with-await", action="store_true")
     args = parser.parse_args()
+    args.with_gates = args.with_gates or args.with_await
     assert re.fullmatch(
         r"(?:sha256:[a-f0-9]{64}|[a-z0-9][a-z0-9._:/-]*@sha256:[a-f0-9]{64})",
         args.image,
@@ -124,6 +126,18 @@ def main() -> None:
     expected_history = b"migration\nworker-start\n" + (
         b"after-ready\n" if args.with_gates else b""
     )
+
+    def history_matches(body: bytes) -> bool:
+        if not args.with_await:
+            return body == expected_history
+        rows = body.splitlines()
+        return (
+            len(rows) == 4
+            and rows[0] == b"migration"
+            and sorted(rows[1:3]) == [b"peer-start", b"worker-start"]
+            and rows[3] == b"after-ready"
+        )
+
     model = {
         "services": {
             name: {
@@ -168,6 +182,27 @@ def main() -> None:
                 + task.replace("migration", "after-ready"),
             ],
         }
+    if args.with_await:
+        # Synthetic rendezvous tests scheduling, not a production shared disk.
+        # The controller never reads these markers: only Docker native health.
+        peer = (
+            task.replace("migration", "peer-start")
+            + ";import time;time.sleep(3);open('/data/peer-ready','w').close();time.sleep(600)"
+        )
+        model["services"]["worker-peer"] = {
+            **model["services"]["worker"],
+            "command": ["python", "-c", peer],
+        }
+        for name in ("worker", "worker-peer"):
+            model["services"][name]["healthcheck"] = {
+                **model["services"][name]["healthcheck"],
+                "test": [
+                    "CMD",
+                    "python",
+                    "-c",
+                    "from pathlib import Path;raise SystemExit(0 if all(Path('/data/'+name+'-ready').is_file() for name in ('worker','peer')) else 1)",
+                ],
+            }
     (owner / "compose.json").write_text(json.dumps(model))
     catalog = {
         "schema_version": 1,
@@ -176,7 +211,7 @@ def main() -> None:
             {
                 "id": name,
                 "owner": ".",
-                "kind": "runtime" if name == "worker" else "operation",
+                "kind": "runtime" if name in {"worker", "worker-peer"} else "operation",
                 "recipes": ["compose.json"],
                 "opaque": False,
             }
@@ -307,6 +342,36 @@ def main() -> None:
                         "needs": ["worker"],
                     }
                 )
+        if args.with_await:
+            context.inventory["instances"].append(
+                {
+                    **context.inventory["instances"][0],
+                    "id": "peer",
+                    "role": "qualification/worker-peer",
+                }
+            )
+            specification_value["gates"]["peer"] = dict(
+                specification_value["gates"]["worker"]
+            )
+            specification_value["steps"].extend(
+                [
+                    {
+                        "id": "peer",
+                        "action": "start",
+                        "instance": "peer",
+                        "needs": ["migration"],
+                    },
+                    {
+                        "id": "cluster-ready",
+                        "action": "await",
+                        "instances": ["worker", "peer"],
+                        "needs": ["worker", "peer"],
+                    },
+                ]
+            )
+            for step in specification_value["steps"]:
+                if step["id"] == "after-ready":
+                    step["needs"] = ["cluster-ready"]
         workflow.save(specification, specification_value)
         return workflow.compile_plan(context, specification)
 
@@ -319,30 +384,62 @@ def main() -> None:
         plan = prepare(projects[0], fail=False)
         state = root / "controller-good"
         first = workflow.run_plan(plan, state)
+        started_containers = {
+            row["owner_result"]["container_id"]
+            for row in first["steps"]
+            if row["action"] == "start"
+        }
+        started_at = {
+            identity: json.loads(command(["docker", "inspect", identity]))[0]["State"][
+                "StartedAt"
+            ]
+            for identity in started_containers
+        }
         worker_result = next(row for row in first["steps"] if row["id"] == "worker")
         identifier = worker_result["owner_result"]["container_id"]
         for _ in range(30):
-            if history(identifier) == expected_history:
+            if history_matches(history(identifier)):
                 break
             time.sleep(0.2)
         else:
             raise RuntimeError("WORKFLOW_QUALIFICATION_WORKER_EFFECT_MISSING")
         before = json.loads(command(["docker", "inspect", identifier]))[0]
         repeated = workflow.run_plan(plan, state)
+        assert {
+            row["owner_result"]["container_id"]
+            for row in repeated["steps"]
+            if row["action"] == "start"
+        } == started_containers
+        assert all(
+            json.loads(command(["docker", "inspect", identity]))[0]["State"][
+                "StartedAt"
+            ]
+            == timestamp
+            for identity, timestamp in started_at.items()
+        )
         assert (
             next(row for row in repeated["steps"] if row["id"] == "worker")[
                 "owner_result"
             ]["container_id"]
             == identifier
         )
-        assert history(identifier) == expected_history
+        assert history_matches(history(identifier))
         after = json.loads(command(["docker", "inspect", identifier]))[0]
         assert before["State"]["StartedAt"] == after["State"]["StartedAt"]
         observed = workflow.run_plan(plan, state, observe_only=True)
-        assert [row["action"] for row in observed["steps"]] == ["start"]
-        assert history(identifier) == expected_history
+        assert [row["action"] for row in observed["steps"]] == (
+            ["start", "start", "await"] if args.with_await else ["start"]
+        )
+        assert history_matches(history(identifier))
         if args.with_gates:
-            assert worker_result["owner_result"]["health"] == "healthy"
+            ready = (
+                next(row for row in first["steps"] if row["action"] == "await")[
+                    "members"
+                ][0]
+                if args.with_await
+                else worker_result
+            )
+            assert ready["owner_result"]["health"] == "healthy"
             assert all(
                 value["declared_runtime_gates_verified"]
                 for value in (first, repeated, observed)
@@ -350,6 +447,24 @@ def main() -> None:
             record.update(
                 declared_runtime_gates_verified=True,
                 dependent_task_observed_ready_marker=True,
+            )
+        if args.with_await:
+            starts = [row for row in first["steps"] if row["action"] == "start"]
+            barrier = next(row for row in first["steps"] if row["action"] == "await")
+            assert len(starts) == len(barrier["members"]) == 2
+            assert all(
+                first["steps"].index(row) < first["steps"].index(barrier)
+                for row in starts
+            )
+            assert all(
+                member["owner_result"]["health"] == "healthy"
+                for member in barrier["members"]
+            )
+            record.update(
+                peer_starts_before_readiness_barrier=True,
+                rendezvous_health_requires_both_peers=True,
+                synthetic_shared_owner_volume=True,
+                distributed_filesystem_contract_exercised=False,
             )
         record.update(
             successful_task_then_worker=True,

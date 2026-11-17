@@ -245,7 +245,9 @@ def probe(request: dict[str, Any]) -> dict[str, Any]:
                 peer is not None
                 and [
                     value
-                    for kind, value in peer.get("subjectAltName", ())
+                    for kind, value in cast(
+                        tuple[tuple[str, str], ...], peer.get("subjectAltName", ())
+                    )
                     if kind == "URI"
                 ]
                 == [request["tls"]["peer_uri"]],

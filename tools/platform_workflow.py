@@ -376,6 +376,23 @@ def compile_plan(context: Context, workflow_path: Path) -> Plan:
             and step["id"] not in by_id,
             "PLATFORM_WORKFLOW_STEP_DUPLICATE_OR_INVALID",
         )
+        require(
+            isinstance(step.get("needs"), list)
+            and all(isinstance(name, str) for name in step["needs"])
+            and len(step["needs"]) == len(set(step["needs"])),
+            "PLATFORM_WORKFLOW_DEPENDENCIES_INVALID",
+        )
+        if step.get("action") == "await":
+            require(
+                set(step) == {"id", "action", "instances", "needs"}
+                and isinstance(step["instances"], list)
+                and 0 < len(step["instances"]) <= 10000
+                and all(isinstance(name, str) for name in step["instances"])
+                and len(step["instances"]) == len(set(step["instances"])),
+                "PLATFORM_WORKFLOW_AWAIT_INVALID",
+            )
+            by_id[step["id"]] = step
+            continue
         if step.get("action") == "start":
             require(
                 set(step) == {"id", "action", "instance", "needs"}
@@ -458,12 +475,6 @@ def compile_plan(context: Context, workflow_path: Path) -> Plan:
             is not None,
             "PLATFORM_WORKFLOW_IMMUTABLE_IMAGE_REQUIRED",
         )
-        require(
-            isinstance(step["needs"], list)
-            and all(isinstance(name, str) for name in step["needs"])
-            and len(step["needs"]) == len(set(step["needs"])),
-            "PLATFORM_WORKFLOW_DEPENDENCIES_INVALID",
-        )
         step["source"] = source
         step["owner"] = role["owner"]
         by_id[step["id"]] = step
@@ -523,7 +534,7 @@ def compile_plan(context: Context, workflow_path: Path) -> Plan:
         template = templates[reference]
         workspace = absolute(template["project_directory"])
         require(
-            any(step["configuration_ref"] == reference for step in by_id.values()),
+            any(step.get("configuration_ref") == reference for step in by_id.values()),
             "PLATFORM_WORKFLOW_PREPARATION_UNUSED_CONFIGURATION",
         )
         require(
@@ -565,7 +576,7 @@ def compile_plan(context: Context, workflow_path: Path) -> Plan:
             "PLATFORM_WORKFLOW_PREPARATION_ENV_CHANGED",
         )
         for step in by_id.values():
-            if step["configuration_ref"] == reference:
+            if step.get("configuration_ref") == reference:
                 require(
                     step["node"] == item["node"]
                     and step["source"] == source
@@ -604,6 +615,34 @@ def compile_plan(context: Context, workflow_path: Path) -> Plan:
         )
     except CycleError as error:
         raise WorkflowError("PLATFORM_WORKFLOW_DEPENDENCY_CYCLE") from error
+    awaits = [step for step in by_id.values() if step["action"] == "await"]
+    if awaits:
+        require("gates" in workflow, "PLATFORM_WORKFLOW_AWAIT_GATES_REQUIRED")
+        starts = {
+            step["instance"]: step["id"]
+            for step in by_id.values()
+            if step["action"] == "start"
+        }
+        ancestors: dict[str, set[str]] = {}
+        awaited: set[str] = set()
+        for name in order:
+            step = by_id[name]
+            ancestors[name] = set(step["needs"])
+            for predecessor in step["needs"]:
+                ancestors[name].update(ancestors[predecessor])
+            if step["action"] != "await":
+                continue
+            members = set(step["instances"])
+            require(
+                members <= runtime and not members & awaited,
+                "PLATFORM_WORKFLOW_AWAIT_COVERAGE_INVALID",
+            )
+            require(
+                all(starts[member] in ancestors[name] for member in members),
+                "PLATFORM_WORKFLOW_AWAIT_START_DEPENDENCY_REQUIRED",
+            )
+            awaited.update(members)
+        require(awaited == runtime, "PLATFORM_WORKFLOW_AWAIT_COVERAGE_INCOMPLETE")
     return Plan(
         context,
         workflow,
@@ -1145,6 +1184,53 @@ def run_gate(
         )
 
 
+def plan_owner_step(plan: Plan, step: dict[str, Any], evidence: Path) -> str:
+    """Freshly bind the owner workspace/configuration before commands or probes."""
+    if step["configuration_ref"] in plan.workflow.get("preparations", {}):
+        configuration_call(plan, step["configuration_ref"], "status", evidence)
+    planned = owner_call(plan, step, "plan", None, evidence)
+    require(
+        planned.get("status") == "OWNER_COMPOSE_PLANNED",
+        "PLATFORM_WORKFLOW_OWNER_PLAN_FAILED",
+    )
+    configuration = planned.get("configuration_sha256")
+    require(
+        isinstance(configuration, str)
+        and re.fullmatch(r"[a-f0-9]{64}", configuration) is not None,
+        "PLATFORM_WORKFLOW_OWNER_CONFIGURATION_UNVERIFIED",
+    )
+    expected = plan.templates[step["configuration_ref"]]["configuration_sha256"]
+    require(
+        expected is None or expected == configuration,
+        "PLATFORM_WORKFLOW_OWNER_CONFIGURATION_CHANGED",
+    )
+    return cast(str, configuration)
+
+
+def run_await(
+    plan: Plan, step: dict[str, Any], evidence: Path, *, observe_only: bool
+) -> dict[str, Any]:
+    starts = {row["instance"]: row for row in plan.steps if row["action"] == "start"}
+    members = []
+    for identity in step["instances"]:
+        member = starts[identity]
+        configuration = plan_owner_step(plan, member, evidence)
+        projection = owner_call(plan, member, "status", configuration, evidence)
+        gate, projection = run_gate(
+            plan, member, configuration, projection, evidence, observe_only=observe_only
+        )
+        members.append(
+            {
+                "instance": identity,
+                "node": member["node"],
+                "role": member["role"],
+                "owner_result": projection,
+                "gate": gate,
+            }
+        )
+    return {"id": step["id"], "action": "await", "members": members}
+
+
 def run_plan(
     plan: Plan, state: Path, *, observe_only: bool = False, prepare_only: bool = False
 ) -> dict[str, Any]:
@@ -1225,24 +1311,14 @@ def run_plan(
         for step in (() if prepare_only else plan.steps):
             if observe_only and step["action"] == "task":
                 continue
-            if step["configuration_ref"] in preparations:
-                configuration_call(plan, step["configuration_ref"], "status", attempt)
-            planned = owner_call(plan, step, "plan", None, attempt)
-            require(
-                planned.get("status") == "OWNER_COMPOSE_PLANNED",
-                "PLATFORM_WORKFLOW_OWNER_PLAN_FAILED",
-            )
-            configuration = planned.get("configuration_sha256")
-            require(
-                isinstance(configuration, str)
-                and re.fullmatch(r"[a-f0-9]{64}", configuration) is not None,
-                "PLATFORM_WORKFLOW_OWNER_CONFIGURATION_UNVERIFIED",
-            )
-            expected = plan.templates[step["configuration_ref"]]["configuration_sha256"]
-            require(
-                expected is None or expected == configuration,
-                "PLATFORM_WORKFLOW_OWNER_CONFIGURATION_CHANGED",
-            )
+            if step["action"] == "await":
+                rows.append(run_await(plan, step, attempt, observe_only=observe_only))
+                save(
+                    attempt / "progress.json",
+                    {"plan_sha256": plan.sha256, "steps": rows},
+                )
+                continue
+            configuration = plan_owner_step(plan, step, attempt)
             projection = owner_call(
                 plan,
                 step,
@@ -1266,13 +1342,15 @@ def run_plan(
                     "PLATFORM_WORKFLOW_CURRENT_PROCESS_NOT_RUNNING",
                 )
             gate = None
-            if step["action"] == "start" and step["instance"] in plan.workflow.get(
-                "gates", {}
+            if (
+                step["action"] == "start"
+                and not any(row["action"] == "await" for row in plan.steps)
+                and step["instance"] in plan.workflow.get("gates", {})
             ):
                 gate, projection = run_gate(
                     plan,
                     step,
-                    cast(str, configuration),
+                    configuration,
                     projection,
                     attempt,
                     observe_only=observe_only,
@@ -1365,7 +1443,18 @@ def main() -> int:
                 "status": "PREPARED_WORKFLOW_VALIDATED",
                 "plan_sha256": plan.sha256,
                 "steps": [
-                    {key: row[key] for key in ("id", "action", "node", "role", "needs")}
+                    {
+                        key: row[key]
+                        for key in (
+                            "id",
+                            "action",
+                            "node",
+                            "role",
+                            "instances",
+                            "needs",
+                        )
+                        if key in row
+                    }
                     for row in plan.steps
                 ],
                 "ready_to_start": False,

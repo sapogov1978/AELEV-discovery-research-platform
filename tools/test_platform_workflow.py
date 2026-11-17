@@ -708,6 +708,167 @@ class PreparedWorkflowTest(unittest.TestCase):
             {**self.workflow["steps"][1], "id": "after-ready", "needs": ["worker"]}
         )
 
+    def use_awaits(self) -> None:
+        self.use_gates()
+        node = copy.deepcopy(self.context.inventory["nodes"][0])
+        node["id"] = "node-b"
+        self.context.inventory["nodes"].append(node)
+        self.workflow["nodes"]["node-b"] = copy.deepcopy(
+            self.workflow["nodes"]["node-a"]
+        )
+        self.context.inventory["instances"].append(
+            {
+                **self.context.inventory["instances"][0],
+                "id": "worker-b",
+                "node": "node-b",
+            }
+        )
+        self.workflow["gates"]["worker-b"] = dict(self.workflow["gates"]["worker-a"])
+        self.workflow["steps"].append(
+            {
+                "id": "peer",
+                "action": "start",
+                "instance": "worker-b",
+                "needs": ["migration"],
+            }
+        )
+        self.workflow["steps"].append(
+            {
+                "id": "cluster-ready",
+                "action": "await",
+                "instances": ["worker-a", "worker-b"],
+                "needs": ["worker", "peer"],
+            }
+        )
+        self.workflow["steps"][2]["needs"] = ["cluster-ready"]
+
+    def test_await_starts_peers_on_their_own_nodes_before_any_gate(self) -> None:
+        self.use_awaits()
+        plan = self.plan()
+        events = []
+        started = set()
+
+        def owner(plan, step, action, configuration, evidence, **kwargs):
+            events.append((step["id"], action, step["node"]))
+            if action == "plan":
+                return {
+                    "status": "OWNER_COMPOSE_PLANNED",
+                    "configuration_sha256": "a" * 64,
+                }
+            if action == "task":
+                return {"status": "OWNER_TASK_COMPLETED"}
+            if action == "start":
+                started.add(step["instance"])
+            return {"status": "OWNER_ROLE_RUNNING", "health": "healthy"}
+
+        def gate(plan, step, configuration, projection, evidence, **kwargs):
+            self.assertEqual(started, {"worker-a", "worker-b"})
+            events.append((step["id"], "gate", step["node"]))
+            return {"status": "DECLARED_GATE_PASSED"}, projection
+
+        with mock.patch.object(
+            subject, "owner_call", side_effect=owner
+        ), mock.patch.object(subject, "run_gate", side_effect=gate):
+            result = subject.run_plan(plan, self.root / "state")
+        first_gate = next(i for i, event in enumerate(events) if event[1] == "gate")
+        self.assertTrue(
+            all(
+                events.index(event) < first_gate
+                for event in events
+                if event[1] == "start"
+            )
+        )
+        self.assertGreater(events.index(("after-ready", "task", "node-a")), first_gate)
+        barrier = next(row for row in result["steps"] if row["action"] == "await")
+        self.assertEqual(
+            [row["node"] for row in barrier["members"]], ["node-a", "node-b"]
+        )
+        self.assertTrue(result["declared_runtime_gates_verified"])
+
+    def test_await_requires_full_unique_known_runtime_coverage_and_gates(self) -> None:
+        self.use_awaits()
+        for members, code in [
+            (["worker-a"], "AWAIT_COVERAGE_INCOMPLETE"),
+            (["missing"], "AWAIT_COVERAGE_INVALID"),
+            (["worker-a", "worker-a"], "AWAIT_INVALID"),
+            ([], "AWAIT_INVALID"),
+        ]:
+            value = copy.deepcopy(self.workflow)
+            value["steps"][-1]["instances"] = members
+            self.assert_blocked(code, value)
+        value = copy.deepcopy(self.workflow)
+        value["steps"].append({**value["steps"][-1], "id": "second-barrier"})
+        self.assert_blocked("AWAIT_COVERAGE_INVALID", value)
+        value = copy.deepcopy(self.workflow)
+        del value["gates"]
+        self.assert_blocked("AWAIT_GATES_REQUIRED", value)
+
+    def test_await_must_transitively_follow_every_member_start(self) -> None:
+        self.use_awaits()
+        self.workflow["steps"][-1]["needs"] = ["worker"]
+        self.assert_blocked("AWAIT_START_DEPENDENCY_REQUIRED")
+        self.workflow["steps"][-1]["needs"] = ["peer"]
+        self.workflow["steps"][-2]["needs"] = ["worker"]
+        self.assertEqual(self.plan().steps[-1]["id"], "after-ready")
+
+    def test_await_unknown_or_nonrunning_member_blocks_dependents_without_retry(
+        self,
+    ) -> None:
+        self.use_awaits()
+        plan = self.plan()
+        for failure in ("missing", "unknown"):
+            starts = []
+            tasks = []
+            status_counts = {}
+
+            def owner(plan, step, action, configuration, evidence, **kwargs):
+                if action == "plan":
+                    return {
+                        "status": "OWNER_COMPOSE_PLANNED",
+                        "configuration_sha256": "a" * 64,
+                    }
+                if action == "task":
+                    tasks.append(step["id"])
+                    return {"status": "OWNER_TASK_COMPLETED"}
+                if action == "start":
+                    starts.append(step["instance"])
+                if action == "status":
+                    status_counts[step["id"]] = status_counts.get(step["id"], 0) + 1
+                    if step["id"] == "worker" and status_counts[step["id"]] == 2:
+                        if failure == "unknown":
+                            raise subject.WorkflowError("NODE_RESULT_UNKNOWN")
+                        return {"status": "OWNER_ROLE_MISSING"}
+                return {"status": "OWNER_ROLE_RUNNING", "health": "healthy"}
+
+            with self.subTest(failure=failure), mock.patch.object(
+                subject, "owner_call", side_effect=owner
+            ):
+                with self.assertRaisesRegex(
+                    subject.WorkflowError, "NOT_RUNNING|RESULT_UNKNOWN"
+                ):
+                    subject.run_plan(plan, self.root / ("state-" + failure))
+            self.assertEqual(starts, ["worker-a", "worker-b"])
+            self.assertEqual(tasks, ["migration"])
+
+    def test_await_observation_does_not_start_tasks_or_wait(self) -> None:
+        self.use_awaits()
+        plan = self.plan()
+
+        def owner(plan, step, action, configuration, evidence, **kwargs):
+            self.assertIn(action, {"plan", "status"})
+            return (
+                {"status": "OWNER_COMPOSE_PLANNED", "configuration_sha256": "a" * 64}
+                if action == "plan"
+                else {"status": "OWNER_ROLE_RUNNING", "health": "starting"}
+            )
+
+        with mock.patch.object(
+            subject, "owner_call", side_effect=owner
+        ), mock.patch.object(subject.time, "sleep") as sleep:
+            with self.assertRaisesRegex(subject.WorkflowError, "GATE_NOT_READY"):
+                subject.run_plan(plan, self.root / "observation", observe_only=True)
+        sleep.assert_not_called()
+
     def test_gate_waits_for_current_health_before_dependent_task(self) -> None:
         self.use_gates()
         plan = self.plan()

@@ -1,6 +1,6 @@
 # Объявленные барьеры runtime, версия 1
 
-Optional `gates` в [owner workflow](platform-workflow.md) задаёт отдельный gate **каждого** runtime instance. Если поле присутствует, неполное/лишнее покрытие отклоняется до выполнения; operation tasks завершаются по собственному exit status. Без поля сохранён прежний порядок команд. Gate проходит после успешного start и свежей сверки container/image/config у целевого владельца, до любого следующего шага DAG. Все gates, private probe files и helper hash проверяются до effects и связываются plan fingerprint.
+Optional `gates` в [owner workflow](platform-workflow.md) задаёт отдельный gate **каждого** runtime instance. Если поле присутствует, неполное/лишнее покрытие отклоняется до выполнения; operation tasks завершаются по собственному exit status. Без поля сохранён прежний порядок команд. Без явных `await` gate проходит сразу после успешного start и свежей сверки container/image/config у целевого владельца. При наличии `await` все runtime gates выполняются в полностью покрывающих instances барьерах; каждый барьер транзитивно зависит от start всех members. Quorum peers могут сначала получить start на независимых узлах, а dependent steps ждут их явный barrier. Перед probe заново сверяются workspace и owner configuration; historical start не заменяет current readiness. Все gates, private probe files и helper hash проверяются до effects и связываются plan fingerprint.
 
 ## Docker health
 
