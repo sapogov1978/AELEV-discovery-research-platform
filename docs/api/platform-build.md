@@ -19,3 +19,13 @@ Private controller state находится вне источников. Exclusi
 Перед изменением объявлен прогноз 60–90 минут вместе с регрессиями и настоящей bounded qualification. Она использует ранее опубликованные PMS source files, инфраструктурный SDK candidate и собственный private scope; не подменяет общий release preflight, готовность платформы или полный source-build всех ролей.
 
 [Настоящий controller build/replay Policy Management](../audit/platform-owner-build-20261117.md) закрепляет компонентный proof и его ограничения отдельно от общей приёмки.
+
+## Наблюдение и передача квитанций startup workflow
+
+`status` с теми же аргументами и private state формирует `PLATFORM_OWNER_IMAGES_OBSERVED`. Definition доставляется тем же artifact API, но target node получает только `status`, без `execute`: отсутствующий journal не вызывает сборку. Исторический success не означает, что образ всё ещё присутствует; это отдельно проверяет owner-compose перед запуском.
+
+Workflow принимает совместно `--build-plan PRIVATE_PLAN --build-result PRIVATE_BUILD_RESULT --build-state PRIVATE_BUILD_STATE`. Сначала проходит прежний обязательный release/image/placement preflight **исходного** inventory. Затем весь build plan проверяется заново, а каждая строка result сверяется с authoritative target journal, включая node/role/operation, native ID и hashes. Лишний/отсутствующий instance, другой plan или подмена образа отклоняются. Все четыре opaque image pins повторно проверяются после связывания. Исходный inventory не меняется: производная копия заменяет только её build descriptors проверенными native IDs.
+
+Результат и build plan SHA, bindings и node Docker environment включаются в startup plan fingerprint. Смена исполнителя между сборкой и запуском запрещена. Перед effects отдельно сверяется актуальный общий fingerprint; изменение shared inventory/плана в памяти после compile тоже закрыто отклоняется. У прежнего workflow без build inputs fingerprint не меняется. Эти проверки связывают metadata и target journal; они не выдают подпись или security admission локально собранному image.
+
+Такой переход пока допускается только для `qualification`. `deployment` получает `PLATFORM_WORKFLOW_BUILD_IMAGE_ADMISSION_REQUIRED`, пока не реализован отдельный проверяемый admission source-built images. Исключение physical proof в TODO-MVP этого gate не снимает. Прогноз перед связыванием — 45–60 минут; сверка общих mutable inputs дополнительно оценена в 10–15 минут. [Настоящая проверка квитанции и её подмены](../audit/platform-build-binding-20261117.md) использует ранее построенный PMS без повторной сборки.

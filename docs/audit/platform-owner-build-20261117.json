@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
   "status": "COMPONENT_PASS",
+  "controller_source_commit": "31197f37300a5db754295375b40943d23c92d672",
   "scope": "DRP controller to pinned infrastructure builder to real published Policy Management source",
   "controller_code_sha256": "2e78625dfea1f2ad30a77f87b14883dacf0b88b39362e0f419965cafc4eb02a3",
   "workflow_code_sha256": "4423572e9cf6a239255321971ed22c3021deaa9d938843e1df5e7b0d27b2103d",

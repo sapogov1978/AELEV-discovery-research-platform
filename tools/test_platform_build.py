@@ -29,7 +29,10 @@ class PlatformBuildTest(unittest.TestCase):
         checksum = subject.preflight.sha(owner / "service/Dockerfile")
         self.binding = self.write("binding.json", {"kind": "local"})
         self.context = subject.workflow.Context(
-            lock={"sources": [{"admission_status": "SOURCE_RELEASE_CANDIDATE"}]},
+            lock={
+                "sources": [{"admission_status": "SOURCE_RELEASE_CANDIDATE"}],
+                "images": [],
+            },
             inventory={
                 "nodes": [
                     {
@@ -288,6 +291,104 @@ class PlatformBuildTest(unittest.TestCase):
             with self.assertRaisesRegex(subject.BuildError, "EXECUTOR_CHANGED"):
                 subject.run_plan(plan, self.root / "state")
         sdk.assert_not_called()
+
+    def test_observation_cannot_execute_a_new_build(self) -> None:
+        plan = self.plan()
+        with mock.patch.object(subject.workflow, "sdk", side_effect=self.sdk) as sdk:
+            result = subject.run_plan(plan, self.root / "state", observe_only=True)
+        actions = [call.args[1]["action"] for call in sdk.call_args_list]
+        self.assertEqual(actions, ["pack", "deliver", "status"])
+        self.assertEqual(result["status"], "PLATFORM_OWNER_IMAGES_OBSERVED")
+
+    def test_changed_inventory_after_plan_is_refused_before_sdk(self) -> None:
+        plan = self.plan()
+        self.context.inventory["instances"][0]["node"] = "changed"
+        with mock.patch.object(subject.workflow, "sdk") as sdk:
+            with self.assertRaisesRegex(subject.BuildError, "PLAN_INPUT_CHANGED"):
+                subject.run_plan(plan, self.root / "state")
+        sdk.assert_not_called()
+
+    def test_binding_uses_target_receipt_preserves_original_and_opaque_image(
+        self,
+    ) -> None:
+        plan = self.plan()
+        with mock.patch.object(subject.workflow, "sdk", side_effect=self.sdk) as sdk:
+            result = subject.run_plan(plan, self.root / "state")
+            sdk.reset_mock()
+            context = subject.bind_results(
+                plan, self.write("result.json", result), self.root / "state"
+            )
+        self.assertEqual(
+            [c.args[1]["action"] for c in sdk.call_args_list],
+            ["pack", "deliver", "status"],
+        )
+        self.assertIn("build", self.context.inventory["instances"][0])
+        self.assertNotIn("build", context.inventory["instances"][0])
+        self.assertEqual(
+            context.inventory["instances"][0]["image"],
+            self.projection["native_image_id"],
+        )
+        self.assertEqual(
+            context.inventory["instances"][1], self.context.inventory["instances"][1]
+        )
+        self.assertFalse(context.build_preparation["image_admission_verified"])
+
+    def test_forged_result_cannot_replace_authoritative_native_image(self) -> None:
+        plan = self.plan()
+        with mock.patch.object(subject.workflow, "sdk", side_effect=self.sdk):
+            result = subject.run_plan(plan, self.root / "state")
+            result = copy.deepcopy(result)
+            result["builds"][0]["owner_result"]["native_image_id"] = (
+                "sha256:" + "f" * 64
+            )
+            with self.assertRaisesRegex(
+                subject.BuildError, "DIFFERS_FROM_TARGET_JOURNAL"
+            ):
+                subject.bind_results(
+                    plan, self.write("forged.json", result), self.root / "state"
+                )
+
+    def test_mismatched_result_plan_scope_or_node_blocks_before_sdk(self) -> None:
+        plan = self.plan()
+        with mock.patch.object(subject.workflow, "sdk", side_effect=self.sdk):
+            result = subject.run_plan(plan, self.root / "state")
+        for field, value, code in [
+            ("plan_sha256", "f" * 64, "RESULT_INVALID"),
+            ("builds", [], "RESULT_COVERAGE_INVALID"),
+            (
+                "builds",
+                [{**result["builds"][0], "node": "another-node"}],
+                "RESULT_BINDING_INVALID",
+            ),
+        ]:
+            with self.subTest(field=field), mock.patch.object(
+                subject.workflow, "sdk"
+            ) as sdk:
+                changed = {**result, field: value}
+                with self.assertRaisesRegex(subject.BuildError, code):
+                    subject.bind_results(
+                        plan,
+                        self.write("changed-result.json", changed),
+                        self.root / "state",
+                    )
+                sdk.assert_not_called()
+
+    def test_absent_target_journal_never_triggers_a_build_during_observation(
+        self,
+    ) -> None:
+        plan = self.plan()
+
+        def absent(plan, value, evidence, **kwargs):
+            return (
+                {"status": "NOT_FOUND"}
+                if value["action"] == "status"
+                else self.sdk(plan, value, evidence)
+            )
+
+        with mock.patch.object(subject.workflow, "sdk", side_effect=absent) as sdk:
+            with self.assertRaisesRegex(subject.BuildError, "OWNER_FAILED"):
+                subject.run_plan(plan, self.root / "state", observe_only=True)
+        self.assertNotIn("execute", [c.args[1]["action"] for c in sdk.call_args_list])
 
     def test_public_cli_never_bypasses_preflight(self) -> None:
         args = [

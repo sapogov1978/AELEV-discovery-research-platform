@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1794890135.4671803,
-    "seen": 1794890162.769212,
-    "ast_hash": "010accaaf38fcc66db59b1df935c5089",
+    "mtime": 1794891199.0670125,
+    "seen": 1794891247.605546,
+    "ast_hash": "1fe358f97f5e3b17fcb73fbc273a6f10",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -6949,9 +6949,9 @@
     "semantic_hash": ""
   },
   "tools/platform_workflow.py": {
-    "mtime": 1794888458.2781544,
-    "seen": 1794890162.768785,
-    "ast_hash": "cadf4543548fd38d827bab7360b2cd73",
+    "mtime": 1794890941.5576978,
+    "seen": 1794891179.0698109,
+    "ast_hash": "057eb8b8e25b016bb11f2f20a2bf9c60",
     "semantic_hash": ""
   },
   "tools/qualify_platform_workflow.py": {
@@ -6961,15 +6961,15 @@
     "semantic_hash": ""
   },
   "tools/test_platform_workflow.py": {
-    "mtime": 1794847047.8322284,
-    "seen": 1794847302.226717,
-    "ast_hash": "e34484b89b914cc2f188dfe0d642dd61",
+    "mtime": 1794890938.7842495,
+    "seen": 1794891179.070535,
+    "ast_hash": "d87f88e363b9e4757f0d06109ba77747",
     "semantic_hash": ""
   },
   "docs/api/platform-workflow.md": {
-    "mtime": 1794888924.3333702,
-    "seen": 1794890162.774158,
-    "ast_hash": "d38105b60afd873c87555db11509dc41",
+    "mtime": 1794891089.167381,
+    "seen": 1794891179.081276,
+    "ast_hash": "8a4fdf575169c912f99632b0b22c1189",
     "semantic_hash": ""
   },
   "docs/audit/prepared-workflow-20261116.md": {
@@ -6979,33 +6979,45 @@
     "semantic_hash": ""
   },
   "docs/audit/platform-owner-build-20261117.json": {
-    "mtime": 1794890135.466011,
-    "seen": 1794890162.747585,
-    "ast_hash": "77c512b276ea4ce24503d46efd0305f2",
+    "mtime": 1794891089.1688929,
+    "seen": 1794891179.035029,
+    "ast_hash": "6f5c8b682f91b0261bc106f24373a2ba",
     "semantic_hash": ""
   },
   "tools/platform_build.py": {
-    "mtime": 1794888908.0172331,
-    "seen": 1794890162.768756,
-    "ast_hash": "68e56c0f7c42bf5c3ba3cd381b149ccc",
+    "mtime": 1794890941.2519798,
+    "seen": 1794891179.069752,
+    "ast_hash": "6581d30e48aac9ae41ffd88b2fec2df6",
     "semantic_hash": ""
   },
   "tools/test_platform_build.py": {
-    "mtime": 1794888793.9504972,
-    "seen": 1794890162.769084,
-    "ast_hash": "bb240f990585a967811452fd89e27bbe",
+    "mtime": 1794890938.7834508,
+    "seen": 1794891179.0704799,
+    "ast_hash": "f71981717ed56125be0a0f2e7766dc6b",
     "semantic_hash": ""
   },
   "docs/api/platform-build.md": {
-    "mtime": 1794890135.4674919,
-    "seen": 1794890162.77408,
-    "ast_hash": "45d6ff9d7cd6553119525099d1503928",
+    "mtime": 1794891089.1665745,
+    "seen": 1794891179.081101,
+    "ast_hash": "c8ca1188a374d7e44365c24eba0c55d0",
     "semantic_hash": ""
   },
   "docs/audit/platform-owner-build-20261117.md": {
     "mtime": 1794890135.4664211,
     "seen": 1794890162.774884,
     "ast_hash": "608ae832668ad4331cfa4b30a2c0c9d7",
+    "semantic_hash": ""
+  },
+  "docs/audit/platform-build-binding-20261117.json": {
+    "mtime": 1794891199.0681183,
+    "seen": 1794891247.560405,
+    "ast_hash": "2fa61126edaab2717ead7d4733027411",
+    "semantic_hash": ""
+  },
+  "docs/audit/platform-build-binding-20261117.md": {
+    "mtime": 1794891199.0675473,
+    "seen": 1794891247.62005,
+    "ast_hash": "e61c2e3e525934c54016c16d00d40205",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {

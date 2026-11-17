@@ -4,7 +4,7 @@
 
 Это этап выполнения **уже подготовленных** sources, owner inputs и images на узлах. Он не скачивает или не собирает images, не создаёт PKI/grants, не готовит конфигурации, не переносит canonical service data и не заменяет полный установщик. Действующий lock инфраструктуры 1.1.7 не содержит нового owner-compose API и закрыто получает `PLATFORM_WORKFLOW_OWNER_EXECUTOR_RELEASE_REQUIRED`. Локальный кандидат 1.1.8 ещё не опубликован; его qualification не меняет tracked release lock.
 
-Отдельная [подготовка source images](platform-build.md) использует тот же node binding contract и новый infrastructure owner-build. Она не меняет этот startup workflow: подключение её receipts к image admission и конфигурации остаётся следующим шагом. Build descriptor здесь по-прежнему закрыто отклоняется, пока нет подготовленного immutable image.
+Отдельная [подготовка source images](platform-build.md) использует тот же node binding contract и новый infrastructure owner-build. Для qualification её private plan/result/state передаются совместно через `--build-plan`, `--build-result`, `--build-state`: actual target journals сверяются до производной замены build descriptors на native IDs. Bindings/Docker environment обязаны совпадать со startup; source и opaque image preflight сохраняются. Без этих inputs build descriptor по-прежнему закрыто отклоняется. Для deployment нужны отдельные image admission и конфигурация; локальный build receipt их не заменяет.
 
 ## Закрытый план
 

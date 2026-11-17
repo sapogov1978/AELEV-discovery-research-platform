@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import fcntl
 import hashlib
 import json
@@ -139,6 +140,10 @@ def compile_plan(context: workflow.Context, path: Path) -> workflow.Plan:
                 and re.search(r"://[^/]*@", body) is None,
                 "PLATFORM_BUILD_ARGUMENTS_INVALID",
             )
+        require(
+            nodes[instance["node"]]["platform"] in {"linux/amd64", "linux/arm64"},
+            "PLATFORM_BUILD_PLATFORM_INVALID",
+        )
         steps.append(
             {
                 "id": name,
@@ -152,101 +157,36 @@ def compile_plan(context: workflow.Context, path: Path) -> workflow.Plan:
                 **build,
             }
         )
+    return workflow.Plan(
+        context, value, bindings, {}, steps, fingerprint(context, value, bindings)
+    )
+
+
+def fingerprint(
+    context: workflow.Context, value: dict[str, Any], bindings: dict[str, Any]
+) -> str:
     material = {
         "workflow": value,
         "bindings": bindings,
         "lock_sha256": workflow.digest(context.lock),
         "inventory_sha256": workflow.digest(context.inventory),
     }
-    return workflow.Plan(context, value, bindings, {}, steps, workflow.digest(material))
-    roles = {
-        catalog["product"] + "/" + role["id"]: (source, role)
-        for source, catalog in context.catalogs.items()
-        for role in catalog["roles"]
-    }
-    steps = []
-    for name, settings in sorted(value["builds"].items()):
-        require(
-            isinstance(settings, dict)
-            and set(settings) == {"context", "build_arguments"}
-            and isinstance(settings["build_arguments"], dict),
-            "PLATFORM_BUILD_SETTINGS_INVALID",
-        )
-        instance = instances[name]
-        source, role = roles[instance["role"]]
-        require(role.get("opaque") is False, "PLATFORM_BUILD_OPAQUE_FORBIDDEN")
-        require(
-            source in value["nodes"][instance["node"]]["source_roots"],
-            "PLATFORM_BUILD_OWNER_SOURCE_REQUIRED",
-        )
-        descriptor = instance["build"]
-        require(
-            isinstance(descriptor, dict)
-            and set(descriptor) == {"recipe", "target", "source_sha256"},
-            "PLATFORM_BUILD_DESCRIPTOR_INVALID",
-        )
-        context_name = relative(settings["context"])
-        recipe = relative(descriptor["recipe"])
-        files = context.manifests[source]["files"]
-        require(
-            PurePosixPath(context_name).is_relative_to(PurePosixPath(role["owner"]))
-            and PurePosixPath(recipe).is_relative_to(PurePosixPath(context_name))
-            and recipe in files
-            and descriptor["source_sha256"] == "sha256:" + files[recipe]["sha256"],
-            "PLATFORM_BUILD_SOURCE_BINDING_INVALID",
-        )
-        require(
-            isinstance(descriptor["target"], str)
-            and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,95}", descriptor["target"])
-            is not None,
-            "PLATFORM_BUILD_TARGET_INVALID",
-        )
-        # Owner API also checks the exact Dockerfile ARG declarations before
-        # any Docker effect. Reject secret-like values already on controller.
-        arguments = settings["build_arguments"]
-        require(len(arguments) <= 64, "PLATFORM_BUILD_ARGUMENTS_INVALID")
-        for key, body in arguments.items():
-            require(
-                isinstance(key, str)
-                and re.fullmatch(r"[a-zA-Z_][a-zA-Z0-9_]*", key) is not None
-                and re.search(
-                    r"PASSWORD|SECRET|TOKEN|API_KEY|PRIVATE_KEY", key, re.IGNORECASE
-                )
-                is None
-                and isinstance(body, str)
-                and len(body) <= 4096
-                and not any(c in body for c in "\0\r\n")
-                and re.search(r"://[^/]*@", body) is None,
-                "PLATFORM_BUILD_ARGUMENTS_INVALID",
-            )
-        platform = nodes[instance["node"]]["platform"]
-        require(
-            platform in {"linux/amd64", "linux/arm64"},
-            "PLATFORM_BUILD_PLATFORM_INVALID",
-        )
-        steps.append(
-            {
-                "id": name,
-                "node": instance["node"],
-                "role": instance["role"],
-                "source": source,
-                "owner": role["owner"],
-                "platform": platform,
-                **descriptor,
-                **settings,
-            }
-        )
-    material = {
-        "plan": value,
-        "bindings": bindings,
-        "lock_sha256": workflow.digest(context.lock),
-        "inventory_sha256": workflow.digest(context.inventory),
-    }
-    return workflow.Plan(context, value, bindings, {}, steps, workflow.digest(material))
+    return workflow.digest(material)
+
+
+def unchanged(plan: workflow.Plan) -> None:
+    require(
+        plan.sha256 == fingerprint(plan.context, plan.workflow, plan.bindings),
+        "PLATFORM_BUILD_PLAN_INPUT_CHANGED",
+    )
 
 
 def owner_build(
-    plan: workflow.Plan, step: dict[str, Any], evidence: Path
+    plan: workflow.Plan,
+    step: dict[str, Any],
+    evidence: Path,
+    *,
+    observe_only: bool = False,
 ) -> dict[str, Any]:
     node = plan.workflow["nodes"][step["node"]]
     inventory_node = next(
@@ -347,7 +287,11 @@ def owner_build(
     }
     result = workflow.sdk(
         plan,
-        {"action": "execute", "binding": binding, "request": request},
+        {
+            "action": "status" if observe_only else "execute",
+            "binding": binding,
+            "request": request,
+        },
         evidence,
         timeout_seconds=7120,
     )
@@ -379,7 +323,10 @@ def owner_build(
     }
 
 
-def run_plan(plan: workflow.Plan, state: Path) -> dict[str, Any]:
+def run_plan(
+    plan: workflow.Plan, state: Path, *, observe_only: bool = False
+) -> dict[str, Any]:
+    unchanged(plan)
     workflow.absolute(str(state))
     require(
         not any(state.is_relative_to(root) for root in plan.context.roots.values()),
@@ -411,10 +358,14 @@ def run_plan(plan: workflow.Plan, state: Path) -> dict[str, Any]:
         attempt = Path(tempfile.mkdtemp(prefix="attempt-", dir=state))
         receipts = []
         for step in plan.steps:
-            receipts.append(owner_build(plan, step, attempt))
+            receipts.append(owner_build(plan, step, attempt, observe_only=observe_only))
             workflow.save(attempt / "progress.json", {**identity, "builds": receipts})
         result = {
-            "status": "PLATFORM_OWNER_IMAGES_BUILT",
+            "status": (
+                "PLATFORM_OWNER_IMAGES_OBSERVED"
+                if observe_only
+                else "PLATFORM_OWNER_IMAGES_BUILT"
+            ),
             "plan_sha256": plan.sha256,
             "mode": plan.workflow["mode"],
             "builds": receipts,
@@ -430,9 +381,73 @@ def run_plan(plan: workflow.Plan, state: Path) -> dict[str, Any]:
         return result
 
 
+def bind_results(
+    plan: workflow.Plan, result_path: Path, state: Path
+) -> workflow.Context:
+    """Bind native outputs after reconciliation with the target journals."""
+    unchanged(plan)
+    workflow.private(result_path)
+    body = result_path.read_bytes()
+    expected = preflight.read(result_path)
+    require(body == result_path.read_bytes(), "PLATFORM_BUILD_RESULT_CHANGED")
+    require(
+        expected.get("status") == "PLATFORM_OWNER_IMAGES_BUILT"
+        and expected.get("plan_sha256") == plan.sha256
+        and expected.get("mode") == plan.workflow["mode"]
+        and isinstance(expected.get("builds"), list),
+        "PLATFORM_BUILD_RESULT_INVALID",
+    )
+    required = {step["id"]: step for step in plan.steps}
+    supplied: dict[str, dict[str, Any]] = {}
+    for row in expected["builds"]:
+        require(
+            isinstance(row, dict)
+            and isinstance(row.get("instance"), str)
+            and row["instance"] in required
+            and row["instance"] not in supplied,
+            "PLATFORM_BUILD_RESULT_COVERAGE_INVALID",
+        )
+        step = required[row["instance"]]
+        require(
+            row.get("node") == step["node"] and row.get("role") == step["role"],
+            "PLATFORM_BUILD_RESULT_BINDING_INVALID",
+        )
+        supplied[row["instance"]] = row
+    require(set(supplied) == set(required), "PLATFORM_BUILD_RESULT_COVERAGE_INVALID")
+    observed = run_plan(plan, state, observe_only=True)
+    for actual in observed["builds"]:
+        require(
+            supplied[actual["instance"]] == actual,
+            "PLATFORM_BUILD_RESULT_DIFFERS_FROM_TARGET_JOURNAL",
+        )
+    inventory = copy.deepcopy(plan.context.inventory)
+    for row in inventory["instances"]:
+        if row["id"] in supplied:
+            row.pop("build")
+            row["image"] = supplied[row["id"]]["owner_result"]["native_image_id"]
+    preflight.check_image_bindings(plan.context.lock, inventory)
+    return workflow.Context(
+        lock=plan.context.lock,
+        inventory=inventory,
+        roots=plan.context.roots,
+        manifests=plan.context.manifests,
+        catalogs=plan.context.catalogs,
+        build_preparation={
+            "build_plan_sha256": plan.sha256,
+            "result_sha256": hashlib.sha256(body).hexdigest(),
+            "bindings": plan.bindings,
+            "node_environments": {
+                name: node["environment"]
+                for name, node in plan.workflow["nodes"].items()
+            },
+            "image_admission_verified": False,
+        },
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("plan", "build"))
+    parser.add_argument("action", choices=("plan", "build", "status"))
     parser.add_argument(
         "--lock", type=Path, default=preflight.ROOT / "dependencies/platform.lock.json"
     )
@@ -463,7 +478,9 @@ def main() -> int:
             }
         else:
             require(args.state is not None, "PLATFORM_BUILD_STATE_REQUIRED")
-            result = run_plan(plan, cast(Path, args.state))
+            result = run_plan(
+                plan, cast(Path, args.state), observe_only=args.action == "status"
+            )
     except (BuildError, preflight.PreflightError) as error:
         print(json.dumps({"status": "BLOCKED", "code": str(error)}))
         return 2

@@ -115,6 +115,7 @@ class Context:
     roots: dict[str, Path]
     manifests: dict[str, dict[str, Any]]
     catalogs: dict[str, dict[str, Any]]
+    build_preparation: dict[str, Any] | None = None
 
 
 @dataclass(frozen=True)
@@ -235,6 +236,17 @@ def compile_plan(context: Context, workflow_path: Path) -> Plan:
     nodes = {row["id"]: row for row in context.inventory["nodes"]}
     instances = {row["id"]: row for row in context.inventory["instances"]}
     bindings = node_bindings(context, workflow)
+    if context.build_preparation is not None:
+        require(
+            workflow["mode"] == "qualification",
+            "PLATFORM_WORKFLOW_BUILD_IMAGE_ADMISSION_REQUIRED",
+        )
+        require(
+            bindings == context.build_preparation["bindings"]
+            and {name: row["environment"] for name, row in workflow["nodes"].items()}
+            == context.build_preparation["node_environments"],
+            "PLATFORM_WORKFLOW_BUILD_EXECUTOR_CHANGED",
+        )
     templates, template_hashes = {}, {}
     require(
         isinstance(workflow["configurations"], dict),
@@ -407,6 +419,22 @@ def compile_plan(context: Context, workflow_path: Path) -> Plan:
         )
     except CycleError as error:
         raise WorkflowError("PLATFORM_WORKFLOW_DEPENDENCY_CYCLE") from error
+    return Plan(
+        context,
+        workflow,
+        bindings,
+        templates,
+        [by_id[name] for name in order],
+        fingerprint(context, workflow, bindings, templates),
+    )
+
+
+def fingerprint(
+    context: Context,
+    workflow: dict[str, Any],
+    bindings: dict[str, Any],
+    templates: dict[str, Any],
+) -> str:
     material = {
         "workflow": workflow,
         "templates": templates,
@@ -414,14 +442,9 @@ def compile_plan(context: Context, workflow_path: Path) -> Plan:
         "lock_sha256": digest(context.lock),
         "inventory_sha256": digest(context.inventory),
     }
-    return Plan(
-        context,
-        workflow,
-        bindings,
-        templates,
-        [by_id[name] for name in order],
-        digest(material),
-    )
+    if context.build_preparation is not None:
+        material["build_preparation"] = context.build_preparation
+    return digest(material)
 
 
 def sdk(
@@ -606,6 +629,11 @@ def owner_call(
 
 
 def run_plan(plan: Plan, state: Path, *, observe_only: bool = False) -> dict[str, Any]:
+    require(
+        plan.sha256
+        == fingerprint(plan.context, plan.workflow, plan.bindings, plan.templates),
+        "PLATFORM_WORKFLOW_PLAN_INPUT_CHANGED",
+    )
     absolute(str(state))
     require(
         not any(state.is_relative_to(root) for root in plan.context.roots.values()),
@@ -729,12 +757,35 @@ def main() -> int:
     parser.add_argument("--cosign", type=Path, required=True)
     parser.add_argument("--workflow", type=Path, required=True)
     parser.add_argument("--state", type=Path)
+    parser.add_argument("--build-plan", type=Path)
+    parser.add_argument("--build-result", type=Path)
+    parser.add_argument("--build-state", type=Path)
     args = parser.parse_args()
     try:
         require(
             sys.version_info[:2] == (3, 13), "PLATFORM_WORKFLOW_PYTHON_313_REQUIRED"
         )
         context = load_context(args.lock, args.sources, args.inventory, args.cosign)
+        preparation = (args.build_plan, args.build_result, args.build_state)
+        require(
+            all(value is None for value in preparation)
+            or all(value is not None for value in preparation),
+            "PLATFORM_WORKFLOW_BUILD_INPUTS_REQUIRED_TOGETHER",
+        )
+        if args.build_plan is not None:
+            import platform_build
+
+            try:
+                build_plan = platform_build.compile_plan(context, args.build_plan)
+                context = platform_build.bind_results(
+                    build_plan,
+                    cast(Path, args.build_result),
+                    cast(Path, args.build_state),
+                )
+            except platform_build.BuildError as error:
+                # Script entrypoint and imported module may own distinct
+                # WorkflowError classes; preserve the stable public code.
+                raise WorkflowError(str(error)) from error
         plan = compile_plan(context, args.workflow)
         if args.action == "plan":
             result = {

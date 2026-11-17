@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+from dataclasses import replace
 import json
 from pathlib import Path
 import tempfile
@@ -152,6 +153,42 @@ class PreparedWorkflowTest(unittest.TestCase):
     def test_mutable_image_is_refused(self) -> None:
         self.context.inventory["instances"][0]["image"] = "example/worker:latest"
         self.assert_blocked("IMMUTABLE_IMAGE_REQUIRED")
+
+    def test_changed_shared_inventory_is_refused_before_owner_effects(self) -> None:
+        plan = self.plan()
+        self.context.inventory["instances"][0]["node"] = "changed"
+        with mock.patch.object(subject, "owner_call") as owner_call:
+            with self.assertRaisesRegex(subject.WorkflowError, "PLAN_INPUT_CHANGED"):
+                subject.run_plan(plan, self.root / "state")
+        owner_call.assert_not_called()
+
+    def test_build_preparation_is_bound_to_startup_executor_and_plan_hash(self) -> None:
+        original = self.plan()
+        prepared = {
+            "bindings": {"operator:local": {"kind": "local"}},
+            "node_environments": {"node-a": {}},
+            "result_sha256": "a" * 64,
+            "image_admission_verified": False,
+        }
+        self.context = replace(self.context, build_preparation=prepared)
+        bound = self.plan()
+        self.assertNotEqual(bound.sha256, original.sha256)
+        self.write("binding.json", {"kind": "local", "different_target": True})
+        self.assert_blocked("BUILD_EXECUTOR_CHANGED")
+
+    def test_local_build_receipt_does_not_grant_deployment_image_admission(
+        self,
+    ) -> None:
+        prepared = {
+            "bindings": {"operator:local": {"kind": "local"}},
+            "node_environments": {"node-a": {}},
+            "image_admission_verified": False,
+        }
+        self.context = replace(self.context, build_preparation=prepared)
+        self.context.lock["sources"][0]["admission_status"] = "RELEASE_ADMITTED"
+        value = copy.deepcopy(self.workflow)
+        value["mode"] = "deployment"
+        self.assert_blocked("BUILD_IMAGE_ADMISSION_REQUIRED", value)
 
     def test_two_replicas_cannot_claim_the_same_compose_service_slot(self) -> None:
         instance = {**self.context.inventory["instances"][0], "id": "worker-b"}
