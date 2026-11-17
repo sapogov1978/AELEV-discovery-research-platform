@@ -71,6 +71,7 @@ def main() -> None:
     parser.add_argument("--infrastructure-source", type=Path, required=True)
     parser.add_argument("--image", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--with-gates", action="store_true")
     args = parser.parse_args()
     assert re.fullmatch(
         r"(?:sha256:[a-f0-9]{64}|[a-z0-9][a-z0-9._:/-]*@sha256:[a-f0-9]{64})",
@@ -115,6 +116,14 @@ def main() -> None:
         (metadata / f"fixture-{index:04}.txt").write_text("qualification\n")
     task = r"import os;f=open('/data/history','ab');f.write(b'migration\n');f.flush();os.fsync(f.fileno());f.close()"
     worker = "import os,time\nwith open('/data/history','ab') as f:\n f.write(b'worker-start\\n');f.flush();os.fsync(f.fileno())\ntime.sleep(600)"
+    if args.with_gates:
+        worker = worker.replace(
+            "time.sleep(600)",
+            "time.sleep(3)\nopen('/data/worker-ready','w').close()\ntime.sleep(600)",
+        )
+    expected_history = b"migration\nworker-start\n" + (
+        b"after-ready\n" if args.with_gates else b""
+    )
     model = {
         "services": {
             name: {
@@ -138,6 +147,27 @@ def main() -> None:
             }
         },
     }
+    if args.with_gates:
+        model["services"]["worker"]["healthcheck"] = {
+            "test": [
+                "CMD",
+                "python",
+                "-c",
+                "from pathlib import Path;raise SystemExit(0 if Path('/data/worker-ready').is_file() else 1)",
+            ],
+            "interval": "1s",
+            "timeout": "1s",
+            "retries": 10,
+        }
+        model["services"]["after-readiness"] = {
+            **model["services"]["migration"],
+            "command": [
+                "python",
+                "-c",
+                "from pathlib import Path;assert Path('/data/worker-ready').is_file();"
+                + task.replace("migration", "after-ready"),
+            ],
+        }
     (owner / "compose.json").write_text(json.dumps(model))
     catalog = {
         "schema_version": 1,
@@ -193,6 +223,7 @@ def main() -> None:
         context = workflow.Context(
             lock={"sources": [{"admission_status": "SOURCE_RELEASE_CANDIDATE"}]},
             inventory={
+                "mode": "local",
                 "nodes": [
                     {
                         "id": "local",
@@ -218,46 +249,65 @@ def main() -> None:
             },
         )
         specification = root / (project + "-workflow.json")
-        workflow.save(
-            specification,
-            {
-                "schema_version": 1,
-                "mode": "qualification",
-                "deployment_id": str(uuid.uuid4()),
-                "bindings": {"operator:local": str(binding)},
-                "nodes": {
-                    "local": {
-                        "source_roots": {
-                            "infrastructure": str(executor),
-                            "research-platform": str(owner),
-                        },
-                        "artifact_root": str(root / "artifacts"),
-                        "journal_root": str(root / "node-journals"),
-                        "environment": {},
-                    }
-                },
-                "configurations": {"config:owner": str(template)},
-                "steps": [
-                    {
-                        "id": "worker",
-                        "action": "start",
-                        "instance": "worker",
-                        "needs": ["migration"],
+        specification_value: dict[str, Any] = {
+            "schema_version": 1,
+            "mode": "qualification",
+            "deployment_id": str(uuid.uuid4()),
+            "bindings": {"operator:local": str(binding)},
+            "nodes": {
+                "local": {
+                    "source_roots": {
+                        "infrastructure": str(executor),
+                        "research-platform": str(owner),
                     },
+                    "artifact_root": str(root / "artifacts"),
+                    "journal_root": str(root / "node-journals"),
+                    "environment": {},
+                }
+            },
+            "configurations": {"config:owner": str(template)},
+            "steps": [
+                {
+                    "id": "worker",
+                    "action": "start",
+                    "instance": "worker",
+                    "needs": ["migration"],
+                },
+                {
+                    "id": "migration",
+                    "action": "task",
+                    "node": "local",
+                    "role": "qualification/"
+                    + ("failed-migration" if fail else "migration"),
+                    "image": image["Id"],
+                    "configuration_ref": "config:owner",
+                    "configuration_sha256": template_sha,
+                    "needs": [],
+                },
+            ],
+        }
+        if args.with_gates:
+            specification_value["gates"] = {
+                "worker": {
+                    "kind": "docker-health",
+                    "timeout_seconds": 120,
+                    "interval_seconds": 1,
+                }
+            }
+            if not fail:
+                specification_value["steps"].append(
                     {
-                        "id": "migration",
+                        "id": "after-ready",
                         "action": "task",
                         "node": "local",
-                        "role": "qualification/"
-                        + ("failed-migration" if fail else "migration"),
+                        "role": "qualification/after-readiness",
                         "image": image["Id"],
                         "configuration_ref": "config:owner",
                         "configuration_sha256": template_sha,
-                        "needs": [],
-                    },
-                ],
-            },
-        )
+                        "needs": ["worker"],
+                    }
+                )
+        workflow.save(specification, specification_value)
         return workflow.compile_plan(context, specification)
 
     def history(identifier: str) -> bytes:
@@ -269,22 +319,38 @@ def main() -> None:
         plan = prepare(projects[0], fail=False)
         state = root / "controller-good"
         first = workflow.run_plan(plan, state)
-        identifier = first["steps"][-1]["owner_result"]["container_id"]
+        worker_result = next(row for row in first["steps"] if row["id"] == "worker")
+        identifier = worker_result["owner_result"]["container_id"]
         for _ in range(30):
-            if history(identifier) == b"migration\nworker-start\n":
+            if history(identifier) == expected_history:
                 break
             time.sleep(0.2)
         else:
             raise RuntimeError("WORKFLOW_QUALIFICATION_WORKER_EFFECT_MISSING")
         before = json.loads(command(["docker", "inspect", identifier]))[0]
         repeated = workflow.run_plan(plan, state)
-        assert repeated["steps"][-1]["owner_result"]["container_id"] == identifier
-        assert history(identifier) == b"migration\nworker-start\n"
+        assert (
+            next(row for row in repeated["steps"] if row["id"] == "worker")[
+                "owner_result"
+            ]["container_id"]
+            == identifier
+        )
+        assert history(identifier) == expected_history
         after = json.loads(command(["docker", "inspect", identifier]))[0]
         assert before["State"]["StartedAt"] == after["State"]["StartedAt"]
         observed = workflow.run_plan(plan, state, observe_only=True)
         assert [row["action"] for row in observed["steps"]] == ["start"]
-        assert history(identifier) == b"migration\nworker-start\n"
+        assert history(identifier) == expected_history
+        if args.with_gates:
+            assert worker_result["owner_result"]["health"] == "healthy"
+            assert all(
+                value["declared_runtime_gates_verified"]
+                for value in (first, repeated, observed)
+            )
+            record.update(
+                declared_runtime_gates_verified=True,
+                dependent_task_observed_ready_marker=True,
+            )
         record.update(
             successful_task_then_worker=True,
             repeated_effect_count_unchanged=True,

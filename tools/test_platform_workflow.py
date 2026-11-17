@@ -7,6 +7,7 @@ from dataclasses import replace
 import json
 from pathlib import Path
 import tempfile
+import subprocess
 import unittest
 from unittest import mock
 import uuid
@@ -680,6 +681,230 @@ class PreparedWorkflowTest(unittest.TestCase):
         self.assertEqual(
             requests[0]["inputs"][str(self.root / "delivered/private-0")], checksum
         )
+
+    def use_gates(self, *, http: bool = False) -> None:
+        self.context.inventory["mode"] = "local"
+        gate = {"kind": "docker-health", "timeout_seconds": 5, "interval_seconds": 1}
+        if http:
+            self.context.inventory["instances"][0]["endpoints"] = [
+                {
+                    "name": "operator",
+                    "protocol": "http",
+                    "url": "http://127.0.0.1:18080/",
+                }
+            ]
+            gate = {
+                "kind": "http",
+                "timeout_seconds": 5,
+                "interval_seconds": 1,
+                "request_timeout_seconds": 1,
+                "endpoint": "operator",
+                "path": "/readyz",
+                "tls": None,
+                "body": {"kind": "json", "expected": {"status": "ready"}},
+            }
+        self.workflow["gates"] = {"worker-a": gate}
+        self.workflow["steps"].append(
+            {**self.workflow["steps"][1], "id": "after-ready", "needs": ["worker"]}
+        )
+
+    def test_gate_waits_for_current_health_before_dependent_task(self) -> None:
+        self.use_gates()
+        plan = self.plan()
+        events = []
+        status_calls = 0
+
+        def owner(plan, step, action, configuration, evidence, **kwargs):
+            nonlocal status_calls
+            events.append((step["id"], action))
+            if action == "plan":
+                return {
+                    "status": "OWNER_COMPOSE_PLANNED",
+                    "configuration_sha256": "a" * 64,
+                }
+            if action == "task":
+                return {"status": "OWNER_TASK_COMPLETED"}
+            if action == "status":
+                status_calls += 1
+            return {
+                "status": "OWNER_ROLE_RUNNING",
+                "health": "healthy" if status_calls > 1 else "starting",
+            }
+
+        with mock.patch.object(
+            subject, "owner_call", side_effect=owner
+        ), mock.patch.object(subject.time, "sleep"):
+            result = subject.run_plan(plan, self.root / "controller")
+        self.assertEqual(
+            events[-2:], [("after-ready", "plan"), ("after-ready", "task")]
+        )
+        self.assertEqual(status_calls, 2)
+        worker = result["steps"][1]
+        self.assertEqual(worker["owner_result"]["health"], "healthy")
+        self.assertEqual(worker["gate"]["observations"], 2)
+        self.assertTrue(result["declared_runtime_gates_verified"])
+        self.assertFalse(result["owner_readiness_verified"])
+
+    def test_gate_unhealthy_or_absent_healthcheck_blocks_dependent_task(self) -> None:
+        self.use_gates()
+        plan = self.plan()
+        for health, code in (
+            ("unhealthy", "PROCESS_UNHEALTHY"),
+            (None, "HEALTHCHECK_REQUIRED"),
+        ):
+            events = []
+
+            def owner(plan, step, action, configuration, evidence):
+                events.append(step["id"])
+                if action == "plan":
+                    return {
+                        "status": "OWNER_COMPOSE_PLANNED",
+                        "configuration_sha256": "a" * 64,
+                    }
+                if action == "task":
+                    return {"status": "OWNER_TASK_COMPLETED"}
+                return {"status": "OWNER_ROLE_RUNNING", "health": health}
+
+            with mock.patch.object(subject, "owner_call", side_effect=owner):
+                with self.assertRaisesRegex(subject.WorkflowError, code):
+                    subject.run_plan(plan, self.root / ("state-" + str(health)))
+            self.assertNotIn("after-ready", events)
+
+    def test_observation_neither_waits_nor_starts_when_gate_is_not_ready(self) -> None:
+        self.use_gates()
+        plan = self.plan()
+
+        def owner(plan, step, action, configuration, evidence):
+            self.assertNotIn(action, {"start", "task"})
+            return (
+                {"status": "OWNER_COMPOSE_PLANNED", "configuration_sha256": "a" * 64}
+                if action == "plan"
+                else {"status": "OWNER_ROLE_RUNNING", "health": "starting"}
+            )
+
+        with mock.patch.object(
+            subject, "owner_call", side_effect=owner
+        ), mock.patch.object(subject.time, "sleep") as sleeps:
+            with self.assertRaisesRegex(subject.WorkflowError, "GATE_NOT_READY"):
+                subject.run_plan(plan, self.root / "controller", observe_only=True)
+        sleeps.assert_not_called()
+
+    def test_http_gate_retries_only_read_only_probe_and_retains_deadline(self) -> None:
+        self.use_gates(http=True)
+        plan = self.plan()
+        step = plan.steps[1]
+        evidence = self.root / "evidence"
+        evidence.mkdir(mode=0o700)
+        initial = {"status": "OWNER_ROLE_RUNNING", "health": "healthy"}
+        replies = [
+            subprocess.CompletedProcess([], 0, json.dumps(value).encode(), b"")
+            for value in (
+                {
+                    "status": "NOT_READY",
+                    "code": "PLATFORM_GATE_HTTP_NOT_READY",
+                    "response_status": 503,
+                },
+                {
+                    "status": "READY",
+                    "code": "PLATFORM_GATE_VERIFIED",
+                    "response_status": 200,
+                },
+            )
+        ]
+        with mock.patch.object(
+            subject.subprocess, "run", side_effect=replies
+        ) as probes, mock.patch.object(
+            subject, "owner_call", return_value=initial
+        ) as owner, mock.patch.object(
+            subject.time, "sleep"
+        ):
+            outcome, current = subject.run_gate(
+                plan, step, "a" * 64, initial, evidence, observe_only=False
+            )
+        self.assertEqual(outcome["observations"], 2)
+        self.assertEqual(current, initial)
+        self.assertEqual(owner.call_args.args[2], "status")
+        self.assertIn("deadline", owner.call_args.kwargs)
+        self.assertTrue(
+            all(0 < c.kwargs["timeout"] <= 1.5 for c in probes.call_args_list)
+        )
+
+    def test_http_probe_deadline_does_not_turn_into_owner_restart(self) -> None:
+        self.use_gates(http=True)
+        plan = self.plan()
+        evidence = self.root / "evidence"
+        evidence.mkdir(mode=0o700)
+        with mock.patch.object(
+            subject.subprocess, "run", side_effect=subprocess.TimeoutExpired("probe", 1)
+        ), mock.patch.object(subject, "owner_call") as owner:
+            with self.assertRaisesRegex(subject.WorkflowError, "GATE_NOT_READY"):
+                subject.run_gate(
+                    plan,
+                    plan.steps[1],
+                    "a" * 64,
+                    {"status": "OWNER_ROLE_RUNNING"},
+                    evidence,
+                    observe_only=True,
+                )
+        owner.assert_not_called()
+
+    def test_gate_coverage_and_changed_helper_are_checked_before_state(self) -> None:
+        self.use_gates()
+        saved = self.workflow["gates"]
+        self.workflow["gates"] = {}
+        self.assert_blocked("GATE_COVERAGE_INCOMPLETE")
+        self.workflow["gates"] = saved
+        plan = self.plan()
+        original = subject.preflight.sha
+        with mock.patch.object(
+            subject.preflight,
+            "sha",
+            side_effect=lambda p: (
+                "0" * 64 if p == Path(subject.readiness.__file__) else original(p)
+            ),
+        ), mock.patch.object(subject, "owner_call") as owner:
+            with self.assertRaisesRegex(subject.WorkflowError, "PLAN_INPUT_CHANGED"):
+                subject.run_plan(plan, self.root / "controller")
+        owner.assert_not_called()
+        self.assertFalse((self.root / "controller").exists())
+
+    def test_unknown_observation_interrupts_gate_without_retry(self) -> None:
+        self.use_gates()
+        plan = self.plan()
+        with mock.patch.object(
+            subject,
+            "owner_call",
+            side_effect=subject.WorkflowError("SDK_UNKNOWN_RECONCILE_BEFORE_RETRY"),
+        ) as owner, mock.patch.object(subject.time, "sleep"):
+            with self.assertRaisesRegex(
+                subject.WorkflowError, "RECONCILE_BEFORE_RETRY"
+            ):
+                subject.run_gate(
+                    plan,
+                    plan.steps[1],
+                    "a" * 64,
+                    {"status": "OWNER_ROLE_RUNNING", "health": "starting"},
+                    self.root,
+                    observe_only=False,
+                )
+        self.assertEqual(owner.call_count, 1)
+
+    def test_gate_deadline_cannot_be_applied_to_a_mutating_owner_call(self) -> None:
+        self.use_gates()
+        plan = self.plan()
+        with mock.patch.object(subject, "sdk") as sdk:
+            with self.assertRaisesRegex(
+                subject.WorkflowError, "GATE_OBSERVATION_REQUIRED"
+            ):
+                subject.owner_call(
+                    plan,
+                    plan.steps[1],
+                    "start",
+                    "a" * 64,
+                    self.root,
+                    deadline=subject.time.monotonic() + 5,
+                )
+        sdk.assert_not_called()
 
 
 if __name__ == "__main__":

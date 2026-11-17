@@ -14,10 +14,12 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 from typing import Any, cast
 import uuid
 
 import platform_preflight as preflight
+import platform_readiness as readiness
 
 SOURCE_PRODUCTS = {
     "platform-infrastructure": "infrastructure",
@@ -61,6 +63,20 @@ class WorkflowError(ValueError):
 def require(value: bool, code: str) -> None:
     if not value:
         raise WorkflowError(code)
+
+
+def gate_configuration(plan: Plan, identity: str) -> dict[str, Any]:
+    instance = next(
+        row for row in plan.context.inventory["instances"] if row["id"] == identity
+    )
+    try:
+        return readiness.validate(
+            plan.workflow["gates"][identity], instance, plan.context.inventory["mode"]
+        )
+    except readiness.ReadinessError as error:
+        raise WorkflowError(str(error)) from error
+    except (OSError, ValueError, KeyError, TypeError):
+        raise WorkflowError("PLATFORM_WORKFLOW_GATE_INPUT_INVALID") from None
 
 
 def digest(value: dict[str, Any]) -> str:
@@ -256,7 +272,7 @@ def compile_plan(context: Context, workflow_path: Path) -> Plan:
     private(workflow_path)
     workflow = preflight.read(workflow_path)
     require(
-        set(workflow) - {"preparations"}
+        set(workflow) - {"preparations", "gates"}
         == {
             "schema_version",
             "mode",
@@ -565,6 +581,17 @@ def compile_plan(context: Context, workflow_path: Path) -> Plan:
             "PLATFORM_WORKFLOW_PREPARATION_WORKSPACE_CONFLICT",
         )
         workspaces.append((item["node"], workspace))
+    gates = workflow.get("gates", {})
+    require(isinstance(gates, dict), "PLATFORM_WORKFLOW_GATES_INVALID")
+    if "gates" in workflow:
+        require(set(gates) == runtime, "PLATFORM_WORKFLOW_GATE_COVERAGE_INCOMPLETE")
+        for identity, gate in gates.items():
+            try:
+                readiness.validate(gate, instances[identity], context.inventory["mode"])
+            except readiness.ReadinessError as error:
+                raise WorkflowError(str(error)) from error
+            except (OSError, ValueError, KeyError, TypeError):
+                raise WorkflowError("PLATFORM_WORKFLOW_GATE_INPUT_INVALID") from None
     require(
         all(name in by_id for step in by_id.values() for name in step["needs"]),
         "PLATFORM_WORKFLOW_DEPENDENCY_MISSING",
@@ -602,6 +629,8 @@ def fingerprint(
     }
     if context.build_preparation is not None:
         material["build_preparation"] = context.build_preparation
+    if "gates" in workflow:
+        material["probe_helper_sha256"] = preflight.sha(Path(readiness.__file__))
     return digest(material)
 
 
@@ -668,7 +697,21 @@ def owner_call(
     action: str,
     configuration: str | None,
     evidence: Path,
+    *,
+    deadline: float | None = None,
 ) -> dict[str, Any]:
+    def remaining(default: int = 1020) -> int:
+        if deadline is None:
+            return default
+        seconds = int(deadline - time.monotonic())
+        require(seconds > 0, "PLATFORM_WORKFLOW_GATE_DEADLINE_EXCEEDED")
+        return min(default, seconds)
+
+    def invoke(value: dict[str, Any]) -> dict[str, Any]:
+        if deadline is None:
+            return sdk(plan, value, evidence)
+        return sdk(plan, value, evidence, timeout_seconds=remaining())
+
     node = plan.workflow["nodes"][step["node"]]
     inventory_node = next(
         row for row in plan.context.inventory["nodes"] if row["id"] == step["node"]
@@ -694,6 +737,9 @@ def owner_call(
         "configuration_sha256": configuration,
     }
     observation = action in {"plan", "status"}
+    require(
+        deadline is None or observation, "PLATFORM_WORKFLOW_GATE_OBSERVATION_REQUIRED"
+    )
     operation = (
         str(uuid.uuid4())
         if observation
@@ -709,8 +755,7 @@ def owner_call(
     scope = (
         "step-" + uuid.uuid5(uuid.UUID(plan.workflow["deployment_id"]), step["id"]).hex
     )
-    manifest = sdk(
-        plan,
+    manifest = invoke(
         {
             "action": "pack",
             "root": str(package),
@@ -718,10 +763,8 @@ def owner_call(
             "scope": scope,
             "output": str(archive),
         },
-        evidence,
     )["manifest"]
-    delivered = sdk(
-        plan,
+    delivered = invoke(
         {
             "action": "deliver",
             "binding": binding,
@@ -730,7 +773,6 @@ def owner_call(
             "manifest": manifest,
             "archive": str(archive),
         },
-        evidence,
     )
     require(
         delivered.get("status") == "ARTIFACT_MATERIALIZED",
@@ -768,11 +810,9 @@ def owner_call(
             ).hexdigest(),
         },
         "environment": node["environment"],
-        "timeout_seconds": 900,
+        "timeout_seconds": remaining(900),
     }
-    result = sdk(
-        plan, {"action": "execute", "binding": binding, "request": request}, evidence
-    )
+    result = invoke({"action": "execute", "binding": binding, "request": request})
     require(
         result.get("status") == "COMMAND_SUCCEEDED",
         (
@@ -1003,6 +1043,108 @@ def configuration_call(
     return cast(dict[str, Any], projection)
 
 
+def run_gate(
+    plan: Plan,
+    step: dict[str, Any],
+    configuration: str,
+    initial: dict[str, Any],
+    evidence: Path,
+    *,
+    observe_only: bool,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    selected = gate_configuration(plan, step["instance"])
+    deadline = time.monotonic() + selected["timeout_seconds"]
+    current = initial
+    observations = 0
+    while True:
+        require(
+            plan.sha256
+            == fingerprint(plan.context, plan.workflow, plan.bindings, plan.templates),
+            "PLATFORM_WORKFLOW_PLAN_INPUT_CHANGED",
+        )
+        selected = gate_configuration(plan, step["instance"])
+        require(
+            current.get("status") == "OWNER_ROLE_RUNNING",
+            "PLATFORM_WORKFLOW_GATE_PROCESS_NOT_RUNNING",
+        )
+        health = current.get("health")
+        require(health != "unhealthy", "PLATFORM_WORKFLOW_GATE_PROCESS_UNHEALTHY")
+        observations += 1
+        verified = False
+        if selected["kind"] == "docker-health":
+            require(
+                health in {"healthy", "starting"},
+                "PLATFORM_WORKFLOW_GATE_HEALTHCHECK_REQUIRED",
+            )
+            verified = health == "healthy"
+        else:
+            attempt = Path(tempfile.mkdtemp(prefix="http-probe-", dir=evidence))
+            save(attempt / "request.json", selected)
+            remaining = deadline - time.monotonic()
+            require(remaining > 0, "PLATFORM_WORKFLOW_GATE_DEADLINE_EXCEEDED")
+            reply: dict[str, Any]
+            try:
+                result = subprocess.run(
+                    [sys.executable, "-I", "-S", "-B", str(Path(readiness.__file__))],
+                    input=preflight.canonical(selected),
+                    capture_output=True,
+                    env=preflight.environment(),
+                    timeout=min(remaining, selected["request_timeout_seconds"] + 0.5),
+                    check=False,
+                )
+            except subprocess.TimeoutExpired:
+                reply = {
+                    "status": "NOT_READY",
+                    "code": "PLATFORM_GATE_PROBE_DEADLINE_EXCEEDED",
+                }
+            else:
+                require(
+                    result.returncode == 0 and len(result.stdout) <= 65536,
+                    "PLATFORM_WORKFLOW_GATE_REPLY_INVALID",
+                )
+                try:
+                    reply = json.loads(result.stdout)
+                except ValueError as error:
+                    raise WorkflowError(
+                        "PLATFORM_WORKFLOW_GATE_REPLY_INVALID"
+                    ) from error
+                require(
+                    isinstance(reply, dict)
+                    and set(reply) <= {"status", "code", "response_status"}
+                    and reply.get("status") in {"READY", "NOT_READY", "BLOCKED"}
+                    and isinstance(reply.get("code"), str)
+                    and re.fullmatch(r"PLATFORM_GATE_[A-Z_]{1,80}", reply["code"])
+                    is not None
+                    and (
+                        "response_status" not in reply
+                        or (
+                            type(reply["response_status"]) is int
+                            and 100 <= reply["response_status"] <= 599
+                        )
+                    ),
+                    "PLATFORM_WORKFLOW_GATE_REPLY_INVALID",
+                )
+            save(attempt / "result.json", reply)
+            require(reply["status"] != "BLOCKED", "PLATFORM_WORKFLOW_GATE_FAILED")
+            verified = reply["status"] == "READY"
+        if verified:
+            return (
+                {
+                    "status": "DECLARED_GATE_PASSED",
+                    "kind": selected["kind"],
+                    "observations": observations,
+                },
+                current,
+            )
+        require(not observe_only, "PLATFORM_WORKFLOW_GATE_NOT_READY")
+        remaining = deadline - time.monotonic()
+        require(remaining > 0, "PLATFORM_WORKFLOW_GATE_DEADLINE_EXCEEDED")
+        time.sleep(min(selected["interval_seconds"], remaining))
+        current = owner_call(
+            plan, step, "status", configuration, evidence, deadline=deadline
+        )
+
+
 def run_plan(
     plan: Plan, state: Path, *, observe_only: bool = False, prepare_only: bool = False
 ) -> dict[str, Any]:
@@ -1013,6 +1155,8 @@ def run_plan(
         "PLATFORM_WORKFLOW_PLAN_INPUT_CHANGED",
     )
     preparations = plan.workflow.get("preparations", {})
+    for identity in plan.workflow.get("gates", {}):
+        gate_configuration(plan, identity)
     require(
         not prepare_only or bool(preparations),
         "PLATFORM_WORKFLOW_PREPARATIONS_REQUIRED",
@@ -1121,6 +1265,18 @@ def run_plan(
                     projection.get("status") == "OWNER_ROLE_RUNNING",
                     "PLATFORM_WORKFLOW_CURRENT_PROCESS_NOT_RUNNING",
                 )
+            gate = None
+            if step["action"] == "start" and step["instance"] in plan.workflow.get(
+                "gates", {}
+            ):
+                gate, projection = run_gate(
+                    plan,
+                    step,
+                    cast(str, configuration),
+                    projection,
+                    attempt,
+                    observe_only=observe_only,
+                )
             rows.append(
                 {
                     "id": step["id"],
@@ -1128,6 +1284,7 @@ def run_plan(
                     "node": step["node"],
                     "role": step["role"],
                     "owner_result": projection,
+                    **({"gate": gate} if gate is not None else {}),
                 }
             )
             save(attempt / "progress.json", {"plan_sha256": plan.sha256, "steps": rows})
@@ -1145,6 +1302,11 @@ def run_plan(
             "mode": plan.workflow["mode"],
             "steps": rows,
             **({"preparations": prepared} if prepare_only else {}),
+            **(
+                {"declared_runtime_gates_verified": not prepare_only}
+                if "gates" in plan.workflow
+                else {}
+            ),
             "ready_to_start": False,
             "owner_readiness_verified": False,
             "owner_quality_admission_verified": False,

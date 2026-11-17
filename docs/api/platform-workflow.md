@@ -8,7 +8,7 @@ Sources и images готовятся отдельными этапами. Доп
 
 ## Закрытый план
 
-Workflow и binding/template files принадлежат controller UID, имеют mode `0600`, абсолютные пути без symlinks. JSON не допускает повторных keys. Корневой объект содержит обязательные поля ниже и допускает только дополнительное поле `preparations`:
+Workflow и binding/template files принадлежат controller UID, имеют mode `0600`, абсолютные пути без symlinks. JSON не допускает повторных keys. Корневой объект содержит обязательные поля ниже и допускает только дополнительные поля `preparations` и `gates`:
 
 | Поле | Контракт |
 |---|---|
@@ -52,7 +52,7 @@ Owner operation содержит ровно `id`, `action="task"`, `node`, `role
 
 `id` уникален; `needs` содержит только уникальные IDs существующих шагов. Controller отвергает отсутствующие зависимости до [Python TopologicalSorter](https://docs.python.org/3.13/library/graphlib.html), потому что библиотека сама добавляет неизвестного predecessor. Цикл тоже отклоняется. Затем шаги выполняются последовательно в топологическом порядке. Ошибка или неопределённый результат прерывает последующие шаги.
 
-Завершение команды и состояние `running` не доказывают readiness зависимости: это прямо различает [Compose startup order](https://docs.docker.com/compose/how-tos/startup-order/). Текущий `needs` означает только порядок успешных commands. Перед использованием этого API полным установщиком нужны отдельные owner readiness/health gates и конфигурационные/quality adapters. `owner_readiness_verified` и `full_platform_e2e_verified` остаются `false`.
+Завершение команды и состояние `running` не доказывают readiness зависимости: это прямо различает [Compose startup order](https://docs.docker.com/compose/how-tos/startup-order/). Без optional `gates` поле `needs` сохраняет порядок успешных commands. При полном [наборе объявленных runtime gates](platform-readiness.md) controller также требует fresh Docker health либо указанный HTTP readiness до следующего шага; неполное покрытие отклоняется до effects. Конфигурационные/quality adapters и окончательная owner admission по-прежнему обязательны. `owner_readiness_verified` и `full_platform_e2e_verified` остаются `false`.
 
 ## Журнал и повтор
 
@@ -70,4 +70,4 @@ SDK запускается из точной infrastructure generation с Python
 
 `python3.13 tools/qualify_platform_workflow.py --infrastructure-source EXACT_INFRA_SOURCE --image ALREADY_PRESENT_IMMUTABLE_PYTHON_IMAGE --output PRIVATE_EVIDENCE_OUTSIDE_SOURCES` использует Docker CLI/Compose доступного оператору Engine. Скрипт создаёт только собственные synthetic catalog/source generations, metadata files, runtime project и volume. Он не проходит общий release preflight и не фабрикует admission: это компонентный тест подготовленного workflow, что явно отражено в receipt. Root CLI `platform_workflow.py` сохраняет обязательный preflight.
 
-Проверяются реальный task→runtime, неизменный container/start effect при повторе, отсутствие task через observation, definition больше 64 KiB, failure exit 7 и отсутствие зависимого runtime/повторного эффекта failed task. Cleanup удаляет только ресурсы со своими проверенными labels, затем сравнивает постоянные контейнеры исходного baseline. Входная и выходная directories не являются production data. Полный E2E с реальными policy/queue, runtime credentials и admission не заявляется. Fixture можно запускать внутри прежнего Linux operator image; отдельная физическая машина для этого компонента не нужна.
+Проверяются реальный task→runtime, неизменный container/start effect при повторе, отсутствие task через observation, definition больше 64 KiB, failure exit 7 и отсутствие зависимого runtime/повторного эффекта failed task. Optional `--with-gates` добавляет фактический Docker health и зависимую task, требующую созданный worker ready marker; это отдельная synthetic controller qualification, не проверка прикладной очереди. Cleanup удаляет только ресурсы со своими проверенными labels, затем сравнивает постоянные контейнеры исходного baseline. Входная и выходная directories не являются production data. Полный E2E с реальными policy/queue, runtime credentials и admission не заявляется. Fixture можно запускать внутри прежнего Linux operator image; отдельная физическая машина для этого компонента не нужна.
