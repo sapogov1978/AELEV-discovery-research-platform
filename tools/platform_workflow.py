@@ -9,7 +9,7 @@ from graphlib import CycleError, TopologicalSorter
 import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import subprocess
 import sys
@@ -189,6 +189,14 @@ def node_bindings(
         ]:
             absolute(value)
         require(
+            not any(
+                absolute(row[key]).is_relative_to(absolute(root))
+                for key in ("artifact_root", "journal_root")
+                for root in row["source_roots"].values()
+            ),
+            "PLATFORM_WORKFLOW_TECHNICAL_ROOT_INSIDE_SOURCE",
+        )
+        require(
             isinstance(row["environment"], dict)
             and set(row["environment"]) <= {"DOCKER_HOST", "DOCKER_CONFIG"}
             and all(isinstance(value, str) for value in row["environment"].values()),
@@ -206,7 +214,7 @@ def compile_plan(context: Context, workflow_path: Path) -> Plan:
     private(workflow_path)
     workflow = preflight.read(workflow_path)
     require(
-        set(workflow)
+        set(workflow) - {"preparations"}
         == {
             "schema_version",
             "mode",
@@ -407,6 +415,99 @@ def compile_plan(context: Context, workflow_path: Path) -> Plan:
         if roles[row["role"]][1]["kind"] in {"runtime", "node"}
     }
     require(covered == runtime, "PLATFORM_WORKFLOW_RUNTIME_COVERAGE_INCOMPLETE")
+    preparations = workflow.get("preparations", {})
+    require(isinstance(preparations, dict), "PLATFORM_WORKFLOW_PREPARATIONS_INVALID")
+    if "preparations" in workflow:
+        require(
+            set(preparations) == set(templates),
+            "PLATFORM_WORKFLOW_PREPARATION_COVERAGE_INCOMPLETE",
+        )
+        require(
+            "tools/owner_prepare.py" in context.manifests["infrastructure"]["files"],
+            "PLATFORM_WORKFLOW_OWNER_PREPARER_RELEASE_REQUIRED",
+        )
+    workspaces: list[tuple[str, Path]] = []
+    for reference, item in preparations.items():
+        require(
+            isinstance(item, dict)
+            and set(item) == {"node", "role", "environment_file"}
+            and item["node"] in nodes
+            and item["role"] in roles,
+            "PLATFORM_WORKFLOW_PREPARATION_INVALID",
+        )
+        source, role = roles[item["role"]]
+        require(
+            all(
+                PurePosixPath(name).is_relative_to(PurePosixPath(role["owner"]))
+                for name in role["recipes"]
+            ),
+            "PLATFORM_WORKFLOW_PREPARATION_RECIPE_OWNER_MISMATCH",
+        )
+        require(
+            source in workflow["nodes"][item["node"]]["source_roots"],
+            "PLATFORM_WORKFLOW_SOURCE_BINDING_REQUIRED",
+        )
+        template = templates[reference]
+        workspace = absolute(template["project_directory"])
+        require(
+            any(step["configuration_ref"] == reference for step in by_id.values()),
+            "PLATFORM_WORKFLOW_PREPARATION_UNUSED_CONFIGURATION",
+        )
+        require(
+            set(template["inputs"]) == {template["env_file"]},
+            "PLATFORM_WORKFLOW_PREPARATION_INPUT_SCOPE_INVALID",
+        )
+        require(
+            not any(
+                workspace.is_relative_to(absolute(root))
+                or absolute(root).is_relative_to(workspace)
+                for root in workflow["nodes"][item["node"]]["source_roots"].values()
+            ),
+            "PLATFORM_WORKFLOW_PREPARATION_SOURCE_OVERLAP",
+        )
+        require(
+            workspace.parent
+            == absolute(workflow["nodes"][item["node"]]["artifact_root"]),
+            "PLATFORM_WORKFLOW_PREPARATION_PARENT_INVALID",
+        )
+        require(
+            template["env_file"] == str(workspace / ".env"),
+            "PLATFORM_WORKFLOW_PREPARATION_ENV_TARGET_INVALID",
+        )
+        environment_file = absolute(item["environment_file"])
+        private(environment_file)
+        require(
+            0 < environment_file.stat().st_size <= 1024**2,
+            "PLATFORM_WORKFLOW_PREPARATION_ENV_INVALID",
+        )
+        body = environment_file.read_bytes()
+        require(b"\0" not in body, "PLATFORM_WORKFLOW_PREPARATION_ENV_INVALID")
+        try:
+            body.decode("utf-8")
+        except UnicodeDecodeError as error:
+            raise WorkflowError("PLATFORM_WORKFLOW_PREPARATION_ENV_INVALID") from error
+        require(
+            hashlib.sha256(body).hexdigest()
+            == template["inputs"][template["env_file"]],
+            "PLATFORM_WORKFLOW_PREPARATION_ENV_CHANGED",
+        )
+        for step in by_id.values():
+            if step["configuration_ref"] == reference:
+                require(
+                    step["node"] == item["node"]
+                    and step["source"] == source
+                    and step["owner"] == role["owner"],
+                    "PLATFORM_WORKFLOW_PREPARATION_OWNER_MISMATCH",
+                )
+        require(
+            not any(
+                node == item["node"]
+                and (workspace.is_relative_to(other) or other.is_relative_to(workspace))
+                for node, other in workspaces
+            ),
+            "PLATFORM_WORKFLOW_PREPARATION_WORKSPACE_CONFLICT",
+        )
+        workspaces.append((item["node"], workspace))
     require(
         all(name in by_id for step in by_id.values() for name in step["needs"]),
         "PLATFORM_WORKFLOW_DEPENDENCY_MISSING",
@@ -628,12 +729,212 @@ def owner_call(
     return cast(dict[str, Any], projection)
 
 
-def run_plan(plan: Plan, state: Path, *, observe_only: bool = False) -> dict[str, Any]:
+def deliver_files(
+    plan: Plan,
+    node_name: str,
+    scope: str,
+    package: Path,
+    files: list[str],
+    evidence: Path,
+) -> dict[str, Any]:
+    node = plan.workflow["nodes"][node_name]
+    inventory_node = next(
+        row for row in plan.context.inventory["nodes"] if row["id"] == node_name
+    )
+    binding = plan.bindings[inventory_node["executor"]["reference"]]
+    archive = evidence / ("inputs-" + uuid.uuid4().hex + ".zip")
+    manifest = sdk(
+        plan,
+        {
+            "action": "pack",
+            "root": str(package),
+            "files": files,
+            "scope": scope,
+            "output": str(archive),
+        },
+        evidence,
+    )["manifest"]
+    delivered = sdk(
+        plan,
+        {
+            "action": "deliver",
+            "binding": binding,
+            "scope": scope,
+            "target": node["artifact_root"],
+            "manifest": manifest,
+            "archive": str(archive),
+        },
+        evidence,
+    )
+    require(
+        delivered.get("status") == "ARTIFACT_MATERIALIZED",
+        "PLATFORM_WORKFLOW_PREPARATION_NOT_DELIVERED",
+    )
+    return delivered
+
+
+def configuration_call(
+    plan: Plan, reference: str, action: str, evidence: Path
+) -> dict[str, Any]:
+    selected = plan.workflow["preparations"][reference]
+    template = plan.templates[reference]
+    node = plan.workflow["nodes"][selected["node"]]
+    inventory_node = next(
+        row for row in plan.context.inventory["nodes"] if row["id"] == selected["node"]
+    )
+    binding = plan.bindings[inventory_node["executor"]["reference"]]
+    helper = "tools/owner_prepare.py"
+    require(
+        preflight.sha(plan.context.roots["infrastructure"] / helper)
+        == plan.context.manifests["infrastructure"]["files"][helper]["sha256"],
+        "PLATFORM_WORKFLOW_PREPARER_CHANGED",
+    )
+    initial = absolute(selected["environment_file"])
+    private(initial)
+    body = initial.read_bytes()
+    checksum = hashlib.sha256(body).hexdigest()
+    require(
+        checksum == template["inputs"][template["env_file"]],
+        "PLATFORM_WORKFLOW_PREPARATION_ENV_CHANGED",
+    )
+    package = Path(tempfile.mkdtemp(prefix="owner-environment-", dir=evidence))
+    descriptor = os.open(
+        package / "initial.env", os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600
+    )
+    with os.fdopen(descriptor, "wb") as stream:
+        stream.write(body)
+    scope = (
+        "workspace-"
+        + uuid.uuid5(uuid.UUID(plan.workflow["deployment_id"]), reference).hex
+    )
+    environment = deliver_files(
+        plan, selected["node"], scope + "-env", package, ["initial.env"], evidence
+    )
+    environment_path = str(absolute(environment["path"]) / "initial.env")
+    source = next(
+        source
+        for source, catalog in plan.context.catalogs.items()
+        if any(
+            catalog["product"] + "/" + role["id"] == selected["role"]
+            for role in catalog["roles"]
+        )
+    )
+    definition = {
+        "schema_version": 1,
+        "executor_root": node["source_roots"]["infrastructure"],
+        "executor_files": {
+            name: row["sha256"]
+            for name, row in plan.context.manifests["infrastructure"]["files"].items()
+        },
+        "owner_root": node["source_roots"][source],
+        "owner_files": {
+            name: row["sha256"]
+            for name, row in plan.context.manifests[source]["files"].items()
+        },
+        "catalog": "deployment-catalog.json",
+        "role": selected["role"],
+        "workspace": template["project_directory"],
+        "env_file": environment_path,
+        "inputs": {environment_path: checksum},
+    }
+    package = Path(tempfile.mkdtemp(prefix="workspace-definition-", dir=evidence))
+    save(package / "definition.json", definition)
+    definition_checksum = hashlib.sha256(
+        preflight.canonical(definition) + b"\n"
+    ).hexdigest()
+    delivered = deliver_files(
+        plan,
+        selected["node"],
+        scope + "-definition",
+        package,
+        ["definition.json"],
+        evidence,
+    )
+    filename = str(absolute(delivered["path"]) / "definition.json")
+    operation = (
+        str(uuid.uuid4())
+        if action == "status"
+        else str(
+            uuid.uuid5(
+                uuid.UUID(plan.workflow["deployment_id"]),
+                "workspace/" + reference + "/prepare",
+            )
+        )
+    )
+    request = {
+        "schema_version": 1,
+        "operation": operation,
+        "source_root": definition["executor_root"],
+        "source_files": definition["executor_files"],
+        "state_root": str(
+            absolute(node["journal_root"])
+            / hashlib.sha256(
+                (plan.workflow["deployment_id"] + "/workspace/" + reference).encode()
+            ).hexdigest()
+        ),
+        "procedure": "owner-prepare",
+        "arguments": [
+            action,
+            "--request",
+            filename,
+            "--request-sha256",
+            definition_checksum,
+        ],
+        "inputs": {**definition["inputs"], filename: definition_checksum},
+        "environment": node["environment"],
+        "timeout_seconds": 600,
+    }
+    result = sdk(
+        plan, {"action": "execute", "binding": binding, "request": request}, evidence
+    )
+    require(
+        result.get("status") == "COMMAND_SUCCEEDED",
+        (
+            "PLATFORM_WORKFLOW_PREPARATION_RECONCILIATION_REQUIRED"
+            if result.get("status") in {"RESULT_UNKNOWN", "INTENT"}
+            else "PLATFORM_WORKFLOW_PREPARATION_FAILED"
+        ),
+    )
+    projection = result.get("owner_result")
+    require(
+        isinstance(projection, dict)
+        and projection.get("status") == "OWNER_CONFIGURATION_PREPARED"
+        and all(
+            isinstance(projection.get(key), str)
+            and re.fullmatch(r"[a-f0-9]{64}", projection[key]) is not None
+            for key in ("workspace_sha256", "public_files_sha256", "environment_sha256")
+        )
+        and projection["environment_sha256"] == checksum,
+        "PLATFORM_WORKFLOW_PREPARATION_RESULT_UNVERIFIED",
+    )
+    return cast(dict[str, Any], projection)
+
+
+def run_plan(
+    plan: Plan, state: Path, *, observe_only: bool = False, prepare_only: bool = False
+) -> dict[str, Any]:
+    require(not (observe_only and prepare_only), "PLATFORM_WORKFLOW_ACTION_INVALID")
     require(
         plan.sha256
         == fingerprint(plan.context, plan.workflow, plan.bindings, plan.templates),
         "PLATFORM_WORKFLOW_PLAN_INPUT_CHANGED",
     )
+    preparations = plan.workflow.get("preparations", {})
+    require(
+        not prepare_only or bool(preparations),
+        "PLATFORM_WORKFLOW_PREPARATIONS_REQUIRED",
+    )
+    for reference, item in preparations.items():
+        path = absolute(item["environment_file"])
+        private(path)
+        require(
+            path.stat().st_size <= 1024**2
+            and preflight.sha(path)
+            == plan.templates[reference]["inputs"][
+                plan.templates[reference]["env_file"]
+            ],
+            "PLATFORM_WORKFLOW_PREPARATION_ENV_CHANGED",
+        )
     absolute(str(state))
     require(
         not any(state.is_relative_to(root) for root in plan.context.roots.values()),
@@ -674,9 +975,20 @@ def run_plan(plan: Plan, state: Path, *, observe_only: bool = False) -> dict[str
             )
         )
         rows = []
-        for step in plan.steps:
+        prepared = []
+        if prepare_only:
+            for reference in sorted(preparations):
+                outcome = configuration_call(plan, reference, "prepare", attempt)
+                prepared.append({"reference": reference, "owner_result": outcome})
+                save(
+                    attempt / "progress.json",
+                    {"plan_sha256": plan.sha256, "preparations": prepared},
+                )
+        for step in (() if prepare_only else plan.steps):
             if observe_only and step["action"] == "task":
                 continue
+            if step["configuration_ref"] in preparations:
+                configuration_call(plan, step["configuration_ref"], "status", attempt)
             planned = owner_call(plan, step, "plan", None, attempt)
             require(
                 planned.get("status") == "OWNER_COMPOSE_PLANNED",
@@ -727,13 +1039,18 @@ def run_plan(plan: Plan, state: Path, *, observe_only: bool = False) -> dict[str
             save(attempt / "progress.json", {"plan_sha256": plan.sha256, "steps": rows})
         result = {
             "status": (
-                "PREPARED_WORKFLOW_OBSERVED"
-                if observe_only
-                else "PREPARED_WORKFLOW_COMMANDS_COMPLETED"
+                "OWNER_WORKSPACES_PREPARED"
+                if prepare_only
+                else (
+                    "PREPARED_WORKFLOW_OBSERVED"
+                    if observe_only
+                    else "PREPARED_WORKFLOW_COMMANDS_COMPLETED"
+                )
             ),
             "plan_sha256": plan.sha256,
             "mode": plan.workflow["mode"],
             "steps": rows,
+            **({"preparations": prepared} if prepare_only else {}),
             "ready_to_start": False,
             "owner_readiness_verified": False,
             "owner_quality_admission_verified": False,
@@ -748,7 +1065,7 @@ def run_plan(plan: Plan, state: Path, *, observe_only: bool = False) -> dict[str
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("plan", "apply", "status"))
+    parser.add_argument("action", choices=("plan", "prepare", "apply", "status"))
     parser.add_argument(
         "--lock", type=Path, default=preflight.ROOT / "dependencies/platform.lock.json"
     )
@@ -803,6 +1120,7 @@ def main() -> int:
                 plan,
                 cast(Path, args.state),
                 observe_only=args.action == "status",
+                prepare_only=args.action == "prepare",
             )
     except (WorkflowError, preflight.PreflightError) as error:
         print(json.dumps({"status": "BLOCKED", "code": str(error)}))

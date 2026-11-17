@@ -123,6 +123,43 @@ class PreparedWorkflowTest(unittest.TestCase):
             self.context, self.write("workflow.json", value or self.workflow)
         )
 
+    def use_preparations(self) -> None:
+        self.environment = self.root / "private-input.env"
+        self.environment.write_bytes(b"ENDPOINT=https://explicit-host.example:18443\n")
+        self.environment.chmod(0o600)
+        self.env_hash = subject.preflight.sha(self.environment)
+        workspace = self.root / "artifacts/workspace"
+        self.template.update(
+            project_directory=str(workspace),
+            env_file=str(workspace / ".env"),
+            inputs={str(workspace / ".env"): self.env_hash},
+        )
+        self.write("template.json", self.template)
+        checksum = "sha256:" + subject.preflight.sha(self.template_file)
+        self.context.inventory["instances"][0]["configuration_sha256"] = checksum
+        self.workflow["steps"][1]["configuration_sha256"] = checksum
+        for role in self.context.catalogs["research-platform"]["roles"]:
+            role["owner"] = "."
+        executor = self.context.roots["infrastructure"] / "tools/owner_prepare.py"
+        executor.parent.mkdir(parents=True)
+        executor.write_text("# pinned preparation fixture\n")
+        self.context.manifests["infrastructure"]["files"]["tools/owner_prepare.py"] = {
+            "sha256": subject.preflight.sha(executor)
+        }
+        self.workflow["preparations"] = {
+            "config:owner": {
+                "node": "node-a",
+                "role": "research/worker",
+                "environment_file": str(self.environment),
+            }
+        }
+        self.prepared = {
+            "status": "OWNER_CONFIGURATION_PREPARED",
+            "workspace_sha256": "a" * 64,
+            "public_files_sha256": "b" * 64,
+            "environment_sha256": self.env_hash,
+        }
+
     def assert_blocked(self, code: str, value: dict | None = None) -> None:
         with self.assertRaisesRegex(subject.WorkflowError, code):
             self.plan(value)
@@ -389,6 +426,160 @@ class PreparedWorkflowTest(unittest.TestCase):
             subject.WorkflowError, "RECONCILIATION_REQUIRED"
         ):
             subject.owner_call(plan, plan.steps[-1], "start", "d" * 64, evidence)
+
+    def test_prepare_only_cannot_start_runtime_or_execute_migration(self) -> None:
+        self.use_preparations()
+        with mock.patch.object(
+            subject, "configuration_call", return_value=self.prepared
+        ) as preparation, mock.patch.object(subject, "owner_call") as owner:
+            result = subject.run_plan(
+                self.plan(), self.root / "controller", prepare_only=True
+            )
+        owner.assert_not_called()
+        self.assertEqual(preparation.call_args.args[1:3], ("config:owner", "prepare"))
+        self.assertEqual(result["status"], "OWNER_WORKSPACES_PREPARED")
+        self.assertEqual(result["steps"], [])
+        self.assertFalse(result["ready_to_start"])
+        self.assertFalse(result["queue_resume_issued"])
+
+    def test_apply_revalidates_workspace_before_each_owner_step(self) -> None:
+        self.use_preparations()
+        events = []
+
+        def preparation(plan, reference, action, evidence):
+            events.append("workspace:" + action)
+            return self.prepared
+
+        def owner(plan, step, action, configuration, evidence):
+            events.append(step["id"] + ":" + action)
+            return self.response(plan, step, action, configuration, evidence)
+
+        with mock.patch.object(
+            subject, "configuration_call", side_effect=preparation
+        ), mock.patch.object(subject, "owner_call", side_effect=owner):
+            subject.run_plan(self.plan(), self.root / "controller")
+        self.assertEqual(
+            events,
+            [
+                "workspace:status",
+                "migration:plan",
+                "migration:task",
+                "workspace:status",
+                "worker:plan",
+                "worker:start",
+                "worker:status",
+            ],
+        )
+
+    def test_workspace_drift_blocks_owner_effects(self) -> None:
+        self.use_preparations()
+        with mock.patch.object(
+            subject,
+            "configuration_call",
+            side_effect=subject.WorkflowError("OWNER_PREPARE_WORKSPACE_DRIFT"),
+        ), mock.patch.object(subject, "owner_call") as owner:
+            with self.assertRaisesRegex(subject.WorkflowError, "WORKSPACE_DRIFT"):
+                subject.run_plan(self.plan(), self.root / "controller")
+        owner.assert_not_called()
+
+    def test_changed_private_env_after_compile_blocks_before_metadata_delivery(
+        self,
+    ) -> None:
+        self.use_preparations()
+        plan = self.plan()
+        self.environment.write_text("ENDPOINT=https://changed.example:19443\n")
+        with mock.patch.object(subject, "configuration_call") as preparation:
+            with self.assertRaisesRegex(
+                subject.WorkflowError, "PREPARATION_ENV_CHANGED"
+            ):
+                subject.run_plan(plan, self.root / "controller", prepare_only=True)
+        preparation.assert_not_called()
+        self.assertFalse((self.root / "controller").exists())
+
+    def test_preparation_requires_complete_coverage_and_new_executor(self) -> None:
+        self.use_preparations()
+        saved = self.workflow["preparations"]
+        self.workflow["preparations"] = {}
+        self.assert_blocked("PREPARATION_COVERAGE_INCOMPLETE")
+        self.workflow["preparations"] = saved
+        self.context.manifests["infrastructure"]["files"].pop("tools/owner_prepare.py")
+        self.assert_blocked("OWNER_PREPARER_RELEASE_REQUIRED")
+
+    def test_metadata_roots_cannot_pollute_source_generation(self) -> None:
+        self.workflow["nodes"]["node-a"]["artifact_root"] = str(
+            self.context.roots["research-platform"] / "private-inputs"
+        )
+        self.assert_blocked("TECHNICAL_ROOT_INSIDE_SOURCE")
+
+    def test_preparation_cannot_share_workspace_with_another_owner(self) -> None:
+        self.use_preparations()
+        self.context.catalogs["research-platform"]["roles"].append(
+            {
+                "id": "other",
+                "owner": "other",
+                "recipes": ["other/compose.json"],
+                "kind": "runtime",
+            }
+        )
+        self.workflow["preparations"]["config:owner"]["role"] = "research/other"
+        self.assert_blocked("PREPARATION_OWNER_MISMATCH")
+
+    def test_configuration_bridge_binds_env_and_uses_fresh_status_observations(
+        self,
+    ) -> None:
+        self.use_preparations()
+        plan = self.plan()
+        evidence = self.root / "evidence"
+        evidence.mkdir(mode=0o700)
+        requests = []
+
+        def sdk(plan, value, evidence):
+            if value["action"] == "pack":
+                return {"manifest": {}}
+            if value["action"] == "deliver":
+                return {
+                    "status": "ARTIFACT_MATERIALIZED",
+                    "path": str(self.root / "delivered"),
+                }
+            requests.append(value["request"])
+            return {"status": "COMMAND_SUCCEEDED", "owner_result": self.prepared}
+
+        with mock.patch.object(subject, "sdk", side_effect=sdk):
+            for action in ("prepare", "prepare", "status", "status"):
+                self.assertEqual(
+                    subject.configuration_call(plan, "config:owner", action, evidence),
+                    self.prepared,
+                )
+        self.assertEqual(requests[0], requests[1])
+        self.assertNotEqual(requests[2]["operation"], requests[3]["operation"])
+        self.assertEqual(requests[0]["procedure"], "owner-prepare")
+        self.assertIn(self.env_hash, requests[0]["inputs"].values())
+        self.assertEqual(requests[2]["arguments"][0], "status")
+
+    def test_unknown_preparation_is_not_retried(self) -> None:
+        self.use_preparations()
+        plan = self.plan()
+        evidence = self.root / "evidence"
+        evidence.mkdir(mode=0o700)
+
+        def sdk(plan, value, evidence):
+            if value["action"] == "pack":
+                return {"manifest": {}}
+            if value["action"] == "deliver":
+                return {
+                    "status": "ARTIFACT_MATERIALIZED",
+                    "path": str(self.root / "delivered"),
+                }
+            return {"status": "INTENT"}
+
+        with mock.patch.object(subject, "sdk", side_effect=sdk) as calls:
+            with self.assertRaisesRegex(
+                subject.WorkflowError, "PREPARATION_RECONCILIATION_REQUIRED"
+            ):
+                subject.configuration_call(plan, "config:owner", "prepare", evidence)
+        self.assertEqual(
+            sum(c.args[1]["action"] == "execute" for c in calls.call_args_list), 1
+        )
 
 
 if __name__ == "__main__":
