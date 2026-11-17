@@ -149,44 +149,16 @@ def load_context(lock: Path, sources: Path, inventory: Path, cosign: Path) -> Co
     return Context(pins, placement, roots, manifests, catalogs)
 
 
-def compile_plan(context: Context, workflow_path: Path) -> Plan:
-    private(workflow_path)
-    workflow = preflight.read(workflow_path)
-    require(
-        set(workflow)
-        == {
-            "schema_version",
-            "mode",
-            "deployment_id",
-            "bindings",
-            "nodes",
-            "configurations",
-            "steps",
-        }
-        and type(workflow["schema_version"]) is int
-        and workflow["schema_version"] == 1
-        and workflow["mode"] in {"qualification", "deployment"},
-        "PLATFORM_WORKFLOW_INVALID",
-    )
-    require(
-        str(uuid.UUID(workflow["deployment_id"])) == workflow["deployment_id"],
-        "PLATFORM_WORKFLOW_DEPLOYMENT_INVALID",
-    )
-    if workflow["mode"] == "deployment":
-        require(
-            all(
-                row["admission_status"] == "RELEASE_ADMITTED"
-                for row in context.lock["sources"]
-            ),
-            "PLATFORM_WORKFLOW_SOURCE_ADMISSION_REQUIRED",
-        )
+def node_bindings(
+    context: Context, workflow: dict[str, Any]
+) -> dict[str, dict[str, Any]]:
+    """Use the same node/source boundaries for preparation and execution."""
     nodes = {row["id"]: row for row in context.inventory["nodes"]}
-    instances = {row["id"]: row for row in context.inventory["instances"]}
     require(
         isinstance(workflow["nodes"], dict) and set(workflow["nodes"]) == set(nodes),
         "PLATFORM_WORKFLOW_NODE_SET_INVALID",
     )
-    bindings, templates, template_hashes = {}, {}, {}
+    bindings = {}
     references = {row["executor"]["reference"] for row in nodes.values()}
     require(
         isinstance(workflow["bindings"], dict)
@@ -226,6 +198,44 @@ def compile_plan(context: Context, workflow_path: Path) -> Plan:
             binding.get("kind") == nodes[name]["executor"]["kind"],
             "PLATFORM_WORKFLOW_EXECUTOR_MISMATCH",
         )
+    return bindings
+
+
+def compile_plan(context: Context, workflow_path: Path) -> Plan:
+    private(workflow_path)
+    workflow = preflight.read(workflow_path)
+    require(
+        set(workflow)
+        == {
+            "schema_version",
+            "mode",
+            "deployment_id",
+            "bindings",
+            "nodes",
+            "configurations",
+            "steps",
+        }
+        and type(workflow["schema_version"]) is int
+        and workflow["schema_version"] == 1
+        and workflow["mode"] in {"qualification", "deployment"},
+        "PLATFORM_WORKFLOW_INVALID",
+    )
+    require(
+        str(uuid.UUID(workflow["deployment_id"])) == workflow["deployment_id"],
+        "PLATFORM_WORKFLOW_DEPLOYMENT_INVALID",
+    )
+    if workflow["mode"] == "deployment":
+        require(
+            all(
+                row["admission_status"] == "RELEASE_ADMITTED"
+                for row in context.lock["sources"]
+            ),
+            "PLATFORM_WORKFLOW_SOURCE_ADMISSION_REQUIRED",
+        )
+    nodes = {row["id"]: row for row in context.inventory["nodes"]}
+    instances = {row["id"]: row for row in context.inventory["instances"]}
+    bindings = node_bindings(context, workflow)
+    templates, template_hashes = {}, {}
     require(
         isinstance(workflow["configurations"], dict),
         "PLATFORM_WORKFLOW_CONFIGURATIONS_INVALID",
@@ -414,7 +424,13 @@ def compile_plan(context: Context, workflow_path: Path) -> Plan:
     )
 
 
-def sdk(plan: Plan, value: dict[str, Any], evidence: Path) -> dict[str, Any]:
+def sdk(
+    plan: Plan,
+    value: dict[str, Any],
+    evidence: Path,
+    *,
+    timeout_seconds: int = 1020,
+) -> dict[str, Any]:
     root = plan.context.roots["infrastructure"]
     for name in (
         "tools/node_artifact.py",
@@ -434,7 +450,7 @@ def sdk(plan: Plan, value: dict[str, Any], evidence: Path) -> dict[str, Any]:
             input=preflight.canonical(value),
             capture_output=True,
             env=preflight.environment(),
-            timeout=1020,
+            timeout=timeout_seconds,
             check=False,
         )
     except (OSError, subprocess.TimeoutExpired) as error:

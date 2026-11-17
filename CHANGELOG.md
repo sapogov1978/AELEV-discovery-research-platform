@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-17
+
+- Настоящий Policy Management из опубликованного DRP `6910fda` собран новым controller через frozen SDK `c0a2143`: native ARM receipt, replay без новой сборки и offline Python/SQLite/Alembic проверка прошли. 208 постоянных контейнеров и прежние именованные image references сохранились; 103 tools tests и 14 новых regressions, strict typing/SAST/architecture gates прошли. Ограниченный component Context не подменяет public release preflight, coverage всего inventory или image admission; hashes и границы proof закреплены в audit record.
+- Добавлена отдельная подготовка native images по build descriptors inventory через закреплённый infrastructure owner-build API, без копирования его реализации. Весь план проверяет coverage, owner/context/recipe hashes и публичные ARG до первого effect; node bindings общие с prepared workflow. Stable operation UUID и target journal сохраняют replay, неизвестный результат прерывает план. Tags/push/start/RESUME отсутствуют; действующий 1.1.7 lock требует нового проверенного builder release. Официальные основания и заранее объявленный прогноз 60–90 минут приведены в API; configuration/identity preparation, image admission, readiness и полный E2E остаются обязательными.
+
 ## 2026-11-16
 
 - Локальный prepared owner workflow связывает inventory, private configuration templates и отдельные source generations через закреплённый infrastructure SDK. Проверяются полное runtime coverage, явные operation roles, recipes/images/config hashes и ациклические зависимости; deterministic operation IDs сохраняют узловой replay, fresh observations отделены от historical success. Типизированные receipts исключают raw diagnostics. Конфигурационная/PKI подготовка, image build, owner readiness и полный E2E остаются открытыми; действующий lock 1.1.7 закрыто отклоняет ещё отсутствующий API. Перед реализацией объявлен прогноз 60–90 минут всего bridge/workflow блока; инструкция владельца разрешает только локальные проверки и commits, без push/CI/publication.
