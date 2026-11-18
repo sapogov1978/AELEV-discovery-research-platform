@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "qualification": "OWNER_BUILD_AND_SQL_WORKFLOW_COMPONENT",
+  "cleanup": {
+    "other_containers_preserved": 159,
+    "unexpected_new_containers": 0,
+    "own_engine_stopped": true,
+    "native_private_fixtures_exported_and_removed": 9
+  },
+  "raw_result_sha256": "35824f1ef19d1c29de976c91b8a4fc09d22dbb12c2f293338b74b51624ce2a8f",
+  "source_release_admission_exercised": false,
+  "full_platform_e2e_verified": false,
+  "qualifier_sha256": "61eb43085f046e6d3c734cadf201b648544d6156431452a40b4a3514aa21476a",
+  "exact_qualified_functional_files": {
+    "infrastructure": {
+      "tools/owner_compose.py": "5cdb00f6f45ee15f96dba1970ee9c5200d885569395299100b8e0bfaee9d9477",
+      "tools/owner_prepare.py": "ad1cdcafaa373d917ea209e8b22f62b1c230bc50e4f8bc2697084904cb749f40",
+      "tools/owner_build.py": "609b7499f414fd612876277c7d6ddd0185f4d8559119bef9e9d5a782b9973d60",
+      "tools/node_execution.py": "29edf82b58966b7133e28e942964cd186308ef25e4c040be4b6aff7c765831a3",
+      "tools/node_artifact.py": "6bd527e2bce3e276023961aa444101a6a1f3a4ca5d922be9940537c1f872b483",
+      "tools/build_deployment_catalog.py": "ab57ce351b8e9964cd6f27c489b86a8797e31a875b03f3b02faef1ca3d3eb84d",
+      "postgresql/compose.runtime.yml": "c13e7538f2fdb6983da78c81a9f8342cd74f8d5367a66b6bb15b43f1bfe9b5e0",
+      "postgresql/compose.docker.yml": "e98a390424878b61da99f0aa0ef734631ae558a4bc89c7579d0a819ecef6356a",
+      "postgresql/.env.example": "f9368a8d6f737603e1bb145d0d8e0ecea3036bb0f26a530ef75e35f5f47c96b6",
+      "deployment-catalog.json": "a7a2dcc5b6cd55348580528883a1a0c8bda46593b15393fe006dafeb1fdd7809"
+    },
+    "research-platform": {
+      "tools/platform_build.py": "d578857a1738c2960bcbf0edc831a3eb9570fb3dd90273e47701356b44f81a76",
+      "tools/platform_workflow.py": "ca135c8b772bc76fca2651405e32be7d07202641c0792e14fde9e80a1eaca96c",
+      "deployment-catalog.json": "1c4ae24c551ad0ed4465d4581a2d7ddf33d182bb6084c6c0b8e757fd1c34d5a4",
+      "services/research-management/policy-management/src/policy_management/runtime.py": "4dca763ebdd827411d905c007ce5343a6c1149d6c9658c870b51086344b61d5d",
+      "services/research-management/policy-management/deployment/compose.database-network.yml": "3672c6545fd96eb087eebb3d5f2d77e92be25a2aa1c1be9b5f99dfe9d64c0425",
+      "services/research-management/discovery-scope/deployment/compose.database-network.yml": "ae228de0d2b6ec3cac4973c313e37ab04cae2efe399c82d35ec55b8945649298",
+      "services/discovery-engine/deep-screening/compose.yml": "b38a5753a2b8201a5c317124a9e7727cec560436245153fb5af957f1ac0388e3",
+      "services/research-management/policy-management/Dockerfile": "87bce90bac818d0ea8b3ce8d25ca607348e5a5bc90dc2f5d299e2b329dd57638",
+      "services/research-management/discovery-scope/Dockerfile": "b312f94af6ae205aa34148476450f444f1c37ea04568aad83af9a2545065330e",
+      "services/discovery-engine/zone-ingestion/Dockerfile": "781075c514df43ab58f1cda398f25d34b5e4f1603da22df3998e123b601e31ac",
+      "services/discovery-engine/base-screening/Dockerfile": "67be56a0afe90f5dc52ad76f70b489f0504aecaa7ff76c49afd8563cab2891b6",
+      "services/discovery-engine/advance-screening/Dockerfile": "0edbcecd289bb311ef439bc0ee5a37f1eff66cc45e20002dc70fbe52ba766ee9",
+      "services/discovery-engine/deep-screening/Dockerfile": "e8fbddb45580125ec628d330b584926bfe0e66d16233d965b90da31aed0764a5"
+    }
+  },
+  "private_artifact_sha256": {
+    "build-sql-final/source-manifests.json": "75ac4339e3037f81d815361fc96e65151356f914ea7684b9c2d6dfa6b8a83e43",
+    "build-sql-final/result.json": "c658d950b1367f880e34adabeca4eb6e404af696e2ae80c6eb9a470b696cb334",
+    "build-sql-final/replay-proof.json": "bc9b2c62fca15c746d6a7e7d11c7d9f96992d4550959a48f01983c67a9cc768e",
+    "pms-native-regression.json": "704daa351da2eac0f73ac866a065f2c865272edf4759f92091053da3273d6929",
+    "sql-network-scope-proof.json": "8a8c517f51550419a15cd0e37174d70cdd4f614ea394ba03d41de4cd38aaf3c3"
+  },
+  "build_replay_receipts_unchanged": 6,
+  "task_replay_receipts_unchanged": 16,
+  "task_receipts": [
+    {
+      "operation": "1687611f-c84d-54d4-b4f0-79bb4035de97",
+      "receipt_sha256": "4935fe8c724920895cde1e9947e73477f7714a34aadc2b533ff9e788c78c5858"
+    },
+    {
+      "operation": "1df94f67-dc18-5f7b-abbb-065d01f78973",
+      "receipt_sha256": "c174504a13df3fcc22ec0bbd283f758bf46c9112c1620853d890b31855318b17"
+    },
+    {
+      "operation": "2d5ff052-cfee-50c1-b6a5-d886cb68ad7e",
+      "receipt_sha256": "2f898149e81bb0efc9b41f9454c0ca0692ad4e04d1427b1d862649868b9240d1"
+    },
+    {
+      "operation": "37c97c8f-07c4-54f9-8d02-9400d06a5d15",
+      "receipt_sha256": "6a8a302fe8bfb64e990b0e7d7c0e6eceb379dec2c63c4a5468624dd0be398862"
+    },
+    {
+      "operation": "37f77261-f915-56c9-aa51-b94fa383f3f3",
+      "receipt_sha256": "9e26c6e79ecf3253eb88ee072d53550cddfb18df99646f7cfd232b1bf3027f42"
+    },
+    {
+      "operation": "3c188fe5-b241-5eb6-8f00-40a1c5504d12",
+      "receipt_sha256": "7f714808ce9a2c7e7fc074a0b0be7b5785bc8e4a258ae0ac56efad5d98de9505"
+    },
+    {
+      "operation": "4299180f-51f9-5e60-a107-8a6268eb48ec",
+      "receipt_sha256": "d2f3c383fc3ff285508bd5107622b927d42a5ec86e12786acbab17d3c7af0384"
+    },
+    {
+      "operation": "5fe1c00e-2a21-5ac7-8062-1a2db4661a55",
+      "receipt_sha256": "11a6d5654675e0cf7be4d89e220a41b4b1ae9c74431174eacb76aaf8a915ca5d"
+    },
+    {
+      "operation": "63ce78f1-f9a8-5f4a-ac02-ca3cc601985e",
+      "receipt_sha256": "07942643c0a2f83d00b8023d196e46b53b67d79a9fa857d5aef0f48195a282de"
+    },
+    {
+      "operation": "83c84b40-9696-5b8a-bd2a-ba194168f8a9",
+      "receipt_sha256": "544db4a785cac4b73dca09024d969298ce6026f548ff744ed4ef462072ee4b10"
+    },
+    {
+      "operation": "cac94b66-bc48-5e7b-bcd2-cf0a8128f945",
+      "receipt_sha256": "a34f3a19808f0255b233511794293d253bfa1d8e6baec8754483e5774980132e"
+    },
+    {
+      "operation": "cdb28872-c9dd-541a-984b-b650f194b7b0",
+      "receipt_sha256": "8fa7e033acaa978e812a88d981959d0fc3a8560a43509f8f1acf9c29d60c02ad"
+    },
+    {
+      "operation": "cf9271b5-aa52-53fc-a5a8-95c867766f74",
+      "receipt_sha256": "e5a7fb484924f54082d2a2ebca8f3f0ea7a009dda5ee61de99d98c7c89c722b5"
+    },
+    {
+      "operation": "e6818e6a-58cc-5f90-b526-97f198482e78",
+      "receipt_sha256": "7b46b31a020f17cb8db3c130d354755ae352f7018107ba2979c4cabb8cf4de8d"
+    },
+    {
+      "operation": "f4835601-4833-5c11-b49a-20141d5d9935",
+      "receipt_sha256": "c065e2afc509f58f1916873c2538adf370fb00f55dc1c8ad03ba49e63e49b067"
+    },
+    {
+      "operation": "f8c74ab1-9e45-5650-9713-faf5c6badc04",
+      "receipt_sha256": "c5a24542861c16f742e7031445e23ae0a883d9389835f2498c2b606f837b94f9"
+    }
+  ],
+  "migration_heads_independently_matched": {
+    "policy_management": "20261014_0007",
+    "discovery_scope": "20261029_0002",
+    "zone_ingestion": "20261015_0020",
+    "base_screening": "20261112_0078",
+    "advance_screening": "20261111_0015",
+    "deep_screening": "20261111_0009"
+  },
+  "network_scope_verification": [
+    {
+      "owner": "policy-management",
+      "changed_role": "policy-management-migrator",
+      "previous_networks": [
+        "policy-management-data",
+        "policy-management-database-network",
+        "policy-management-telemetry"
+      ],
+      "current_networks": [
+        "policy-management-database-network"
+      ],
+      "all_other_service_fields_and_resources_unchanged": true,
+      "protected_other_services": 15
+    },
+    {
+      "owner": "discovery-scope",
+      "changed_role": "discovery-scope-migrator",
+      "previous_networks": [
+        "discovery-scope-data",
+        "discovery-scope-database-network",
+        "discovery-scope-events"
+      ],
+      "current_networks": [
+        "discovery-scope-database-network"
+      ],
+      "all_other_service_fields_and_resources_unchanged": true,
+      "protected_other_services": 11
+    },
+    {
+      "owner": "deep-screening",
+      "changed_role": "deep-screening-migrator",
+      "previous_networks": [
+        "deep-screening-data",
+        "deep-screening-database",
+        "deep-screening-events"
+      ],
+      "current_networks": [
+        "deep-screening-database"
+      ],
+      "all_other_service_fields_and_resources_unchanged": true,
+      "protected_other_services": 12
+    }
+  ],
+  "native_tests": {
+    "infrastructure_tools": 262,
+    "postgresql_configuration": 11,
+    "research_tools": 170,
+    "pms_runtime_and_observability": 15
+  },
+  "bandit_baseline_unchanged": {
+    "infrastructure_files": 185,
+    "research_files": 473
+  }
+}

@@ -15,6 +15,8 @@
 
 ## Запуск
 
+Мигратор использует собственный SQL/TLS client до настройки telemetry рабочих ролей. Это позволяет выполнить обязательную SQL-фазу установщика без подставных OTLP credentials; API и consumers сохраняют прежние проверки телеметрии. Прогноз поправки после воспроизведения canonical `migrate` — 10–15 минут плюс 10–15 минут на native build/SQL qualification; [основание](https://alembic.sqlalchemy.org/en/latest/api/commands.html#alembic.command.upgrade) и границы закреплены в SPEC.
+
 Полный локальный и распределённый запуск SQL-ролей использует [клиентский HA/TLS-профиль](USER_MANUAL.md#сетевая-postgresql) с файловым multi-host DSN и собственным подготовленным клиентским удостоверением. Команда ниже относится к ограниченному quickstart.
 
 После подготовки по [руководству](USER_MANUAL.md), из каталога сервиса:

@@ -15,6 +15,8 @@ services:
     profiles: !override [quickstart]
 
   policy-management-database-client-identity-preparer:
+    labels:
+      io.aelev.deployment.recipe-inputs: '["compose.yml"]'
     image: ${AELEV_PMS_IMAGE:?set exact owner application image}
     profiles: [provision]
     entrypoint: [python, /etc/aelev/prepare_database_client_identity.py]
@@ -41,6 +43,7 @@ services:
 
   policy-management-migrator:
     <<: *network-database-client
+    networks: !override [policy-management-database-network]
     depends_on: !reset {}
     secrets: !override []
 

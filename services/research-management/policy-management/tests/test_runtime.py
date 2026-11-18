@@ -10,6 +10,45 @@ import pytest
 from policy_management import runtime
 
 
+def test_migration_requires_sql_transport_but_no_runtime_telemetry(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    calls: list[str] = []
+    monkeypatch.setattr(sys, "argv", ["policy-management", "migrate"])
+    monkeypatch.setattr(runtime, "release", lambda: calls.append("release"))
+    monkeypatch.setattr(
+        runtime, "ensure_database_transport", lambda: calls.append("sql-tls")
+    )
+    monkeypatch.setenv("AELEV_PMS_ALEMBIC_CONFIG", "/selected/alembic.ini")
+
+    def upgrade(configuration: Any, revision: str) -> None:
+        assert calls == ["release", "sql-tls"]
+        assert configuration.config_file_name == "/selected/alembic.ini"
+        assert revision == "head"
+        calls.append("migration")
+
+    def telemetry(*_args: object, **_kwargs: object) -> Never:
+        pytest.fail("SQL migration must not initialize runtime telemetry")
+
+    monkeypatch.setattr(runtime.command, "upgrade", upgrade)
+    monkeypatch.setattr(runtime, "validate_telemetry_credentials", telemetry)
+    monkeypatch.setattr(runtime, "configure_telemetry", telemetry)
+    runtime.main()
+    assert calls == ["release", "sql-tls", "migration"]
+
+
+def test_api_still_requires_runtime_telemetry(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(sys, "argv", ["policy-management", "api"])
+    monkeypatch.setattr(runtime, "release", lambda: None)
+
+    def telemetry(*_args: object, **_kwargs: object) -> Never:
+        raise RuntimeError("EXPECTED_TELEMETRY_VALIDATION")
+
+    monkeypatch.setattr(runtime, "validate_telemetry_credentials", telemetry)
+    with pytest.raises(RuntimeError, match="EXPECTED_TELEMETRY_VALIDATION"):
+        runtime.main()
+
+
 def test_migrator_rejects_plaintext_database_outside_local_mode(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

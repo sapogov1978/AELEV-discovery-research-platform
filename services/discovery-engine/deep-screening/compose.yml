@@ -153,6 +153,7 @@ services:
 
   deep-screening-migrator:
     <<: *runtime
+    networks: [deep-screening-database]
     entrypoint: [alembic]
     command: [-c, /opt/aelev/alembic.ini, upgrade, head]
     restart: "no"

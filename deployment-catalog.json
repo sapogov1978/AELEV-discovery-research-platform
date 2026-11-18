@@ -12,13 +12,13 @@
     "services/discovery-engine/deep-screening/compose.compute.spire.yml": "00210ad7e2b97006de5bdde5a5e61b09df76acb8a2d15d346c489fa296f753a8",
     "services/discovery-engine/deep-screening/compose.compute.yml": "c13e5e244ac8f6c1f16d5dd26c10ad6de059e2e2c5a13c49ec9704f92989a13a",
     "services/discovery-engine/deep-screening/compose.model-connector.yml": "39d6e129cd344b9b94ff7311e17c727c07ac3c87c230b64c32e3f64441a1719a",
-    "services/discovery-engine/deep-screening/compose.yml": "05825c277dbbc34bf740ca78e6bcd155471bd55f9593c715209fa11f13bfa93b",
+    "services/discovery-engine/deep-screening/compose.yml": "b38a5753a2b8201a5c317124a9e7727cec560436245153fb5af957f1ac0388e3",
     "services/discovery-engine/deep-screening/deployment/compose.compute-client.spire.yml": "4bc21ee75540d035711d8598befaa5f7f3fc4206a4bc3f36832a725a60329322",
     "services/discovery-engine/zone-ingestion/compose.yml": "8967275e609335309292eef41aa1e74ac5d745dd8a549646a65ef1b9d02a72c5",
     "services/research-management/discovery-scope/compose.yml": "e07a34143ddab7396ee7ba4c909976669b0b7944135cf45635634e5f69227b3e",
-    "services/research-management/discovery-scope/deployment/compose.database-network.yml": "232c11f8731772ab8767055154f867c5a37d35a298b324cb63f494a5f02daa8f",
+    "services/research-management/discovery-scope/deployment/compose.database-network.yml": "ae228de0d2b6ec3cac4973c313e37ab04cae2efe399c82d35ec55b8945649298",
     "services/research-management/policy-management/compose.yml": "45aee75d268903732d6e39de195244e748d9219436c1cddec59072aec0aefcef",
-    "services/research-management/policy-management/deployment/compose.database-network.yml": "3a7ba3275636ef0fba06bf49e4b65ec0e7065c07c5d5f8d2d612ef7b59681c7e"
+    "services/research-management/policy-management/deployment/compose.database-network.yml": "3672c6545fd96eb087eebb3d5f2d77e92be25a2aa1c1be9b5f99dfe9d64c0425"
   },
   "roles": [
     {
@@ -1484,6 +1484,7 @@
       "local_state": true,
       "credentials_required": true,
       "recipes": [
+        "services/research-management/discovery-scope/compose.yml",
         "services/research-management/discovery-scope/deployment/compose.database-network.yml"
       ],
       "configuration_variables": [
@@ -1804,6 +1805,7 @@
       "local_state": true,
       "credentials_required": true,
       "recipes": [
+        "services/research-management/policy-management/compose.yml",
         "services/research-management/policy-management/deployment/compose.database-network.yml"
       ],
       "configuration_variables": [

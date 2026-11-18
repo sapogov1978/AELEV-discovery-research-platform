@@ -1,5 +1,7 @@
 # Нормативная спецификация Deep Screening
 
+Canonical migrator подключается только к собственному SQL client network `deep-screening-database`, без сетей Kafka и локальных операторских данных. Consumer/worker/outbox/API сохраняют прежние networks. Это разделяет техническую DDL-задачу и domain processing; [Compose service networks](https://docs.docker.com/reference/compose-file/services/#networks) задают явное подключение. Прогноз общего исправления трёх миграторов после проверки истории — 15–20 минут с native repeat.
+
 При передаче SQL DSN в Alembic мигратор экранирует литеральный `%` только для `Config.set_main_option`, согласно [контракту Alembic](https://alembic.sqlalchemy.org/en/latest/api/config.html#alembic.config.Config.set_main_option). После интерполяции драйвер получает исходное URL-кодирование credentials и TLS-путей; сам DSN, пароль, endpoints и SQL-права не изменяются. Это не новая миграция схемы или разрешение запуска рабочих процессов.
 
 Физическое размещение в группе Discovery Engine не создаёт общего владельца данных или модели. Исполняемая композиция содержит самостоятельный устойчивый конвейер `deep-screening`; его данные, схема, лимиты и экспертные решения не наследуются ни от прежнего эксперимента, ни от соседей. Предметную границу определяют ADR-0158, ADR-0168, ADR-0172 и [ADR-0177](../../../docs/adr/20261029-0177-exact-research-target-and-logical-source-candidate.md).

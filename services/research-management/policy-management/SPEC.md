@@ -1,5 +1,9 @@
 # Нормативная спецификация policy-management
 
+В полном SQL-профиле только мигратор подключается исключительно к `policy-management-database-network`; overlay использует `networks: !override` по [правилам Compose merge](https://docs.docker.com/reference/compose-file/merge/). Сети API, consumers и outbox сохраняются.
+
+Одноразовая команда `migrate` проверяет release и SQL transport и выполняет Alembic до инициализации клиентской телеметрии рабочих ролей. Она сохраняет JSON logging и результат операторского node journal; фиктивная OTLP identity или отключение TLS рабочих ролей не требуются. Остальные команды сохраняют прежнюю обязательную валидацию выбранной telemetry configuration. Разделение lifecycle совпадает с действующим мигратором Advance и использует [программный API Alembic `upgrade`](https://alembic.sqlalchemy.org/en/latest/api/commands.html#alembic.command.upgrade); это локальная политика запуска, а не требование Alembic или изменение ADR-0099/0100 о передаче создаваемой телеметрии.
+
 При передаче SQL DSN в Alembic мигратор экранирует литеральный `%` только для `Config.set_main_option`, согласно [контракту Alembic](https://alembic.sqlalchemy.org/en/latest/api/config.html#alembic.config.Config.set_main_option). После интерполяции драйвер получает исходное URL-кодирование credentials и TLS-путей; сам DSN, пароль, endpoints и SQL-права не изменяются. Это не новая миграция схемы или разрешение запуска рабочих процессов.
 
 ## Локальный прогресс и допуск выпуска

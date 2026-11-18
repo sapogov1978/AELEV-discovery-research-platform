@@ -8,6 +8,8 @@
 
 ## Компоненты
 
+Финальная стадия собственного Dockerfile имеет имя `runtime`: закреплённый owner-build использует `--target runtime`. Обычная сборка без target выбирает ту же финальную стадию. [Именованные стадии Docker](https://docs.docker.com/build/building/multi-stage/) не меняют base digest, зависимости, UID, entrypoint или содержимое поставки.
+
 Полный локальный и распределённый запуск SQL-ролей описан в [сетевом TLS-профиле](USER_MANUAL.md#сетевая-postgresql); PostgreSQL и каждая роль могут размещаться независимо.
 
 - `discovery-scope-api` — чтение снимка и идемпотентная команда замены режима/списка;

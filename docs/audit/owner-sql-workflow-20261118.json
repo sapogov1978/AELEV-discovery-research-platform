@@ -1,0 +1,65 @@
+{
+  "scope": "drp-sql-workflow-f07ae4df",
+  "platform_preflight_exercised": false,
+  "source_release_admission_exercised": false,
+  "inference_requested": false,
+  "queue_resume_issued": false,
+  "qualifier_sha256": "61eb43085f046e6d3c734cadf201b648544d6156431452a40b4a3514aa21476a",
+  "drift_refused": "PLATFORM_WORKFLOW_PREPARATION_FAILED",
+  "status": "PASS",
+  "tasks": 16,
+  "preparations": 12,
+  "role_versions_unchanged_on_replay": true,
+  "fresh_workspace_observations": 12,
+  "runtime_status_steps": 0,
+  "native_owner_images": {
+    "advance-screening": "sha256:f653355cd99bc357c3d386e0610797d2ae02875061da9eac4e1bf836f01cead6",
+    "base-screening": "sha256:a3dcd481f20d63a82a821098c71c6004a3c433cd0eda6777673694ff7813edc6",
+    "deep-screening": "sha256:3a9ce74dcf6b336bab304dfa7b7a3ca14d6d62e3b1951e2ed685ac956f4ac8fd",
+    "discovery-scope": "sha256:672ed72760546ff009847e2b66edab76c5070c4122a3a1e726c34e5af3106e7f",
+    "policy-management": "sha256:d1cdba1bf7533f1ae45d449419103db2bfc09c9b0f480f3c6a8d42a335ebcc28",
+    "zone-ingestion": "sha256:77307580b2a92eaac9cc735a456a81b7ca5fd322e51bcde7c5a651978548e611"
+  },
+  "database_observations": [
+    {
+      "database": "policy_management",
+      "revisions": [
+        "20261014_0007"
+      ]
+    },
+    {
+      "database": "discovery_scope",
+      "revisions": [
+        "20261029_0002"
+      ]
+    },
+    {
+      "database": "zone_ingestion",
+      "revisions": [
+        "20261015_0020"
+      ]
+    },
+    {
+      "database": "base_screening",
+      "revisions": [
+        "20261112_0078"
+      ]
+    },
+    {
+      "database": "advance_screening",
+      "revisions": [
+        "20261111_0015"
+      ]
+    },
+    {
+      "database": "deep_screening",
+      "revisions": [
+        "20261111_0009"
+      ]
+    }
+  ],
+  "infrastructure_catalog_sha256": "a7a2dcc5b6cd55348580528883a1a0c8bda46593b15393fe006dafeb1fdd7809",
+  "research_catalog_sha256": "1c4ae24c551ad0ed4465d4581a2d7ddf33d182bb6084c6c0b8e757fd1c34d5a4",
+  "baseline_preserved": true,
+  "seconds": 268.991
+}

@@ -304,6 +304,10 @@ def main() -> None:
     arguments = parser.parse_args()
     release()
     configure_logging(os.environ.get("AELEV_PMS_LOG_LEVEL", "INFO"))
+    if arguments.role == "migrate":
+        ensure_database_transport()
+        command.upgrade(Config(required("AELEV_PMS_ALEMBIC_CONFIG")), "head")
+        return
     telemetry_endpoint = os.environ.get("AELEV_PMS_OTLP_HTTP_ENDPOINT", "")
     telemetry_ca = os.environ.get("AELEV_PMS_TELEMETRY_CA_FILE", "")
     telemetry_cert = os.environ.get("AELEV_PMS_TELEMETRY_CLIENT_CERT_FILE", "")
@@ -322,10 +326,6 @@ def main() -> None:
         "pms_process_started",
         extra={"role": arguments.role, "outcome": "STARTED"},
     )
-    if arguments.role == "migrate":
-        ensure_database_transport()
-        command.upgrade(Config(required("AELEV_PMS_ALEMBIC_CONFIG")), "head")
-        return
     if arguments.role == "topic-provisioner":
         provision_topics()
         return

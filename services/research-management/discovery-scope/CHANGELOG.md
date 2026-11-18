@@ -1,5 +1,11 @@
 # Changelog
 
+- 2026-11-18: canonical SQL task больше не требует Kafka network; `networks: !override` ограничивает только migrator его SQL client network. История `fe8b544`/`8055dbd` проверена, прежнего network reset не было. Native failure и regression воспроизведены до правки; остальные service models сохраняются. Прогноз — 15–20 минут с общим repeat; официальное основание Compose merge приведено в SPEC.
+
+- 2026-11-18: SQL client identity-preparer объявляет `compose.yml` companion в своём catalog metadata, чтобы общий SDK мог разрешить base+overlay. Payload задачи, image и volume не меняются. Прогноз общей metadata-поправки — 15–25 минут.
+
+- 2026-11-18: после проверки текущей и исходной истории финальная стадия Dockerfile названа `runtime` для существующего pinned owner-build. Сборка без target, base digest, dependencies, UID, entrypoint и app files сохраняются. Прогноз до правки — 5–10 минут; фактическая source build проверяется отдельно.
+
 - 2026-11-18: мигратор сохраняет SQL DSN с URL-кодированными credentials и TLS-путями при передаче через Alembic ConfigParser. Литеральный `%` экранируется только на границе конфигурации; регрессия проверяет фактический URL перед подключением. Пароли, endpoints, SQL-права и цепочка миграций не меняются. Прогноз блока до правок — 30–45 минут плюс повтор общего HA-прогона.
 
 - 2026-11-18: введён клиентский HA/TLS-профиль с файловым multi-host DSN, `verify-full`, `target_session_attrs=read-write` и отдельной native credentials preparation UID `10001`. Прямой URL и host/port остаются совместимыми путями; вне local TLS закрыт, ошибочный файловый DSN не вызывает fallback. Одиночная quickstart-БД не входит в full runtime; TLS-сервер используется только тестовой фикстурой. Данные, события и образы сохраняются. Прогноз после сверки ADR — 60–90 минут с проверками.
