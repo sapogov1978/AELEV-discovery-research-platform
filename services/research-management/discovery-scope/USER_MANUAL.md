@@ -1,5 +1,25 @@
 # Руководство оператора «Области исследования»
 
+## Сетевая PostgreSQL
+
+Полный локальный и распределённый профили подключают SQL-роли к существующему HA-кластеру Platform Infrastructure по [ADR-0098](../../../docs/adr/20261009-0098-clustered-infrastructure-postgresql.md). Владелец сохраняет собственные логическую базу, SQL-роль, миграции, историю и backup; физический кластер и его server-side TLS остаются инфраструктурной capability. [Клиентский рецепт](deployment/compose.database-network.yml) объединяется с `compose.yml` и не создаёт SQL-сервер. Прежняя одиночная БД ограниченного management quickstart не входит в полный каталог размещения.
+
+У каждой инкарнации собственный входной `AELEV_DSC_DATABASE_SECRET_ROOT` с четырьмя файлами: `url`, `ca.crt`, `client.crt`, `client.key`. Файл `url` содержит полный SQLAlchemy/libpq DSN `postgresql+psycopg` с собственными username/password/database, всеми опубликованными адресами кластера и соответствующими портами, `sslmode=verify-full`, `target_session_attrs=read-write` и путями `sslrootcert=/run/secrets/database/ca.crt`, `sslcert=/run/secrets/database/client.crt`, `sslkey=/run/secrets/database/client.key`. Для нескольких адресов используйте стандартные query-параметры `host=node-a,node-b,node-c` и `port=15432,25432,35432`; в распределённом режиме у каждого узла свои объявленные hostname/port. Это штатный выбор writable узла libpq, без локального proxy или переписывания адресов.
+
+Рецепт явно выбирает `AELEV_DSC_DATABASE_URL_FILE=/run/secrets/database/url`. После этого endpoint берётся только из подготовленного файла; ошибочный, отсутствующий, доступный группе, чужой по SQL-владельцу либо ослабляющий TLS/writer selection DSN закрыто отклоняется. Прежние host/port/password настройки сохранены для совместимости quickstart. Секретный URI и ключи не добавляются в Git, env-значения, CLI или журналы.
+
+На узле конкретной инкарнации перед её запуском выполняют `discovery-scope-database-client-identity-preparer`. Задача без сети собственным закреплённым образом сервиса проверяет пару ключа/сертификата и подготавливает только четыре файла в project-scoped нативный том с UID `10001` и режимами `0700/0600`; runtime монтирует его read-only. Повтор сохраняет актуальный leaf, привязывает неизменяемые URI/CA/key по SHA-256 и закрыто отклоняет чужой либо частично записанный том; записи и marker устойчиво фиксируются перед завершением. Каждой роли/реплике назначают отдельные credentials, Compose project и том; общий межузловой диск и совместное размещение самостоятельных ролей не нужны. Задайте свободную локальную `AELEV_DSC_DATABASE_NETWORK_SUBNET` для маршрутизируемой клиентской сети. Команда одного подготовленного экземпляра:
+
+```sh
+docker compose --env-file .env -f compose.yml -f deployment/compose.database-network.yml --profile provision run --rm --no-deps discovery-scope-database-client-identity-preparer
+```
+
+Полный workflow отдельно объявляет инфраструктурный provision только собственной БД/роли, готовность HA-кластера, клиентскую подготовку каждой инкарнации, мигратор и затем SQL runtime. Установка и успешный SQL не выдают `RESUME`. Обновление не удаляет данные, не меняет пароль и не сбрасывает recovery budget. Продление/отзыв leaf, admission внешнего issuer и восстановление имеют собственные gates; изменение исходного файла не считается подтверждением активации подготовленного удостоверения.
+
+Файл `test/compose.database-tls.yml` и `test/database-network/` — только изолированная SQL/TLS-фикстура. Она позволяет проверить опубликованный порт, отказ неверных сертификатов, hostname, пароля и read-only узла, но не заменяет кластерный runtime, синхронную репликацию, fencing или платформенный E2E.
+
+Официальные основания: [libpq multi-host и выбор writable узла](https://www.postgresql.org/docs/17/libpq-connect.html#LIBPQ-MULTIPLE-HOSTS), [передача fallback hosts SQLAlchemy](https://docs.sqlalchemy.org/en/20/dialects/postgresql.html#specifying-multiple-fallback-hosts), [проверка hostname/CA и клиентская TLS-пара](https://www.postgresql.org/docs/17/libpq-ssl.html). Полное независимое размещение и ограниченный quickstart сохраняют разные области приёмки.
+
 ## Подготовка
 
 Скопируйте `.env.example` в локальный `.env`, создайте отдельные каталоги секретов БД, рабочего Kafka-клиента, административной Kafka-задачи, status publisher, OIDC CA и telemetry sender, затем подготовьте mTLS-удостоверения доставки метрик. Runtime получает только публичную CA Keycloak и конечные `sender`, `local-query`, `local-write` и `central-write` identities; административные реквизиты Keycloak доступны только одноразовой provision-задаче, закрытые ключи CA остаются у оператора, удостоверения соседних сервисов не переиспользуются. `.env` и секреты не добавляются в Git. Для локального PLAINTEXT-брокера каталоги Kafka остаются пустыми, но не заменяются фиктивными ключами.

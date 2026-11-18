@@ -1,6 +1,13 @@
 # Задачи Policy Management
 
-Статус продукта: `PRODUCTION_READY`. Открытых задач реализации поддерживаемого локального контура нет; завершённая функциональность и миграции находятся в [CHANGELOG.md](CHANGELOG.md), нормативное поведение — в [SPEC.md](SPEC.md), а эксплуатация — в [USER_MANUAL.md](USER_MANUAL.md).
+Предыдущий ограниченный локальный контур отмечался `PRODUCTION_READY`. Приёмка полного независимого размещения — `IN_PROGRESS`: прежняя отметка не допускает новый полный профиль. Функциональность и миграции находятся в [CHANGELOG.md](CHANGELOG.md), нормативное поведение — в [SPEC.md](SPEC.md), эксплуатация — в [USER_MANUAL.md](USER_MANUAL.md).
+
+## Полный SQL-профиль
+
+- [x] Файловый multi-host клиент, `verify-full`, выбор writable узла и отдельная подготовка credentials инкарнации.
+- [x] Явное исключение одиночной quickstart-БД из полного каталога.
+- [x] [Native qualification](../../../docs/audit/research-sql-clients-20261118.md) текущего SQL-клиента и повторной подготовки.
+- [ ] Подтвердить полный installer workflow с HA provisioning, миграциями, lifecycle и владельческими runtime gates; компонентная SQL-фикстура не заменяет эту приёмку.
 
 ## Допуск конкретной площадки
 

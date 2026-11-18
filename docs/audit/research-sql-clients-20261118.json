@@ -1,0 +1,211 @@
+{
+  "engine_id": "3e40e1b2-6f3e-48fc-a43c-f4e369f014ae",
+  "scope": "drp-sql-tls-72e138eff0",
+  "before": {
+    "containers": [],
+    "volumes": [],
+    "networks": [
+      "5c7cfc95c0a7c83688721e79123b45259f9f7074fb741ccbd2c179440669c01e",
+      "85c3f0eef494c33045bf23cfa0dee5584a57c35e305d46b9d93c18d3ec566d3d",
+      "f9fb119ca26b05705cd0c0649dbde59c69755e370e321df3fef3c7c1c5945cdb"
+    ]
+  },
+  "owners": [
+    {
+      "owner": "policy-management",
+      "image": "postgres:17.6-alpine@sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee94",
+      "image_id": "sha256:29e645e20571728f22df398b9954bb6c1cefec390d99ed4e26308fc2f52d6a37",
+      "architecture": "arm64",
+      "checks": [
+        {
+          "case": "published_port_cross_bridge_sql",
+          "status": "PASS",
+          "sql": "t|TLSv1.3|/CN=policy_management"
+        },
+        {
+          "case": "runtime_uid_10001_native_credentials",
+          "status": "PASS"
+        },
+        {
+          "case": "repeat_preserves_renewed_certificate",
+          "status": "PASS"
+        },
+        {
+          "case": "owner_source_locked_driver_sql",
+          "status": "PASS"
+        },
+        {
+          "case": "incomplete_server_identity_preserves_active_pair",
+          "status": "PASS"
+        },
+        {
+          "case": "symlink_client_identity_rejected",
+          "status": "PASS"
+        },
+        {
+          "case": "plaintext",
+          "status": "PASS"
+        },
+        {
+          "case": "missing_client",
+          "status": "PASS"
+        },
+        {
+          "case": "foreign_client",
+          "status": "PASS"
+        },
+        {
+          "case": "wrong_cn",
+          "status": "PASS",
+          "server_reason": "CN mismatch"
+        },
+        {
+          "case": "wrong_hostname",
+          "status": "PASS"
+        },
+        {
+          "case": "wrong_ca",
+          "status": "PASS"
+        },
+        {
+          "case": "wrong_password",
+          "status": "PASS"
+        },
+        {
+          "case": "libpq_multiple_ports_fallback",
+          "status": "PASS"
+        },
+        {
+          "case": "libpq_read_write_selector_rejects_readonly",
+          "status": "PASS"
+        },
+        {
+          "case": "recreate_preserves_database",
+          "status": "PASS"
+        }
+      ],
+      "server_key_uid": "70",
+      "client_network": "drp-sql-tls-72e138eff0-client",
+      "server_networks": [
+        "drp-sql-tls-72e138eff0-0_policy-management-database-network"
+      ],
+      "client_image": "sha256:2a68c99be02acdbcc694256a17aad86f4a737f72be3d64b572f3a3cbaca92a61",
+      "client_source_mode": "current read-only sources over owner image"
+    },
+    {
+      "owner": "discovery-scope",
+      "image": "postgres:17.6-bookworm@sha256:f3bd19c606e442c3d7bdfa8002e03fe260a1023351e0ea4598032022b68dd6e3",
+      "image_id": "sha256:0ab8045a2ab29cb465d51a281286099633319df87fd13918a4f35f2e4c3fc82c",
+      "architecture": "arm64",
+      "checks": [
+        {
+          "case": "published_port_cross_bridge_sql",
+          "status": "PASS",
+          "sql": "t|TLSv1.3|/CN=discovery_scope"
+        },
+        {
+          "case": "runtime_uid_10001_native_credentials",
+          "status": "PASS"
+        },
+        {
+          "case": "repeat_preserves_renewed_certificate",
+          "status": "PASS"
+        },
+        {
+          "case": "owner_source_locked_driver_sql",
+          "status": "PASS"
+        },
+        {
+          "case": "incomplete_server_identity_preserves_active_pair",
+          "status": "PASS"
+        },
+        {
+          "case": "symlink_client_identity_rejected",
+          "status": "PASS"
+        },
+        {
+          "case": "plaintext",
+          "status": "PASS"
+        },
+        {
+          "case": "missing_client",
+          "status": "PASS"
+        },
+        {
+          "case": "foreign_client",
+          "status": "PASS"
+        },
+        {
+          "case": "wrong_cn",
+          "status": "PASS",
+          "server_reason": "CN mismatch"
+        },
+        {
+          "case": "wrong_hostname",
+          "status": "PASS"
+        },
+        {
+          "case": "wrong_ca",
+          "status": "PASS"
+        },
+        {
+          "case": "wrong_password",
+          "status": "PASS"
+        },
+        {
+          "case": "libpq_multiple_ports_fallback",
+          "status": "PASS"
+        },
+        {
+          "case": "libpq_read_write_selector_rejects_readonly",
+          "status": "PASS"
+        },
+        {
+          "case": "recreate_preserves_database",
+          "status": "PASS"
+        }
+      ],
+      "server_key_uid": "999",
+      "client_network": "drp-sql-tls-72e138eff0-client",
+      "server_networks": [
+        "drp-sql-tls-72e138eff0-1_discovery-scope-database-network"
+      ],
+      "client_image": "sha256:c2eb2eac695ee92ccd5549b12114368be81b9aa59921a4e01f25fd319494b5eb",
+      "client_source_mode": "current read-only sources over owner image"
+    }
+  ],
+  "platform_admission": false,
+  "sources": {
+    "services/research-management/policy-management/compose.yml": "45aee75d268903732d6e39de195244e748d9219436c1cddec59072aec0aefcef",
+    "services/research-management/policy-management/.env.example": "d67a55cbe96aa1bd3edda901f1b437652b867e4246dde454e43a5f95787a4639",
+    "services/research-management/policy-management/deployment/compose.database-network.yml": "318a2a0a0dd09c54700ce5679a2bedb011ab261df1778b7b6a036f04f163dd46",
+    "services/research-management/policy-management/test/compose.database-tls.yml": "a5e5b005d865b1d9f206f41c7e5c3f830299018e1ff47c8d8a38d4eabf49fe30",
+    "services/research-management/policy-management/test/database-network/pg_hba.conf": "1ff0d2186ca2d8d6e0001189db821f6d4d3851814afb40b946825cade7e4a0c8",
+    "services/research-management/policy-management/test/database-network/prepare-server-identity.sh": "91f306c3ca93284d8cfffb52db7c590f5244590a0f7cb3174a1b6b07969df0e2",
+    "services/research-management/policy-management/deployment/prepare_database_client_identity.py": "3ad0e9a68f4a803e0817f06d31bc49e4cb5445ff0556f13250a4b01887512b8d",
+    "services/research-management/policy-management/poetry.lock": "f6bbe4b73f23d30807ed2c845a1e8226d873f16614c13ad3dc02d9baaaf8bcdd",
+    "services/research-management/policy-management/src/policy_management/environment.py": "c330ff2e267c437e7f3a446e8b6696d798cd50a171ac6d0329cf593b4a7309cd",
+    "services/research-management/discovery-scope/compose.yml": "e07a34143ddab7396ee7ba4c909976669b0b7944135cf45635634e5f69227b3e",
+    "services/research-management/discovery-scope/.env.example": "423fc97af63c1ac013ee9b1df39c7bd55e3075ee1e5b85fb51e28cbe0452cdcf",
+    "services/research-management/discovery-scope/deployment/compose.database-network.yml": "a23137a91d06d088679d0dd2076754abdd696802fbdc01b57310bcba918d79fd",
+    "services/research-management/discovery-scope/test/compose.database-tls.yml": "c0bce5b3881dc0927c693d4bcdc533625eb0d9bdfe573a1b95ea6a3c3c7af19c",
+    "services/research-management/discovery-scope/test/database-network/pg_hba.conf": "1ff0d2186ca2d8d6e0001189db821f6d4d3851814afb40b946825cade7e4a0c8",
+    "services/research-management/discovery-scope/test/database-network/prepare-server-identity.sh": "91f306c3ca93284d8cfffb52db7c590f5244590a0f7cb3174a1b6b07969df0e2",
+    "services/research-management/discovery-scope/deployment/prepare_database_client_identity.py": "f5361d0a4bbf6c5268c167fa30044382418b40c068c66d283cab2fb78070bd3e",
+    "services/research-management/discovery-scope/poetry.lock": "e3ad8f9f5013db6342b09e759964b26ed7fa38ac31773b5b0904c618918401ad",
+    "services/research-management/discovery-scope/src/discovery_scope/storage.py": "32ac7250ebf122e1fd4935b748191432d409463affb4833d00157ca5b9199abc"
+  },
+  "qualifier_sha256": "00509635896def22249c635191ab49e1ee37b2c78b1abe7d9bfdac4e2350f7d3",
+  "status": "PASS",
+  "after": {
+    "containers": [],
+    "volumes": [],
+    "networks": [
+      "5c7cfc95c0a7c83688721e79123b45259f9f7074fb741ccbd2c179440669c01e",
+      "85c3f0eef494c33045bf23cfa0dee5584a57c35e305d46b9d93c18d3ec566d3d",
+      "f9fb119ca26b05705cd0c0649dbde59c69755e370e321df3fef3c7c1c5945cdb"
+    ]
+  },
+  "cleanup_pass": true,
+  "image_baseline_preserved": true
+}

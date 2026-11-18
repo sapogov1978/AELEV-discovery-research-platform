@@ -1,5 +1,7 @@
 # История policy-management
 
+- 2026-11-18: полный SQL client использует файловый multi-host DSN инфраструктурного HA-кластера, `verify-full`, `target_session_attrs=read-write` и отдельную подготовку четырёх клиентских файлов каждой инкарнации под UID `10001`. Совместимый quickstart-сервер явно исключён из полного каталога, тестовый server-side TLS не становится production-поставкой. Канонические политики, миграции, образы и recovery state не меняются. Прогноз блока после сверки ADR — 60–90 минут с проверками; результаты qualification фиксируются отдельно.
+
 - 2026-11-14: собственная зависимость Platform UI client обновлена до immutable SDK 1.1.2 (SHA-256 d7fc03eee7df98d906a5390505a15e67c008fbeccd856f73ac0d5c67f62efb86): operator prepare явно задаёт SKI/AKI. Runtime/protocol Python-модули побайтно совместимы с 1.1.1; существующие credentials, UUID/sequence, журналы и восстановительные бюджеты этим handoff не меняются.
 
 - 2026-11-14: OpenTelemetry API/SDK/OTLP HTTP exporter закреплены на 1.45.2 для устранения GHSA-mf5v-w3w3-f6cg. Содержимое, версии и локализации политик, Kafka-контракты и управление процессами сохраняются.

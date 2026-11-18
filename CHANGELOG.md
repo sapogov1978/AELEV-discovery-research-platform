@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-18
+
+- Финальные SQL clients прошли 32 native ARM64 проверки, включая настоящие запросы текущих owner-модулей, writable selection и сохранение renewed leaf при повторе. Linux/Python 3.13.7: Scope 53 passed, PMS 74 passed / 13 opt-in SQL skipped, DRP tools 166; SDK tools 258 прошли на native Linux FS. Exact hashes, диагностические попытки, официальные основания, прогноз и незавершённые full-workflow/release gates — [в отчёте](docs/audit/research-sql-clients-20261118.md). Whole-platform readiness и новый инфраструктурный source admission этим не заявлены.
+
+- Проверка совместимости с ADR-0098 выявила, что полный каталог ошибочно требовал две одиночные БД management quickstart. Они явно отмечены `quickstart`; полный состав содержит 48 постоянных ролей и 38 процедур, а PMS/Scope подключаются к существующему инфраструктурному HA-кластеру по файловому multi-host DSN с `verify-full` и `target_session_attrs=read-write`. Клиентская подготовка каждой инкарнации использует прежний UID `10001` и отдельный native volume; PostgreSQL server/TLS остаётся у инфраструктуры. Прежние host/port/URL и ограниченный quickstart совместимы. Серверные SQL/TLS-рецепты помещены только в `test/` как транспортные фикстуры. Прогноз исходного блока — 90–120 минут; после выявления противоречия до корректировки объявлены 60–90 минут с проверками. Официальные libpq/SQLAlchemy/TLS основания приведены в руководствах; новый source не объявлен production-admitted.
+
 ## 2026-11-17
 
 - Проверка истории подтвердила прежний SPIRE bootstrap и его удаление вместе с Advance installer в `322fd65`; общего workflow adapter в текущих ветках не найдено. Перенесены прежние four-file reader/decoder и проверка export до/после копирования, добавлен optional `bootstraps` с полным scope/DAG/hash validation и существующей local/SSH SDK доставкой. Первоначальный expiry не продлевается, завершённый повтор проверяет current Agent без авторизации/копирования, unknown блокирует mutation. Model runtime/HTTPS transport не возвращаются; стек, endpoints и RESUME сохраняются. До реализации объявлены 60–90 минут кода/проверок плюс 20–30 минут native qualification; происхождение, официальные основания и совместимость полного scope — в `docs/api/platform-bootstrap.md`.

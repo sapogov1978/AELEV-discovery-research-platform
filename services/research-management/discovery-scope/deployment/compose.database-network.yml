@@ -1,0 +1,64 @@
+# Production SQL client for the existing HA capability; no local SQL server.
+x-network-database-client: &network-database-client
+  networks: [discovery-scope-database-network]
+  depends_on: !reset {}
+  environment:
+    AELEV_DSC_DATABASE_URL_FILE: /run/secrets/database/url
+    AELEV_DSC_DATABASE_SSLMODE: verify-full
+  volumes:
+    - type: volume
+      source: discovery-scope-database-client-identity
+      target: /run/secrets/database
+      read_only: true
+
+services:
+  discovery-scope-database:
+    profiles: [quickstart]
+
+  discovery-scope-database-client-identity-preparer:
+    image: ${AELEV_DSC_IMAGE:?set exact owner application image}
+    profiles: [provision]
+    entrypoint: [python, /etc/aelev/prepare_database_client_identity.py]
+    environment:
+      AELEV_DSC_DATABASE_USER: ${AELEV_DSC_DATABASE_USER:-discovery_scope}
+      AELEV_DSC_DATABASE_NAME: ${AELEV_DSC_DATABASE_NAME:-discovery_scope}
+    network_mode: none
+    user: "0:0"
+    read_only: true
+    restart: "no"
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - type: bind
+        source: ${AELEV_DSC_DATABASE_SECRET_ROOT:?set this instance's database client directory}
+        target: /run/secrets/database-client-source
+        read_only: true
+        bind: {create_host_path: false}
+      - discovery-scope-database-client-identity:/run/secrets/database
+    configs:
+      - source: discovery-scope-database-client-identity-preparer
+        target: /etc/aelev/prepare_database_client_identity.py
+
+  discovery-scope-migrator:
+    <<: *network-database-client
+
+  discovery-scope-api:
+    <<: *network-database-client
+
+  discovery-scope-outbox:
+    <<: *network-database-client
+
+configs:
+  discovery-scope-database-client-identity-preparer:
+    file: ./deployment/prepare_database_client_identity.py
+
+networks:
+  discovery-scope-database-network:
+    internal: false
+    ipam:
+      config:
+        - subnet: ${AELEV_DSC_DATABASE_NETWORK_SUBNET:?set this node's SQL client network subnet}
+
+volumes:
+  discovery-scope-database-client-identity: {}

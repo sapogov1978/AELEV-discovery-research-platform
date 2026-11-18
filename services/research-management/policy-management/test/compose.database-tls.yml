@@ -1,0 +1,65 @@
+# Test-only TLS server fixture. Production uses the infrastructure HA cluster.
+services:
+  policy-management-database-identity-preparer:
+    image: ${AELEV_PMS_DATABASE_IMAGE:?set exact PMS database image}
+    profiles: [provision]
+    entrypoint: [sh, /etc/aelev/prepare-database-identity.sh]
+    network_mode: none
+    user: "0:0"
+    read_only: true
+    restart: "no"
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - type: bind
+        source: ${AELEV_PMS_DATABASE_SERVER_SECRET_ROOT:?set PMS database server identity directory}
+        target: /run/secrets/database-server-source
+        read_only: true
+        bind: {create_host_path: false}
+      - policy-management-database-identity:/run/secrets/database-server
+    configs:
+      - source: policy-management-database-identity-preparer
+        target: /etc/aelev/prepare-database-identity.sh
+
+  policy-management-database:
+    networks: !override [policy-management-database-network]
+    command:
+      - postgres
+      - -c
+      - listen_addresses=*
+      - -c
+      - ssl=on
+      - -c
+      - ssl_min_protocol_version=TLSv1.2
+      - -c
+      - ssl_cert_file=/run/secrets/database-server/server.crt
+      - -c
+      - ssl_key_file=/run/secrets/database-server/server.key
+      - -c
+      - ssl_ca_file=/run/secrets/database-server/ca.crt
+      - -c
+      - hba_file=/etc/aelev/database-network.pg_hba.conf
+    secrets: !override [database-password]
+    ports:
+      - target: 5432
+        published: "${AELEV_PMS_DATABASE_PUBLIC_PORT:?set published PMS database port}"
+        host_ip: ${AELEV_PMS_DATABASE_BIND_ADDRESS:?set explicit PMS database bind address}
+        protocol: tcp
+    volumes:
+      - type: volume
+        source: policy-management-database-identity
+        target: /run/secrets/database-server
+        read_only: true
+    configs:
+      - source: policy-management-database-network-hba
+        target: /etc/aelev/database-network.pg_hba.conf
+
+configs:
+  policy-management-database-identity-preparer:
+    file: ./test/database-network/prepare-server-identity.sh
+  policy-management-database-network-hba:
+    file: ./test/database-network/pg_hba.conf
+
+volumes:
+  policy-management-database-identity: {}

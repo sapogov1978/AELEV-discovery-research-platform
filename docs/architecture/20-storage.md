@@ -8,6 +8,8 @@ Kafka является журналом обмена, но не заменяет
 
 ## PostgreSQL
 
+Policy Management и Discovery Scope поставляют собственные `deployment/compose.database-network.yml` только для SQL-клиентов существующего инфраструктурного HA-кластера. Полный локальный и распределённый режимы используют тот же multi-host DSN с опубликованными endpoint/port, `verify-full` и `target_session_attrs=read-write`; выбор writable узла выполняет libpq. Физические SQL/TLS, quorum и fencing принадлежат инфраструктуре; логическая база, credentials, migrations и canonical data — своему функциональному владельцу. Четыре клиентских файла подготавливаются отдельно для каждой инкарнации без общего межузлового диска. Одиночные management quickstart-БД явно исключены из полного каталога scope label, а их TLS-фикстуры не являются production-серверами. Порядок описан в [руководстве PMS](../../services/research-management/policy-management/USER_MANUAL.md#сетевая-postgresql) и [руководстве Scope](../../services/research-management/discovery-scope/USER_MANUAL.md#сетевая-postgresql).
+
 PostgreSQL хранит server-side domain state, distributed leases, inbox/outbox, process revisions и immutable operator history. Владелец поставляет migrations, exact head readiness, database identity, backup и restore verification. Соседний сервис не получает SQL role в эту базу.
 
 Миграция является частью release владельца и выполняется отдельной ролью до допуска runtime. Readiness закрыто блокируется при несовпадении migration head; автоматическое исправление schema рабочим процессом запрещено.

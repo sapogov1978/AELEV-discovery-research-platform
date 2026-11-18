@@ -1,0 +1,74 @@
+# Test-only TLS server fixture. Production uses the infrastructure HA cluster.
+services:
+  discovery-scope-database-identity-preparer:
+    image: postgres:17.6-bookworm@sha256:f3bd19c606e442c3d7bdfa8002e03fe260a1023351e0ea4598032022b68dd6e3
+    profiles: [provision]
+    entrypoint: [sh, /etc/aelev/prepare-database-identity.sh]
+    network_mode: none
+    user: "0:0"
+    read_only: true
+    restart: "no"
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - type: bind
+        source: ${AELEV_DSC_DATABASE_SERVER_SECRET_ROOT:?set Scope database server identity directory}
+        target: /run/secrets/database-server-source
+        read_only: true
+        bind: {create_host_path: false}
+      - discovery-scope-database-identity:/run/secrets/database-server
+    configs:
+      - source: discovery-scope-database-identity-preparer
+        target: /etc/aelev/prepare-database-identity.sh
+
+  discovery-scope-database:
+    networks: !override [discovery-scope-database-network]
+    command:
+      - postgres
+      - -c
+      - listen_addresses=*
+      - -c
+      - ssl=on
+      - -c
+      - ssl_min_protocol_version=TLSv1.2
+      - -c
+      - ssl_cert_file=/run/secrets/database-server/server.crt
+      - -c
+      - ssl_key_file=/run/secrets/database-server/server.key
+      - -c
+      - ssl_ca_file=/run/secrets/database-server/ca.crt
+      - -c
+      - hba_file=/etc/aelev/database-network.pg_hba.conf
+    environment:
+      POSTGRES_DB: ${AELEV_DSC_DATABASE_NAME:-discovery_scope}
+      POSTGRES_USER: ${AELEV_DSC_DATABASE_USER:-discovery_scope}
+      POSTGRES_PASSWORD_FILE: /run/secrets/discovery-scope-database-password
+    ports:
+      - target: 5432
+        published: "${AELEV_DSC_DATABASE_PUBLIC_PORT:?set published Scope database port}"
+        host_ip: ${AELEV_DSC_DATABASE_BIND_ADDRESS:?set explicit Scope database bind address}
+        protocol: tcp
+    secrets: [discovery-scope-database-password]
+    volumes: !override
+      - discovery-scope-database-data:/var/lib/postgresql/data
+      - type: volume
+        source: discovery-scope-database-identity
+        target: /run/secrets/database-server
+        read_only: true
+    configs:
+      - source: discovery-scope-database-network-hba
+        target: /etc/aelev/database-network.pg_hba.conf
+
+secrets:
+  discovery-scope-database-password:
+    file: ${AELEV_DSC_DATABASE_SERVER_PASSWORD_SOURCE:?set test server password file}
+
+configs:
+  discovery-scope-database-identity-preparer:
+    file: ./test/database-network/prepare-server-identity.sh
+  discovery-scope-database-network-hba:
+    file: ./test/database-network/pg_hba.conf
+
+volumes:
+  discovery-scope-database-identity: {}

@@ -2,6 +2,7 @@ name: ${AELEV_PMS_COMPOSE_PROJECT:?set AELEV_PMS_COMPOSE_PROJECT in the PMS .env
 
 x-environment: &environment
   AELEV_PMS_ENVIRONMENT: ${AELEV_PMS_ENVIRONMENT:?set PMS environment}
+  AELEV_PMS_DATABASE_URL_FILE: ${AELEV_PMS_DATABASE_URL_FILE:-}
   AELEV_PMS_DATABASE_HOST: ${AELEV_PMS_DATABASE_HOST:?set PMS database host}
   AELEV_PMS_DATABASE_PORT: ${AELEV_PMS_DATABASE_PORT:?set PMS database port}
   AELEV_PMS_DATABASE_NAME: ${AELEV_PMS_DATABASE_NAME:?set PMS database name}
@@ -125,7 +126,7 @@ services:
       timeout: 3s
       retries: 20
     restart: ${AELEV_PMS_DATABASE_RESTART_POLICY:-no}
-    labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
+    labels: {io.aelev.recovery.registration: unguarded-automatic-v1, io.aelev.deployment.scope: quickstart}
     mem_limit: 512m
 
   policy-management-migrator:

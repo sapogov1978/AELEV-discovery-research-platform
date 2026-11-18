@@ -7,7 +7,8 @@ import stat
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from sqlalchemy import URL
+from sqlalchemy import URL, make_url
+from sqlalchemy.exc import ArgumentError
 
 
 def required(name: str) -> str:
@@ -22,13 +23,46 @@ def required(name: str) -> str:
 
 def database_url() -> URL:
     """Build the owned PostgreSQL URL from PMS-prefixed settings."""
+    if os.environ.get("AELEV_PMS_DATABASE_URL_FILE", "").strip():
+        path = secure_file("AELEV_PMS_DATABASE_URL_FILE", private=True)
+        try:
+            url = make_url(Path(path).read_text(encoding="utf-8").strip())
+        except (ArgumentError, ValueError, OSError, UnicodeError):
+            raise RuntimeError("PMS_DATABASE_URL_INVALID") from None
+        if (
+            url.drivername != "postgresql+psycopg"
+            or url.username
+            != os.environ.get("AELEV_PMS_DATABASE_USER", "policy_management")
+            or url.database
+            != os.environ.get("AELEV_PMS_DATABASE_NAME", "policy_management")
+            or not (url.host or url.query.get("host"))
+        ):
+            raise RuntimeError("PMS_DATABASE_URL_INVALID")
+        if url.query.get("sslmode") != "verify-full":
+            raise RuntimeError("PMS_DATABASE_TLS_REQUIRED")
+        if url.query.get("target_session_attrs") != "read-write":
+            raise RuntimeError("PMS_DATABASE_WRITER_SELECTION_REQUIRED")
+        for parameter in ("sslrootcert", "sslcert", "sslkey"):
+            filename = url.query.get(parameter)
+            if not isinstance(filename, str) or not Path(filename).is_file():
+                raise RuntimeError("PMS_DATABASE_TLS_FILE_INVALID")
+            if (
+                parameter == "sslkey"
+                and stat.S_IMODE(Path(filename).stat().st_mode) & 0o077
+            ):
+                raise RuntimeError("PMS_DATABASE_TLS_KEY_EXPOSED")
+        return url
     password_path = Path(required("AELEV_PMS_DATABASE_PASSWORD_FILE"))
     password = password_path.read_text(encoding="utf-8").strip()
     if not password:
         raise RuntimeError("PMS_DATABASE_PASSWORD_EMPTY")
     query = {"sslmode": required("AELEV_PMS_DATABASE_SSLMODE")}
-    if required("AELEV_PMS_ENVIRONMENT") != "local":
+    if (
+        required("AELEV_PMS_ENVIRONMENT") != "local"
+        or query["sslmode"] == "verify-full"
+    ):
         query.update(
+            target_session_attrs="read-write",
             sslrootcert=secure_file("AELEV_PMS_DATABASE_CA_FILE"),
             sslcert=secure_file("AELEV_PMS_DATABASE_CLIENT_CERT_FILE"),
             sslkey=secure_file("AELEV_PMS_DATABASE_CLIENT_KEY_FILE", private=True),

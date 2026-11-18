@@ -1,12 +1,12 @@
 flowchart LR
     Operator["Оператор исследования"] -->|OIDC HTTPS| API["Policy Management API"]
-    API --> Policy[("Versioned policy store")]
+    API -->|PostgreSQL mTLS, explicit endpoint| Policy[("Versioned policy store")]
     Policy --> Outbox[("Transactional outbox")]
     Outbox -->|policy events| Kafka["Kafka"]
     Policy --> TranslationRequest["Translation request publisher"]
     TranslationRequest -->|Kafka| Translator["Translator Service"]
     Translator -->|Kafka results| TranslationConsumer["Translation result consumer"]
-    TranslationConsumer --> Policy
+    TranslationConsumer -->|PostgreSQL mTLS| Policy
     API --> UI["Owner UI"]
     Policy --> Status["Platform UI status publisher"]
     API --> Telemetry["Telemetry sender"]

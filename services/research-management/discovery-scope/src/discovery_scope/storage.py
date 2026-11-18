@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import os
+import stat
+from pathlib import Path
 from typing import Any, cast
-from urllib.parse import quote
 
-from sqlalchemy import Engine, create_engine, text
+from sqlalchemy import URL, Engine, create_engine, make_url, text
+from sqlalchemy.exc import ArgumentError
 
 from .contracts import (
     ADMITTED_TOPIC,
@@ -36,24 +38,87 @@ HEAD = "20261029_0002"
 
 
 def database_url() -> str:
+    filename = os.environ.get("AELEV_DSC_DATABASE_URL_FILE", "").strip()
     direct = os.environ.get("AELEV_DSC_DATABASE_URL", "").strip()
+    if filename:
+        path = Path(filename)
+        if not path.is_file() or stat.S_IMODE(path.stat().st_mode) & 0o077:
+            raise ValueError("DSC_DATABASE_CREDENTIALS_INVALID")
+        try:
+            direct = path.read_text(encoding="utf-8").strip()
+        except (OSError, UnicodeError):
+            raise ValueError("DSC_DATABASE_CREDENTIALS_INVALID") from None
     password_file = os.environ.get("AELEV_DSC_DATABASE_PASSWORD_FILE", "")
     if direct:
-        value = direct
+        try:
+            url = make_url(direct)
+        except (ArgumentError, ValueError):
+            raise ValueError("DSC_DATABASE_URL_INVALID") from None
     elif password_file:
         with open(password_file, encoding="utf-8") as stream:
             password = stream.read().strip()
         if not password or len(password) > 512:
             raise ValueError("DSC_DATABASE_PASSWORD_INVALID")
-        user = quote(os.environ.get("AELEV_DSC_DATABASE_USER", "discovery_scope"))
-        host = os.environ.get("AELEV_DSC_DATABASE_HOST", "discovery-scope-database")
-        name = quote(os.environ.get("AELEV_DSC_DATABASE_NAME", "discovery_scope"))
-        value = f"postgresql+psycopg://{user}:{quote(password)}@{host}:5432/{name}"
+        try:
+            port = int(os.environ.get("AELEV_DSC_DATABASE_PORT", "5432"))
+        except ValueError as error:
+            raise ValueError("DSC_DATABASE_PORT_INVALID") from error
+        if not 1 <= port <= 65535:
+            raise ValueError("DSC_DATABASE_PORT_INVALID")
+        query = {"sslmode": os.environ.get("AELEV_DSC_DATABASE_SSLMODE", "prefer")}
+        if (
+            os.environ.get("AELEV_DSC_ENVIRONMENT", "local") != "local"
+            or query["sslmode"] == "verify-full"
+        ):
+            query["target_session_attrs"] = "read-write"
+        for parameter, suffix in (
+            ("sslrootcert", "CA_FILE"),
+            ("sslcert", "CLIENT_CERT_FILE"),
+            ("sslkey", "CLIENT_KEY_FILE"),
+        ):
+            if value := os.environ.get(f"AELEV_DSC_DATABASE_{suffix}", "").strip():
+                query[parameter] = value
+        url = URL.create(
+            "postgresql+psycopg",
+            username=os.environ.get("AELEV_DSC_DATABASE_USER", "discovery_scope"),
+            password=password,
+            host=os.environ.get("AELEV_DSC_DATABASE_HOST", "discovery-scope-database"),
+            port=port,
+            database=os.environ.get("AELEV_DSC_DATABASE_NAME", "discovery_scope"),
+            query=query,
+        )
     else:
-        value = ""
-    if not value.startswith("postgresql+psycopg://"):
         raise ValueError("DSC_DATABASE_URL_INVALID")
-    return value
+    if url.drivername != "postgresql+psycopg":
+        raise ValueError("DSC_DATABASE_URL_INVALID")
+    if filename:
+        if url.username != os.environ.get(
+            "AELEV_DSC_DATABASE_USER", "discovery_scope"
+        ) or url.database != os.environ.get(
+            "AELEV_DSC_DATABASE_NAME", "discovery_scope"
+        ):
+            raise ValueError("DSC_DATABASE_URL_INVALID")
+        if url.query.get("target_session_attrs") != "read-write":
+            raise ValueError("DSC_DATABASE_WRITER_SELECTION_REQUIRED")
+    if (
+        filename
+        or os.environ.get("AELEV_DSC_ENVIRONMENT", "local") != "local"
+        or url.query.get("sslmode") == "verify-full"
+    ):
+        if url.query.get("sslmode") != "verify-full" or not (
+            url.host or url.query.get("host")
+        ):
+            raise ValueError("DSC_DATABASE_TLS_REQUIRED")
+        for parameter in ("sslrootcert", "sslcert", "sslkey"):
+            value = url.query.get(parameter)
+            if not isinstance(value, str) or not value or not Path(value).is_file():
+                raise ValueError("DSC_DATABASE_TLS_FILE_INVALID")
+            if (
+                parameter == "sslkey"
+                and stat.S_IMODE(Path(value).stat().st_mode) & 0o077
+            ):
+                raise ValueError("DSC_DATABASE_TLS_KEY_EXPOSED")
+    return url.render_as_string(hide_password=False)
 
 
 class Repository:
@@ -223,8 +288,7 @@ class Repository:
                 return response
             revision = cast(int, state["scope_revision"]) + 1
             list_changed = (
-                next_digest != state["list_digest"]
-                or state["contract_version"] != 2
+                next_digest != state["list_digest"] or state["contract_version"] != 2
             )
             list_version = cast(int, state["list_version"]) + int(list_changed)
             if list_changed:

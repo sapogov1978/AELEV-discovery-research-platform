@@ -23,10 +23,13 @@ x-identity-secret: &identity-secret
 
 x-runtime-environment: &runtime-environment
   AELEV_DSC_ENVIRONMENT: ${AELEV_DSC_ENVIRONMENT:-local}
+  AELEV_DSC_DATABASE_URL_FILE: ${AELEV_DSC_DATABASE_URL_FILE:-}
   AELEV_DSC_DATABASE_PASSWORD_FILE: /run/secrets/database/password
-  AELEV_DSC_DATABASE_HOST: discovery-scope-database
-  AELEV_DSC_DATABASE_USER: discovery_scope
-  AELEV_DSC_DATABASE_NAME: discovery_scope
+  AELEV_DSC_DATABASE_HOST: ${AELEV_DSC_DATABASE_HOST:-discovery-scope-database}
+  AELEV_DSC_DATABASE_PORT: ${AELEV_DSC_DATABASE_PORT:-5432}
+  AELEV_DSC_DATABASE_USER: ${AELEV_DSC_DATABASE_USER:-discovery_scope}
+  AELEV_DSC_DATABASE_NAME: ${AELEV_DSC_DATABASE_NAME:-discovery_scope}
+  AELEV_DSC_DATABASE_SSLMODE: ${AELEV_DSC_DATABASE_SSLMODE:-prefer}
   AELEV_DSC_KAFKA_BOOTSTRAP_SERVERS: ${AELEV_DSC_KAFKA_BOOTSTRAP_SERVERS:-kafka:9092}
   AELEV_DSC_KAFKA_SECURITY_PROTOCOL: ${AELEV_DSC_KAFKA_SECURITY_PROTOCOL:-PLAINTEXT}
   AELEV_DSC_KAFKA_CA_FILE: /run/secrets/kafka/ca.crt
@@ -87,7 +90,7 @@ services:
     volumes: [*database-secret, discovery-scope-database-data:/var/lib/postgresql/data]
     networks: [discovery-scope-data]
     restart: "no"
-    labels: {io.aelev.recovery.registration: unguarded-automatic-v1}
+    labels: {io.aelev.recovery.registration: unguarded-automatic-v1, io.aelev.deployment.scope: quickstart}
     cap_drop: [ALL]
     cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
     security_opt: [no-new-privileges:true]
