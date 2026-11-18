@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795009924.527656,
-    "seen": 1795010241.326912,
-    "ast_hash": "73f98e77ceefa53acb57bce546222117",
+    "mtime": 1795011426.0820782,
+    "seen": 1795011437.920778,
+    "ast_hash": "2bbfbe3978b9611a7a8597f9eedc335c",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -6823,9 +6823,9 @@
     "semantic_hash": ""
   },
   "deployment-catalog.json": {
-    "mtime": 1795009037.815586,
-    "seen": 1795010241.304043,
-    "ast_hash": "a0d4441bd5cf224b51ad9b4d1e0ba552",
+    "mtime": 1795011426.5431075,
+    "seen": 1795011437.9072902,
+    "ast_hash": "17bd5a85a5815d8726402da22e1a9490",
     "semantic_hash": ""
   },
   "deployment-owners.json": {
@@ -7171,9 +7171,15 @@
     "semantic_hash": ""
   },
   "docs/audit/research-sql-clients-20261118.md": {
-    "mtime": 1795010569.9404476,
-    "seen": 1795010578.4968581,
-    "ast_hash": "6b2c2cd5fc503950e9dd8a25e9527bd2",
+    "mtime": 1795011426.0807352,
+    "seen": 1795011437.924578,
+    "ast_hash": "e2404ede757d91034d6e45441f0177f9",
+    "semantic_hash": ""
+  },
+  "docs/audit/research-sql-profile-dependencies-20261118.json": {
+    "mtime": 1795011336.5091603,
+    "seen": 1795011437.907617,
+    "ast_hash": "240d64e3c2c67851f70d9238d0b35a07",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {

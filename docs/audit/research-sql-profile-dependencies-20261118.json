@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "method": "old and new sources rendered with same Compose CLI; no workload start",
+  "compose_version": "5.3.0",
+  "native_source_commit": "fe8b5444cbfe4687fd8026cc867a516e8a1671fd",
+  "native_report_sha256": "93c7c46e2ac77f3018484d31a5017d454f2dd6ddac3705330508db664fafc9d5",
+  "scope": "SQL dependency resets and explicit replacement of quickstart server profiles",
+  "owners": [
+    {
+      "owner": "policy-management",
+      "checks": [
+        {
+          "role": "policy-management-api",
+          "dependencies_cleared": true,
+          "old_dependencies": [
+            "policy-management-migrator",
+            "policy-management-topic-provisioner"
+          ]
+        },
+        {
+          "role": "policy-management-localization-consumer",
+          "dependencies_cleared": true,
+          "old_dependencies": [
+            "policy-management-migrator",
+            "policy-management-topic-provisioner"
+          ]
+        },
+        {
+          "role": "policy-management-localization-retry",
+          "dependencies_cleared": true,
+          "old_dependencies": [
+            "policy-management-migrator"
+          ]
+        },
+        {
+          "role": "policy-management-migrator",
+          "dependencies_cleared": true,
+          "old_dependencies": [
+            "policy-management-database"
+          ]
+        },
+        {
+          "role": "policy-management-outbox",
+          "dependencies_cleared": true,
+          "old_dependencies": [
+            "policy-management-migrator",
+            "policy-management-topic-provisioner"
+          ]
+        },
+        {
+          "role": "policy-management-translation-consumer",
+          "dependencies_cleared": true,
+          "old_dependencies": [
+            "policy-management-migrator",
+            "policy-management-topic-provisioner"
+          ]
+        }
+      ],
+      "other_runtime_fields_identical": true,
+      "quickstart_disabled_by_default": true,
+      "old_server_profiles": [
+        "quickstart"
+      ]
+    },
+    {
+      "owner": "discovery-scope",
+      "checks": [
+        {
+          "role": "discovery-scope-api",
+          "dependencies_cleared": true,
+          "old_dependencies": [
+            "discovery-scope-migrator"
+          ]
+        },
+        {
+          "role": "discovery-scope-migrator",
+          "dependencies_cleared": true,
+          "old_dependencies": [
+            "discovery-scope-database"
+          ]
+        },
+        {
+          "role": "discovery-scope-outbox",
+          "dependencies_cleared": true,
+          "old_dependencies": [
+            "discovery-scope-database",
+            "discovery-scope-migrator"
+          ]
+        }
+      ],
+      "other_runtime_fields_identical": true,
+      "quickstart_disabled_by_default": true,
+      "old_server_profiles": [
+        "ui",
+        "quickstart"
+      ]
+    }
+  ],
+  "sources": {
+    "services/research-management/policy-management/deployment/compose.database-network.yml": "3a7ba3275636ef0fba06bf49e4b65ec0e7065c07c5d5f8d2d612ef7b59681c7e",
+    "services/research-management/discovery-scope/deployment/compose.database-network.yml": "232c11f8731772ab8767055154f867c5a37d35a298b324cb63f494a5f02daa8f"
+  }
+}

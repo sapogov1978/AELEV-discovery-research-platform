@@ -16,9 +16,9 @@
     "services/discovery-engine/deep-screening/deployment/compose.compute-client.spire.yml": "4bc21ee75540d035711d8598befaa5f7f3fc4206a4bc3f36832a725a60329322",
     "services/discovery-engine/zone-ingestion/compose.yml": "8967275e609335309292eef41aa1e74ac5d745dd8a549646a65ef1b9d02a72c5",
     "services/research-management/discovery-scope/compose.yml": "e07a34143ddab7396ee7ba4c909976669b0b7944135cf45635634e5f69227b3e",
-    "services/research-management/discovery-scope/deployment/compose.database-network.yml": "a23137a91d06d088679d0dd2076754abdd696802fbdc01b57310bcba918d79fd",
+    "services/research-management/discovery-scope/deployment/compose.database-network.yml": "232c11f8731772ab8767055154f867c5a37d35a298b324cb63f494a5f02daa8f",
     "services/research-management/policy-management/compose.yml": "45aee75d268903732d6e39de195244e748d9219436c1cddec59072aec0aefcef",
-    "services/research-management/policy-management/deployment/compose.database-network.yml": "318a2a0a0dd09c54700ce5679a2bedb011ab261df1778b7b6a036f04f163dd46"
+    "services/research-management/policy-management/deployment/compose.database-network.yml": "3a7ba3275636ef0fba06bf49e4b65ec0e7065c07c5d5f8d2d612ef7b59681c7e"
   },
   "roles": [
     {

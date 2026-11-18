@@ -1,7 +1,6 @@
 # Production SQL client for the existing HA capability; no local SQL server.
 x-network-database-client: &network-database-client
   networks: [policy-management-database-network]
-  depends_on: !reset {}
   environment:
     AELEV_PMS_DATABASE_URL_FILE: /run/secrets/database-client/url
     AELEV_PMS_DATABASE_SSLMODE: verify-full
@@ -13,7 +12,7 @@ x-network-database-client: &network-database-client
 
 services:
   policy-management-database:
-    profiles: [quickstart]
+    profiles: !override [quickstart]
 
   policy-management-database-client-identity-preparer:
     image: ${AELEV_PMS_IMAGE:?set exact owner application image}
@@ -42,26 +41,32 @@ services:
 
   policy-management-migrator:
     <<: *network-database-client
+    depends_on: !reset {}
     secrets: !override []
 
   policy-management-api:
     <<: *network-database-client
+    depends_on: !reset {}
     secrets: !override [oidc-ca]
 
   policy-management-localization-consumer:
     <<: *network-database-client
+    depends_on: !reset {}
     secrets: !override [kafka-ca, kafka-client-cert, kafka-client-key]
 
   policy-management-translation-consumer:
     <<: *network-database-client
+    depends_on: !reset {}
     secrets: !override [kafka-ca, kafka-client-cert, kafka-client-key]
 
   policy-management-localization-retry:
     <<: *network-database-client
+    depends_on: !reset {}
     secrets: !override []
 
   policy-management-outbox:
     <<: *network-database-client
+    depends_on: !reset {}
     secrets: !override [kafka-ca, kafka-client-cert, kafka-client-key]
 
 configs:

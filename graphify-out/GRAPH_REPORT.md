@@ -1,7 +1,7 @@
 # Graph Report - installer-source  (2026-11-18)
 
 ## Corpus Check
-- 1185 files · ~753,292 words
+- 1186 files · ~753,703 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 151 file(s) not represented in the graph (top: (none) 38, .whl 22, .mmd 19)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `024d600a`
+- Built from commit: `fe8b5444`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2860,13 +2860,13 @@ Nodes (3): Graphify, Repository Instructions, RMS Memory MCP Guide
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `site_id()` connect `site_id` to `target_id`, `.replace`, `ADR-0142: Advance Screening публикует принятие сайта без выбора получателя`, `Внутренние события`, `История advance-screening`?**
-  _High betweenness centrality (0.037) - this node is a cross-community bridge._
+- **Why does `event_id()` connect `.replace` to `json`, `Connection`, `ADR-0051: Ограниченное хранение нормализованных ревизий зон`?**
+  _High betweenness centrality (0.036) - this node is a cross-community bridge._
 - **What connects `aelev-advance-screening`, `aelev-base-screening`, `aelev-deep-screening` to the rest of the system?**
   _52 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `ConflictError` be split into smaller, more focused modules?**
   _Cohesion score 0.05480277024992472 - nodes in this community are weakly interconnected._
-- **Why does `event_id()` connect `.replace` to `json`, `Connection`, `ADR-0051: Ограниченное хранение нормализованных ревизий зон`?**
+- **Why does `site_id()` connect `site_id` to `target_id`, `.replace`, `ADR-0142: Advance Screening публикует принятие сайта без выбора получателя`, `Внутренние события`, `История advance-screening`?**
   _High betweenness centrality (0.036) - this node is a cross-community bridge._
 - **Should `test_delta_runtime.py` be split into smaller, more focused modules?**
   _Cohesion score 0.07727272727272727 - nodes in this community are weakly interconnected._

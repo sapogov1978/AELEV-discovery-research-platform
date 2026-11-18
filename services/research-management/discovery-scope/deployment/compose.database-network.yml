@@ -1,7 +1,6 @@
 # Production SQL client for the existing HA capability; no local SQL server.
 x-network-database-client: &network-database-client
   networks: [discovery-scope-database-network]
-  depends_on: !reset {}
   environment:
     AELEV_DSC_DATABASE_URL_FILE: /run/secrets/database/url
     AELEV_DSC_DATABASE_SSLMODE: verify-full
@@ -13,7 +12,7 @@ x-network-database-client: &network-database-client
 
 services:
   discovery-scope-database:
-    profiles: [quickstart]
+    profiles: !override [quickstart]
 
   discovery-scope-database-client-identity-preparer:
     image: ${AELEV_DSC_IMAGE:?set exact owner application image}
@@ -42,12 +41,15 @@ services:
 
   discovery-scope-migrator:
     <<: *network-database-client
+    depends_on: !reset {}
 
   discovery-scope-api:
     <<: *network-database-client
+    depends_on: !reset {}
 
   discovery-scope-outbox:
     <<: *network-database-client
+    depends_on: !reset {}
 
 configs:
   discovery-scope-database-client-identity-preparer:
