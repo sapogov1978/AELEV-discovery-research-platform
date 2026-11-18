@@ -20,7 +20,7 @@ if not database_url_file:
 database_url = Path(database_url_file).read_text(encoding="utf-8").strip()
 if not database_url:
     raise RuntimeError("AELEV_ZIS_DATABASE_URL_FILE is empty")
-config.set_main_option("sqlalchemy.url", database_url)
+config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
 
 
 def run_migrations_offline() -> None:

@@ -1,5 +1,7 @@
 # Нормативная спецификация policy-management
 
+При передаче SQL DSN в Alembic мигратор экранирует литеральный `%` только для `Config.set_main_option`, согласно [контракту Alembic](https://alembic.sqlalchemy.org/en/latest/api/config.html#alembic.config.Config.set_main_option). После интерполяции драйвер получает исходное URL-кодирование credentials и TLS-путей; сам DSN, пароль, endpoints и SQL-права не изменяются. Это не новая миграция схемы или разрешение запуска рабочих процессов.
+
 ## Локальный прогресс и допуск выпуска
 
 Полный локальный и распределённый SQL client объявлен в `deployment/compose.database-network.yml` и подключается к существующей инфраструктурной HA-capability. Собственные database/user, migrations и canonical data остаются у PMS. Файл `url` с полным multi-host DSN, CA и клиентской парой подготавливается отдельно для каждой инкарнации в её нативный read-only том с UID `10001`. Файловый DSN требует `verify-full`, `target_session_attrs=read-write`, правильного SQL-владельца и закрытых файлов; ошибочный файл не вызывает fallback. Одиночная БД quickstart исключена из полного каталога явной scope label; `test/compose.database-tls.yml` остаётся только транспортной фикстурой. Миграция, readiness, issuer/lifecycle и recovery имеют отдельные gates.

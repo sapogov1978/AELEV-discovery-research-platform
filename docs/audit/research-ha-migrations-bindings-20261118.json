@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "base_drp_commit": "8055dbd249af95445aa2e0dbe1342684fa127714",
+  "infrastructure_source": "2d597d875cc868dfd3adee91dcaf9a177a2e96d8",
+  "native_report_sha256": "7de34beff8953671244d894f9f0709d608c0013f914abe738000ffe46f41eaa2",
+  "runtime_source_hashes": {
+    "services/research-management/policy-management/alembic/env.py": "9a14ca3ebf3b5b2deb2607304c8e34e0dcb02312e72147713abc1dd6e42d9f67",
+    "services/research-management/discovery-scope/alembic/env.py": "2695395b3ea5f812e4d0bb05f8d018a45fba45b755faa8148f0137e7cc5fe240",
+    "services/discovery-engine/zone-ingestion/alembic/env.py": "b5624cdf308c2b47d8bb03543a0437872f4ae2e13a6e72897f7a3a6932db65f5",
+    "services/discovery-engine/deep-screening/alembic/env.py": "f1f8c8ff8a40915f06a65abb32779e7aa1d79245154409d7cc390bdb7f16589f"
+  },
+  "regression_source_hashes": {
+    "services/research-management/policy-management/tests/test_alembic_url.py": "62db14b5aa3614a5b5789fc8b25e6c6425db8e924b6d03468e73e02160dc1e8b",
+    "services/research-management/discovery-scope/tests/test_alembic_url.py": "62117aa3afb1e8aa04699a12bc059f607b516471b3fc016a4dbb745a99898b2e",
+    "services/discovery-engine/zone-ingestion/test/test_alembic_url.py": "66f438ef7482ffee25935cbd648e79711e5415d2aacca636854e944946092a20",
+    "services/discovery-engine/deep-screening/tests/test_alembic_url.py": "33a7a02ceecacd3a9194f407b31f94897336645a46e5f3752fe623ded7d2ac59"
+  },
+  "native_regression_cases": 12,
+  "before_verification": [
+    {
+      "file": "before-native-deep-screening.log",
+      "sha256": "cd8417e7429fef9e78a99e6ced0b3898f718c479c77cb88d539a07fb9c62c507",
+      "failed_cases": 3,
+      "interpolation_failure": true,
+      "import_failure": false
+    },
+    {
+      "file": "before-native-discovery-scope.log",
+      "sha256": "44b0d005fe977a5740bee3cc2b486c70cc062020a4611b066a591bb85315931f",
+      "failed_cases": 3,
+      "interpolation_failure": true,
+      "import_failure": false
+    },
+    {
+      "file": "before-native-policy-management.log",
+      "sha256": "8e76e5c5ad009f95c5a1bbfe0910e5ca448b257f2debaf28a8936e5dcf42af89",
+      "failed_cases": 3,
+      "interpolation_failure": true,
+      "import_failure": false
+    },
+    {
+      "file": "before-native-zone-ingestion.log",
+      "sha256": "8c3965fd62dcdf7c606378ea0da9b311665d5fd9e6bf2847f51772eb0cd96867",
+      "failed_cases": 3,
+      "interpolation_failure": true,
+      "import_failure": false
+    }
+  ],
+  "negative_guards": [
+    {
+      "case": "wrong-engine",
+      "exit_code": 2,
+      "commands": 1,
+      "docker_mutations": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "occupied-engine",
+      "exit_code": 2,
+      "commands": 5,
+      "docker_mutations": 0,
+      "status": "PASS"
+    }
+  ],
+  "image_transfer": [
+    {
+      "owner": "zone-ingestion",
+      "outer_id": "sha256:722b5a713e009d908d05f216cc05ca9e3d888b7c5a7f119b595496b9668c6441",
+      "inner_id": "sha256:b8d6251a79bcad08d5596eb99111466bdfae9899d3dc5b53b5cc347ab6e61d6a",
+      "config_equal": true,
+      "rootfs_diffids_equal": true,
+      "architecture": "arm64",
+      "os": "linux"
+    },
+    {
+      "owner": "base-screening",
+      "outer_id": "sha256:9d973d047eac3ad281acac409aabf38f32d63954554ba774e2584a1cde79a57f",
+      "inner_id": "sha256:1b83e4c387d0510cda483494c794bcd67b716c199421679fdb4e12363c1d5491",
+      "config_equal": true,
+      "rootfs_diffids_equal": true,
+      "architecture": "arm64",
+      "os": "linux"
+    },
+    {
+      "owner": "advance-screening",
+      "outer_id": "sha256:fca25c5f92058cf5e02be60d0bd048540ddee70bc93b62710e96d482326a89c2",
+      "inner_id": "sha256:7f1dfd016570475816cd590a6c8f660e9984b372fc7e18068be77db836295f89",
+      "config_equal": true,
+      "rootfs_diffids_equal": true,
+      "architecture": "arm64",
+      "os": "linux"
+    },
+    {
+      "owner": "deep-screening",
+      "outer_id": "sha256:bc59e5505b89ededb01ebbfca844847cc5d9037bc3c106713676b5c69630edef",
+      "inner_id": "sha256:2e90bdd4e6dceea2ff697939279415bb9293c9edd1fa09f2bdb79cd8019b029e",
+      "config_equal": true,
+      "rootfs_diffids_equal": true,
+      "architecture": "arm64",
+      "os": "linux"
+    },
+    {
+      "owner": "policy-management",
+      "outer_id": "sha256:13c52cc1a778357345aa3ef1de84cdc20a91eebacb78aebe8fe3fb4fc13f276c",
+      "inner_id": "sha256:2a68c99be02acdbcc694256a17aad86f4a737f72be3d64b572f3a3cbaca92a61",
+      "config_equal": true,
+      "rootfs_diffids_equal": true,
+      "architecture": "arm64",
+      "os": "linux"
+    },
+    {
+      "owner": "discovery-scope",
+      "outer_id": "sha256:adac3b2e66da8e0c453ff6ffc3d536cd515f8868b203c703e4e57c400c878b35",
+      "inner_id": "sha256:c2eb2eac695ee92ccd5549b12114368be81b9aa59921a4e01f25fd319494b5eb",
+      "config_equal": true,
+      "rootfs_diffids_equal": true,
+      "architecture": "arm64",
+      "os": "linux"
+    }
+  ],
+  "private_command_log_sha256": "3e729116b4813591d2d4555bd4470ae6be8cb244f78dd19d628732d9dcd8268f",
+  "source_hashes_sha256": "a3d507a2309f761d11a7e0d2ac3e5a9e1d3d9a08bfd4235f143ac45dd907c8ba",
+  "qualifier_sha256": "daf2a738cfef6cce367d27c3d0f0bca902eb3a159d344af15ecb4ddc43a0daf4",
+  "whole_platform_admission": false,
+  "public_release_published": false,
+  "final_native_regression": [
+    {
+      "phase": "before-final",
+      "owner": "policy-management",
+      "image": "sha256:13c52cc1a778357345aa3ef1de84cdc20a91eebacb78aebe8fe3fb4fc13f276c",
+      "expected_failure": true,
+      "status": "PASS",
+      "summary": [
+        "3 failed in 0.85s"
+      ]
+    },
+    {
+      "phase": "before-final",
+      "owner": "discovery-scope",
+      "image": "sha256:adac3b2e66da8e0c453ff6ffc3d536cd515f8868b203c703e4e57c400c878b35",
+      "expected_failure": true,
+      "status": "PASS",
+      "summary": [
+        "3 failed in 0.67s"
+      ]
+    },
+    {
+      "phase": "before-final",
+      "owner": "zone-ingestion",
+      "image": "sha256:722b5a713e009d908d05f216cc05ca9e3d888b7c5a7f119b595496b9668c6441",
+      "expected_failure": true,
+      "status": "PASS",
+      "summary": [
+        "3 failed in 0.64s"
+      ]
+    },
+    {
+      "phase": "before-final",
+      "owner": "deep-screening",
+      "image": "sha256:bc59e5505b89ededb01ebbfca844847cc5d9037bc3c106713676b5c69630edef",
+      "expected_failure": true,
+      "status": "PASS",
+      "summary": [
+        "3 failed in 0.67s"
+      ]
+    },
+    {
+      "phase": "after-final",
+      "owner": "policy-management",
+      "image": "sha256:13c52cc1a778357345aa3ef1de84cdc20a91eebacb78aebe8fe3fb4fc13f276c",
+      "expected_failure": false,
+      "status": "PASS",
+      "summary": [
+        "3 passed in 0.45s"
+      ]
+    },
+    {
+      "phase": "after-final",
+      "owner": "discovery-scope",
+      "image": "sha256:adac3b2e66da8e0c453ff6ffc3d536cd515f8868b203c703e4e57c400c878b35",
+      "expected_failure": false,
+      "status": "PASS",
+      "summary": [
+        "3 passed in 0.68s"
+      ]
+    },
+    {
+      "phase": "after-final",
+      "owner": "zone-ingestion",
+      "image": "sha256:722b5a713e009d908d05f216cc05ca9e3d888b7c5a7f119b595496b9668c6441",
+      "expected_failure": false,
+      "status": "PASS",
+      "summary": [
+        "3 passed in 0.70s"
+      ]
+    },
+    {
+      "phase": "after-final",
+      "owner": "deep-screening",
+      "image": "sha256:bc59e5505b89ededb01ebbfca844847cc5d9037bc3c106713676b5c69630edef",
+      "expected_failure": false,
+      "status": "PASS",
+      "summary": [
+        "3 passed in 0.59s"
+      ]
+    }
+  ],
+  "engine_cleanup": {
+    "removed_imported_images": [
+      "sha256:1b83e4c387d0510cda483494c794bcd67b716c199421679fdb4e12363c1d5491",
+      "sha256:2a68c99be02acdbcc694256a17aad86f4a737f72be3d64b572f3a3cbaca92a61",
+      "sha256:2e90bdd4e6dceea2ff697939279415bb9293c9edd1fa09f2bdb79cd8019b029e",
+      "sha256:7f1dfd016570475816cd590a6c8f660e9984b372fc7e18068be77db836295f89",
+      "sha256:b8d6251a79bcad08d5596eb99111466bdfae9899d3dc5b53b5cc347ab6e61d6a",
+      "sha256:c2eb2eac695ee92ccd5549b12114368be81b9aa59921a4e01f25fd319494b5eb"
+    ],
+    "original_images_restored": 57,
+    "containers": 0,
+    "volumes": 0,
+    "networks": 3,
+    "foreign_resources_removed": false
+  },
+  "outer_preservation": {
+    "preserved_original_containers": 159,
+    "foreign_or_working_container_changes": 0,
+    "new_outer_containers_remaining": 0,
+    "own_engine": "stopped",
+    "own_engine_id": "b7e947128ee287323fb0918c6f808470fe57b211200f4f1d19e2e50ec416ed0d"
+  }
+}

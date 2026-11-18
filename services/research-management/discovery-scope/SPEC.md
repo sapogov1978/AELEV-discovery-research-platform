@@ -1,5 +1,7 @@
 # Спецификация сервиса «Область исследования»
 
+При передаче SQL DSN в Alembic мигратор экранирует литеральный `%` только для `Config.set_main_option`, согласно [контракту Alembic](https://alembic.sqlalchemy.org/en/latest/api/config.html#alembic.config.Config.set_main_option). После интерполяции драйвер получает исходное URL-кодирование credentials и TLS-путей; сам DSN, пароль, endpoints и SQL-права не изменяются. Это не новая миграция схемы или разрешение запуска рабочих процессов.
+
 ## Граница владельца
 
 `discovery-scope` является самостоятельным владельцем текущего режима, неизменяемых редакций пользовательского списка, аудита команд и transactional outbox. По [ADR-0176](../../../docs/adr/20261029-0176-research-management-composition.md) его поставка физически включается рядом с `policy-management` в группу «Управление исследованием» без общей БД, редакции или backend. Discovery Engine не включает этот сервис; Deep Screening не читает его PostgreSQL и применяет только события Kafka.

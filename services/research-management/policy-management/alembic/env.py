@@ -10,7 +10,9 @@ from alembic import context
 from policy_management.environment import database_url
 
 config = context.config
-config.set_main_option("sqlalchemy.url", database_url().render_as_string(False))
+config.set_main_option(
+    "sqlalchemy.url", database_url().render_as_string(False).replace("%", "%%")
+)
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 

@@ -14,7 +14,7 @@ configuration = context.config
 if configuration.config_file_name is not None:
     fileConfig(configuration.config_file_name)
 if configuration.attributes.get("connection") is None:
-    configuration.set_main_option("sqlalchemy.url", database_url())
+    configuration.set_main_option("sqlalchemy.url", database_url().replace("%", "%%"))
 
 
 def run_migrations_offline() -> None:

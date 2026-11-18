@@ -1,5 +1,7 @@
 # Спецификация реализации Zone Ingestion
 
+При передаче SQL DSN в Alembic мигратор экранирует литеральный `%` только для `Config.set_main_option`, согласно [контракту Alembic](https://alembic.sqlalchemy.org/en/latest/api/config.html#alembic.config.Config.set_main_option). После интерполяции драйвер получает исходное URL-кодирование credentials и TLS-путей; сам DSN, пароль, endpoints и SQL-права не изменяются. Это не новая миграция схемы или разрешение запуска рабочих процессов.
+
 ## Локальная живость и конечное восстановление
 
 Docker-пробы API, worker, publisher и temporary-zone-consumer выполняют `python -S /opt/aelev/src/zone_ingestion/local_health.py`. Проба импортирует только `os`/`time`, читает атомарный сигнал из собственного tmpfs и проверяет owner-header, роль/слот, PID, идентичности процесса и нити по Linux `/proc`, права/владельца файла и ограниченный возраст монотонного времени. SQL, HTTP, драйверы, приложение и проверка зависимостей в пробе не запускаются. `/healthz` API остаётся живостью цикла событий, `/readyz` отдельно проверяет собственную PostgreSQL; локальный `/healthz` ingress не обращается к API.

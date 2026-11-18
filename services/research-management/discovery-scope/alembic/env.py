@@ -10,7 +10,7 @@ from discovery_scope.storage import database_url
 configuration = context.config
 if configuration.config_file_name is not None:
     fileConfig(configuration.config_file_name)
-configuration.set_main_option("sqlalchemy.url", database_url())
+configuration.set_main_option("sqlalchemy.url", database_url().replace("%", "%%"))
 
 
 def run_migrations_online() -> None:
