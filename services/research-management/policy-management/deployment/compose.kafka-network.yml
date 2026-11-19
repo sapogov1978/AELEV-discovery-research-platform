@@ -1,0 +1,86 @@
+# Owner-local identity handoff; select explicitly with the canonical compose.yml.
+x-kafka-preparer: &kafka-preparer
+  labels:
+    io.aelev.deployment.recipe-inputs: '["compose.yml"]'
+  image: ${AELEV_PMS_IMAGE:?set exact owner application image}
+  profiles: [provision]
+  entrypoint: [python, /etc/aelev/prepare_kafka_identity.py]
+  user: "0:0"
+  network_mode: none
+  read_only: true
+  restart: "no"
+  cap_drop: [ALL]
+  cap_add: [CHOWN, DAC_OVERRIDE, FOWNER]
+  security_opt: [no-new-privileges:true]
+  configs:
+    - source: policy-management-kafka-identity-preparer
+      target: /etc/aelev/prepare_kafka_identity.py
+
+x-kafka-client: &kafka-client
+  environment:
+    AELEV_PMS_KAFKA_CA_FILE: /run/secrets/kafka-runtime/ca.crt
+    AELEV_PMS_KAFKA_CLIENT_CERT_FILE: /run/secrets/kafka-runtime/client.crt
+    AELEV_PMS_KAFKA_CLIENT_KEY_FILE: /run/secrets/kafka-runtime/client.key
+  volumes:
+    - type: volume
+      source: policy-management-kafka-runtime-identity
+      target: /run/secrets/kafka-runtime
+      read_only: true
+  secrets: !override []
+
+services:
+  policy-management-kafka-admin-identity-preparer:
+    <<: *kafka-preparer
+    environment:
+      AELEV_PMS_KAFKA_IDENTITY_PURPOSE: admin
+    volumes:
+      - type: bind
+        source: ${AELEV_PMS_KAFKA_ADMIN_SECRET_ROOT:?set this instance's Kafka admin source directory}
+        target: /run/secrets/kafka-source
+        read_only: true
+        bind: {create_host_path: false}
+      - policy-management-kafka-admin-identity:/run/secrets/kafka-identity
+
+  policy-management-kafka-runtime-identity-preparer:
+    <<: *kafka-preparer
+    environment:
+      AELEV_PMS_KAFKA_IDENTITY_PURPOSE: runtime
+    volumes:
+      - type: bind
+        source: ${AELEV_PMS_KAFKA_SECRET_ROOT:?set this instance's Kafka runtime source directory}
+        target: /run/secrets/kafka-source
+        read_only: true
+        bind: {create_host_path: false}
+      - policy-management-kafka-runtime-identity:/run/secrets/kafka-identity
+
+  policy-management-topic-provisioner:
+    environment:
+      AELEV_PMS_KAFKA_ADMIN_CA_FILE: /run/secrets/kafka-admin/ca.crt
+      AELEV_PMS_KAFKA_ADMIN_CLIENT_CERT_FILE: /run/secrets/kafka-admin/client.crt
+      AELEV_PMS_KAFKA_ADMIN_CLIENT_KEY_FILE: /run/secrets/kafka-admin/client.key
+    secrets: !override []
+    volumes:
+      - type: volume
+        source: policy-management-kafka-admin-identity
+        target: /run/secrets/kafka-admin
+        read_only: true
+
+  policy-management-localization-consumer:
+    <<: *kafka-client
+    secrets: !override []
+
+  policy-management-translation-consumer:
+    <<: *kafka-client
+    secrets: !override []
+
+  policy-management-outbox:
+    <<: *kafka-client
+    secrets: !override []
+
+configs:
+  policy-management-kafka-identity-preparer:
+    file: ./deployment/prepare_kafka_identity.py
+
+volumes:
+  policy-management-kafka-admin-identity: {}
+  policy-management-kafka-runtime-identity: {}

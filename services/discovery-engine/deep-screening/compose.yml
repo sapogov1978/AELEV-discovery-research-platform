@@ -86,6 +86,7 @@ x-runtime-environment: &runtime-environment
 
 x-runtime: &runtime
   image: ${AELEV_DSS_IMAGE:-aelev/deep-screening:local}
+  group_add: ["${AELEV_DSS_SECRET_GID:?set this node's secret group}"]
   build: .
   profiles: [ui]
   environment: *runtime-environment
@@ -103,6 +104,7 @@ x-runtime: &runtime
 services:
   deep-screening-topic-provisioner:
     image: ${AELEV_DSS_TOPIC_PROVISIONER_IMAGE:?set topic provisioner image}
+    group_add: ["${AELEV_DSS_SECRET_GID:?set this node's secret group}"]
     build: .
     profiles: [provisioning]
     command: [topics]

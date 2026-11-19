@@ -38,6 +38,7 @@ x-runtime-environment: &runtime-environment
 
 x-runtime: &runtime
   image: ${AELEV_DSC_IMAGE:-aelev/discovery-scope:local}
+  group_add: ["${AELEV_DSC_SECRET_GID:?set this node's secret group}"]
   build: .
   profiles: [ui]
   environment: *runtime-environment
@@ -53,6 +54,7 @@ x-runtime: &runtime
 services:
   discovery-scope-topic-provisioner:
     image: ${AELEV_DSC_TOPIC_PROVISIONER_IMAGE:?set topic provisioner image}
+    group_add: ["${AELEV_DSC_SECRET_GID:?set this node's secret group}"]
     build: .
     profiles: [provisioning]
     command: [topics]

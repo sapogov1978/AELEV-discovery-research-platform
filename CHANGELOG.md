@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-11-19 — Six-part production-ready goal
+
+- Общий native Kafka owner workflow завершился PASS за 171.096 с: шесть canonical provisioners, две offline identity-задачи, 21 topic, неизменные IDs/config и восемь task receipts при replay, 12 настоящих ACL denials и отказ на env drift. 174 tools/13 PMS identity tests, 475-file pinned Bandit без расширения baseline, style/types/links/secrets прошли. [Точный отчёт и bindings](docs/audit/owner-kafka-workflow-20261119.md) сохраняют full-runtime/release/E2E flags false; Kafka-фаза пункта 1 закрыта, вся цель ещё не достигнута.
+
+- Закрытые evidence экспортированы до удаления трёх native fixture roots; свой Engine/watchdog остановлены. Внутри восстановлены 0 containers/0 volumes/3 стандартные networks, все 159 остальных внешних контейнеров сохранили прежние image/name/states/StartedAt. Shared Docker, рабочие очереди и данные не переключались.
+
+- Новый Kafka qualification различает неизменяемые прежние effect receipts и свежие read-only plan/workspace observations по действующему API. Сценарий сначала ошибочно сравнивал весь набор квитанций, хотя шесть provisioners, две identity-задачи и topic replay уже прошли; FAIL сохранён. Исправляется только проверочный инструмент: прежние bytes/mtime обязательны, новые task/runtime effect receipts запрещены, число canonical task receipts точное. Runtime SDK и алгоритм replay сохраняются.
+
+- Первый общий Kafka trial прошёл обе новые PMS identity-задачи, затем выявил Compose profile coupling. Третий вариант подхода сохраняет подготовку в явном workflow DAG и удаляет только новые автоматические `depends_on` из network overlay. Проверяется также модель без wildcard profiles; прогноз до коррекции — 10–15 минут. FAIL и cleanup предыдущей попытки сохранены отдельно; успешный результат ещё не заявлен.
+
+- До Kafka workflow native OS preflight подтвердил конфликт operator-owned `0600/0640` и UID `10001`. Второй вариант подхода сохраняет строгие ключи PMS через его отдельные offline admin/runtime identity preparers в явном overlay, а Scope/Deep используют объявленную supplementary secret group. Прогноз дополнения — 30–45 минут плюс полный native workflow; SDK permissions, SQL transport, прикладная логика, stack и действующие установки сохраняются. Результаты полного прохода фиксируются отдельно, без предварительного PASS.
+
+- По новому поручению владельца зафиксированы [шесть результатов и обязательный цикл каждого действия](docs/audit/production-ready-goal-20261119.md): проверка истории, план с официальными/внутренними основаниями и прогнозом, совместная проверка конфликтов/регрессий, до трёх вариантов подхода перед интервью, реализация и зелёная фаза. Ранее полученные component/SQL/SPIRE evidence переиспользуются с прежними точными bindings; физическая многоузловая приёмка остаётся TODO-MVP. Прогноз карты — 10–15 минут, первого native Kafka owner-workflow блока — 60–90 минут. Рабочие установки, очереди, стек и release locks не меняются.
+
 ## 2026-11-18
 
 - Общий owner-build/SQL workflow прошёл native qualification за 268.991 с: 6 builds и replay, 12 private workspaces, 16 canonical tasks и replay, свежие workspace observations, drift refusal, шесть точных migration heads. 170 root tools и 15 PMS runtime/observability tests PASS; старый PMS image воспроизвёл regression. [Отчёт с точными source/image bindings и официальными основаниями](docs/audit/owner-sql-workflow-20261118.md) сохраняет release/runtime admission false. Собственные SQL resources очищены, остальные 159 контейнеров сохранены, тестовый Engine/watchdog остановлены. Новых remote CI/push/publication/RESUME нет.

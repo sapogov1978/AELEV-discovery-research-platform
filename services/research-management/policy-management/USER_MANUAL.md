@@ -1,5 +1,21 @@
 # Руководство оператора policy-management
 
+## Сетевая Kafka и раздельные identities
+
+Для полного owner workflow выберите `compose.yml` и `deployment/compose.kafka-network.yml`; при SQL client deployment добавьте также `deployment/compose.database-network.yml`. Прежний base quickstart без этих overlays сохраняется. В собственном `.env` каждой инкарнации задайте `AELEV_PMS_KAFKA_SECURITY_PROTOCOL=SSL`, достижимый `AELEV_PMS_KAFKA_BOOTSTRAP_SERVERS` и два раздельных входа `AELEV_PMS_KAFKA_ADMIN_SECRET_ROOT`/`AELEV_PMS_KAFKA_SECRET_ROOT`. Каждый содержит только предоставленные PKI `ca.crt`, `client.crt`, `client.key`; admin и runtime получают разные удостоверения и Kafka ACL. Закрытые bytes не передаются в env или аргументах. Kafka DN/hostname/trust и минимальные права проверяются отдельно по [Kafka SSL](https://kafka.apache.org/39/security/encryption-and-authentication-using-ssl/) и [ACL](https://kafka.apache.org/39/security/authorization-and-acls/).
+
+Операторские source files могут оставаться root-owned `0600`. До topic-provisioner выполните только admin preparer; до consumers/outbox — runtime preparer. Общий workflow задаёт эти зависимости явными `needs`, а при ручном выполнении на узле соответствующей инкарнации команды имеют вид:
+
+```sh
+docker compose --env-file .env -f compose.yml -f deployment/compose.kafka-network.yml --profile provision run --rm --no-deps policy-management-kafka-admin-identity-preparer
+docker compose --env-file .env -f compose.yml -f deployment/compose.kafka-network.yml --profile provision run --rm --no-deps policy-management-kafka-runtime-identity-preparer
+docker compose --env-file .env -f compose.yml -f deployment/compose.kafka-network.yml run --rm --no-deps policy-management-topic-provisioner
+```
+
+Preparer без сети проверяет CA и certificate/key pair и устанавливает только свою identity в project-scoped нативный том UID `10001`, `0700/0600`. Рабочий процесс монтирует только свой том read-only, без admin source или CA private key. Нативный volume не разделяется между узлами: новая инкарнация получает собственные source files/project/volume. Повтор сохраняет уже установленный leaf и metadata; смена CA/key/purpose, чужое, частичное или доступное группе состояние требует владельческого handoff и закрыто отклоняется. Удаление тома ради прохождения проверки не является восстановлением. Issuance/renewal/revoke не выполняются этим bootstrap и требуют своих процедур.
+
+Overlay не добавляет автоматические зависимости unprofiled runtime от выключенного `provision`: порядок принадлежит явному deployment workflow. Прогноз реализации, объявленный после native OS preflight, — 30–45 минут; устранения profile coupling — 10–15 минут. [SPEC](SPEC.md#подготовка-kafka-identity) определяет permissions/replay и совместимость с SQL. Подготовка identity и успешный Kafka transport не выдают `RESUME`, source release admission или подтверждение полного предметного E2E.
+
 ## Сетевая PostgreSQL
 
 Полный локальный и распределённый профили подключают SQL-роли к существующему HA-кластеру Platform Infrastructure по [ADR-0098](../../../docs/adr/20261009-0098-clustered-infrastructure-postgresql.md). Владелец сохраняет собственные логическую базу, SQL-роль, миграции, историю и backup; физический кластер и его server-side TLS остаются инфраструктурной capability. [Клиентский рецепт](deployment/compose.database-network.yml) объединяется с `compose.yml` и не создаёт SQL-сервер. Прежняя одиночная БД ограниченного management quickstart не входит в полный каталог размещения.

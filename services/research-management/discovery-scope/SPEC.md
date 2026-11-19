@@ -1,5 +1,7 @@
 # Спецификация сервиса «Область исследования»
 
+Прикладные роли и topic-provisioner сохраняют UID `10001` и получают явно настроенную `AELEV_DSC_SECRET_GID` через [Compose group_add](https://docs.docker.com/reference/compose-file/services/#group_add). Это позволяет читать операторские owner-local `0640` files из read-only secret mounts без запуска приложения root. SQL/сети/commands и ключи других владельцев не меняются. Native preflight воспроизвёл отказ без supplementary group и чтение с ней; прогноз общего handoff исправления — 30–45 минут с проверкой моделей и полного owner workflow.
+
 В полном SQL-профиле мигратор подключается только к `discovery-scope-database-network`; явный `networks: !override` исключает унаследованную Kafka network dependency согласно [правилам Compose merge](https://docs.docker.com/reference/compose-file/merge/). Сети остальных ролей сохраняются. Прогноз поправки после native failure и проверки прежних profiles — 15–20 минут с общим повтором.
 
 Именованная финальная build stage `runtime` совместима с явным target manifest-only owner-build. Сборка без target сохраняет ту же последовательность Dockerfile и runtime configuration; новое имя не меняет принятую base image/dependency line или разрешения процесса.

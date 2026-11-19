@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "raw_result_sha256": "6d692a26d77b9e9f6cf226795421a23dbe55f7dd7977d05321a41a05109e7ba9",
+  "research_source_base": "db06e6f1b18b832a7cf81dd960f70ac714553d13",
+  "infrastructure_source": "9ae915f22f8da12d0146fa05747d0efd439ea14f",
+  "source_release_admission_exercised": false,
+  "exact_qualified_research_files": {
+    "deployment-catalog.json": "a4c3c7e0305775e3a385342a5bdcfe422833b0c79ab55f16b668ecbe8ee5a52d",
+    "tools/qualify_research_kafka_workflow.py": "3ee6a13bdc4a3d91a688f4bd770cb622092986f4cb0ccb3982b1e797e206824b",
+    "tools/qualify_research_sql_workflow.py": "61eb43085f046e6d3c734cadf201b648544d6156431452a40b4a3514aa21476a",
+    "tools/platform_workflow.py": "ca135c8b772bc76fca2651405e32be7d07202641c0792e14fde9e80a1eaca96c",
+    "services/research-management/policy-management/.env.example": "5b09cac591cbe664ff51bafb581f1becdda614e077271f9fedb9382fa9ddf64b",
+    "services/research-management/policy-management/deployment/compose.kafka-network.yml": "feaaf61c339d9de3852db8eb1a833d7b0ffdb3664f1487e0667e8a3aa6062914",
+    "services/research-management/policy-management/deployment/prepare_kafka_identity.py": "1a265f96d80e03e66fedca57bc47e8fff7b5d08ca1151ae1e091a651f7b8716c",
+    "services/research-management/discovery-scope/compose.yml": "3cfe4125926cf434aeb297a58a969ab5fe8d6c3ec9a055f092e767f332825e80",
+    "services/discovery-engine/deep-screening/compose.yml": "c649bc94dd282023f178cd2548baf6b659adafcce996ec4b6848e5932c6ea18a"
+  },
+  "exact_qualified_infrastructure_files": {
+    "kafka/compose.yml": "8548022add6e9ffb9c59576152612025a5578a66da17330b242e01b7fd397d22",
+    "kafka/compose.network.yml": "2231043cede91757d40cb1717509b77d167a40178e34bf4bb46965808a2bf639",
+    "tools/owner_prepare.py": "ad1cdcafaa373d917ea209e8b22f62b1c230bc50e4f8bc2697084904cb749f40",
+    "tools/owner_compose.py": "5cdb00f6f45ee15f96dba1970ee9c5200d885569395299100b8e0bfaee9d9477",
+    "tools/node_execution.py": "29edf82b58966b7133e28e942964cd186308ef25e4c040be4b6aff7c765831a3"
+  },
+  "model_comparison": {
+    "status": "PASS",
+    "group_only_changes": {
+      "discovery-scope": [
+        "discovery-scope-api",
+        "discovery-scope-migrator",
+        "discovery-scope-oidc-provision",
+        "discovery-scope-outbox",
+        "discovery-scope-status-provision",
+        "discovery-scope-status-publisher",
+        "discovery-scope-topic-provisioner"
+      ],
+      "deep-screening": [
+        "deep-screening-consumer",
+        "deep-screening-migrator",
+        "deep-screening-outbox",
+        "deep-screening-topic-provisioner"
+      ]
+    },
+    "unchanged_neighbor_models": 25,
+    "pms_base_profile_identical": true,
+    "pms_sql_kafka_overlay_compatible": true,
+    "pms_new_operation_roles": [
+      "policy-management-kafka-admin-identity-preparer",
+      "policy-management-kafka-runtime-identity-preparer"
+    ],
+    "pms_changed_kafka_roles": [
+      "policy-management-localization-consumer",
+      "policy-management-outbox",
+      "policy-management-topic-provisioner",
+      "policy-management-translation-consumer"
+    ],
+    "sql_and_telemetry_mounts_preserved": true,
+    "runtime_admin_mounts_separated": true,
+    "default_profile_model_valid": true
+  },
+  "native_os_permission_preflight": {
+    "status": "PASS",
+    "native_os_permission_checks": [
+      {
+        "owner": "policy-management",
+        "mode": "0o600",
+        "group_add": [
+          0
+        ],
+        "uid": 10001,
+        "groups": [
+          0,
+          10001
+        ],
+        "readable": false
+      },
+      {
+        "owner": "discovery-scope",
+        "mode": "0o640",
+        "group_add": [],
+        "uid": 10001,
+        "groups": [
+          10001
+        ],
+        "readable": false
+      },
+      {
+        "owner": "discovery-scope",
+        "mode": "0o640",
+        "group_add": [
+          0
+        ],
+        "uid": 10001,
+        "groups": [
+          0,
+          10001
+        ],
+        "readable": true
+      },
+      {
+        "owner": "deep-screening",
+        "mode": "0o640",
+        "group_add": [],
+        "uid": 10001,
+        "groups": [
+          10001
+        ],
+        "readable": false
+      },
+      {
+        "owner": "deep-screening",
+        "mode": "0o640",
+        "group_add": [
+          0
+        ],
+        "uid": 10001,
+        "groups": [
+          0,
+          10001
+        ],
+        "readable": true
+      }
+    ],
+    "actual_credentials_used": false,
+    "inference_requested": false,
+    "queue_resume_issued": false
+  },
+  "tests": {
+    "native_tools": 174,
+    "native_pms_identity": 13,
+    "bandit_version": "1.8.6",
+    "bandit_scanned_files": 475,
+    "bandit_baseline_unchanged": true
+  },
+  "prior_trials": [
+    {
+      "status": "FAIL",
+      "error": "PLATFORM_WORKFLOW_OWNER_STEP_FAILED",
+      "baseline_preserved": true
+    },
+    {
+      "status": "FAIL",
+      "error": "REPLAY_CHANGED_TARGET_RECEIPTS",
+      "baseline_preserved": true
+    }
+  ],
+  "operational_cleanup": {
+    "other_outer_containers_preserved": 159,
+    "original_container_set_preserved": true,
+    "own_engine_stopped": true,
+    "private_fixtures_exported_and_removed": 3,
+    "inner_containers": 0,
+    "inner_volumes": 0,
+    "inner_networks": [
+      "bridge",
+      "host",
+      "none"
+    ],
+    "canonical_resume": false,
+    "inference_requested": false
+  },
+  "exact_qualified_test_files": {
+    "tools/test_qualify_research_kafka_workflow.py": "c3aef8659789b6881fd1ef2aa0b63248c8a57893f18d845c8cf02b020a41ba1a",
+    "services/research-management/policy-management/tests/test_kafka_identity.py": "5a65eba3cf86620465cc646a84d44c124cea26ccb26abb949d38661eba53df7e"
+  }
+}

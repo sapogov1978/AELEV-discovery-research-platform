@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-11-19: Runtime и topic-provisioner получают уже объявленную собственную secret group при сохранённых UID `10001`, mounts/networks и commands. Native preflight сначала воспроизвёл unreadable root-owned `0640`; группа разрешает только предусмотренное чтение. Прогноз общего handoff блока — 30–45 минут; SQL bootstrap и данные сохраняются.
+
 - 2026-11-18: canonical SQL task больше не требует Kafka network; `networks: !override` ограничивает только migrator его SQL client network. История `fe8b544`/`8055dbd` проверена, прежнего network reset не было. Native failure и regression воспроизведены до правки; остальные service models сохраняются. Прогноз — 15–20 минут с общим repeat; официальное основание Compose merge приведено в SPEC.
 
 - 2026-11-18: SQL client identity-preparer объявляет `compose.yml` companion в своём catalog metadata, чтобы общий SDK мог разрешить base+overlay. Payload задачи, image и volume не меняются. Прогноз общей metadata-поправки — 15–25 минут.

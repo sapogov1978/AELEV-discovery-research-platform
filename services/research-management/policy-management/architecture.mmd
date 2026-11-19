@@ -10,3 +10,11 @@ flowchart LR
     API --> UI["Owner UI"]
     Policy --> Status["Platform UI status publisher"]
     API --> Telemetry["Telemetry sender"]
+    AdminSource["Own Kafka admin source"] --> AdminPrep["Offline admin identity preparer"]
+    AdminPrep --> AdminIdentity[("Local admin identity, UID 10001, 0600")]
+    AdminIdentity -. read-only .-> Topics["Own topic provisioner"]
+    RuntimeSource["Own Kafka runtime source"] --> RuntimePrep["Offline runtime identity preparer"]
+    RuntimePrep --> RuntimeIdentity[("Local runtime identity, UID 10001, 0600")]
+    RuntimeIdentity -. read-only .-> Outbox
+    RuntimeIdentity -. read-only .-> TranslationConsumer
+    Topics -->|mTLS, explicit endpoint| Kafka

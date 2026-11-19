@@ -1,5 +1,9 @@
 # История policy-management
 
+- 2026-11-19: Первый native общий trial после успешных admin/runtime preparers воспроизвёл invalid зависимость unprofiled роли от выключенного `provision`. Вариант 3 сохраняет явный workflow DAG и убирает только новые автоматические `depends_on` из Kafka overlay, по уже действующему SQL pattern. Прогноз — 10–15 минут с default-model/native проверкой; SDK и рабочие роли не переписываются.
+
+- 2026-11-19: Явный Kafka identity profile использует owner-local offline bootstrap раздельных admin/runtime томов UID `10001`, сохраняя ключи `0600`, marker/replay и закрытый отказ на drift/частичное состояние. Native OS preflight доказал несовместимость root-owned source keys и nonroot runtime до реализации. Прогноз — 30–45 минут с проверками; source workspace/SQL/stack и base quickstart сохраняются.
+
 - 2026-11-18: только мигратор полного SQL-профиля явно заменяет сети на SQL client network; список больше не добавляется к прежним data/telemetry сетям при merge. API/consumers/outbox сохраняются. Три случая Compose-регрессии сначала воспроизведены до общей правки; прогноз — 15–20 минут с native repeat.
 
 - 2026-11-18: нативный общий workflow обнаружил, что canonical `migrate` обращается к telemetry credentials до DDL; прежняя проверка вызывала Alembic напрямую. Истории текущего DRP (`6ea3136`) и исходного AELEV (`98e6d00`) проверены, прежнего исправления нет. SQL-only branch перенесена перед telemetry setup, как в Advance, с сохранением release/SQL TLS и JSON logging; проверки рабочих ролей сохраняются. Regression сначала воспроизведён до правки. Прогноз — 10–15 минут плюс 10–15 минут на native build/SQL repeat; официальный Alembic API и совместимость с ADR-0099/0100 разобраны в SPEC.

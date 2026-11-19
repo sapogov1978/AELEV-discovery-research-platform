@@ -1,5 +1,7 @@
 # Нормативная спецификация Deep Screening
 
+Прикладные роли и topic-provisioner сохраняют UID `10001` и получают явно настроенную `AELEV_DSS_SECRET_GID` через [Compose group_add](https://docs.docker.com/reference/compose-file/services/#group_add). Это позволяет читать операторские owner-local `0640` files из read-only secret mounts без запуска приложения root. SQL/сети/commands и ключи других владельцев не меняются. Native preflight воспроизвёл отказ без supplementary group и чтение с ней; прогноз общего handoff исправления — 30–45 минут с проверкой моделей и полного owner workflow.
+
 Canonical migrator подключается только к собственному SQL client network `deep-screening-database`, без сетей Kafka и локальных операторских данных. Consumer/worker/outbox/API сохраняют прежние networks. Это разделяет техническую DDL-задачу и domain processing; [Compose service networks](https://docs.docker.com/reference/compose-file/services/#networks) задают явное подключение. Прогноз общего исправления трёх миграторов после проверки истории — 15–20 минут с native repeat.
 
 При передаче SQL DSN в Alembic мигратор экранирует литеральный `%` только для `Config.set_main_option`, согласно [контракту Alembic](https://alembic.sqlalchemy.org/en/latest/api/config.html#alembic.config.Config.set_main_option). После интерполяции драйвер получает исходное URL-кодирование credentials и TLS-путей; сам DSN, пароль, endpoints и SQL-права не изменяются. Это не новая миграция схемы или разрешение запуска рабочих процессов.

@@ -1,0 +1,134 @@
+{
+  "status": "PASS",
+  "scope": "drp-kafka-workflow-926c7c87",
+  "native_architecture": "arm64",
+  "source_release_admission_exercised": false,
+  "platform_preflight_exercised": false,
+  "full_platform_e2e_verified": false,
+  "physical_distribution_verified": false,
+  "inference_requested": false,
+  "queue_resume_issued": false,
+  "canonical_topic_provisioners": 6,
+  "canonical_owner_tasks": 8,
+  "owner_private_workspaces": 6,
+  "owner_image_sources_verified": 6,
+  "topics": {
+    "policy-management": [
+      "policy.localization-requests.v4",
+      "policy.localization-results.v4",
+      "policy.published.v4"
+    ],
+    "discovery-scope": [
+      "discovery.scope-mode.v2",
+      "discovery.user-research-target-admissions.v2",
+      "discovery.user-research-target-revocations.v2"
+    ],
+    "zone-ingestion": [
+      "discovery.domain-delegation-deltas.v1",
+      "discovery.domain-delegation-lifecycle.v1",
+      "discovery.domain-delegation-snapshots.v1"
+    ],
+    "base-screening": [
+      "discovery.deliveries.v1",
+      "discovery.delivery-acknowledgments.v1",
+      "discovery.delivery-replay-requests.v1",
+      "discovery.stage-commands.v1"
+    ],
+    "advance-screening": [
+      "discovery.advance-screening.site-acceptance-revoked.v1",
+      "discovery.advance-screening.site-accepted.v1"
+    ],
+    "deep-screening": [
+      "discovery.sensor-surface-package-revocations.v2",
+      "discovery.sensor-surface-package-revocations.v3",
+      "discovery.sensor-surface-package-revocations.v4",
+      "discovery.sensor-surface-packages.v2",
+      "discovery.sensor-surface-packages.v3",
+      "discovery.sensor-surface-packages.v4"
+    ]
+  },
+  "topic_count": 21,
+  "topic_identity_and_config_unchanged_on_replay": true,
+  "target_task_receipts_unchanged_on_replay": 8,
+  "all_prior_receipts_unchanged_on_replay": 35,
+  "new_read_only_receipts_on_replay": 16,
+  "fresh_workspace_observations": 6,
+  "configuration_drift_refused": true,
+  "authorization_denials": [
+    {
+      "owner": "policy-management",
+      "purpose": "admin",
+      "code": 29
+    },
+    {
+      "owner": "policy-management",
+      "purpose": "runtime",
+      "code": 29
+    },
+    {
+      "owner": "discovery-scope",
+      "purpose": "admin",
+      "code": 29
+    },
+    {
+      "owner": "discovery-scope",
+      "purpose": "runtime",
+      "code": 29
+    },
+    {
+      "owner": "zone-ingestion",
+      "purpose": "admin",
+      "code": 29
+    },
+    {
+      "owner": "zone-ingestion",
+      "purpose": "runtime",
+      "code": 29
+    },
+    {
+      "owner": "base-screening",
+      "purpose": "admin",
+      "code": 29
+    },
+    {
+      "owner": "base-screening",
+      "purpose": "runtime",
+      "code": 29
+    },
+    {
+      "owner": "advance-screening",
+      "purpose": "admin",
+      "code": 29
+    },
+    {
+      "owner": "advance-screening",
+      "purpose": "runtime",
+      "code": 29
+    },
+    {
+      "owner": "deep-screening",
+      "purpose": "admin",
+      "code": 29
+    },
+    {
+      "owner": "deep-screening",
+      "purpose": "runtime",
+      "code": 29
+    }
+  ],
+  "independent_client_networks": 6,
+  "broker_image": "sha256:e9570549884057a4c9baba364a7038785cc0cc0eb7759e2de737106e515070d4",
+  "owner_images": {
+    "advance-screening": "sha256:f653355cd99bc357c3d386e0610797d2ae02875061da9eac4e1bf836f01cead6",
+    "base-screening": "sha256:a3dcd481f20d63a82a821098c71c6004a3c433cd0eda6777673694ff7813edc6",
+    "deep-screening": "sha256:3a9ce74dcf6b336bab304dfa7b7a3ca14d6d62e3b1951e2ed685ac956f4ac8fd",
+    "discovery-scope": "sha256:672ed72760546ff009847e2b66edab76c5070c4122a3a1e726c34e5af3106e7f",
+    "policy-management": "sha256:d1cdba1bf7533f1ae45d449419103db2bfc09c9b0f480f3c6a8d42a335ebcc28",
+    "zone-ingestion": "sha256:77307580b2a92eaac9cc735a456a81b7ca5fd322e51bcde7c5a651978548e611"
+  },
+  "qualifier_sha256": "3ee6a13bdc4a3d91a688f4bd770cb622092986f4cb0ccb3982b1e797e206824b",
+  "infrastructure_catalog_sha256": "c01900feaa1feec4072a063b7eb6697373609aca06cdf4e1b390559d881acc11",
+  "research_catalog_sha256": "a4c3c7e0305775e3a385342a5bdcfe422833b0c79ab55f16b668ecbe8ee5a52d",
+  "baseline_preserved": true,
+  "seconds": 171.096
+}
