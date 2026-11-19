@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795106491.3122604,
-    "seen": 1795106532.239394,
-    "ast_hash": "2dd31c9dc44d36fa54890ca8ea012dda",
+    "mtime": 1795106956.6284428,
+    "seen": 1795106970.8780742,
+    "ast_hash": "71ab58fb69efda0cf348fe5cad25cf2c",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -6913,21 +6913,21 @@
     "semantic_hash": ""
   },
   "tools/platform_preflight.py": {
-    "mtime": 1794832778.9270587,
-    "seen": 1794832913.887083,
-    "ast_hash": "c98435a5139e294bcae924c3cd1ca215",
+    "mtime": 1795106877.2965012,
+    "seen": 1795106970.8774772,
+    "ast_hash": "940e6bb7f4d880d30b67dafcb20a3a00",
     "semantic_hash": ""
   },
   "tools/test_platform_preflight.py": {
-    "mtime": 1794832793.496917,
-    "seen": 1794832913.88738,
-    "ast_hash": "592f5adda506e119bf139e82ba922344",
+    "mtime": 1795106904.4374123,
+    "seen": 1795106970.8779168,
+    "ast_hash": "a2c8f76db2666241c311d8eb513372a5",
     "semantic_hash": ""
   },
   "docs/api/platform-preflight.md": {
-    "mtime": 1794837625.7715075,
-    "seen": 1794838759.593812,
-    "ast_hash": "2726c70adf5199a7dc24ee32c14557f0",
+    "mtime": 1795106956.6272433,
+    "seen": 1795106970.882198,
+    "ast_hash": "b873bd613fac255887dbbde175a6890a",
     "semantic_hash": ""
   },
   "docs/audit/installer-scope-20261116.md": {
@@ -6961,15 +6961,15 @@
     "semantic_hash": ""
   },
   "tools/test_platform_workflow.py": {
-    "mtime": 1794908336.521271,
-    "seen": 1794908795.572884,
-    "ast_hash": "128ac9b28f8943aa1d8b5acfe086e8e0",
+    "mtime": 1795106904.6171758,
+    "seen": 1795106970.877939,
+    "ast_hash": "d8aa7367ac1adce5096ab459c3d1a192",
     "semantic_hash": ""
   },
   "docs/api/platform-workflow.md": {
-    "mtime": 1795046102.7861774,
-    "seen": 1795047686.3238668,
-    "ast_hash": "affda860e3299a3f8bbfabb0b23e7294",
+    "mtime": 1795106956.6277199,
+    "seen": 1795106970.882257,
+    "ast_hash": "36e448ed7006a099df84ba4563d065ab",
     "semantic_hash": ""
   },
   "docs/audit/prepared-workflow-20261116.md": {
@@ -7654,6 +7654,12 @@
     "mtime": 1795106021.4263086,
     "seen": 1795106532.245856,
     "ast_hash": "9b829cfb1198cb36e8438744e6988aa9",
+    "semantic_hash": ""
+  },
+  "docs/audit/local-source-candidates-plan-20261119.md": {
+    "mtime": 1795106956.627872,
+    "seen": 1795106970.882983,
+    "ast_hash": "ab89649a249f1cdffe3ab60c8e51f4bc",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {

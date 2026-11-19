@@ -125,7 +125,12 @@ def load_lock(path: Path) -> dict[str, Any]:
         )
         require(
             row.get("archive_url")
-            == base + row["repository"].split("/")[1] + "-" + row["version"] + ".zip",
+            == base + row["repository"].split("/")[1] + "-" + row["version"] + ".zip"
+            or (
+                "archive_url" in row
+                and row["archive_url"] is None
+                and row.get("admission_status") == "SOURCE_RELEASE_CANDIDATE"
+            ),
             "PLATFORM_RELEASE_URL_INVALID",
         )
         require(
@@ -458,7 +463,13 @@ def preflight(
         "lock_sha256": hashlib.sha256(canonical(lock)).hexdigest(),
         "inventory_sha256": hashlib.sha256(inventory_bytes).hexdigest(),
         "repositories": 5,
-        "source_releases_verified": len(roots),
+        "source_artifacts_verified": len(roots),
+        "source_releases_verified": sum(
+            pin["archive_url"] is not None for pin in lock["sources"]
+        ),
+        "unpublished_candidate_sources": [
+            pin["id"] for pin in lock["sources"] if pin["archive_url"] is None
+        ],
         "image_signatures_verified": len(lock["images"]),
         "placement": placement,
         "ready_to_start": False,

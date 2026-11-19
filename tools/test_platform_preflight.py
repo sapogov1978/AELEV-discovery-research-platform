@@ -41,6 +41,34 @@ class PlatformPreflightTest(unittest.TestCase):
         ):
             subject.read(path)
 
+    def test_unpublished_candidate_requires_explicit_null_url_and_candidate_status(
+        self,
+    ) -> None:
+        for status, url in [
+            ("SOURCE_RELEASE_CANDIDATE", None),
+            ("SOURCE_RELEASE_CANDIDATE", "https://untrusted.invalid/source.zip"),
+            ("RELEASE_ADMITTED", None),
+        ]:
+            value = copy.deepcopy(self.lock)
+            value["sources"][0].update(admission_status=status, archive_url=url)
+            with self.subTest(status=status, url=url):
+                if status == "SOURCE_RELEASE_CANDIDATE" and url is None:
+                    self.assertEqual(
+                        self.load_changed(value)["sources"][0]["archive_url"], None
+                    )
+                else:
+                    with self.assertRaisesRegex(
+                        subject.PreflightError, "PLATFORM_RELEASE_URL_INVALID"
+                    ):
+                        self.load_changed(value)
+        value = copy.deepcopy(self.lock)
+        value["sources"][0]["admission_status"] = "SOURCE_RELEASE_CANDIDATE"
+        del value["sources"][0]["archive_url"]
+        with self.assertRaisesRegex(
+            subject.PreflightError, "PLATFORM_RELEASE_URL_INVALID"
+        ):
+            self.load_changed(value)
+
     def test_unknown_or_duplicate_repository_is_rejected(self) -> None:
         for change in ("missing", "duplicate", "different"):
             value = copy.deepcopy(self.lock)
@@ -158,7 +186,9 @@ class PlatformPreflightTest(unittest.TestCase):
         with self.assertRaises(subject.PreflightError):
             subject.check_image_bindings(self.lock, inventory)
 
-    def source(self, name: str = "entry.py") -> tuple[dict, dict]:
+    def source(
+        self, name: str = "entry.py", *, candidate: bool = False
+    ) -> tuple[dict, dict]:
         data = b"pass\n"
         archive = self.root / "source.zip"
         with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_STORED) as output:
@@ -167,6 +197,8 @@ class PlatformPreflightTest(unittest.TestCase):
             entry.external_attr = 0o100644 << 16
             output.writestr(entry, data)
         pin = copy.deepcopy(self.lock["sources"][0])
+        if candidate:
+            pin.update(archive_url=None, admission_status="SOURCE_RELEASE_CANDIDATE")
         pin["archive_sha256"] = hashlib.sha256(archive.read_bytes()).hexdigest()
         manifest = {
             key: pin[key]
@@ -218,6 +250,20 @@ class PlatformPreflightTest(unittest.TestCase):
             subject.PreflightError, "PLATFORM_SOURCE_TREE_CHANGED"
         ):
             subject.verify_source(pin, source)
+
+    def test_unpublished_candidate_still_verifies_actual_artifacts_and_tree(
+        self,
+    ) -> None:
+        pin, source = self.source(candidate=True)
+        value = copy.deepcopy(self.lock)
+        value["sources"][0] = pin
+        verified = self.load_changed(value)
+        subject.verify_source(verified["sources"][0], source)
+        (Path(source["root"]) / "entry.py").write_text("changed candidate\n")
+        with self.assertRaisesRegex(
+            subject.PreflightError, "PLATFORM_SOURCE_TREE_CHANGED"
+        ):
+            subject.verify_source(verified["sources"][0], source)
 
     def test_untracked_code_is_rejected(self) -> None:
         pin, source = self.source()
@@ -363,6 +409,35 @@ class PlatformPreflightTest(unittest.TestCase):
             result["inventory_sha256"],
             hashlib.sha256(subject.canonical(inventory)).hexdigest(),
         )
+        self.assertEqual(result["source_artifacts_verified"], 2)
+        self.assertEqual(result["source_releases_verified"], 2)
+        self.assertEqual(result["unpublished_candidate_sources"], [])
+        local_lock = copy.deepcopy(self.lock)
+        local_lock["sources"][0].update(
+            archive_url=None, admission_status="SOURCE_RELEASE_CANDIDATE"
+        )
+        lock_path = self.root / "candidate-lock.json"
+        lock_path.write_text(json.dumps(local_lock))
+        inventory_path.write_text(json.dumps(inventory))
+        with (
+            mock.patch.object(
+                subject,
+                "verify_source",
+                side_effect=lambda pin, _: (
+                    roots[pin["id"]],
+                    self.fencer_admission(local_lock),
+                ),
+            ),
+            mock.patch.object(subject, "verify_signatures") as signatures,
+            mock.patch.object(subject.subprocess, "run", side_effect=validator),
+        ):
+            candidate = subject.preflight(
+                lock_path, sources_path, inventory_path, Path(__file__)
+            )
+        signatures.assert_called_once_with(local_lock["images"], Path(__file__))
+        self.assertEqual(candidate["source_artifacts_verified"], 2)
+        self.assertEqual(candidate["source_releases_verified"], 1)
+        self.assertEqual(candidate["unpublished_candidate_sources"], ["infrastructure"])
 
 
 if __name__ == "__main__":

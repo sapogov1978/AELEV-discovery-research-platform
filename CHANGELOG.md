@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-19 — Local source candidate preflight
+
+- Host green phase: 68 preflight/workflow tests PASS; status/URL matrix, actual candidate tree drift, signature invocation/counters и deployment refusal до node access проверены. Это unit/component result, не full native preflight/runtime admission; следующий блок готовит exact candidate bundles и настоящий общий workflow. Правила для admitted releases и tracked lock сохранены.
+
+- До правки [проверен совместный scope](docs/audit/local-source-candidates-plan-20261119.md): существующий qualification поддерживает candidate admission, но URL gate отвергал штатный локальный bundle с `archive_url=null`. Null допускается только явно и только для SOURCE_RELEASE_CANDIDATE; admitted releases и non-null URL сохраняют точную release привязку. Все source/image checks сохраняются, deployment отказывает до node access; итог отдельно считает source artifacts/published-address pins. Прогноз 30–45 минут, зелёная фаза ещё не объявлена; tracked lock, runtime, данные и очереди не меняются.
+
 ## 2026-11-19 — Deep operator network scope
 
 - [Native component PASS](docs/audit/deep-operator-network-20261119.md): все 294 Deep tests с actual disposable SQL без skips, 22 runtime checks, full type/style. Canonical API/SQL, built UI и sender на disjoint networks/published TLS; actual auth/actor/revision, SQL loss/restart, upstream trust/name faults, truthful model/probes, scrape и exact pending durability. Два instance models/13 base roles и 88 catalogue IDs сохранены. 103 private files byte-архивированы, own Engine/watch остановлены; 162 остальных контейнера сохранены. Full owner workflow/SSO/E2E/security/release не заявлены; следующий согласованный блок — общий подготовленный запуск.

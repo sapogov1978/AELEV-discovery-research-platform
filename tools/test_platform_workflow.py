@@ -242,6 +242,18 @@ class PreparedWorkflowTest(unittest.TestCase):
         )
         self.assert_blocked("REPLICA_SLOT_CONFLICT", value)
 
+    def test_unpublished_source_cannot_enter_deployment_before_node_access(
+        self,
+    ) -> None:
+        self.context.lock["sources"][0].update(
+            admission_status="SOURCE_RELEASE_CANDIDATE", archive_url=None
+        )
+        value = copy.deepcopy(self.workflow)
+        value["mode"] = "deployment"
+        with mock.patch.object(subject, "node_bindings") as bindings:
+            self.assert_blocked("SOURCE_ADMISSION_REQUIRED", value)
+        bindings.assert_not_called()
+
     def test_unbuilt_runtime_is_not_silently_skipped(self) -> None:
         del self.context.inventory["instances"][0]["image"]
         self.context.inventory["instances"][0]["build"] = {"recipe": "Dockerfile"}

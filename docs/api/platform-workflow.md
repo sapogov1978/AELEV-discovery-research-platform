@@ -8,6 +8,8 @@
 
 Sources и images готовятся отдельными этапами. Дополнительный этап `prepare` доставляет предоставленные оператором private env inputs и закреплённые публичные файлы владельца в отдельные рабочие каталоги узлов. Он не генерирует PKI/grants, не переносит canonical service data и не заменяет полный установщик. Действующий lock инфраструктуры 1.1.7 не содержит новых owner APIs и закрыто получает `PLATFORM_WORKFLOW_OWNER_EXECUTOR_RELEASE_REQUIRED`. Локальный кандидат 1.1.8 ещё не опубликован; его qualification не меняет tracked release lock.
 
+Для штатной локальной qualification можно передать отдельный `--lock` с запечатанными source candidates и явным `archive_url:null` по [preflight contract](platform-preflight.md). Это сохраняет полный `load_context` и signature/source/catalog preflight, а не прямой компонентный Context. Candidate admission запрещён в `mode=deployment` до первого node binding/effect; опубликованный tracked lock и рабочая установка этим не меняются. Подготовка самих exact bundles/manifest/admission и реальный runtime workflow проверяются отдельно.
+
 Отдельная [подготовка source images](platform-build.md) использует тот же node binding contract и новый infrastructure owner-build. Для qualification её private plan/result/state передаются совместно через `--build-plan`, `--build-result`, `--build-state`: actual target journals сверяются до производной замены build descriptors на native IDs. Bindings/Docker environment обязаны совпадать со startup; source и opaque image preflight сохраняются. Без этих inputs build descriptor по-прежнему закрыто отклоняется. Для deployment нужны отдельные image admission и конфигурация; локальный build receipt их не заменяет.
 
 ## Закрытый план
