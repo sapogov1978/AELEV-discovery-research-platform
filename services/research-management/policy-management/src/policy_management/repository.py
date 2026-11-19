@@ -320,10 +320,12 @@ class Repository:
                 .mappings()
                 .one()
             )
-            connection.execute(text("""
+            connection.execute(
+                text("""
                     UPDATE policy_control
                     SET activation_sequence=activation_sequence+1
-                """))
+                """)
+            )
             sequence = int(
                 connection.execute(
                     text("SELECT activation_sequence FROM policy_control")
@@ -1012,12 +1014,16 @@ class Repository:
                     text("SELECT count(*) FROM outbox_event WHERE state='PENDING'")
                 ).scalar_one()
             )
-            oldest = int(connection.execute(text("""
+            oldest = int(
+                connection.execute(
+                    text("""
                         SELECT COALESCE(
                             EXTRACT(EPOCH FROM now()-min(created_at)),0
                         )::bigint
                         FROM outbox_event WHERE state='PENDING'
-                    """)).scalar_one())
+                    """)
+                ).scalar_one()
+            )
             translation_pending = int(
                 connection.execute(
                     text(
@@ -1050,7 +1056,8 @@ class Repository:
                     )
                 ).scalar_one()
             )
-            duration = connection.execute(text("""
+            duration = connection.execute(
+                text("""
                     SELECT count(*),COALESCE(sum(seconds),0),COALESCE(max(seconds),0)
                     FROM (
                         SELECT sum(t.execution_duration_ms)/1000.0 AS seconds
@@ -1067,8 +1074,11 @@ class Repository:
                            AND count(t.execution_duration_ms)=count(*)
                            AND bool_and(t.state='READY')
                     ) measured
-                """)).one()
-            pending_age = float(connection.execute(text("""
+                """)
+            ).one()
+            pending_age = float(
+                connection.execute(
+                    text("""
                         SELECT COALESCE(
                             EXTRACT(EPOCH FROM now()-min(o.created_at)),0
                         )
@@ -1079,7 +1089,9 @@ class Repository:
                          AND t.attempt=l.current_attempt
                         JOIN outbox_event o ON o.event_id=t.request_id
                         WHERE l.state='PENDING'
-                    """)).scalar_one())
+                    """)
+                ).scalar_one()
+            )
         values: dict[str, int | float] = {
             "LOCALIZATION_" + str(state): int(total)
             for state, total in localization_rows

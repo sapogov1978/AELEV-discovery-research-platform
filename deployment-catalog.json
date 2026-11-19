@@ -23,8 +23,9 @@
     "services/research-management/discovery-scope/deployment/compose.database-network.yml": "ae228de0d2b6ec3cac4973c313e37ab04cae2efe399c82d35ec55b8945649298",
     "services/research-management/policy-management/compose.yml": "45aee75d268903732d6e39de195244e748d9219436c1cddec59072aec0aefcef",
     "services/research-management/policy-management/deployment/compose.database-network.yml": "3672c6545fd96eb087eebb3d5f2d77e92be25a2aa1c1be9b5f99dfe9d64c0425",
+    "services/research-management/policy-management/deployment/compose.instance-resources.yml": "e5c8999893ee4b976dc9ad4d815ae4feffc37ad3a8820ec30b0355d3f903718b",
     "services/research-management/policy-management/deployment/compose.kafka-network.yml": "feaaf61c339d9de3852db8eb1a833d7b0ffdb3664f1487e0667e8a3aa6062914",
-    "services/research-management/policy-management/deployment/compose.operator-network.yml": "11015b34e9c2ae066c09ad6b77c9fea35a9d7fc83e44e537183b93d57918e6f9"
+    "services/research-management/policy-management/deployment/compose.operator-network.yml": "4eb3ceaf7b85fe1b47eebd2c18fe89e3907657ac724540546d4fbf1e35623f3b"
   },
   "roles": [
     {
@@ -1793,6 +1794,7 @@
       "recipes": [
         "services/research-management/policy-management/compose.yml",
         "services/research-management/policy-management/deployment/compose.database-network.yml",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml",
         "services/research-management/policy-management/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
@@ -1845,7 +1847,8 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/research-management/policy-management/compose.yml"
+        "services/research-management/policy-management/compose.yml",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_PMS_GRAFANA_FOLDER_UID",
@@ -1927,6 +1930,7 @@
       "recipes": [
         "services/research-management/policy-management/compose.yml",
         "services/research-management/policy-management/deployment/compose.database-network.yml",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml",
         "services/research-management/policy-management/deployment/compose.kafka-network.yml"
       ],
       "configuration_variables": [
@@ -1977,7 +1981,8 @@
       "credentials_required": true,
       "recipes": [
         "services/research-management/policy-management/compose.yml",
-        "services/research-management/policy-management/deployment/compose.database-network.yml"
+        "services/research-management/policy-management/deployment/compose.database-network.yml",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_PMS_ALEMBIC_CONFIG",
@@ -2027,7 +2032,8 @@
       "credentials_required": true,
       "recipes": [
         "services/research-management/policy-management/compose.yml",
-        "services/research-management/policy-management/deployment/compose.database-network.yml"
+        "services/research-management/policy-management/deployment/compose.database-network.yml",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_PMS_ALEMBIC_CONFIG",
@@ -2075,7 +2081,8 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/research-management/policy-management/compose.yml"
+        "services/research-management/policy-management/compose.yml",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_PMS_API_PUBLIC_URL",
@@ -2105,6 +2112,7 @@
       "recipes": [
         "services/research-management/policy-management/compose.yml",
         "services/research-management/policy-management/deployment/compose.database-network.yml",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml",
         "services/research-management/policy-management/deployment/compose.kafka-network.yml"
       ],
       "configuration_variables": [
@@ -2154,7 +2162,8 @@
       "local_state": true,
       "credentials_required": true,
       "recipes": [
-        "services/research-management/policy-management/compose.yml"
+        "services/research-management/policy-management/compose.yml",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_PMS_IMAGE",
@@ -2187,6 +2196,7 @@
       "credentials_required": true,
       "recipes": [
         "services/research-management/policy-management/compose.yml",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml",
         "services/research-management/policy-management/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
@@ -2224,7 +2234,8 @@
       "local_state": true,
       "credentials_required": false,
       "recipes": [
-        "services/research-management/policy-management/compose.yml"
+        "services/research-management/policy-management/compose.yml",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_PMS_TELEMETRY_SENDER_IMAGE"
@@ -2242,11 +2253,15 @@
       "credentials_required": true,
       "recipes": [
         "services/research-management/policy-management/compose.yml",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml",
         "services/research-management/policy-management/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
+        "AELEV_PMS_OPERATOR_CONFIGURATION_ROOT",
         "AELEV_PMS_OPERATOR_TRUST_DIRECTORY_SOURCE",
+        "AELEV_PMS_TELEMETRY_BIND_ADDRESS",
         "AELEV_PMS_TELEMETRY_MEMORY_LIMIT",
+        "AELEV_PMS_TELEMETRY_PUBLIC_PORT",
         "AELEV_PMS_TELEMETRY_RESTART_POLICY",
         "AELEV_PMS_TELEMETRY_SECRET_GID",
         "AELEV_PMS_TELEMETRY_SECRET_ROOT",
@@ -2263,6 +2278,7 @@
       "credentials_required": true,
       "recipes": [
         "services/research-management/policy-management/compose.yml",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml",
         "services/research-management/policy-management/deployment/compose.kafka-network.yml"
       ],
       "configuration_variables": [
@@ -2321,6 +2337,7 @@
       "recipes": [
         "services/research-management/policy-management/compose.yml",
         "services/research-management/policy-management/deployment/compose.database-network.yml",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml",
         "services/research-management/policy-management/deployment/compose.kafka-network.yml"
       ],
       "configuration_variables": [
@@ -2371,6 +2388,7 @@
       "credentials_required": true,
       "recipes": [
         "services/research-management/policy-management/compose.yml",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml",
         "services/research-management/policy-management/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [

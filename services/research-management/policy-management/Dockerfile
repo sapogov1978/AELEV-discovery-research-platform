@@ -54,6 +54,7 @@ COPY contracts ./contracts
 COPY alembic.ini ./alembic.ini
 COPY alembic ./alembic
 COPY observability ./observability
+COPY deployment ./deployment
 COPY --from=swagger-assets /assets ./swagger-assets
 CMD ["poetry", "run", "pytest", "-q"]
 

@@ -10,6 +10,7 @@ import re
 import ssl
 import stat
 from pathlib import Path
+from typing import cast
 from urllib.parse import urlsplit
 
 
@@ -79,9 +80,13 @@ def api_tls_files() -> tuple[str | None, str | None]:
 
 
 def render_configuration(
-    api_url: str, observability: Path, *, api_server_name: str | None = None
+    api_url: str,
+    observability: Path,
+    *,
+    api_server_name: str | None = None,
+    delivery_url: str | None = None,
 ) -> dict[str, bytes]:
-    """Render only the upstream and scrape target, preserving owner delivery."""
+    """Render owned upstream/scrape and an explicitly selected sender route."""
     origin, hostname = https_origin(api_url)
     server_name = hostname
     if api_server_name is not None:
@@ -119,21 +124,46 @@ def render_configuration(
         "    static_configs:\n"
         f"      - targets: [{json.dumps(authority)}]\n"
     )
-    return {
+    files = {
         "api-proxy.conf": snippet.encode(),
         "prometheus.yml": original.replace(old, new).encode(),
     }
+    if delivery_url is not None:
+        delivery, _ = https_origin(delivery_url)
+        decoded: object = json.loads((observability / "sender.local.json").read_text())
+        if not isinstance(decoded, dict):
+            raise ValueError("PMS_OPERATOR_SENDER_TEMPLATE_CHANGED")
+        sender = cast(dict[str, object], decoded)
+        paths = {
+            "logs": "/v1/logs",
+            "traces": "/v1/traces",
+            "metrics": "/api/v1/write",
+            "otlp_metrics": "/v1/metrics",
+        }
+        destinations = sender.get("destinations")
+        if not isinstance(destinations, dict) or set(
+            cast(dict[str, object], destinations)
+        ) != set(paths):
+            raise ValueError("PMS_OPERATOR_SENDER_TEMPLATE_CHANGED")
+        sender["destinations"] = {kind: delivery + path for kind, path in paths.items()}
+        files["sender.network.json"] = (json.dumps(sender, indent=2) + "\n").encode()
+        files["rules.yml"] = (observability / "rules.yml").read_bytes()
+    return files
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--api-url", required=True)
     parser.add_argument("--api-server-name")
+    parser.add_argument("--delivery-url")
     parser.add_argument("--observability", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     files = render_configuration(
-        args.api_url, args.observability, api_server_name=args.api_server_name
+        args.api_url,
+        args.observability,
+        api_server_name=args.api_server_name,
+        delivery_url=args.delivery_url,
     )
     output: Path = args.output
     output.mkdir(parents=True, exist_ok=True)

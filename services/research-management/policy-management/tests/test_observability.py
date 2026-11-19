@@ -16,11 +16,9 @@ from policy_management.observability import (
 def test_telemetry_sender_mounts_service_owned_observability_directory() -> None:
     compose_path = Path(__file__).parents[1] / "compose.yml"
     compose = compose_path.read_text(encoding="utf-8")
-    telemetry_sender = compose.split(
-        "\n  policy-management-telemetry-sender:\n", 1
-    )[1].split(
-        "\n  policy-management-telemetry-data-init:\n", 1
-    )[0]
+    telemetry_sender = compose.split("\n  policy-management-telemetry-sender:\n", 1)[
+        1
+    ].split("\n  policy-management-telemetry-data-init:\n", 1)[0]
 
     assert "source: ./observability\n        target: /etc/aelev" in telemetry_sender
     assert "/etc/aelev/sender.local.json" in telemetry_sender

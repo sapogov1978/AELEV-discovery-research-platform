@@ -46,7 +46,9 @@ def test_publication_contains_only_symmetric_topic_declaration() -> None:
             "policy_ref": "sha256:" + "1" * 64,
             "source_language": "en",
             "title": "Public research information",
-            "description": "Public information relevant to the declared research scope.",
+            "description": (
+                "Public information relevant to the declared research scope."
+            ),
             "positive_terms": ["climate observatory"],
             "negative_terms": ["casino"],
             "target_actions": ["review a public document"],

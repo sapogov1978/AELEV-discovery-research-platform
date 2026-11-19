@@ -1,0 +1,253 @@
+{
+  "status": "PASS",
+  "full_platform_e2e_verified": false,
+  "image_admission_verified": false,
+  "physical_distribution_verified": false,
+  "queue_resume_issued": false,
+  "inference_requested": false,
+  "route_qualifier_sha256": "a84e319d7027db1309c719df38a2623cfea2c448c5e5706156739998cbb1ec1e",
+  "sql_fixture": {
+    "scope": "pms-op-1795078918738691965",
+    "platform_preflight_exercised": false,
+    "source_release_admission_exercised": false,
+    "inference_requested": false,
+    "queue_resume_issued": false,
+    "qualifier_sha256": "61eb43085f046e6d3c734cadf201b648544d6156431452a40b4a3514aa21476a",
+    "drift_refused": "PLATFORM_WORKFLOW_PREPARATION_FAILED",
+    "status": "PASS",
+    "tasks": 16,
+    "preparations": 12,
+    "role_versions_unchanged_on_replay": true,
+    "fresh_workspace_observations": 12,
+    "runtime_status_steps": 0,
+    "native_owner_images": {
+      "advance-screening": "sha256:d4187f6453fc2b3389725c888dc0bc32d969772705b150ca83b5e1ec5f90cbef",
+      "base-screening": "sha256:b4ceb17baee3b2af48f278f48a2f6fc7dcd15054cc8eb44b192ca7132172d594",
+      "deep-screening": "sha256:3a9ce74dcf6b336bab304dfa7b7a3ca14d6d62e3b1951e2ed685ac956f4ac8fd",
+      "discovery-scope": "sha256:672ed72760546ff009847e2b66edab76c5070c4122a3a1e726c34e5af3106e7f",
+      "policy-management": "sha256:d44bcdc31965e5281cdf6f40b9ce770a97a3875e7dd746b4240acfb12c09a6d1",
+      "zone-ingestion": "sha256:5d2386f64377cc3c6fa27eda8956d467aff7042f9c766e70ac6ecaede845e638"
+    },
+    "database_observations": [
+      {
+        "database": "policy_management",
+        "revisions": [
+          "20261014_0007"
+        ]
+      },
+      {
+        "database": "discovery_scope",
+        "revisions": [
+          "20261029_0002"
+        ]
+      },
+      {
+        "database": "zone_ingestion",
+        "revisions": [
+          "20261015_0020"
+        ]
+      },
+      {
+        "database": "base_screening",
+        "revisions": [
+          "20261112_0078"
+        ]
+      },
+      {
+        "database": "advance_screening",
+        "revisions": [
+          "20261111_0015"
+        ]
+      },
+      {
+        "database": "deep_screening",
+        "revisions": [
+          "20261111_0009"
+        ]
+      }
+    ],
+    "infrastructure_catalog_sha256": "c01900feaa1feec4072a063b7eb6697373609aca06cdf4e1b390559d881acc11",
+    "research_catalog_sha256": "1cf1a1552934f8b39508d6318f6d4872a150e592cc1d363f8ba06d92af17200a"
+  },
+  "cleanup_verified": true,
+  "held_for_route_debug": false,
+  "route_attempt_seconds": 141.481,
+  "route_attempt": 2,
+  "route": {
+    "status": "PASS",
+    "canonical_api_entrypoint": true,
+    "real_owner_sql": true,
+    "full_oidc_login_verified": false,
+    "full_telemetry_delivery_verified": false,
+    "source_release_admission_verified": false,
+    "full_platform_e2e_verified": false,
+    "canonical_status_publication_verified": false,
+    "queue_resume_issued": false,
+    "inference_requested": false,
+    "runtime": {
+      "api": {
+        "id": "48c0cb7f02c9",
+        "image": "sha256:d44bcdc31965e5281cdf6f40b9ce770a97a3875e7dd746b4240acfb12c09a6d1",
+        "command": [
+          "api"
+        ],
+        "networks": [
+          "pms-op-1795078918738691965-api_policy-management-data",
+          "pms-op-1795078918738691965-api_policy-management-database-network",
+          "pms-op-1795078918738691965-api_policy-management-identity",
+          "pms-op-1795078918738691965-api_policy-management-operator",
+          "pms-op-1795078918738691965-api_policy-management-telemetry"
+        ]
+      },
+      "ui": {
+        "id": "0a7dc8c87914",
+        "image": "sha256:7059eace2cade187800d671ad2b5ac3e04bb4acaf88741d96d3d84dc416dfed0",
+        "command": [
+          "nginx",
+          "-g",
+          "daemon off;"
+        ],
+        "networks": [
+          "pms-op-1795078918738691965-ui_policy-management-identity",
+          "pms-op-1795078918738691965-ui_policy-management-operator"
+        ]
+      },
+      "telemetry-sender": {
+        "id": "49e6ba40d9c1",
+        "image": "sha256:795bac50fd86b47f470bd9ddb6370ea6c2c94e4d7a397c003f3ffcb873479410",
+        "command": [
+          "python",
+          "/opt/aelev/delivery.py",
+          "run",
+          "--config",
+          "/etc/aelev/sender.network.json"
+        ],
+        "networks": [
+          "pms-op-1795078918738691965-telemetry-sender_policy-management-operator",
+          "pms-op-1795078918738691965-telemetry-sender_policy-management-telemetry"
+        ]
+      }
+    },
+    "https_readyz_routes": 2,
+    "backend_jwt_signature_and_role_checks": 8,
+    "swagger_routes": 2,
+    "sse_route_present": false,
+    "sql_private_key_unique": true,
+    "build_journals_reconciled": true,
+    "limited_ui_starts_without_api": true,
+    "limited_proxy_rewrite_verified": true,
+    "ui_wrong_ca_502": true,
+    "ui_wrong_name_502": true,
+    "ui_restored_200": true,
+    "owner_probes": [
+      "ONLINE",
+      [
+        {
+          "id": "api-storage",
+          "state": "ONLINE",
+          "observed_at": "2026-11-19T09:48:11.288210+00:00"
+        },
+        {
+          "id": "ui",
+          "state": "ONLINE",
+          "observed_at": "2026-11-19T09:48:11.291763+00:00"
+        }
+      ]
+    ],
+    "owner_probes_during_api_loss": [
+      "UNKNOWN",
+      [
+        {
+          "id": "api-storage",
+          "state": "UNKNOWN",
+          "observed_at": "2026-11-19T09:48:31.828745+00:00"
+        },
+        {
+          "id": "ui",
+          "state": "ONLINE",
+          "observed_at": "2026-11-19T09:48:31.841546+00:00"
+        }
+      ]
+    ],
+    "owner_probes_after_api_restore": [
+      "ONLINE",
+      [
+        {
+          "id": "api-storage",
+          "state": "ONLINE",
+          "observed_at": "2026-11-19T09:48:48.382050+00:00"
+        },
+        {
+          "id": "ui",
+          "state": "ONLINE",
+          "observed_at": "2026-11-19T09:48:48.386834+00:00"
+        }
+      ]
+    ],
+    "canonical_sender_mtls_four_kinds": true,
+    "sender_duplicate_receipts_before_restart": 4,
+    "sender_duplicate_receipts_after_restart": 4,
+    "sender_receipts": [
+      {
+        "path": "/v1/logs",
+        "id": "cbaccc82-c0f6-4148-ba3b-d25567e017b4",
+        "sha256": "f885eeb4f56ffc5797866a6049893ce483d9090eaf0853f3302660424615fbf4",
+        "durable": true
+      },
+      {
+        "path": "/v1/traces",
+        "id": "3aeacfd9-a1c9-4f28-902e-4929a003f2e2",
+        "sha256": "e717aad6832766fb39884b1c3f2b150e9db088898e44678e168d78c7582e99a6",
+        "durable": true
+      },
+      {
+        "path": "/v1/metrics",
+        "id": "5dee9c62-2f8e-4c2b-91b3-cb6eed625a68",
+        "sha256": "f48f6732a3fa0ccfb61c5e6f1af945a363f6de8ac21ec72ed5951381ff3712b4",
+        "durable": true
+      },
+      {
+        "path": "/api/v1/write",
+        "id": "129fe05e-998a-424e-a17a-64cb869e86d5",
+        "sha256": "2983895d047eb2aefc9a7ccef5b30337df18db8a55b28506a4a113c0d4afc938",
+        "durable": true
+      }
+    ],
+    "sender_missing_client_certificate_refused": true,
+    "sender_before_restart": {
+      "records": 9,
+      "pending": 9,
+      "bytes": 15511,
+      "failed": 3,
+      "capacity": 1073741824,
+      "worker_alive": 1,
+      "admission_pressure": 0,
+      "blocking_errors": {
+        "logs": "transport_failure",
+        "traces": "transport_failure",
+        "metrics": "transport_failure"
+      }
+    },
+    "sender_after_restart": {
+      "records": 9,
+      "pending": 9,
+      "bytes": 15511,
+      "failed": 4,
+      "capacity": 1073741824,
+      "worker_alive": 1,
+      "admission_pressure": 0,
+      "blocking_errors": {
+        "logs": "transport_failure",
+        "traces": "transport_failure",
+        "otlp_metrics": "transport_failure",
+        "metrics": "transport_failure"
+      }
+    },
+    "prometheus_loss_down_and_recovery_up": true,
+    "prometheus_target": {
+      "url": "https://172.16.9.1:19821/metrics",
+      "health": "up",
+      "last_error": ""
+    }
+  }
+}

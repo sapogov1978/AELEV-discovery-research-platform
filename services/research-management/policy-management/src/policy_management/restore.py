@@ -26,15 +26,11 @@ def verify_restored_state(repository: Repository) -> dict[str, int]:
         if invalid_active:
             raise RuntimeError("PMS_RESTORE_ACTIVE_POLICY_INVALID")
         policies = connection.execute(
-            text(
-                "SELECT policy_ref,definition FROM policy_version ORDER BY version"
-            )
+            text("SELECT policy_ref,definition FROM policy_version ORDER BY version")
         ).mappings()
         for row in policies:
             definition = parse_stored_definition(row["definition"])
-            if (
-                sha256(definition.canonical_bytes()) != row["policy_ref"]
-            ):
+            if sha256(definition.canonical_bytes()) != row["policy_ref"]:
                 raise RuntimeError("PMS_RESTORE_POLICY_DIGEST_MISMATCH")
             counts["policies"] += 1
         localizations = connection.execute(

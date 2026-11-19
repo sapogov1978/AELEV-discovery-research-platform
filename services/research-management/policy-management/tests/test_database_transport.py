@@ -1,10 +1,12 @@
 """Explicit network TLS also applies when qualifying on a local computer."""
 
 from pathlib import Path
+from typing import cast
 
 import pytest
 from sqlalchemy import URL
 from sqlalchemy.dialects.postgresql.psycopg import PGDialect_psycopg
+from sqlalchemy.engine.interfaces import Dialect
 
 from policy_management.environment import database_url
 
@@ -76,7 +78,7 @@ def test_file_url_delivers_all_ha_endpoints_to_the_driver(
 ) -> None:
     file_url(monkeypatch, tmp_path)
     monkeypatch.setenv("AELEV_PMS_DATABASE_HOST", "unused-legacy-host.test")
-    _, options = PGDialect_psycopg().create_connect_args(database_url())
+    _, options = cast(Dialect, PGDialect_psycopg()).create_connect_args(database_url())
     assert options["host"] == "node-a.test,node-b.test,node-c.test"
     assert options["port"] == "15432,25432,35432"
     assert options["target_session_attrs"] == "read-write"

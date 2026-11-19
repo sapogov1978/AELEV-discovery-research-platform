@@ -1,0 +1,42 @@
+# Full local/distributed placement: one stable project per runtime incarnation.
+# Keep endpoint, TLS, CIDR and isolation settings; do not switch existing journals.
+services:
+  policy-management-api: {}
+  policy-management-dashboard-publisher: {}
+  policy-management-localization-consumer: {}
+  policy-management-localization-retry: {}
+  policy-management-migrator: {}
+  policy-management-oidc-provision: {}
+  policy-management-outbox: {}
+  policy-management-status-provision: {}
+  policy-management-status-publisher: {}
+  policy-management-telemetry-data-init: {}
+  policy-management-telemetry-sender: {}
+  policy-management-topic-provisioner: {}
+  policy-management-translation-consumer: {}
+  policy-management-ui: {}
+
+networks:
+  policy-management-data:
+    name: ${AELEV_PMS_COMPOSE_PROJECT:?set stable instance project}_policy-management-data
+    external: false
+  policy-management-events:
+    name: ${AELEV_PMS_COMPOSE_PROJECT:?set stable instance project}_policy-management-events
+    external: false
+  policy-management-identity:
+    name: ${AELEV_PMS_COMPOSE_PROJECT:?set stable instance project}_policy-management-identity
+    external: false
+  policy-management-operator:
+    name: ${AELEV_PMS_COMPOSE_PROJECT:?set stable instance project}_policy-management-operator
+    external: false
+  policy-management-telemetry:
+    name: ${AELEV_PMS_COMPOSE_PROJECT:?set stable instance project}_policy-management-telemetry
+    external: false
+
+volumes:
+  policy-management-status-data:
+    name: ${AELEV_PMS_COMPOSE_PROJECT:?set stable instance project}_policy-management-status-data
+    external: false
+  policy-management-telemetry-data:
+    name: ${AELEV_PMS_COMPOSE_PROJECT:?set stable instance project}_policy-management-telemetry-data
+    external: false

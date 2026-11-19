@@ -209,9 +209,7 @@ def provision() -> None:
         exact_clients = cast(list[dict[str, Any]], reconciled)
         if len(exact_clients) != 1:
             raise RuntimeError("PMS_OIDC_CLIENT_RECONCILIATION_FAILED")
-        ensure_default_client_scopes(
-            opener, realm, str(exact_clients[0]["id"]), token
-        )
+        ensure_default_client_scopes(opener, realm, str(exact_clients[0]["id"]), token)
 
     _, users = _call(
         opener,

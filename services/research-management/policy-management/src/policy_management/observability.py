@@ -44,6 +44,7 @@ _SAFE_FIELDS = (
     "role",
 )
 
+
 class JsonFormatter(logging.Formatter):
     """Emit bounded JSON and never copy policy or translation payloads."""
 
@@ -71,9 +72,7 @@ class ApplicationLogFilter(logging.Filter):
     """Export only controlled PMS records to the owner telemetry sender."""
 
     def filter(self, record: logging.LogRecord) -> bool:
-        return record.name == "__main__" or record.name.startswith(
-            "policy_management"
-        )
+        return record.name == "__main__" or record.name.startswith("policy_management")
 
 
 def configure_logging(level: str) -> None:

@@ -149,6 +149,104 @@ def test_no_tls_downgrade_outside_explicit_local_mode(
         transport.api_tls_files()
 
 
+def test_routed_sender_changes_only_four_destinations_and_preserves_rules() -> None:
+    root = Path(__file__).resolve().parents[1]
+    observability = root / "observability"
+    rendered = transport.render_configuration(
+        "https://policy-api.example:18443",
+        observability,
+        delivery_url="https://delivery.example:19443",
+    )
+    original = json.loads((observability / "sender.local.json").read_text())
+    sender = json.loads(rendered["sender.network.json"])
+    assert sender.pop("destinations") == {
+        "logs": "https://delivery.example:19443/v1/logs",
+        "traces": "https://delivery.example:19443/v1/traces",
+        "metrics": "https://delivery.example:19443/api/v1/write",
+        "otlp_metrics": "https://delivery.example:19443/v1/metrics",
+    }
+    original.pop("destinations")
+    assert sender == original
+    assert rendered["rules.yml"] == (observability / "rules.yml").read_bytes()
+    assert (
+        rendered["prometheus.yml"].split(b"remote_write:\n", 1)[1]
+        == (observability / "prometheus.yml")
+        .read_bytes()
+        .split(b"remote_write:\n", 1)[1]
+    )
+
+
+@pytest.mark.parametrize(
+    "delivery",
+    [
+        "http://delivery.example",
+        "https://user:secret@delivery.example",
+        "https://delivery.example/v1/logs",
+    ],
+)
+def test_routed_sender_rejects_downgrade_credentials_and_non_origin(
+    delivery: str,
+) -> None:
+    root = Path(__file__).resolve().parents[1]
+    with pytest.raises(ValueError, match="PMS_OPERATOR_HTTPS_ORIGIN_REQUIRED"):
+        transport.render_configuration(
+            "https://policy-api.example", root / "observability", delivery_url=delivery
+        )
+
+
+def test_routed_sender_rejects_unknown_template_without_writing(
+    tmp_path: Path,
+) -> None:
+    root = Path(__file__).resolve().parents[1]
+    (tmp_path / "prometheus.yml").write_bytes(
+        (root / "observability/prometheus.yml").read_bytes()
+    )
+    sender = json.loads((root / "observability/sender.local.json").read_text())
+    sender["destinations"]["unexpected"] = "https://unselected.example"
+    (tmp_path / "sender.local.json").write_text(json.dumps(sender))
+    with pytest.raises(ValueError, match="PMS_OPERATOR_SENDER_TEMPLATE_CHANGED"):
+        transport.render_configuration(
+            "https://policy-api.example",
+            tmp_path,
+            delivery_url="https://delivery.example",
+        )
+
+
+def test_full_sender_configuration_replay_and_delivery_drift(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = Path(__file__).resolve().parents[1]
+    output = tmp_path / "rendered"
+    arguments = [
+        "pms-network",
+        "--api-url",
+        "https://policy-api.example",
+        "--delivery-url",
+        "https://delivery.example:19443",
+        "--observability",
+        str(root / "observability"),
+        "--output",
+        str(output),
+    ]
+    monkeypatch.setattr(sys, "argv", arguments)
+    transport.main()
+    before = {p.name: (p.read_bytes(), p.stat().st_mtime_ns) for p in output.iterdir()}
+    transport.main()
+    assert {
+        p.name: (p.read_bytes(), p.stat().st_mtime_ns) for p in output.iterdir()
+    } == before
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [v.replace("delivery.example", "other-delivery.example") for v in arguments],
+    )
+    with pytest.raises(ValueError, match="PMS_OPERATOR_CONFIGURATION_CHANGED"):
+        transport.main()
+    assert {
+        p.name: (p.read_bytes(), p.stat().st_mtime_ns) for p in output.iterdir()
+    } == before
+
+
 def test_server_key_permissions_and_identity_are_enforced(identity: Path) -> None:
     assert transport.api_tls_files() == (
         str(identity / "server.crt"),

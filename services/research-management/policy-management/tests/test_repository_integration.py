@@ -52,14 +52,18 @@ def test_pending_localization_age_tracks_current_attempt_not_record_updates() ->
         causation_id=request_id,
     )
     with repository.engine.begin() as connection:
-        connection.execute(text("""
+        connection.execute(
+            text("""
                 UPDATE outbox_event o SET created_at=now()-interval '10 minutes'
                 FROM policy_translation_line t WHERE o.event_id=t.request_id
-            """))
-        connection.execute(text("""
+            """)
+        )
+        connection.execute(
+            text("""
                 UPDATE policy_localization
                 SET created_at=now()-interval '2 days',updated_at=now()
-            """))
+            """)
+        )
         connection.execute(
             text("UPDATE policy_translation_line SET state='READY' WHERE line_index=0")
         )
@@ -72,11 +76,13 @@ def test_pending_localization_age_tracks_current_attempt_not_record_updates() ->
     )
     assert 0 <= repository.metrics()["LOCALIZATION_PENDING_AGE_SECONDS"] < 10
     with repository.engine.begin() as connection:
-        connection.execute(text("""
+        connection.execute(
+            text("""
                 UPDATE outbox_event o SET created_at=now()-interval '2 minutes'
                 FROM policy_translation_line t
                 WHERE o.event_id=t.request_id AND t.attempt=2
-            """))
+            """)
+        )
         connection.execute(
             text("UPDATE policy_localization SET updated_at=now()-interval '1 day'")
         )
@@ -301,8 +307,9 @@ def test_policy_crud_preserves_replaced_and_withdrawn_versions() -> None:
     )
     assert replay["policy_id"] == replacement["policy_id"]
     assert repository.policy(cast(int, original["version"]))["state"] == "SUPERSEDED"
-    assert repository.policy(cast(int, original["version"]))["superseded_by"] == (
-        replacement["policy_id"]
+    assert (
+        repository.policy(cast(int, original["version"]))["superseded_by"]
+        == (replacement["policy_id"])
     )
 
     withdrawn = repository.withdraw_policy(
@@ -355,7 +362,12 @@ def test_legacy_import_is_idempotent_and_restore_verifiable(tmp_path: Path) -> N
             "/subject_profile/positive_terms/0",
             "/subject_profile/excluded_terms/0",
         ],
-        "lines": ["Migrated policy", "Offline transfer", "climate observatory", "casino"],
+        "lines": [
+            "Migrated policy",
+            "Offline transfer",
+            "climate observatory",
+            "casino",
+        ],
         "localizations": [
             {
                 "target_language": "de",
