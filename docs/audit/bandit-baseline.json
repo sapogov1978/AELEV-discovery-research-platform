@@ -49,7 +49,7 @@
     "services/discovery-engine/base-screening/src/base_screening/status_publisher.py|B310|b53e4af41b4950273acd7c83a7b74e12bbb0fd54aabdaf99cb2c974595a2f47d": 1,
     "services/discovery-engine/base-screening/src/base_screening/technical_rechecks.py|B608|621eeff47884f0cb99dd8142ca242921ca76c79d54acfaf10d57abbd731c1455": 1,
     "services/discovery-engine/deep-screening/compute-module/remote-pilot/src/deep_screening_remote_pilot/configuration.py|B104|fc475c810abfc1e15909721e4fedb9693f01c9c048912ea3862a7594928f564d": 1,
-    "services/discovery-engine/deep-screening/src/deep_screening/api.py|B104|da8ddd88f87f4e0261520a80b65adf73c239d28b6ed5b8800e1a733a64d5a171": 1,
+    "services/discovery-engine/deep-screening/src/deep_screening/api.py|B104|48ebaabf4dfa30bcaf3854b4c83e92bc24e9929a6dc0ba4d3bb4acdaf5a201a6": 1,
     "services/discovery-engine/deep-screening/src/deep_screening/local_health.py|B108|bfd403799076ab6ae0cf64e432d55790b930aeb8431fca5caf0682ce8c0b3a0c": 1,
     "services/discovery-engine/deep-screening/src/deep_screening/status_publisher.py|B310|7a1b49deed4097591acc23b725eb4dcfab68f6038221fab898053e93d4bf7346": 1,
     "services/discovery-engine/deep-screening/src/deep_screening/status_publisher.py|B310|b53e4af41b4950273acd7c83a7b74e12bbb0fd54aabdaf99cb2c974595a2f47d": 1,
@@ -83,7 +83,7 @@
     "services/infrastructure/translator-service/src/translator_service/api_server.py|B104|70ea8e387eafb6bff8f2e50d588667e711531fd1ef7a263cbb4aa16d6f757a4b": 2,
     "services/infrastructure/translator-service/src/translator_service/api_server.py|B104|f922fb360c422b1deef55c11ec2c0d2cfeac2136b26e3aee22e2168c836f55a4": 1,
     "services/infrastructure/translator-service/src/translator_service/local_health.py|B108|0a8df619b93ee50d25f779054dcb78a649e34176034260cc9ab41c68cf2383f2": 1,
-    "services/research-management/discovery-scope/src/discovery_scope/api.py|B104|23de8b5dbf925111da0707207752f02da6fd8f971113f04c962b3b0b5dcbfea1": 1,
+    "services/research-management/discovery-scope/src/discovery_scope/api.py|B104|82fc72c84f038b2604e050a9df35ca0ff94ce9cfaacbd4718832984fdc878cd3": 1,
     "services/research-management/discovery-scope/src/discovery_scope/publisher.py|B108|68ef6f168c432a045b2d104730240d30eb0baa84ca053d6f32f7ebc7d9dd0647": 1,
     "services/research-management/discovery-scope/src/discovery_scope/status_publisher.py|B310|ed4c627cf11b98b9233d8ed8926dce98f9144409b2fb3f28a440dff6b3efcce1": 1,
     "services/research-management/discovery-scope/src/discovery_scope/status_publisher.py|B310|fcb2651382bfd71cdea61fa722b925606ed9373454bc836b238beffa55ac749a": 1,
@@ -91,6 +91,13 @@
     "services/research-management/policy-management/src/policy_management/restore.py|B608|b306b01688005b2e2b1b7ffdbce75ae5c3d5f0826fbf42716552805e36e380c9": 1,
     "services/research-management/policy-management/src/policy_management/runtime.py|B104|4d0697e87e38f4d6572b9808e48e555c7602018346a32a06615cac3c8ca1d2a4": 1,
     "tools/local_quickstart.py|B310|9982cd762db67c2a13e70c73c76d785f6c1d7241f1943e31fbd9e84bceae7023": 1
+  },
+  "fingerprint_reviews_20261119": {
+    "documentation": "docs/audit/bandit-review-20261119.md",
+    "findings": {
+      "services/discovery-engine/deep-screening/src/deep_screening/api.py|B104|48ebaabf4dfa30bcaf3854b4c83e92bc24e9929a6dc0ba4d3bb4acdaf5a201a6": "Previously reviewed operator listener moved from stdlib HTTPServer to Uvicorn; supersedes da8ddd88f87f4e0261520a80b65adf73c239d28b6ed5b8800e1a733a64d5a171 at count 1. Explicit publication, nonlocal HTTPS, private key 0600, owner OIDC/audience/role and disabled proxy headers remain mandatory.",
+      "services/research-management/discovery-scope/src/discovery_scope/api.py|B104|82fc72c84f038b2604e050a9df35ca0ff94ce9cfaacbd4718832984fdc878cd3": "Previously reviewed operator listener moved from stdlib HTTPServer to Uvicorn; supersedes 23de8b5dbf925111da0707207752f02da6fd8f971113f04c962b3b0b5dcbfea1 at count 1. Explicit publication, nonlocal HTTPS, private key 0600, owner OIDC/audience/role and disabled proxy headers remain mandatory."
+    }
   },
   "reviewed_infrastructure_1_1_7": {
     "source_commit": "9e915e3d833b46677bfc3e4ed84778f046816805",

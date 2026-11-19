@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-19 — Exact ASGI listener SAST review
+
+- Both canonical and retained pinned scans PASS: 483 files, zero High, 55 reviewed Medium. Twelve mutations of the refreshed fingerprints rejected; six existing audit regressions passed. Linked JSON retains raw report/baseline hashes; original failures and runtime bytes preserved.
+
+- History-first review replaces the two previously admitted Scope/Deep B104 context fingerprints after the approved ASGI migration, count 1 each. Runtime listeners, published placement, HTTPS/OIDC, scanner 1.8.6 and rejection of unknown/duplicate Medium or any High remain unchanged. [Pre-edit scope, official/internal grounds, conflict review and 15–20 minute forecast](docs/audit/bandit-review-20261119.md); complete scans and negative gates follow, broader security/admission stays open.
+
 ## 2026-11-19 — SPIRE native workflow pre-edit scope
 
 - [Native Server → Agent proof](docs/audit/spire-native-workflow-20261119.md) PASS: prepared native start, actual verified SVID, unchanged repeat/status incarnations and refusal to restart a stopped Server. Host/native 131 controller tests and types/style PASS; Infrastructure records 84. Existing node journals and private artifact delivery are reused, including original start identity under a shorter observation deadline. Failed test/mode trials remain separate. Own 2 containers/13 volumes/2 networks removed, baseline/source exact, Engine/watch stopped, 161 other containers unchanged. Observer/Publisher/Sender full-stack integration, per-target tooling images, all six final outcomes and three existing SAST findings remain open; no canonical runtime/RESUME/OpenAI/publication.

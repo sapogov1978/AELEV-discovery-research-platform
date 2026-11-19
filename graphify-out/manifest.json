@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795120781.3718204,
-    "seen": 1795120884.578409,
-    "ast_hash": "3ae4f82ad41c046734f4e0199b9ebf17",
+    "mtime": 1795121696.5394466,
+    "seen": 1795121721.23031,
+    "ast_hash": "50bbf70b4f9a3e3838b08ff260b50d5d",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -6037,9 +6037,9 @@
     "semantic_hash": ""
   },
   "docs/audit/bandit-baseline.json": {
-    "mtime": 1795057502.932109,
-    "seen": 1795065879.4937348,
-    "ast_hash": "c28cfc1029a42ee98e6930d80e71cf1d",
+    "mtime": 1795121578.520877,
+    "seen": 1795121679.659557,
+    "ast_hash": "3797db6f066df506629cac91e446ebff",
     "semantic_hash": ""
   },
   "docs/audit/container-security-exceptions.json": {
@@ -7708,6 +7708,18 @@
     "mtime": 1795118860.112508,
     "seen": 1795120884.585351,
     "ast_hash": "48f3d6814007be9f5e1345425b541bda",
+    "semantic_hash": ""
+  },
+  "docs/audit/bandit-review-20261119.json": {
+    "mtime": 1795121662.4642441,
+    "seen": 1795121679.659559,
+    "ast_hash": "95fc625ece80f1737c143671a860e5e6",
+    "semantic_hash": ""
+  },
+  "docs/audit/bandit-review-20261119.md": {
+    "mtime": 1795121662.4643943,
+    "seen": 1795121679.683975,
+    "ast_hash": "a5ff1270a5189214d9cb0cbf50db48b3",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {

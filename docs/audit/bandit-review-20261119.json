@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "source": "research",
+  "source_commit": "d556b1d8e909616263e091e7d82e77098492a597",
+  "bandit_version": "1.8.6",
+  "scope_files": 483,
+  "analyzed_lines": 101260,
+  "status": "SAST_PASS",
+  "duration_seconds": 7.935,
+  "severity_counts": {
+    "LOW": 363,
+    "MEDIUM": 55
+  },
+  "rule_medium_counts": {
+    "B108": 11,
+    "B608": 18,
+    "B104": 17,
+    "B310": 6,
+    "B314": 3
+  },
+  "raw_report_sha256": "9621c17917b2b5a0de74310fe771cc1f1c567b8c08e854fe0f420878bca6b506",
+  "baseline_sha256": "fe51e8ca53d626b31c3e0d16690f5fc4bae966130ef623c7f9346b32e3a78ef7",
+  "removed_fingerprints": [
+    "services/discovery-engine/deep-screening/src/deep_screening/api.py|B104|da8ddd88f87f4e0261520a80b65adf73c239d28b6ed5b8800e1a733a64d5a171",
+    "services/research-management/discovery-scope/src/discovery_scope/api.py|B104|23de8b5dbf925111da0707207752f02da6fd8f971113f04c962b3b0b5dcbfea1"
+  ],
+  "reviewed_fingerprints": [
+    "services/discovery-engine/deep-screening/src/deep_screening/api.py|B104|48ebaabf4dfa30bcaf3854b4c83e92bc24e9929a6dc0ba4d3bb4acdaf5a201a6",
+    "services/research-management/discovery-scope/src/discovery_scope/api.py|B104|82fc72c84f038b2604e050a9df35ca0ff94ce9cfaacbd4718832984fdc878cd3"
+  ],
+  "original_baseline_refuses_current_scan": [
+    "new or duplicated medium finding: services/discovery-engine/deep-screening/src/deep_screening/api.py|B104|48ebaabf4dfa30bcaf3854b4c83e92bc24e9929a6dc0ba4d3bb4acdaf5a201a6",
+    "new or duplicated medium finding: services/research-management/discovery-scope/src/discovery_scope/api.py|B104|82fc72c84f038b2604e050a9df35ca0ff94ce9cfaacbd4718832984fdc878cd3"
+  ],
+  "negative_checks": [
+    {
+      "finding": "services/discovery-engine/deep-screening/src/deep_screening/api.py|B104|48ebaabf4dfa30bcaf3854b4c83e92bc24e9929a6dc0ba4d3bb4acdaf5a201a6",
+      "mutation": "duplicate",
+      "rejected": true
+    },
+    {
+      "finding": "services/discovery-engine/deep-screening/src/deep_screening/api.py|B104|48ebaabf4dfa30bcaf3854b4c83e92bc24e9929a6dc0ba4d3bb4acdaf5a201a6",
+      "mutation": "high",
+      "rejected": true
+    },
+    {
+      "finding": "services/discovery-engine/deep-screening/src/deep_screening/api.py|B104|48ebaabf4dfa30bcaf3854b4c83e92bc24e9929a6dc0ba4d3bb4acdaf5a201a6",
+      "mutation": "context",
+      "rejected": true
+    },
+    {
+      "finding": "services/discovery-engine/deep-screening/src/deep_screening/api.py|B104|48ebaabf4dfa30bcaf3854b4c83e92bc24e9929a6dc0ba4d3bb4acdaf5a201a6",
+      "mutation": "path",
+      "rejected": true
+    },
+    {
+      "finding": "services/discovery-engine/deep-screening/src/deep_screening/api.py|B104|48ebaabf4dfa30bcaf3854b4c83e92bc24e9929a6dc0ba4d3bb4acdaf5a201a6",
+      "mutation": "analyzer",
+      "rejected": true
+    },
+    {
+      "finding": "services/discovery-engine/deep-screening/src/deep_screening/api.py|B104|48ebaabf4dfa30bcaf3854b4c83e92bc24e9929a6dc0ba4d3bb4acdaf5a201a6",
+      "mutation": "empty",
+      "rejected": true
+    },
+    {
+      "finding": "services/research-management/discovery-scope/src/discovery_scope/api.py|B104|82fc72c84f038b2604e050a9df35ca0ff94ce9cfaacbd4718832984fdc878cd3",
+      "mutation": "duplicate",
+      "rejected": true
+    },
+    {
+      "finding": "services/research-management/discovery-scope/src/discovery_scope/api.py|B104|82fc72c84f038b2604e050a9df35ca0ff94ce9cfaacbd4718832984fdc878cd3",
+      "mutation": "high",
+      "rejected": true
+    },
+    {
+      "finding": "services/research-management/discovery-scope/src/discovery_scope/api.py|B104|82fc72c84f038b2604e050a9df35ca0ff94ce9cfaacbd4718832984fdc878cd3",
+      "mutation": "context",
+      "rejected": true
+    },
+    {
+      "finding": "services/research-management/discovery-scope/src/discovery_scope/api.py|B104|82fc72c84f038b2604e050a9df35ca0ff94ce9cfaacbd4718832984fdc878cd3",
+      "mutation": "path",
+      "rejected": true
+    },
+    {
+      "finding": "services/research-management/discovery-scope/src/discovery_scope/api.py|B104|82fc72c84f038b2604e050a9df35ca0ff94ce9cfaacbd4718832984fdc878cd3",
+      "mutation": "analyzer",
+      "rejected": true
+    },
+    {
+      "finding": "services/research-management/discovery-scope/src/discovery_scope/api.py|B104|82fc72c84f038b2604e050a9df35ca0ff94ce9cfaacbd4718832984fdc878cd3",
+      "mutation": "empty",
+      "rejected": true
+    }
+  ],
+  "runtime_files_unchanged_sha256": {
+    "services/discovery-engine/deep-screening/src/deep_screening/api.py": "2ac18f6743afc7754454d408f06d291bd802ed57f46fafdf1fe31ccd5bed629d",
+    "services/research-management/discovery-scope/src/discovery_scope/api.py": "17ae7a4aa2bf5f7aa91b66c3a8ab2960cf1def9411323e97af0b06bed5c5f6aa"
+  },
+  "scanner_scope_or_rule_changes": false,
+  "runtime_or_dependency_changes": false,
+  "full_security_admission": false,
+  "production_ready": false
+}
