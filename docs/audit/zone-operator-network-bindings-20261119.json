@@ -1,0 +1,295 @@
+{
+  "base_commit": "526e026464561235b8513c75af61dfe04052cec9",
+  "checks": {
+    "backend_image_files_verified": 47,
+    "bandit": {
+      "B104": 17,
+      "B108": 11,
+      "B310": 13,
+      "B314": 3,
+      "B608": 18,
+      "files": 477
+    },
+    "native_group_regression": {
+      "compose": "Docker Compose version v2.40.3",
+      "green": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "success": true,
+        "tests": 1
+      },
+      "red": {
+        "errors": 0,
+        "failures": 4,
+        "skipped": 0,
+        "success": false,
+        "tests": 1
+      },
+      "status": "PASS",
+      "test_sha256": "97798bfb28a2b5a027b8a73b88f3e180f349c5e6f21098afb79aeb6c1e6f199c"
+    },
+    "native_installer_tests": 175,
+    "native_owner_tests": 55,
+    "pms_group_fix_scope": {
+      "after_api_groups": [
+        "20"
+      ],
+      "base_compose_byte_identical": true,
+      "before_api_groups": [
+        "20",
+        "0"
+      ],
+      "changed_roles": {
+        "policy-management-api": [
+          "group_add"
+        ]
+      },
+      "status": "PASS",
+      "unchanged_roles": 14
+    },
+    "ui_image_configs_verified": 3,
+    "zone_compose_scope": {
+      "base_compose_byte_identical": true,
+      "catalog_role_ids_preserved": 88,
+      "changed_roles": {
+        "zone-ingestion-api": [
+          "depends_on",
+          "environment",
+          "ports",
+          "volumes"
+        ],
+        "zone-ingestion-operator-ingress": [
+          "image",
+          "ports",
+          "volumes"
+        ],
+        "zone-ingestion-status-publisher": [
+          "depends_on",
+          "environment",
+          "volumes"
+        ],
+        "zone-ingestion-telemetry-sender": [
+          "configs",
+          "depends_on",
+          "volumes"
+        ],
+        "zone-ingestion-ui": [
+          "configs",
+          "group_add",
+          "ports",
+          "volumes"
+        ]
+      },
+      "existing_mounts_permissions_health_commands_networks_preserved": true,
+      "model_combinations": 4,
+      "runtime_artifact_admission_exercised": false,
+      "status": "PASS",
+      "unchanged_roles": 10
+    }
+  },
+  "functional_sources": {
+    "deployment-catalog.json": "aed32fccddd4347bbb95f223c916f477720a3fbf64d7b5d4b36d28622a0ef03c",
+    "docs/audit/bandit-baseline.json": "b341f4db9d2f5efee12c9daed02adbe51196dc2fef42e5ec977bb93f5e73237b",
+    "services/discovery-engine/zone-ingestion/.env.example": "f3c981f7b57b62bf8a7cfc9302899be3ea680a5617183a270272346217eb6bf0",
+    "services/discovery-engine/zone-ingestion/Dockerfile": "993a51141d47fadb130f547a1bdcfa4b3a25d9a0634acb14582cfb1cc24c0a7d",
+    "services/discovery-engine/zone-ingestion/compose.yml": "8967275e609335309292eef41aa1e74ac5d745dd8a549646a65ef1b9d02a72c5",
+    "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml": "97271593ab188ea376439cfc344a67090755523fc1821b7d621f832c39111f35",
+    "services/discovery-engine/zone-ingestion/observability/prometheus.yml": "5fc9045413f54d679f4038bb6e36449881f5f35093dad891aac6610c01a53e08",
+    "services/discovery-engine/zone-ingestion/observability/rules.yml": "be1d3396eaca90f2adc95e5012410d0858daf0fb00247c08b2b32e4a216b612f",
+    "services/discovery-engine/zone-ingestion/poetry.lock": "e1935842fdcfdd6e7d80c6e65645a2bcd5968729aec28dfdd56011cd77085de2",
+    "services/discovery-engine/zone-ingestion/pyproject.toml": "9227a34ee258fe990124c9cf0d5bb72e7138d5c28bf60adf6e7286d2423eb10e",
+    "services/discovery-engine/zone-ingestion/src/zone_ingestion/__init__.py": "260343267ad4765701dd71fe992c1e82ed01b653516372eb5ab2551c5b7c26c8",
+    "services/discovery-engine/zone-ingestion/src/zone_ingestion/api.py": "7a1ba59a734aab95baaff8670dd588cf978a9c869bd97872426ad7e81f294cd9",
+    "services/discovery-engine/zone-ingestion/src/zone_ingestion/artifacts.py": "c35279bafd087ceee4c9cde2e6ba59123e59bfcc476e150b5c0baae9178cfe4f",
+    "services/discovery-engine/zone-ingestion/src/zone_ingestion/auth.py": "ddb7bafb8a162cab2d8d47592028f3fa6a4f922bae4001f34026b3921ebf14e7",
+    "services/discovery-engine/zone-ingestion/src/zone_ingestion/catalog.py": "023dbd252e80927e42d6b258e0d28d18c54d8c2005a0658dfe220375590f8b19",
+    "services/discovery-engine/zone-ingestion/src/zone_ingestion/contract_artifact.py": "5a50ada74e6b765f93339aef575e6de3a1c8c46eb9b021d3460577852c73e422",
+    "services/discovery-engine/zone-ingestion/src/zone_ingestion/dashboard_publisher.py": "d7ebc253f84b2fb49cf4b6372e2c9e3870850130a988497867fd75709c7a5fbf",
+    "services/discovery-engine/zone-ingestion/src/zone_ingestion/documentation.py": "b2b377762ab4ef1617afaa7ea6d30175236bae78dabbbc1ed1c227fc5b03e6ae",
+    "services/discovery-engine/zone-ingestion/src/zone_ingestion/domain.py": "1ceffb8d826b0382ed107e53d2d020f31a094392b85d1bd5c93656a2f5b2bb89",
+    "services/discovery-engine/zone-ingestion/src/zone_ingestion/egress.py": "69d9f79b3ea24e77d9bf617e95caf1d6008e0ad12005b268bfaacbb4c2586408",
+    "services/discovery-engine/zone-ingestion/src/zone_ingestion/health_heartbeat.py": "0bce53bd007f1d0bc67ce00f2551959a256225034dcd0370ed1bc3a0fe6060f7",
+    "services/discovery-engine/zone-ingestion/src/zone_ingestion/kafka_topics.py": "38968797aa0f82b1b0d9e7572c9f8564b5e225a50a4bb63adaa30044b963ba37",
+    "services/discovery-engine/zone-ingestion/src/zone_ingestion/local_health.py": "4edcbc959d05a071c137c54c8777c06fc24e09b32e36bbdc03a2d867923b6d4e",
+    "services/discovery-engine/zone-ingestion/src/zone_ingestion/observability.py": "e5018d32ef1197ea7961ffb693606f893f663039c66efa042e2598fdad2f8a34",
+    "services/discovery-engine/zone-ingestion/src/zone_ingestion/oidc_provision.py": "6615ee6b712088a8456e1d8fd3cbd8db8a8961865fe48db611ec1d549488dfe6",
+    "services/discovery-engine/zone-ingestion/src/zone_ingestion/operator_network.py": "596fcb13ffa45e76cf48fe84925f40bd34c564244d31d23508869ada8bac5cab",
+    "services/discovery-engine/zone-ingestion/src/zone_ingestion/outbox.py": "d25b4fdaca849d65890f9d452b54537ff4a4c63124179c749bbaf953bd086205",
+    "services/discovery-engine/zone-ingestion/src/zone_ingestion/processes.py": "a9d33303e2ccfaf50a364835878f6271b39e7662de1be6d92cc7945175ebb600",
+    "services/discovery-engine/zone-ingestion/src/zone_ingestion/repository.py": "f30e00dd1ab6113061420de65aa5331335048b9dcf09947467833fdb00237016",
+    "services/discovery-engine/zone-ingestion/src/zone_ingestion/runtime.py": "1607c2eb26f782274f008a1259cd0e55f89d57c9d1d64358272bfd514087f01a",
+    "services/discovery-engine/zone-ingestion/src/zone_ingestion/schema.py": "e867d0f6dd8dc086d85714d7beca0a5f9336f4d0daa020a9f9e16ccccf8b179c",
+    "services/discovery-engine/zone-ingestion/src/zone_ingestion/service.py": "754b578057582000634013df78829e70dfe81917629e15b61f15ac0db4bf2cc3",
+    "services/discovery-engine/zone-ingestion/src/zone_ingestion/snapshot_export.py": "365b82f1f71fde59027c0fc558431ae5bc61acdebd39f0bc1777cebe5da47d82",
+    "services/discovery-engine/zone-ingestion/src/zone_ingestion/status_publisher.py": "bb833a9cb5421fd7481d50d1212faf0ecd47cf38d148dd39cd99f3b60765f4b6",
+    "services/discovery-engine/zone-ingestion/src/zone_ingestion/temporary_zone_consumer.py": "6120e78d391e97f5fb5a30374cf6e4afb34fd8af7d62fbdaf49e50512d99bc62",
+    "services/discovery-engine/zone-ingestion/src/zone_ingestion/temporary_zone_contract.py": "f513acc15d40318bee553b9d2b708e65db8d1f3f41871c10ce6aedf52e1a42fa",
+    "services/discovery-engine/zone-ingestion/src/zone_ingestion/zone_worker.py": "a14210fcfcad01dd43a1584e8006dbad3d287d56b506fa44502f53bb76063c24",
+    "services/discovery-engine/zone-ingestion/test/test_observability.py": "512eda7098ab5a325a5d85a51fc4d27af2f27e0b3a7503a101f0d7d055654b84",
+    "services/discovery-engine/zone-ingestion/test/test_operator_network.py": "de566fce6c616aadede1dba7b424e49a2c229f6d224b9828eba2556289344668",
+    "services/discovery-engine/zone-ingestion/test/test_runtime_configuration.py": "7c30e6a553e397fad90cbe17763c15548edda40f74258e0524b7696d72afbaef",
+    "services/discovery-engine/zone-ingestion/test/test_status_publisher.py": "7bbcc746b580ece9db3ee752f92b4d3123b761190149210f852d7606cd960b99",
+    "services/discovery-engine/zone-ingestion/ui/Dockerfile": "237003e8cb667f2cbe26086486acd937b2c9aa826208c2eeb996f414d9dcfb52",
+    "services/discovery-engine/zone-ingestion/ui/api-proxy.conf": "82580db0fe2d6728149bdb69c261aa624790d9a054b1b617f866ebb3b34c2eac",
+    "services/discovery-engine/zone-ingestion/ui/listener.conf": "717bae503ae6108953042113e8bb6284b71a2c1c73665b7cc9cc06711dbe7138",
+    "services/discovery-engine/zone-ingestion/ui/nginx.conf": "58c43fbe47f7b4318ac8a0f98b3e7dd3f58bdeb84cd4387b2f3910dd4f524b91",
+    "services/research-management/policy-management/.env.example": "1d35f7c964a8cf908a829922b4a415aefad2d8941e90c8e6371c77d7de2012b7",
+    "services/research-management/policy-management/Dockerfile": "87bce90bac818d0ea8b3ce8d25ca607348e5a5bc90dc2f5d299e2b329dd57638",
+    "services/research-management/policy-management/compose.yml": "45aee75d268903732d6e39de195244e748d9219436c1cddec59072aec0aefcef",
+    "services/research-management/policy-management/deployment/compose.operator-network.yml": "11015b34e9c2ae066c09ad6b77c9fea35a9d7fc83e44e537183b93d57918e6f9",
+    "services/research-management/policy-management/observability/prometheus.yml": "ede85240719bce22dc9ed848dabb74bb511e2c802a44d2fa51260d819e41ad62",
+    "services/research-management/policy-management/observability/rules.yml": "3d264ecbe32430cfdc34c6aa637d19c352303749292768c5b64af5ad6ef54721",
+    "services/research-management/policy-management/poetry.lock": "f6bbe4b73f23d30807ed2c845a1e8226d873f16614c13ad3dc02d9baaaf8bcdd",
+    "services/research-management/policy-management/pyproject.toml": "8390b709403b3865e4129dea4291615a397431d468668e6c9fe30ebf35db5286",
+    "services/research-management/policy-management/src/policy_management/__init__.py": "23ba28e768fc6e3e78e5b4fa9b09051f18da64b704c56f0440ab5b153505642a",
+    "services/research-management/policy-management/src/policy_management/api.py": "e0baeb4e8a6e9d5b1ddd73e60dbf598bca1dbd7bad87b0ae7cab4ec47fac6af8",
+    "services/research-management/policy-management/src/policy_management/auth.py": "7cc68e942bca79a7407ce62a0cfa17e2993c013e7013237ee65aada439fc3019",
+    "services/research-management/policy-management/src/policy_management/contracts.py": "29ca184a3c4bdf6bc6c0b302dc9ca51985f22827c133a445159804bd96864434",
+    "services/research-management/policy-management/src/policy_management/dashboard_publisher.py": "e42dcb8412a3f1c140c7905757b63cd6139da492667910143fb5601a3143e5d3",
+    "services/research-management/policy-management/src/policy_management/documentation.py": "cc8e3c6576827e42f589cdf840d2befac8f2521a1b5d8de6e53331b08b2574e3",
+    "services/research-management/policy-management/src/policy_management/domain.py": "227cd0346390601f3614300224f3e051afb55715ebee6a633dcdb4b0bf289193",
+    "services/research-management/policy-management/src/policy_management/environment.py": "c330ff2e267c437e7f3a446e8b6696d798cd50a171ac6d0329cf593b4a7309cd",
+    "services/research-management/policy-management/src/policy_management/evidence_recovery.py": "ced10ca69fca9707bb505a9156f8c861c7302013f52223d093fb1ca298f86cd9",
+    "services/research-management/policy-management/src/policy_management/heartbeat.py": "5e5e09908374c5b1b0dc936a9e8f35319b8ba655b55d426bc093843eb5fd1e8e",
+    "services/research-management/policy-management/src/policy_management/local_health.py": "62154639ec6b99b2e72d71f3b893a33c88fcbde0303fa89555b66eff5d07b38a",
+    "services/research-management/policy-management/src/policy_management/migration.py": "385a8e5733d3f5cf3d44263707a394080f1bb67cc9f9ca3d6a2523e2104664ea",
+    "services/research-management/policy-management/src/policy_management/observability.py": "f2289b85a1d89f13553f49dfc1baf297c031f92f8d6c6f48e22f6c530d1c3ab6",
+    "services/research-management/policy-management/src/policy_management/oidc_provision.py": "7b3886add66c264f9e3e9dc7e38faf70a0418374ea8cea75e6cebcd0411318df",
+    "services/research-management/policy-management/src/policy_management/operator_network.py": "a1ccb0acc4c9cb985f27b808ba029861cd7b86651016e66be7db297c11ad1121",
+    "services/research-management/policy-management/src/policy_management/repository.py": "8fd01c3497dccf47d125891cff797303ef7acd1f7059010d3e74e71da69cda8d",
+    "services/research-management/policy-management/src/policy_management/restore.py": "f771fb0125b09409b71a00e8fe0bc9bf3a6ff3dcbce4724c8b5efe15f4775e7b",
+    "services/research-management/policy-management/src/policy_management/runtime.py": "80da717c0511ad89ab9f9095454529c9e0a5014b47c9b94a6b2b54b2958fbbeb",
+    "services/research-management/policy-management/src/policy_management/schema_release.py": "4533be6890efdadaad9c5027b79e12ad6b4510ef97b597421b2fad2c2d74716c",
+    "services/research-management/policy-management/src/policy_management/status_publisher.py": "443734cd1d99f505a951775765cb16bc177d32b9c30764aca8116b17bade6b7d",
+    "services/research-management/policy-management/ui/Dockerfile": "8a292a427088a5449266f51d9872182141192d454b3105b3b86953f21df29a2a",
+    "services/research-management/policy-management/ui/api-proxy.conf": "72220c2e31b4b61a87fef87e11f1377a0bf6e7012fe8c0993beb1c2a0827e093",
+    "services/research-management/policy-management/ui/nginx.conf": "d12293da52e8aba9f7b3139ec931eaf6343f60f47976bb3dd836eb408ef45851",
+    "tools/test_operator_compose_models.py": "97798bfb28a2b5a027b8a73b88f3e180f349c5e6f21098afb79aeb6c1e6f199c"
+  },
+  "limits": {
+    "canonical_status_publication_verified": false,
+    "full_oidc_login_verified": false,
+    "full_platform_e2e_verified": false,
+    "full_telemetry_delivery_verified": false,
+    "image_admission_verified": false,
+    "inference_requested": false,
+    "kafka_reader_admission_verified": false,
+    "queue_resume_issued": false
+  },
+  "local_reports_sha256": {
+    "build-source-validation.json": "3ab1943d4fa93e0b0f1671921caea61dfcaf961379909a17cca07a9e2a1f5a57",
+    "frozen-source-readonly.json": "849658d70a79b5c1adcb120aa92702cc41263b21959cb6e859b2739a4719f46e",
+    "image-source-proof.json": "7c7283406a873a03a669da2e8629fcf79ad6fca28ae843cbba8abf6c2db2fda8",
+    "native-model-regression.json": "090f16e6dad939e6f54baec195dd98215a11e1c99da87d7adfd5df6cc347e706",
+    "native-owner-tests.log": "e01f0bf3087577863371a9decba84bf2b20487599cf631a058afa51f98518a2c",
+    "native-root-tools-v2.log": "9e0c810132ea384e0ef725dbc1201f481755ba092a5a3de42b9388cd52f50f2f",
+    "outer-preservation.json": "b653658d76809d1f59b75fdc028c51426874987985b4e9a056f7d69338fc3b33",
+    "probe-dac-fix-proof.json": "751b6ff8e8f001475e3eae9af44388d7221d1e02604bdff50be533a8ca5ca8ef"
+  },
+  "outer_preservation": {
+    "disk_abort_occurred": false,
+    "fields_verified": [
+      "name",
+      "image",
+      "Running",
+      "Paused",
+      "StartedAt"
+    ],
+    "minimum_free_gib": 28.44,
+    "native_cleanup": {
+      "inner_containers": 0,
+      "inner_networks": 3,
+      "inner_volumes": 0,
+      "native_fixtures": [
+        {
+          "archive": "native-case-v3",
+          "files_verified": 4852,
+          "native_path": "/run/aelev-zone-operator-1795061324842582958",
+          "removed": true
+        },
+        {
+          "archive": "native-route-attempt-5",
+          "files_verified": 10388,
+          "native_path": "/run/aelev-zone-operator-1795062013806135805",
+          "removed": true
+        }
+      ],
+      "status": "PASS"
+    },
+    "original_container_ids_preserved": 160,
+    "outside_containers_unchanged": 159,
+    "own_engine_stopped": true,
+    "own_watchdog_stopped": true,
+    "status": "PASS"
+  },
+  "raw_result": {
+    "file": "zone-operator-network-20261119.json",
+    "sha256": "46ef5dbbbe703c2a9a85b40ae77cba43c3acd02ddd3aa293aad655110d4d734a"
+  },
+  "schema_version": 1,
+  "source_build_result": {
+    "builds": [
+      {
+        "instance": "policy-management-api",
+        "node": "node-local",
+        "node_receipt_sha256": "3d177e432cb58a0a5f5a24c6da63283f233f59c2ad66dd00bd396e63a0118293",
+        "operation": "927d7518-ba75-5ef9-8578-0d4f5e9216a8",
+        "owner_result": {
+          "build_metadata_sha256": "2a87cbcb706e30834b253b3ca19bd4b6773483125ad97ad454d8cf664bb65f9e",
+          "build_output_id": "sha256:e06e488b674aa4de403801cec9139690c009048eba9e6a21a2ad53bcca7398ae",
+          "context_sha256": "e49bd4791993f99f9553de9ed82fedab7eb861ea1d8d77fd0c60c5ce1c890f19",
+          "native_image_id": "sha256:e06e488b674aa4de403801cec9139690c009048eba9e6a21a2ad53bcca7398ae",
+          "parameters_sha256": "3fdd4dda7521ffbf126ae0b63b5fd1f304b2f6e6d310ed5b89eb2b2dd2facea2",
+          "platform": "linux/arm64",
+          "status": "OWNER_IMAGE_BUILT"
+        },
+        "role": "discovery-research-platform/policy-management-api"
+      },
+      {
+        "instance": "zone-ingestion-api",
+        "node": "node-local",
+        "node_receipt_sha256": "eb09ce0f0c8cdd5960673e1a7217a6644d6de3f04a74538cd0683ac64b9e9968",
+        "operation": "0f8f933d-17a7-5168-821a-d4dd3290dcee",
+        "owner_result": {
+          "build_metadata_sha256": "a18ffcbc2e1308c3ef5ef05fe1f6bc262eb3897c944e4e9125b8ff05c96a353a",
+          "build_output_id": "sha256:5d2386f64377cc3c6fa27eda8956d467aff7042f9c766e70ac6ecaede845e638",
+          "context_sha256": "ec68fa4c68e77180f850786c0a8f4b6ffa81ab84e8ee34b92dd7620e813aabb7",
+          "native_image_id": "sha256:5d2386f64377cc3c6fa27eda8956d467aff7042f9c766e70ac6ecaede845e638",
+          "parameters_sha256": "bae5d8cbc620d96c70f9f82f6628f9d6477a2750c382a4eace65b4b31feda80a",
+          "platform": "linux/arm64",
+          "status": "OWNER_IMAGE_BUILT"
+        },
+        "role": "discovery-research-platform/zone-ingestion-api"
+      },
+      {
+        "instance": "zone-ingestion-ui",
+        "node": "node-local",
+        "node_receipt_sha256": "b3b950f42882d575f0c59e9e2cf3a107213fd9e6c90e2c20d17479d7f09eb742",
+        "operation": "c63eed58-c70b-5134-a184-23704f2a3a56",
+        "owner_result": {
+          "build_metadata_sha256": "e94bf0d2ce6a5b4d6476ccdb2380501bb153a263ccfde1e37ba6a8bdc02c94a2",
+          "build_output_id": "sha256:ed313fda0c462927e7d23c765a48fbdf2f55fdfdff8acf0b0eb778ecdd194855",
+          "context_sha256": "246444963a5ee1f3cdeb88f67d6043423096a82afd5c7b17517586560773cb48",
+          "native_image_id": "sha256:ed313fda0c462927e7d23c765a48fbdf2f55fdfdff8acf0b0eb778ecdd194855",
+          "parameters_sha256": "d076777e0659ad365c183e505b42454ef6c11d2a474605fc631814d208474a34",
+          "platform": "linux/arm64",
+          "status": "OWNER_IMAGE_BUILT"
+        },
+        "role": "discovery-research-platform/zone-ingestion-ui"
+      }
+    ],
+    "full_platform_e2e_verified": false,
+    "image_admission_verified": false,
+    "inference_requested_by_controller": false,
+    "mode": "qualification",
+    "owner_readiness_verified": false,
+    "physical_distribution_verified": false,
+    "plan_sha256": "1f470eaf7f3c4406882f5664eb67f977cf761bcc7ec378e4ac3611f0861043d3",
+    "queue_resume_issued": false,
+    "ready_to_start": false,
+    "status": "PLATFORM_OWNER_IMAGES_BUILT"
+  },
+  "source_build_result_sha256": "f6355f37becd01c0b043333b131ea41f4f28a540c71b3abf82b078a533a833cf",
+  "status": "COMPONENT_PASS"
+}

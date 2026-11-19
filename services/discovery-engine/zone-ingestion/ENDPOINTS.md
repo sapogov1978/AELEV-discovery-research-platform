@@ -4,6 +4,8 @@
 
 ## Разделы Swagger
 
+Полный [сетевой профиль](deployment/compose.operator-network.yml) предоставляет HTTPS API и operator ingress по явным published endpoints. UI, ingress, publisher и scraper проверяют server CA/identity; routes, OIDC, Swagger и SSE contracts сохраняются. Limited local HTTP остаётся отдельной совместимостью.
+
 Swagger показывает операции в семи разделах и в фиксированном порядке: `default` содержит только проверки живости и готовности сервиса; `zones` — каталог зон, разрешения, ревизии и команды получения; `runs` — историю и управление конкретными запусками; `processes` — управление логическими рабочими ролями и наблюдение за исполняющими их процессами; `publication` — собственные счётчики outbox и подтверждений publisher; `topics` — фактическую topology, offsets и ограниченное содержимое трёх принадлежащих сервису Kafka topics; `metrics` — принадлежащий Zone Ingestion endpoint Prometheus. Бесконечный SSE-поток `/events` в Swagger не публикуется, поскольку `Try it out` ожидает завершения ответа и ошибочно выглядит как вечная загрузка.
 
 ## Доступ и общие правила

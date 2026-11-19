@@ -4,7 +4,6 @@ services:
     environment:
       AELEV_PMS_API_TLS_CERT_FILE: /run/secrets/api/server.crt
       AELEV_PMS_API_TLS_KEY_FILE: /run/secrets/api/server.key
-    group_add: ["${AELEV_PMS_API_TLS_SECRET_GID:?set this instance's API TLS group}"]
     ports: !override ["${AELEV_PMS_API_BIND_ADDRESS:?set API bind address}:${AELEV_PMS_API_PUBLIC_PORT:?set API published port}:8080"]
     depends_on: !reset {}
     volumes:

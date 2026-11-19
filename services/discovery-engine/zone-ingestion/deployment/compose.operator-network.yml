@@ -1,0 +1,92 @@
+# Routed operator connections: no runtime role depends on a shared Docker DNS.
+services:
+  zone-ingestion-api:
+    environment:
+      AELEV_ZIS_API_TLS_CERT_FILE: /run/secrets/api/server.crt
+      AELEV_ZIS_API_TLS_KEY_FILE: /run/secrets/api/server.key
+    ports: !override ["${AELEV_ZIS_API_BIND_ADDRESS:?set API bind address}:${AELEV_ZIS_API_PUBLIC_PORT:?set API published port}:8080"]
+    depends_on: !reset {}
+    volumes:
+      - type: bind
+        source: ${AELEV_ZIS_API_TLS_DIRECTORY_SOURCE:?set this instance's API identity directory}
+        target: /run/secrets/api
+        read_only: true
+        bind: {create_host_path: false}
+
+  zone-ingestion-ui:
+    group_add: ["${AELEV_ZIS_UI_TLS_SECRET_GID:?set this UI instance's TLS group}"]
+    ports: !override ["${AELEV_ZIS_UI_BIND_ADDRESS:?set UI bind address}:${AELEV_ZIS_SERVICE_UI_PORT:?set UI published port}:8443"]
+    configs:
+      - source: zone-ingestion-api-proxy
+        target: /etc/aelev/zone-ingestion-api-proxy.conf
+      - source: zone-ingestion-ui-listener
+        target: /etc/aelev/zone-ingestion-ui-listener.conf
+    volumes:
+      - type: bind
+        source: ${AELEV_ZIS_UI_TLS_DIRECTORY_SOURCE:?set this instance's UI identity directory}
+        target: /run/secrets/ui
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_ZIS_OPERATOR_TRUST_DIRECTORY_SOURCE:?set this instance's public CA directory}
+        target: /run/secrets/operator-trust
+        read_only: true
+        bind: {create_host_path: false}
+
+  zone-ingestion-operator-ingress:
+    image: ${AELEV_ZIS_OPERATOR_INGRESS_IMAGE:?set an exact admitted nginx 1.29.1 image}
+    ports: !override ["${AELEV_ZIS_OPERATOR_BIND_ADDRESS:?set ingress bind address}:${AELEV_ZIS_OPERATOR_HTTP_PORT:?set ingress published port}:8443"]
+    volumes:
+      - type: bind
+        source: ${AELEV_ZIS_OPERATOR_CONFIGURATION_ROOT:?set rendered owner configuration}/operator-ingress.conf
+        target: /etc/nginx/conf.d/default.conf
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_ZIS_OPERATOR_TLS_DIRECTORY_SOURCE:?set this ingress instance's server identity directory}
+        target: /run/secrets/operator-ingress
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_ZIS_OPERATOR_TRUST_DIRECTORY_SOURCE:?set this instance's public CA directory}
+        target: /run/secrets/operator-trust
+        read_only: true
+        bind: {create_host_path: false}
+
+  zone-ingestion-status-publisher:
+    environment:
+      AELEV_ZIS_ENVIRONMENT: ${AELEV_ZIS_ENVIRONMENT:?set Zone environment}
+      AELEV_ZIS_PRESENTATION_UI_DESCRIPTION_REVISION: ${AELEV_ZIS_OPERATOR_DESCRIPTION_REVISION:?set an explicit newer network description revision}
+      AELEV_ZIS_PRESENTATION_API_PROBE_URL: ${AELEV_ZIS_PRESENTATION_API_PROBE_URL:?set API readyz HTTPS URL}
+      AELEV_ZIS_PRESENTATION_API_PROBE_CA_FILE: /run/secrets/operator-trust/api-ca.crt
+      AELEV_ZIS_PRESENTATION_UI_PROBE_URL: ${AELEV_ZIS_PRESENTATION_UI_PROBE_URL:?set UI healthz HTTPS URL}
+      AELEV_ZIS_PRESENTATION_UI_PROBE_CA_FILE: /run/secrets/operator-trust/ui-ca.crt
+      AELEV_ZIS_PRESENTATION_OPERATOR_PROBE_URL: ${AELEV_ZIS_PRESENTATION_OPERATOR_PROBE_URL:?set ingress healthz HTTPS URL}
+      AELEV_ZIS_PRESENTATION_OPERATOR_PROBE_CA_FILE: /run/secrets/operator-trust/ingress-ca.crt
+    depends_on: !reset {}
+    volumes:
+      - type: bind
+        source: ${AELEV_ZIS_OPERATOR_TRUST_DIRECTORY_SOURCE:?set this instance's public CA directory}
+        target: /run/secrets/operator-trust
+        read_only: true
+        bind: {create_host_path: false}
+
+  zone-ingestion-telemetry-sender:
+    depends_on: !reset {}
+    configs:
+      - source: zone-ingestion-network-prometheus
+        target: /etc/aelev/prometheus.yml
+    volumes:
+      - type: bind
+        source: ${AELEV_ZIS_OPERATOR_TRUST_DIRECTORY_SOURCE:?set this instance's public CA directory}
+        target: /run/secrets/operator-trust
+        read_only: true
+        bind: {create_host_path: false}
+
+configs:
+  zone-ingestion-api-proxy:
+    file: ${AELEV_ZIS_OPERATOR_CONFIGURATION_ROOT:?set rendered owner configuration}/api-proxy.conf
+  zone-ingestion-ui-listener:
+    file: ${AELEV_ZIS_OPERATOR_CONFIGURATION_ROOT:?set rendered owner configuration}/ui-listener.conf
+  zone-ingestion-network-prometheus:
+    file: ${AELEV_ZIS_OPERATOR_CONFIGURATION_ROOT:?set rendered owner configuration}/prometheus.yml

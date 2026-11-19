@@ -4,6 +4,8 @@
 
 ## Проверенный результат
 
+Последующая [Zone/PMS group correction](zone-operator-network-20261119.md) заменяет только recipe/input-декларацию supplementary groups API; backend Python остаётся прежним. Здесь сохранено исходное evidence со своими 70 bindings. Новая recipe проверена отдельными native/host model regressions; повтор этого PMS route trial и полный canonical PMS startup этим дополнением не заявляются.
+
 - Native Linux ARM64, Python 3.13.7; Nginx 1.29.0 и Prometheus 3.13.5 из неизменяемых image IDs. API, UI proxy и scraper находятся в трёх разных bridge networks и используют published endpoint. Общего owner Docker DNS между ними нет.
 - Настоящий PMS `create_app`/Uvicorn HTTPS возвращает canonical health; UI proxy сохраняет 401 без bearer и OpenAPI. Недоступная тестовая PostgreSQL даёт 503 `/readyz`; реальный owner probe возвращает `api-storage=UNKNOWN`, `ui=ONLINE`, aggregate `UNKNOWN`. Никакой политики либо исследования этот сценарий не создаёт.
 - Неверные upstream DNS identity и CA дают Nginx 502. После восстановления inputs и адресного restart только собственного временного UI маршрут снова возвращает 200. Проверка TLS не отключается.

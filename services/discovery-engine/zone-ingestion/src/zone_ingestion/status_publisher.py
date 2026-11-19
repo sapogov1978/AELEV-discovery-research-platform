@@ -4,9 +4,13 @@ from __future__ import annotations
 
 import json
 import os
+import ssl
 import urllib.request
+from urllib.parse import urlsplit
 
 from aelev_platform_ui_client import Settings, aggregate, observe, run
+
+from .operator_network import https_origin
 
 PREFIX = "AELEV_ZIS_PRESENTATION_"
 COMPONENTS = {
@@ -14,6 +18,15 @@ COMPONENTS = {
     "ui": {"ru": "Операторский интерфейс", "en": "Operator interface"},
     "publisher": {"ru": "Издатель состояния", "en": "Status publisher"},
 }
+
+
+def network_mode() -> bool:
+    """A partial network configuration must never look like local success."""
+    return os.environ.get("AELEV_ZIS_ENVIRONMENT", "local") != "local" or any(
+        os.environ.get(PREFIX + kind + "_PROBE_" + field, "").strip()
+        for kind in ("API", "UI", "OPERATOR")
+        for field in ("URL", "CA_FILE")
+    )
 
 
 def description(cfg: Settings) -> bytes:
@@ -25,6 +38,12 @@ def description(cfg: Settings) -> bytes:
         os.environ[PREFIX + "UI_PUBLIC_URL"].rstrip("/") + "/?revision=" + str(revision)
     )
     swagger_url = os.environ[PREFIX + "UI_SWAGGER_URL"]
+    components = dict(COMPONENTS)
+    if network_mode():
+        components["operator-ingress"] = {
+            "ru": "Операторский шлюз",
+            "en": "Operator ingress",
+        }
     return json.dumps(
         {
             "schema_version": 1,
@@ -43,7 +62,7 @@ def description(cfg: Settings) -> bytes:
             "swagger_url": swagger_url,
             "components": [
                 {"id": component, "title": title}
-                for component, title in COMPONENTS.items()
+                for component, title in components.items()
             ],
         },
         sort_keys=True,
@@ -51,8 +70,27 @@ def description(cfg: Settings) -> bytes:
     ).encode()
 
 
-def _http_state(url: str, expected: bytes, timeout: int) -> str:
-    with urllib.request.urlopen(url, timeout=timeout) as response:
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *_args: object, **_kwargs: object) -> None:
+        raise ValueError("ZIS_PROBE_REDIRECT_REFUSED")
+
+
+def _http_state(
+    url: str, expected: bytes, timeout: int, *, ca_file: str | None = None
+) -> str:
+    if urlsplit(url).scheme != ("http" if ca_file is None else "https"):
+        raise ValueError("ZIS_PROBE_SCHEME_INVALID")
+    handlers: list[urllib.request.BaseHandler] = [
+        urllib.request.ProxyHandler({}),
+        _NoRedirect(),
+    ]
+    if ca_file is not None:
+        handlers.append(
+            urllib.request.HTTPSHandler(
+                context=ssl.create_default_context(cafile=ca_file)
+            )
+        )
+    with urllib.request.build_opener(*handlers).open(url, timeout=timeout) as response:
         body = response.read(1025)
         return (
             "ONLINE"
@@ -61,26 +99,51 @@ def _http_state(url: str, expected: bytes, timeout: int) -> str:
         )
 
 
+def _probe_state(component: str, path: str, expected: bytes, timeout: int) -> str:
+    prefix = PREFIX + component + "_PROBE_"
+    url = os.environ.get(prefix + "URL", "").strip()
+    ca_file = os.environ.get(prefix + "CA_FILE", "").strip()
+    if not url and not ca_file and not network_mode() and component in {"API", "UI"}:
+        return _http_state(
+            f"http://zone-ingestion-{component.lower()}:8080{path}", expected, timeout
+        )
+    if not url.endswith(path) or not ca_file:
+        raise ValueError("ZIS_PROBE_HTTPS_REQUIRED")
+    origin, _ = https_origin(url[: -len(path)])
+    return _http_state(origin + path, expected, timeout, ca_file=ca_file)
+
+
 def probe(cfg: Settings) -> tuple[str, list[dict[str, str]]]:
-    """Probe only owner-private endpoints, without runtime discovery."""
+    """Observe exact routed endpoints or the separate limited local profile."""
     observations = [
         observe(
             "api-storage",
-            lambda: _http_state(
-                "http://zone-ingestion-api:8080/readyz",
+            lambda: _probe_state(
+                "API",
+                "/readyz",
                 b'{"status":"ready"}',
                 cfg.timeout,
             ),
         ),
         observe(
             "ui",
-            lambda: _http_state(
-                "http://zone-ingestion-ui:8080/healthz",
+            lambda: _probe_state(
+                "UI",
+                "/healthz",
                 b'{"status":"ok"}',
                 cfg.timeout,
             ),
         ),
     ]
+    if network_mode():
+        observations.append(
+            observe(
+                "operator-ingress",
+                lambda: _probe_state(
+                    "OPERATOR", "/healthz", b'{"status":"ok"}', cfg.timeout
+                ),
+            )
+        )
     return aggregate(observations), observations
 
 

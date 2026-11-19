@@ -1,0 +1,206 @@
+{
+  "status": "PASS",
+  "full_platform_e2e_verified": false,
+  "image_admission_verified": false,
+  "physical_distribution_verified": false,
+  "queue_resume_issued": false,
+  "inference_requested": false,
+  "sql_fixture": {
+    "scope": "zone-operator-1795062013841710555",
+    "platform_preflight_exercised": false,
+    "source_release_admission_exercised": false,
+    "inference_requested": false,
+    "queue_resume_issued": false,
+    "qualifier_sha256": "61eb43085f046e6d3c734cadf201b648544d6156431452a40b4a3514aa21476a",
+    "drift_refused": "PLATFORM_WORKFLOW_PREPARATION_FAILED",
+    "status": "PASS",
+    "tasks": 16,
+    "preparations": 12,
+    "role_versions_unchanged_on_replay": true,
+    "fresh_workspace_observations": 12,
+    "runtime_status_steps": 0,
+    "native_owner_images": {
+      "advance-screening": "sha256:f653355cd99bc357c3d386e0610797d2ae02875061da9eac4e1bf836f01cead6",
+      "base-screening": "sha256:a3dcd481f20d63a82a821098c71c6004a3c433cd0eda6777673694ff7813edc6",
+      "deep-screening": "sha256:3a9ce74dcf6b336bab304dfa7b7a3ca14d6d62e3b1951e2ed685ac956f4ac8fd",
+      "discovery-scope": "sha256:672ed72760546ff009847e2b66edab76c5070c4122a3a1e726c34e5af3106e7f",
+      "policy-management": "sha256:e06e488b674aa4de403801cec9139690c009048eba9e6a21a2ad53bcca7398ae",
+      "zone-ingestion": "sha256:5d2386f64377cc3c6fa27eda8956d467aff7042f9c766e70ac6ecaede845e638"
+    },
+    "database_observations": [
+      {
+        "database": "policy_management",
+        "revisions": [
+          "20261014_0007"
+        ]
+      },
+      {
+        "database": "discovery_scope",
+        "revisions": [
+          "20261029_0002"
+        ]
+      },
+      {
+        "database": "zone_ingestion",
+        "revisions": [
+          "20261015_0020"
+        ]
+      },
+      {
+        "database": "base_screening",
+        "revisions": [
+          "20261112_0078"
+        ]
+      },
+      {
+        "database": "advance_screening",
+        "revisions": [
+          "20261111_0015"
+        ]
+      },
+      {
+        "database": "deep_screening",
+        "revisions": [
+          "20261111_0009"
+        ]
+      }
+    ],
+    "infrastructure_catalog_sha256": "c01900feaa1feec4072a063b7eb6697373609aca06cdf4e1b390559d881acc11",
+    "research_catalog_sha256": "be6674d6332c710eb4da277c60dadd393c3e75bdbca4005a96e8ebde1018ad47"
+  },
+  "cleanup_verified": true,
+  "held_for_route_debug": false,
+  "route_attempt_seconds": 185.323,
+  "route_attempt": 5,
+  "route_qualifier_sha256": "35a5e2685205a6aac46f362a294cdc9af5620adf60a219c4ed8802b004452b22",
+  "route": {
+    "status": "PASS",
+    "canonical_api_entrypoint": true,
+    "real_owner_sql": true,
+    "full_oidc_login_verified": false,
+    "kafka_reader_admission_verified": false,
+    "full_telemetry_delivery_verified": false,
+    "source_release_admission_verified": false,
+    "full_platform_e2e_verified": false,
+    "queue_resume_issued": false,
+    "inference_requested": false,
+    "runtime": {
+      "api": {
+        "id": "cd1e91799961",
+        "image": "sha256:5d2386f64377cc3c6fa27eda8956d467aff7042f9c766e70ac6ecaede845e638",
+        "command": [
+          "python",
+          "-m",
+          "zone_ingestion.runtime",
+          "api"
+        ],
+        "networks": [
+          "zone-operator-1795062013841710555-api_zone-ingestion-operator-access",
+          "zone-operator-1795062013841710555-api_zone-ingestion-telemetry",
+          "zone-operator-1795062013841710555-clients",
+          "zone-operator-1795062013841710555-route"
+        ]
+      },
+      "ui": {
+        "id": "c1eaef8af537",
+        "image": "sha256:ed313fda0c462927e7d23c765a48fbdf2f55fdfdff8acf0b0eb778ecdd194855",
+        "command": [
+          "nginx",
+          "-g",
+          "daemon off;"
+        ],
+        "networks": [
+          "zone-operator-1795062013841710555-ui_zone-ingestion-operator-access"
+        ]
+      },
+      "operator-ingress": {
+        "id": "8aa41f92fce4",
+        "image": "sha256:35f3cbee4fb77c3efb39f2723a21ce181906139442a37de8ffc52d89641d9936",
+        "command": [
+          "nginx",
+          "-g",
+          "daemon off;"
+        ],
+        "networks": [
+          "zone-operator-1795062013841710555-operator-ingress_zone-ingestion-operator-access"
+        ]
+      }
+    },
+    "https_readyz_routes": 3,
+    "backend_jwt_signature_and_role_checks": 9,
+    "swagger_routes": 3,
+    "sse_routes": 3,
+    "sql_private_key_unique": true,
+    "build_journals_reconciled": true,
+    "ui_wrong_ca_502": true,
+    "ui_wrong_name_502": true,
+    "ui_restored_200": true,
+    "owner_probes": [
+      "ONLINE",
+      [
+        {
+          "id": "api-storage",
+          "state": "ONLINE",
+          "observed_at": "2026-11-19T05:15:26.581155+00:00"
+        },
+        {
+          "id": "ui",
+          "state": "ONLINE",
+          "observed_at": "2026-11-19T05:15:26.587837+00:00"
+        },
+        {
+          "id": "operator-ingress",
+          "state": "ONLINE",
+          "observed_at": "2026-11-19T05:15:26.595463+00:00"
+        }
+      ]
+    ],
+    "owner_probes_during_api_loss": [
+      "UNKNOWN",
+      [
+        {
+          "id": "api-storage",
+          "state": "UNKNOWN",
+          "observed_at": "2026-11-19T05:15:39.280777+00:00"
+        },
+        {
+          "id": "ui",
+          "state": "ONLINE",
+          "observed_at": "2026-11-19T05:15:39.289265+00:00"
+        },
+        {
+          "id": "operator-ingress",
+          "state": "ONLINE",
+          "observed_at": "2026-11-19T05:15:39.294067+00:00"
+        }
+      ]
+    ],
+    "owner_probes_after_api_restore": [
+      "ONLINE",
+      [
+        {
+          "id": "api-storage",
+          "state": "ONLINE",
+          "observed_at": "2026-11-19T05:15:54.230145+00:00"
+        },
+        {
+          "id": "ui",
+          "state": "ONLINE",
+          "observed_at": "2026-11-19T05:15:54.235504+00:00"
+        },
+        {
+          "id": "operator-ingress",
+          "state": "ONLINE",
+          "observed_at": "2026-11-19T05:15:54.240113+00:00"
+        }
+      ]
+    ],
+    "prometheus_loss_down_and_recovery_up": true,
+    "canonical_status_publication_verified": false,
+    "prometheus_target": {
+      "url": "https://172.16.9.1:19687/metrics",
+      "health": "up",
+      "last_error": ""
+    }
+  }
+}

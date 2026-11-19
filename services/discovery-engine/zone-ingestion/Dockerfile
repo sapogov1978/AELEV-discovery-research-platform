@@ -58,6 +58,7 @@ COPY --from=poetry-main /opt/aelev/.venv/lib/python3.13/site-packages/aelev_plat
 COPY alembic.ini ./alembic.ini
 COPY alembic ./alembic
 COPY observability ./observability
+COPY config/operator-ingress.conf ./config/operator-ingress.conf
 COPY contracts ./contracts
 COPY --from=swagger-assets /assets ./swagger-assets
 RUN cd /opt/aelev/contracts \
@@ -103,6 +104,7 @@ COPY ui ./ui
 COPY alembic.ini ./alembic.ini
 COPY alembic ./alembic
 COPY observability ./observability
+COPY config/operator-ingress.conf ./config/operator-ingress.conf
 COPY contracts ./contracts
 COPY --from=swagger-assets /assets ./swagger-assets
 RUN install -d --owner=10001 --group=10001 \

@@ -57,7 +57,6 @@
     "services/discovery-engine/zone-ingestion/alembic/versions/20260909_0009_bounded_zone_storage.py|B608|d28fb084ef61f6156cad761257df6daf352f429bc327bf1d0c998cbdedd927f4": 1,
     "services/discovery-engine/zone-ingestion/src/zone_ingestion/local_health.py|B108|64d4abcb5a3e77211b084b176daba51fa10c7488d59f0345226e71e3ca891a1a": 1,
     "services/discovery-engine/zone-ingestion/src/zone_ingestion/runtime.py|B104|20b5683041fa77fe65da51cd41d775bfd0694cb4efe8f63bc0e047f5fdd2e4ad": 1,
-    "services/discovery-engine/zone-ingestion/src/zone_ingestion/status_publisher.py|B310|b53e4af41b4950273acd7c83a7b74e12bbb0fd54aabdaf99cb2c974595a2f47d": 1,
     "services/infrastructure/observability/delivery/delivery.py|B608|cb821a815b19ef0a3c2a903f81a0ca07b54a321c8063fb55f782d5dd62c5fed1": 1,
     "services/infrastructure/observability/delivery/delivery.py|B608|f5643d20bb5cbf203ed2bcadde5231394ccae53d70fb2ec06df540391b85cb4d": 1,
     "services/infrastructure/observability/delivery/delivery_health.py|B108|bb6018c8ff9f53996b41ee3b5427885515fd41d06bf2d738b0207a1755613f79": 1,

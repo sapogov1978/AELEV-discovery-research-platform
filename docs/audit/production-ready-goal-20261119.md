@@ -47,6 +47,12 @@
 
 Первый блок завершился [native PASS](owner-kafka-workflow-20261119.md): шесть provisioners, две identity-задачи, 21 topic, replay и 12 ACL denials. Это Kafka-фаза пункта 1; весь пункт ещё открыт. Следующая область — остальные inputs/identity/dependencies runtime-ролей, затем полный подготовленный запуск.
 
+## Операторский транспорт Zone
+
+Независимо от открытого интервью начат [Zone transport scope](../../services/discovery-engine/zone-ingestion/SPEC.md#независимый-операторский-транспорт): пять уже существующих ролей, без новых runtime dependencies. История и прежний worker-egress E2E проверены до изменения; E2E не покрывает operator route. Прогноз — 60–90 минут code/checks и 60–90 native canonical API/SQL/routed proof. Состояние Scope/Deep source/locks сохраняется до ответа; эта работа не считается согласием на ASGI migration.
+
+Блок завершился [native operator workflow PASS](zone-operator-network-20261119.md): три canonical роли с настоящей SQL, раздельные сети, JWT/SSE/Swagger выдача, actual scrape и потеря/восстановление API. 55 owner и 175 installer tests прошли; 77 source bindings закреплены, соседние роли и 159 остальных контейнеров сохранены. Найденный GID merge конфликт исправлен совместно в невыпущенных PMS/Zone profiles с официальным основанием и red/green regression. SQL/Kafka/SPIRE algorithms не переписывались. Полный пяти-ролевой Zone startup, browser login/Platform UI publication, telemetry/Kafka-reader admission и сквозной проход реальной зоны остаются открытыми. Следующая независимая область — history-first проверка ещё не закрытого operator workflow владельца; перед активацией компилируются все runtime/operation references, source замораживается read-only, проверяется UID/GID доступ к inputs.
+
 ## Операторский транспорт PMS
 
 Следующая предварительная проверка выявила отдельное решение для stdlib HTTP API Scope/Deep. [Три подхода и конкретный compatibility scope](operator-api-server-review-20261119.md) вынесены на интервью до dependency/code правок; оценка предпочтительного ASGI-варианта — 6–8 часов. Это не отменяет PMS PASS и не переписывает ранее закрытые SPIRE/SQL/Kafka блоки.

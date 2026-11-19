@@ -40,6 +40,7 @@ from .observability import (
     measured_stage,
     validate_telemetry_credentials,
 )
+from .operator_network import api_tls_files
 from .outbox import OutboxPublisher
 from .repository import ZoneRepository
 from .service import ZoneIngestionService
@@ -117,11 +118,14 @@ def main() -> None:
         print(json.dumps(result))
         return
     if arguments.command == "api":
+        certificate, key = api_tls_files()
         uvicorn.run(
             _api(repository, telemetry_provider),
             host="0.0.0.0",
             port=8080,
             log_config=None,
+            ssl_certfile=certificate,
+            ssl_keyfile=key,
         )
     elif arguments.command == "worker":
         _worker(repository, _service(repository))

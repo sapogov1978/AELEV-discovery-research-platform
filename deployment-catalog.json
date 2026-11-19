@@ -15,12 +15,13 @@
     "services/discovery-engine/deep-screening/compose.yml": "c649bc94dd282023f178cd2548baf6b659adafcce996ec4b6848e5932c6ea18a",
     "services/discovery-engine/deep-screening/deployment/compose.compute-client.spire.yml": "4bc21ee75540d035711d8598befaa5f7f3fc4206a4bc3f36832a725a60329322",
     "services/discovery-engine/zone-ingestion/compose.yml": "8967275e609335309292eef41aa1e74ac5d745dd8a549646a65ef1b9d02a72c5",
+    "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml": "97271593ab188ea376439cfc344a67090755523fc1821b7d621f832c39111f35",
     "services/research-management/discovery-scope/compose.yml": "3cfe4125926cf434aeb297a58a969ab5fe8d6c3ec9a055f092e767f332825e80",
     "services/research-management/discovery-scope/deployment/compose.database-network.yml": "ae228de0d2b6ec3cac4973c313e37ab04cae2efe399c82d35ec55b8945649298",
     "services/research-management/policy-management/compose.yml": "45aee75d268903732d6e39de195244e748d9219436c1cddec59072aec0aefcef",
     "services/research-management/policy-management/deployment/compose.database-network.yml": "3672c6545fd96eb087eebb3d5f2d77e92be25a2aa1c1be9b5f99dfe9d64c0425",
     "services/research-management/policy-management/deployment/compose.kafka-network.yml": "feaaf61c339d9de3852db8eb1a833d7b0ffdb3664f1487e0667e8a3aa6062914",
-    "services/research-management/policy-management/deployment/compose.operator-network.yml": "be1239541698204b3204e551161bb0aeb8e70103da9b7bd73dc4b7e7d25a38cf"
+    "services/research-management/policy-management/deployment/compose.operator-network.yml": "11015b34e9c2ae066c09ad6b77c9fea35a9d7fc83e44e537183b93d57918e6f9"
   },
   "roles": [
     {
@@ -1753,7 +1754,6 @@
         "AELEV_PMS_API_BIND_ADDRESS",
         "AELEV_PMS_API_PUBLIC_PORT",
         "AELEV_PMS_API_TLS_DIRECTORY_SOURCE",
-        "AELEV_PMS_API_TLS_SECRET_GID",
         "AELEV_PMS_CONTRACT_ROOT",
         "AELEV_PMS_DATABASE_CA_FILE",
         "AELEV_PMS_DATABASE_CLIENT_CERT_FILE",
@@ -2352,10 +2352,14 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/zone-ingestion/compose.yml"
+        "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
+        "AELEV_ZIS_API_BIND_ADDRESS",
         "AELEV_ZIS_API_IMAGE",
+        "AELEV_ZIS_API_PUBLIC_PORT",
+        "AELEV_ZIS_API_TLS_DIRECTORY_SOURCE",
         "AELEV_ZIS_ENVIRONMENT",
         "AELEV_ZIS_IMAGE",
         "AELEV_ZIS_KAFKA_BOOTSTRAP_SERVERS",
@@ -2463,12 +2467,18 @@
       "kind": "runtime",
       "opaque": false,
       "local_state": false,
-      "credentials_required": false,
+      "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/zone-ingestion/compose.yml"
+        "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
+        "AELEV_ZIS_OPERATOR_BIND_ADDRESS",
+        "AELEV_ZIS_OPERATOR_CONFIGURATION_ROOT",
         "AELEV_ZIS_OPERATOR_HTTP_PORT",
+        "AELEV_ZIS_OPERATOR_INGRESS_IMAGE",
+        "AELEV_ZIS_OPERATOR_TLS_DIRECTORY_SOURCE",
+        "AELEV_ZIS_OPERATOR_TRUST_DIRECTORY_SOURCE",
         "AELEV_ZIS_RESTART_POLICY"
       ],
       "compose_profiles": []
@@ -2544,10 +2554,16 @@
       "local_state": true,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/zone-ingestion/compose.yml"
+        "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
+        "AELEV_ZIS_ENVIRONMENT",
         "AELEV_ZIS_IMAGE",
+        "AELEV_ZIS_OPERATOR_DESCRIPTION_REVISION",
+        "AELEV_ZIS_OPERATOR_TRUST_DIRECTORY_SOURCE",
+        "AELEV_ZIS_PRESENTATION_API_PROBE_URL",
+        "AELEV_ZIS_PRESENTATION_OPERATOR_PROBE_URL",
         "AELEV_ZIS_PRESENTATION_UI_AUDIENCE",
         "AELEV_ZIS_PRESENTATION_UI_CLIENT_ID",
         "AELEV_ZIS_PRESENTATION_UI_DESCRIPTION_REVISION",
@@ -2555,6 +2571,7 @@
         "AELEV_ZIS_PRESENTATION_UI_INTERVAL_SECONDS",
         "AELEV_ZIS_PRESENTATION_UI_MEMORY_LIMIT",
         "AELEV_ZIS_PRESENTATION_UI_MODULE_ID",
+        "AELEV_ZIS_PRESENTATION_UI_PROBE_URL",
         "AELEV_ZIS_PRESENTATION_UI_PUBLIC_URL",
         "AELEV_ZIS_PRESENTATION_UI_REALM",
         "AELEV_ZIS_PRESENTATION_UI_SECRET_GID",
@@ -2594,9 +2611,11 @@
       "local_state": true,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/zone-ingestion/compose.yml"
+        "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
+        "AELEV_ZIS_OPERATOR_TRUST_DIRECTORY_SOURCE",
         "AELEV_ZIS_TELEMETRY_MEMORY_LIMIT",
         "AELEV_ZIS_TELEMETRY_RESTART_POLICY",
         "AELEV_ZIS_TELEMETRY_SECRET_GID",
@@ -2669,19 +2688,24 @@
       "kind": "runtime",
       "opaque": false,
       "local_state": false,
-      "credentials_required": false,
+      "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/zone-ingestion/compose.yml"
+        "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
+        "AELEV_ZIS_OPERATOR_TRUST_DIRECTORY_SOURCE",
         "AELEV_ZIS_PLATFORM_UI_ORIGIN",
         "AELEV_ZIS_RESTART_POLICY",
         "AELEV_ZIS_SERVICE_UI_PORT",
+        "AELEV_ZIS_UI_BIND_ADDRESS",
         "AELEV_ZIS_UI_IDENTITY_ORIGIN",
         "AELEV_ZIS_UI_IDENTITY_REALM",
         "AELEV_ZIS_UI_IDENTITY_URL",
         "AELEV_ZIS_UI_IMAGE",
-        "AELEV_ZIS_UI_OIDC_CLIENT_ID"
+        "AELEV_ZIS_UI_OIDC_CLIENT_ID",
+        "AELEV_ZIS_UI_TLS_DIRECTORY_SOURCE",
+        "AELEV_ZIS_UI_TLS_SECRET_GID"
       ],
       "compose_profiles": []
     },

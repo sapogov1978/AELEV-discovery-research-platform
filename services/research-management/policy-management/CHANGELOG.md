@@ -1,5 +1,9 @@
 # История policy-management
 
+- 2026-11-19: совместная [Zone/PMS native group regression](../../../docs/audit/zone-operator-network-20261119.md) подтвердила четыре старых отказа с GID 0/20 и зелёную текущую фазу. У PMS изменён только `group_add` API, 14 соседних ролей и base Compose сохранены; native installer suite — 175 passed. Backend bytes прежние; предыдущий PMS route trial не выдан за повторный запуск этой recipe-версии.
+
+- 2026-11-19: native canonical Zone workflow выявил общий конфликт одинаковых `group_add` API в двух operator overlays. PMS сохраняет существующую группу процесса для своего отдельного server key, лишний API TLS GID параметр удалён из невыпущенного профиля. Keys/credentials, base Compose, код API и стек сохраняются; предусмотрены host/native модели с GID 0/20. Официальные merge/group_add основания и совместные границы — в SPEC. Прогноз до правки: 15–20 минут checks, затем 10–15 минут route.
+
 - 2026-11-19: транспортный блок завершился [native component PASS](../../../docs/audit/pms-operator-network-20261119.md): 40 owner tests, три отдельные сети, проверяемый Nginx upstream, честные probes и scrape при намеренно недоступной SQL. API constructor/source и Nginx config квалифицированы отдельно от canonical full runtime, новых image assets, OIDC login и положительной SQL/telemetry приёмки. Существующие очереди, identities и рабочие контейнеры не переключались.
 
 - 2026-11-19: после сверки fingerprint history (`6910fda`, `fa59d75`) PMS probes целиком используют явный opener без environment proxy/redirect; прежний `urlopen` удалён вместе с единственным PMS B310 baseline entry. Новое исключение не добавляется. Scheme ограничен HTTP limited local либо HTTPS с CA; прогноз до коррекции — 5–10 минут с regressions и pinned Bandit. Основание — официальный `urllib.request` handler contract.

@@ -12,6 +12,8 @@
 
 ## Запуск
 
+Для независимого размещения API/UI/ingress/status/metrics применяется [operator network profile](deployment/compose.operator-network.yml) с HTTPS, раздельными identities и проверяемыми published endpoints. [Подготовка](USER_MANUAL.md#операторский-сетевой-профиль) сохраняет limited local запуск. До изменения проверены история и worker-egress E2E; прогноз — 60–90 минут на code/checks и 60–90 минут на native canonical route proof.
+
 После [подготовки](USER_MANUAL.md#настройка-запуск-и-остановка), из этого каталога:
 
 ```sh

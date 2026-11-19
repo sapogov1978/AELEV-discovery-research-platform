@@ -7,6 +7,11 @@ flowchart LR
     ZoneStore --> Publisher["Transactional publisher"]
     Publisher -->|zone domain events| Kafka["Kafka"]
     Kafka --> Base["Base Screening"]
-    API["Operator API and UI"] --> ZoneStore
-    ZoneStore --> Status["Platform UI status publisher"]
+    API["Operator API"] --> ZoneStore
+    UI["Owner UI"] -->|HTTPS, explicit endpoint and verified identity| API
+    Ingress["Operator ingress"] -->|HTTPS, explicit endpoint and verified identity| API
+    Status["Platform UI status publisher"] -->|HTTPS readyz| API
+    Status -->|HTTPS healthz| UI
+    Status -->|HTTPS healthz| Ingress
     Worker --> Telemetry["Telemetry sender"]
+    Telemetry -->|HTTPS metrics scrape, explicit endpoint| API

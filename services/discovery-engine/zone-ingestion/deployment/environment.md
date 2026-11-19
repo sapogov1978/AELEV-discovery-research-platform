@@ -1,5 +1,19 @@
 # Конфигурация Zone Ingestion
 
+## Полный operator network profile
+
+Следующие нечувствительные inputs обязательны только при выборе `compose.operator-network.yml`; файлы private keys остаются вне env/Git. [Порядок и certificate lifecycle](../USER_MANUAL.md#операторский-сетевой-профиль) сохраняют отдельные credentials каждой инкарнации.
+
+| Роль | Inputs | Назначение |
+|---|---|---|
+| API | `AELEV_ZIS_API_BIND_ADDRESS`, `AELEV_ZIS_API_PUBLIC_PORT`, `AELEV_ZIS_API_TLS_DIRECTORY_SOURCE`, `AELEV_ZIS_SECRET_GID` | Published HTTPS и собственная server pair; существующая группа API, container paths задаёт recipe |
+| UI | `AELEV_ZIS_UI_BIND_ADDRESS`, `AELEV_ZIS_SERVICE_UI_PORT`, `AELEV_ZIS_UI_TLS_DIRECTORY_SOURCE`, `AELEV_ZIS_UI_TLS_SECRET_GID` | Самостоятельный HTTPS UI, прежний CSP и SSE |
+| Ingress | `AELEV_ZIS_OPERATOR_BIND_ADDRESS`, `AELEV_ZIS_OPERATOR_HTTP_PORT`, `AELEV_ZIS_OPERATOR_INGRESS_IMAGE`, `AELEV_ZIS_OPERATOR_TLS_DIRECTORY_SOURCE` | Exact admitted Nginx 1.29.1 image, HTTPS и отдельный server key |
+| Клиенты | `AELEV_ZIS_OPERATOR_CONFIGURATION_ROOT`, `AELEV_ZIS_OPERATOR_TRUST_DIRECTORY_SOURCE` | Четыре public config files и три CA; server keys сюда не входят |
+| Publisher | `AELEV_ZIS_OPERATOR_DESCRIPTION_REVISION`, `AELEV_ZIS_PRESENTATION_API_PROBE_URL`, `AELEV_ZIS_PRESENTATION_UI_PROBE_URL`, `AELEV_ZIS_PRESENTATION_OPERATOR_PROBE_URL` | Явная новая декларация ingress и точные HTTPS probes |
+
+## Остальные параметры владельца
+
 | Процесс | Параметр | Секрет | Назначение |
 |---|---|---:|---|
 | все | `AELEV_ZIS_ENVIRONMENT` | нет | Для production точное значение `production` |

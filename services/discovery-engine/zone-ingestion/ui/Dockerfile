@@ -14,12 +14,14 @@ ENV VITE_KEYCLOAK_URL=$VITE_KEYCLOAK_URL \
     VITE_PLATFORM_UI_ORIGIN=$VITE_PLATFORM_UI_ORIGIN
 RUN npm run build
 
-FROM nginxinc/nginx-unprivileged:1.29.0-alpine@sha256:82dcf28da5a8cd97d43e8f8a64de766658b0c5fb9072368c5f0a9048c417a934
+FROM nginxinc/nginx-unprivileged:1.29.0-alpine@sha256:82dcf28da5a8cd97d43e8f8a64de766658b0c5fb9072368c5f0a9048c417a934 AS runtime
 USER 0:0
 RUN apk upgrade --no-cache
 ARG VITE_KEYCLOAK_ORIGIN
 ARG VITE_PLATFORM_UI_ORIGIN
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY api-proxy.conf /etc/aelev/zone-ingestion-api-proxy.conf
+COPY listener.conf /etc/aelev/zone-ingestion-ui-listener.conf
 RUN keycloak_authority="${VITE_KEYCLOAK_ORIGIN#https://}" \
     && platform_authority="${VITE_PLATFORM_UI_ORIGIN#https://}" \
     && test "${keycloak_authority}" != "${VITE_KEYCLOAK_ORIGIN}" \
@@ -33,5 +35,5 @@ RUN keycloak_authority="${VITE_KEYCLOAK_ORIGIN#https://}" \
       -e "s|__PLATFORM_UI_ORIGIN__|${VITE_PLATFORM_UI_ORIGIN}|g" \
       /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
-EXPOSE 8080
+EXPOSE 8080 8443
 USER 101:101
