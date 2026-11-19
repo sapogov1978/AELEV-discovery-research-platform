@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795106956.6284428,
-    "seen": 1795106970.8780742,
-    "ast_hash": "71ab58fb69efda0cf348fe5cad25cf2c",
+    "mtime": 1795107217.64141,
+    "seen": 1795108004.211274,
+    "ast_hash": "372aa6af927e7a4181b1dae7ef0b9e6f",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -7660,6 +7660,12 @@
     "mtime": 1795106956.627872,
     "seen": 1795106970.882983,
     "ast_hash": "ab89649a249f1cdffe3ab60c8e51f4bc",
+    "semantic_hash": ""
+  },
+  "docs/audit/integrated-owner-startup-plan-20261119.md": {
+    "mtime": 1795107217.6405773,
+    "seen": 1795108004.225215,
+    "ast_hash": "b824eb28af2c299224c2101871079508",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {

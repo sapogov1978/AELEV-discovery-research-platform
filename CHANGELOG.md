@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-19 — Integrated owner startup pre-edit plan
+
+- [План общего запуска](docs/audit/integrated-owner-startup-plan-20261119.md) переиспользует прежние release builders, preflight/workspace/build/bootstrap/readiness/SQL/Kafka APIs. Прогноз до сборки exact candidates — 20–30 минут, complete placement — 30–45, configurations и runtime — по 90–120, fault/handoff — 30–60. Выявленные две retired quickstart SQL instances удаляются только из обновляемого inventory; все runtime/replica/transport/admission границы сохраняются. Candidate qualification не выдаётся за deployment или окончательный допуск; рабочая установка/очереди не переключаются.
+
 ## 2026-11-19 — Local source candidate preflight
 
 - Host green phase: 68 preflight/workflow tests PASS; status/URL matrix, actual candidate tree drift, signature invocation/counters и deployment refusal до node access проверены. Это unit/component result, не full native preflight/runtime admission; следующий блок готовит exact candidate bundles и настоящий общий workflow. Правила для admitted releases и tracked lock сохранены.
