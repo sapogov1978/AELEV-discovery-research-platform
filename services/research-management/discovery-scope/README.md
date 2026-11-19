@@ -8,7 +8,7 @@
 
 ## Компоненты
 
-Операторский API перенесён на собственный ASGI app factory с закреплённым FastAPI/Starlette/Uvicorn. HTTP-compatible local profile остаётся явным; вне `AELEV_DSC_ENVIRONMENT=local` сервер требует отдельные `AELEV_DSC_API_TLS_CERT_FILE` / `AELEV_DSC_API_TLS_KEY_FILE` с regular private key `0600` для UID 10001. [HTTP parity](../../../docs/audit/scope-http-parity-20261119.md) подтверждает 19 прежних wire cases и 100 host tests, но не подменяет следующий native network/SQL допуск. Swagger автоматически не добавляется.
+Операторский API использует собственный ASGI app factory с закреплённым FastAPI/Starlette/Uvicorn. HTTP-compatible local profile остаётся явным; вне `AELEV_DSC_ENVIRONMENT=local` сервер требует отдельные `AELEV_DSC_API_TLS_CERT_FILE` / `AELEV_DSC_API_TLS_KEY_FILE` с regular private key `0600` для UID 10001. Отдельный [operator network profile](USER_MANUAL.md) задаёт HTTPS origins/SNI, role keys и ресурсы инкарнации. [Native component report](../../../docs/audit/scope-operator-network-20261119.md) подтверждает 121 host/native tests и 21 runtime check; общий запуск, SSO и release admission остаются отдельными. Swagger автоматически не добавляется.
 
 Финальная стадия собственного Dockerfile имеет имя `runtime`: закреплённый owner-build использует `--target runtime`. Обычная сборка без target выбирает ту же финальную стадию. [Именованные стадии Docker](https://docs.docker.com/build/building/multi-stage/) не меняют base digest, зависимости, UID, entrypoint или содержимое поставки.
 

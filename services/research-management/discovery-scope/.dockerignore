@@ -1,5 +1,7 @@
 .env
 .venv
 secrets
-tests
-ui
+ui/*
+!ui/nginx.conf
+__pycache__
+.pytest_cache

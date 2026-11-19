@@ -1,0 +1,43 @@
+# One stable project per independently placed incarnation. Existing base is unchanged.
+services:
+  discovery-scope-api: {}
+  discovery-scope-database-client-identity-preparer: {}
+  discovery-scope-migrator: {}
+  discovery-scope-oidc-provision: {}
+  discovery-scope-outbox: {}
+  discovery-scope-status-provision: {}
+  discovery-scope-status-publisher: {}
+  discovery-scope-telemetry-data-init: {}
+  discovery-scope-telemetry-sender: {}
+  discovery-scope-topic-provisioner: {}
+  discovery-scope-ui: {}
+
+networks:
+  discovery-scope-data:
+    name: ${AELEV_DSC_COMPOSE_PROJECT:?set stable instance project}_discovery-scope-data
+    external: false
+  discovery-scope-operator:
+    name: ${AELEV_DSC_COMPOSE_PROJECT:?set stable instance project}_discovery-scope-operator
+    external: false
+  discovery-scope-telemetry:
+    name: ${AELEV_DSC_COMPOSE_PROJECT:?set stable instance project}_discovery-scope-telemetry
+    external: false
+  discovery-scope-telemetry-uplink:
+    name: ${AELEV_DSC_COMPOSE_PROJECT:?set stable instance project}_discovery-scope-telemetry-uplink
+    external: false
+  discovery-scope-events:
+    name: ${AELEV_DSC_COMPOSE_PROJECT:?set stable instance project}_discovery-scope-events
+    external: false
+    ipam:
+      config: [{subnet: "${AELEV_DSC_EVENTS_SUBNET:?set this instance's Kafka client subnet}"}]
+
+volumes:
+  discovery-scope-database-data:
+    name: ${AELEV_DSC_COMPOSE_PROJECT:?set stable instance project}_discovery-scope-database-data
+    external: false
+  discovery-scope-status-data:
+    name: ${AELEV_DSC_COMPOSE_PROJECT:?set stable instance project}_discovery-scope-status-data
+    external: false
+  discovery-scope-telemetry-data:
+    name: ${AELEV_DSC_COMPOSE_PROJECT:?set stable instance project}_discovery-scope-telemetry-data
+    external: false

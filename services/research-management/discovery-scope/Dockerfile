@@ -6,6 +6,19 @@ COPY pyproject.toml poetry.lock ./
 COPY vendor ./vendor
 RUN --mount=type=cache,id=aelev-discovery-scope-poetry,target=/root/.cache/pypoetry poetry install --only main --no-root --no-ansi
 
+FROM dependencies AS test
+RUN --mount=type=cache,id=aelev-discovery-scope-poetry,target=/root/.cache/pypoetry poetry install --with dev --no-root --no-ansi
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/opt/aelev/src
+COPY src ./src
+COPY tests ./tests
+COPY kafka ./kafka
+COPY alembic ./alembic
+COPY alembic.ini ./alembic.ini
+COPY observability ./observability
+COPY ui/nginx.conf ./ui/nginx.conf
+ENTRYPOINT ["/opt/aelev/.venv/bin/python", "-B", "-m", "pytest"]
+CMD ["-q", "-p", "no:cacheprovider", "--basetemp=/tmp/pytest-scope", "--tb=short"]
+
 FROM python:3.13.7-slim-bookworm@sha256:adafcc17694d715c905b4c7bebd96907a1fd5cf183395f0ebc4d3428bd22d92d AS runtime
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONPATH=/opt/aelev/src VIRTUAL_ENV=/opt/aelev/.venv PATH=/opt/aelev/.venv/bin:$PATH
 RUN groupadd --system --gid 10001 aelev && useradd --system --uid 10001 --gid aelev --home-dir /nonexistent aelev

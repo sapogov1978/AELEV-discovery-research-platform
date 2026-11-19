@@ -1,6 +1,6 @@
 # Scope HTTP/ASGI: первая зелёная фаза, 2026-11-19
 
-**PASS только HTTP/host scope.** [План и официальные основания](scope-deep-asgi-plan-20261119.md) согласованной Scope/Deep унификации остаются активными. Предварительный прогноз этой фазы — 60–90 минут; history/context, baseline capture, реализация и host проверки заняли около часа. Native HTTPS/SQL/UI/publisher/scrape, images/security и общий installer этим результатом не доказаны. Deep ещё не изменён.
+**PASS только HTTP/host scope.** [План и официальные основания](scope-deep-asgi-plan-20261119.md) согласованной Scope/Deep унификации остаются активными. Предварительный прогноз этой фазы — 60–90 минут; history/context, baseline capture, реализация и host проверки заняли около 30 минут. Native HTTPS/SQL/UI/publisher/scrape, images/security и общий installer этим результатом не доказаны. Deep ещё не изменён.
 
 До изменений API исходный owner suite прошёл в отдельном environment из исходного lock. На прежнем `ThreadingHTTPServer` из source parent `7123f31` сняты **19 wire cases** с unit repository/authenticator: probes, readiness failure, metrics, routes, bearer/role failures, commands, actor/command ID и conflict/errors. Новый `create_app` совпадает с их status/body/выбранными headers, включая encoded-route rejection. Фикстуры явно не являются действующей политикой, реальной зоной или E2E.
 

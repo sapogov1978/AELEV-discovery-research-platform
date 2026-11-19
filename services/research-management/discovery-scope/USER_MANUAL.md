@@ -1,5 +1,29 @@
 # Руководство оператора «Области исследования»
 
+## Независимый HTTPS операторских ролей
+
+Полные local/distributed режимы выбирают одни owner recipes: `compose.yml`, `deployment/compose.database-network.yml`, `deployment/compose.operator-network.yml`, `deployment/compose.instance-resources.yml`. Для каждой роли/реплики задаются отдельные project, credentials, CIDR и journal roots; роли запускаются по одной через `--no-deps` после своих prerequisites. Образец новых публичных inputs — [operator-network.env.example](deployment/operator-network.env.example). API/UI images должны пройти собственный exact-source/release gate; пример не выдаёт admission. Прежний base local HTTP profile остаётся отдельной совместимостью.
+
+API получает только свой `server.crt/key` через `AELEV_DSC_API_TLS_DIRECTORY_SOURCE`, UI — свою пару через `AELEV_DSC_UI_TLS_DIRECTORY_SOURCE`. Regular private key имеет `0600` и владельца runtime UID: 10001 для API, 101 для UI; каталоги доступны только соответствующему runtime. Публичный `AELEV_DSC_OPERATOR_TRUST_DIRECTORY_SOURCE` содержит `api-ca.crt`, `ui-ca.crt` с доступными для роли правами (например, каталог `0755`, файлы `0644`); чужих private keys там нет. У API/UI сертификатов есть SAN опубликованного endpoint и IP 127.0.0.1 для собственного TLS probe. IP API route дополнительно требует DNS SAN из `--api-server-name` для Nginx. Сертификат telemetry sender содержит имя `localhost`, используемое его внутренним `remote_write`, и внешнее имя/IP этого sender; keys local-write/query/central-write остаются его отдельными identities.
+
+Сгенерируйте новую публичную конфигурацию только из файлов этого владельца:
+
+```sh
+python3.13 src/discovery_scope/operator_network.py \
+  --api-url https://scope-api.node.example:18187 \
+  --api-server-name scope-api.node.example \
+  --ui-url https://scope-ui.node.example:18089 \
+  --identity-url https://identity.node.example:18443 \
+  --platform-ui-url https://shell.node.example:18082 \
+  --delivery-url https://delivery.node.example:14318 \
+  --observability observability --ui-template ui/nginx.conf \
+  --output /operator/generated/scope-network-v1
+```
+
+Root из `--output` назначается `AELEV_DSC_OPERATOR_CONFIGURATION_ROOT`. Browser origins должны совпадать с собственными UI build arguments и OIDC redirects. Render не выпускает credentials, повтор принимает только те же bytes; изменённый адрес требует новой явно выбранной directory generation. Whole-directory binds сохраняют конфигурацию/TLS внутри соответствующей роли. UI получает `ui/default.conf`, sender — только `sender/` с HTTPS scrape и explicit central destinations. Внутренний localhost remote_write принадлежит одному sender bundle, а межролевые связи всегда используют опубликованные endpoints.
+
+UI `/healthz` остаётся живостью Nginx, `/readyz` проверяет доступность собственного API; upstream trust/route/SQL failure даёт 503 готовности без перезапуска живого UI. API `/healthz` не использует SQL; `/readyz` проверяет его schema. Publisher API/UI probes используют заданные HTTPS/CA и bounded responses без proxy/redirect; outbox состояние читается по тому же API origin. Probe outbox `OFFLINE` не скрывается, даже когда API/UI доступны. Продвижение очереди, OIDC browser login, central delivery и полный установщик имеют отдельные gates. [План с официальными основаниями](../../../docs/audit/scope-operator-network-plan-20261119.md) и [HTTP parity](../../../docs/audit/scope-http-parity-20261119.md) задают границы этих проверок.
+
 ## Сетевая PostgreSQL
 
 Полный локальный и распределённый профили подключают SQL-роли к существующему HA-кластеру Platform Infrastructure по [ADR-0098](../../../docs/adr/20261009-0098-clustered-infrastructure-postgresql.md). Владелец сохраняет собственные логическую базу, SQL-роль, миграции, историю и backup; физический кластер и его server-side TLS остаются инфраструктурной capability. [Клиентский рецепт](deployment/compose.database-network.yml) объединяется с `compose.yml` и не создаёт SQL-сервер. Прежняя одиночная БД ограниченного management quickstart не входит в полный каталог размещения.

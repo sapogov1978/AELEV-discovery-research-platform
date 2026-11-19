@@ -21,6 +21,8 @@
     "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml": "97271593ab188ea376439cfc344a67090755523fc1821b7d621f832c39111f35",
     "services/research-management/discovery-scope/compose.yml": "3cfe4125926cf434aeb297a58a969ab5fe8d6c3ec9a055f092e767f332825e80",
     "services/research-management/discovery-scope/deployment/compose.database-network.yml": "ae228de0d2b6ec3cac4973c313e37ab04cae2efe399c82d35ec55b8945649298",
+    "services/research-management/discovery-scope/deployment/compose.instance-resources.yml": "030f43fe937c14b05a1b8f9fe16444d953f6a842eed9a3fa42fa5bb62f168a0d",
+    "services/research-management/discovery-scope/deployment/compose.operator-network.yml": "6386d2fd8f8e17cb25716b6881b016e36420403d428849a50d100923860b94bb",
     "services/research-management/policy-management/compose.yml": "45aee75d268903732d6e39de195244e748d9219436c1cddec59072aec0aefcef",
     "services/research-management/policy-management/deployment/compose.database-network.yml": "3672c6545fd96eb087eebb3d5f2d77e92be25a2aa1c1be9b5f99dfe9d64c0425",
     "services/research-management/policy-management/deployment/compose.instance-resources.yml": "e5c8999893ee4b976dc9ad4d815ae4feffc37ad3a8820ec30b0355d3f903718b",
@@ -1506,9 +1508,14 @@
       "credentials_required": true,
       "recipes": [
         "services/research-management/discovery-scope/compose.yml",
-        "services/research-management/discovery-scope/deployment/compose.database-network.yml"
+        "services/research-management/discovery-scope/deployment/compose.database-network.yml",
+        "services/research-management/discovery-scope/deployment/compose.instance-resources.yml",
+        "services/research-management/discovery-scope/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
+        "AELEV_DSC_API_BIND_ADDRESS",
+        "AELEV_DSC_API_PUBLIC_PORT",
+        "AELEV_DSC_API_TLS_DIRECTORY_SOURCE",
         "AELEV_DSC_DATABASE_HOST",
         "AELEV_DSC_DATABASE_NAME",
         "AELEV_DSC_DATABASE_PORT",
@@ -1525,6 +1532,7 @@
         "AELEV_DSC_OIDC_ISSUER",
         "AELEV_DSC_OIDC_JWKS_URL",
         "AELEV_DSC_OIDC_SECRET_ROOT",
+        "AELEV_DSC_OPERATOR_TRUST_DIRECTORY_SOURCE",
         "AELEV_DSC_SECRET_GID"
       ],
       "compose_profiles": [
@@ -1540,7 +1548,8 @@
       "credentials_required": true,
       "recipes": [
         "services/research-management/discovery-scope/compose.yml",
-        "services/research-management/discovery-scope/deployment/compose.database-network.yml"
+        "services/research-management/discovery-scope/deployment/compose.database-network.yml",
+        "services/research-management/discovery-scope/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_DSC_DATABASE_NAME",
@@ -1561,7 +1570,8 @@
       "credentials_required": true,
       "recipes": [
         "services/research-management/discovery-scope/compose.yml",
-        "services/research-management/discovery-scope/deployment/compose.database-network.yml"
+        "services/research-management/discovery-scope/deployment/compose.database-network.yml",
+        "services/research-management/discovery-scope/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_DSC_DATABASE_HOST",
@@ -1589,7 +1599,9 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/research-management/discovery-scope/compose.yml"
+        "services/research-management/discovery-scope/compose.yml",
+        "services/research-management/discovery-scope/deployment/compose.instance-resources.yml",
+        "services/research-management/discovery-scope/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
         "AELEV_DSC_IMAGE",
@@ -1617,7 +1629,8 @@
       "credentials_required": true,
       "recipes": [
         "services/research-management/discovery-scope/compose.yml",
-        "services/research-management/discovery-scope/deployment/compose.database-network.yml"
+        "services/research-management/discovery-scope/deployment/compose.database-network.yml",
+        "services/research-management/discovery-scope/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_DSC_DATABASE_HOST",
@@ -1646,7 +1659,9 @@
       "local_state": true,
       "credentials_required": true,
       "recipes": [
-        "services/research-management/discovery-scope/compose.yml"
+        "services/research-management/discovery-scope/compose.yml",
+        "services/research-management/discovery-scope/deployment/compose.instance-resources.yml",
+        "services/research-management/discovery-scope/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
         "AELEV_DSC_IMAGE",
@@ -1677,16 +1692,22 @@
       "local_state": true,
       "credentials_required": true,
       "recipes": [
-        "services/research-management/discovery-scope/compose.yml"
+        "services/research-management/discovery-scope/compose.yml",
+        "services/research-management/discovery-scope/deployment/compose.instance-resources.yml",
+        "services/research-management/discovery-scope/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
+        "AELEV_DSC_ENVIRONMENT",
         "AELEV_DSC_IMAGE",
+        "AELEV_DSC_OPERATOR_TRUST_DIRECTORY_SOURCE",
+        "AELEV_DSC_PRESENTATION_API_PROBE_URL",
         "AELEV_DSC_PRESENTATION_UI_AUDIENCE",
         "AELEV_DSC_PRESENTATION_UI_CLIENT_ID",
         "AELEV_DSC_PRESENTATION_UI_DESCRIPTION_REVISION",
         "AELEV_DSC_PRESENTATION_UI_IDENTITY_URL",
         "AELEV_DSC_PRESENTATION_UI_INTERVAL_SECONDS",
         "AELEV_DSC_PRESENTATION_UI_MODULE_ID",
+        "AELEV_DSC_PRESENTATION_UI_PROBE_URL",
         "AELEV_DSC_PRESENTATION_UI_PUBLIC_URL",
         "AELEV_DSC_PRESENTATION_UI_REALM",
         "AELEV_DSC_PRESENTATION_UI_SECRET_ROOT",
@@ -1706,7 +1727,8 @@
       "local_state": true,
       "credentials_required": false,
       "recipes": [
-        "services/research-management/discovery-scope/compose.yml"
+        "services/research-management/discovery-scope/compose.yml",
+        "services/research-management/discovery-scope/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_DSC_TELEMETRY_SENDER_IMAGE"
@@ -1723,11 +1745,17 @@
       "local_state": true,
       "credentials_required": true,
       "recipes": [
-        "services/research-management/discovery-scope/compose.yml"
+        "services/research-management/discovery-scope/compose.yml",
+        "services/research-management/discovery-scope/deployment/compose.instance-resources.yml",
+        "services/research-management/discovery-scope/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
+        "AELEV_DSC_OPERATOR_CONFIGURATION_ROOT",
+        "AELEV_DSC_OPERATOR_TRUST_DIRECTORY_SOURCE",
         "AELEV_DSC_SECRET_GID",
+        "AELEV_DSC_TELEMETRY_BIND_ADDRESS",
         "AELEV_DSC_TELEMETRY_MEMORY_LIMIT",
+        "AELEV_DSC_TELEMETRY_PUBLIC_PORT",
         "AELEV_DSC_TELEMETRY_SECRET_ROOT",
         "AELEV_DSC_TELEMETRY_SENDER_IMAGE"
       ],
@@ -1743,7 +1771,8 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/research-management/discovery-scope/compose.yml"
+        "services/research-management/discovery-scope/compose.yml",
+        "services/research-management/discovery-scope/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_DSC_ENVIRONMENT",
@@ -1767,18 +1796,24 @@
       "kind": "runtime",
       "opaque": false,
       "local_state": false,
-      "credentials_required": false,
+      "credentials_required": true,
       "recipes": [
-        "services/research-management/discovery-scope/compose.yml"
+        "services/research-management/discovery-scope/compose.yml",
+        "services/research-management/discovery-scope/deployment/compose.instance-resources.yml",
+        "services/research-management/discovery-scope/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
         "AELEV_DSC_KEYCLOAK_ORIGIN",
         "AELEV_DSC_KEYCLOAK_REALM",
         "AELEV_DSC_KEYCLOAK_URL",
+        "AELEV_DSC_OPERATOR_CONFIGURATION_ROOT",
+        "AELEV_DSC_OPERATOR_TRUST_DIRECTORY_SOURCE",
         "AELEV_DSC_PLATFORM_UI_ORIGIN",
+        "AELEV_DSC_UI_BIND_ADDRESS",
         "AELEV_DSC_UI_IMAGE",
         "AELEV_DSC_UI_OIDC_CLIENT_ID",
-        "AELEV_DSC_UI_PUBLIC_PORT"
+        "AELEV_DSC_UI_PUBLIC_PORT",
+        "AELEV_DSC_UI_TLS_DIRECTORY_SOURCE"
       ],
       "compose_profiles": [
         "ui"

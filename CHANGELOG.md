@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-19 — Scope operator network scope
+
+- [Native component PASS](docs/audit/scope-operator-network-20261119.md): 121 host/121 ARM64 tests, full Pyright/Ruff, 21 runtime checks; canonical API/SQL, built UI, actual sender/scrape на раздельных networks, TLS failures, command replay/actor и pending restart durability. Все 88 IDs сохранены; SQL-only recipe selection совместим. 119 private files byte-архивированы, свой Engine/watch остановлены. 158 остальных контейнеров неизменны; параллельное изменение чужого schedule_service отражено отдельно. Full startup/SSO/Platform UI/Delivery/security/release не заявлены; следующий согласованный блок — Deep ASGI.
+- До transport edits зафиксирован [конкретный план](docs/audit/scope-operator-network-plan-20261119.md): full TLS UI config только в новом профиле, explicit API/SNI/probe/scrape/delivery inputs, отдельные role identities и instance resources. Прогноз 60–90 минут; 30 минут предварительно ушли на разрешение UI/config conflicts. Существующий HTTP local profile, SQL/Kafka и durable state сохраняются; native admission ещё не объявлен.
+
 ## 2026-11-19 — Approved Scope/Deep ASGI implementation scope
 
 - Первая HTTP-фаза Scope прошла 100 host tests без skips, включая 19 захваченных до переноса wire cases, bounded body/deadline/no-mutation, реальную загрузку TLS key и fail-closed startup. Полные Pyright/Ruff owner checks PASS; прежняя частично неизвестная annotation реального SQLAlchemy driver в тесте из `fe8b544` описана test-only Protocol без изменения вызова. Старые lock package versions сохранены, добавлен согласованный framework/test scope. Это HTTP-only proof, не native HTTPS/SQL/publication допуск: следующий scope — сетевой профиль Scope, Deep ещё не изменён.

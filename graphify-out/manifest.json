@@ -2859,9 +2859,9 @@
     "semantic_hash": "faf1a59be9a71f883fc07b4b8dd59731"
   },
   "services/research-management/discovery-scope/src/discovery_scope/status_publisher.py": {
-    "mtime": 1794828289.5586252,
-    "seen": 1794832009.0609999,
-    "ast_hash": "451ebf276e9686a39af94729c5605a93",
+    "mtime": 1795101431.8735995,
+    "seen": 1795104788.734467,
+    "ast_hash": "7db0f3da24217a8cc4321b48e48b3e3d",
     "semantic_hash": ""
   },
   "services/research-management/discovery-scope/src/discovery_scope/storage.py": {
@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795098728.3529804,
-    "seen": 1795098971.0869062,
-    "ast_hash": "dd2c8cbeb16c43c95a91607a769fafa6",
+    "mtime": 1795104737.1713207,
+    "seen": 1795104788.737291,
+    "ast_hash": "e187145c1bd3a8735579549fb7aca1b8",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -5815,9 +5815,9 @@
     "semantic_hash": ""
   },
   "services/research-management/discovery-scope/CHANGELOG.md": {
-    "mtime": 1795098728.3533556,
-    "seen": 1795098971.094953,
-    "ast_hash": "101436cc7e997342b5e2c8d302a5420b",
+    "mtime": 1795104737.1702583,
+    "seen": 1795104788.745614,
+    "ast_hash": "115502cae92e3ea7ef1234efa97f236f",
     "semantic_hash": ""
   },
   "services/research-management/discovery-scope/ENDPOINTS.md": {
@@ -5827,15 +5827,15 @@
     "semantic_hash": ""
   },
   "services/research-management/discovery-scope/README.md": {
-    "mtime": 1795098960.1269958,
-    "seen": 1795098971.094971,
-    "ast_hash": "7cd2663304dd088eb6abd38e0fff18a2",
+    "mtime": 1795104737.1696608,
+    "seen": 1795104788.7456331,
+    "ast_hash": "73f4ad8c21067d9342c9de928f99cce8",
     "semantic_hash": ""
   },
   "services/research-management/discovery-scope/SPEC.md": {
-    "mtime": 1795098062.943668,
-    "seen": 1795098705.551193,
-    "ast_hash": "7c2c5445665d0956b060722681437489",
+    "mtime": 1795104765.8897338,
+    "seen": 1795104788.745634,
+    "ast_hash": "574c1a6d830011bbcd5b337a783423ad",
     "semantic_hash": ""
   },
   "services/research-management/discovery-scope/TASKS.md": {
@@ -5845,9 +5845,9 @@
     "semantic_hash": ""
   },
   "services/research-management/discovery-scope/USER_MANUAL.md": {
-    "mtime": 1795008522.4561973,
-    "seen": 1795010241.342756,
-    "ast_hash": "73f56312e9b4d4b090ebf6f1ad75367e",
+    "mtime": 1795103417.1864893,
+    "seen": 1795104788.745653,
+    "ast_hash": "0b3aa9508e24a916bb583cd5d97f13f8",
     "semantic_hash": ""
   },
   "services/research-management/discovery-scope/index.md": {
@@ -6823,9 +6823,9 @@
     "semantic_hash": ""
   },
   "deployment-catalog.json": {
-    "mtime": 1795080698.6445827,
-    "seen": 1795082110.0186932,
-    "ast_hash": "53f4a2f2ab12883b230914898ec39dbc",
+    "mtime": 1795103553.480389,
+    "seen": 1795104788.722836,
+    "ast_hash": "299f036fc7f67aa6f82a20469d9c9132",
     "semantic_hash": ""
   },
   "deployment-owners.json": {
@@ -7309,9 +7309,9 @@
     "semantic_hash": ""
   },
   "docs/audit/production-ready-goal-20261119.md": {
-    "mtime": 1795097614.1577,
-    "seen": 1795097624.922011,
-    "ast_hash": "a014f40a28389e85f34871db8ff76b61",
+    "mtime": 1795104737.172028,
+    "seen": 1795104788.741289,
+    "ast_hash": "0deed4ccaf47158b643cb10e5a4fa0da",
     "semantic_hash": ""
   },
   "docs/audit/pms-operator-network-20261119.json": {
@@ -7513,9 +7513,9 @@
     "semantic_hash": ""
   },
   "services/research-management/discovery-scope/src/discovery_scope/operator_network.py": {
-    "mtime": 1795098242.6539767,
-    "seen": 1795098705.539767,
-    "ast_hash": "cec14ce7b7e03b80344e61a2321e9dd8",
+    "mtime": 1795101188.9776065,
+    "seen": 1795104788.734424,
+    "ast_hash": "94c4ea6ec5d6fb219f2c40802ae101c1",
     "semantic_hash": ""
   },
   "services/research-management/discovery-scope/tests/fixtures/legacy-http-golden.json": {
@@ -7543,9 +7543,45 @@
     "semantic_hash": ""
   },
   "docs/audit/scope-http-parity-20261119.md": {
-    "mtime": 1795098960.1260676,
-    "seen": 1795098971.090807,
-    "ast_hash": "1233484a497cc44567d1111c665d4dac",
+    "mtime": 1795100860.5651262,
+    "seen": 1795104788.741355,
+    "ast_hash": "ce23b2c8af83c041dc72dd6cbcafca75",
+    "semantic_hash": ""
+  },
+  "docs/audit/scope-operator-network-20261119.json": {
+    "mtime": 1795104766.0673027,
+    "seen": 1795104788.723433,
+    "ast_hash": "92d5dc2caf3944f6ab0ba15113b7b774",
+    "semantic_hash": ""
+  },
+  "services/research-management/discovery-scope/deployment/compose.instance-resources.yml": {
+    "mtime": 1795101129.0595021,
+    "seen": 1795104788.734167,
+    "ast_hash": "fe4b8f395aa54ca45a6161b5e8db66c4",
+    "semantic_hash": ""
+  },
+  "services/research-management/discovery-scope/src/discovery_scope/api_health.py": {
+    "mtime": 1795101023.8423479,
+    "seen": 1795104788.734335,
+    "ast_hash": "843d4bffffc1e489c0f1b8591754acbf",
+    "semantic_hash": ""
+  },
+  "services/research-management/discovery-scope/tests/test_operator_network.py": {
+    "mtime": 1795101431.874049,
+    "seen": 1795104788.734743,
+    "ast_hash": "4c628d8f7dddb534148e2a794b9c3012",
+    "semantic_hash": ""
+  },
+  "docs/audit/scope-operator-network-20261119.md": {
+    "mtime": 1795104737.1690109,
+    "seen": 1795104788.7413561,
+    "ast_hash": "77cd2dacd77f63d08e75d85208ebf832",
+    "semantic_hash": ""
+  },
+  "docs/audit/scope-operator-network-plan-20261119.md": {
+    "mtime": 1795100860.564018,
+    "seen": 1795104788.741357,
+    "ast_hash": "79b2d68b895e4a16840ebc133584e1cd",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {
