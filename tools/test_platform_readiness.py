@@ -9,6 +9,7 @@ from pathlib import Path
 import shutil
 import ssl
 import subprocess
+import sys
 import tempfile
 import threading
 import unittest
@@ -229,7 +230,7 @@ class ReadinessProbeTest(unittest.TestCase):
 
     def test_mtls_requires_an_approved_client_pair(self) -> None:
         request = self.server(tls=True, client_required=True)
-        with self.assertRaises(ssl.SSLError):
+        with self.assertRaises((ssl.SSLError, ConnectionResetError)):
             subject.probe(request)
         self.assertEqual(self.requests["requests"], 0)
         request["tls"]["client"] = {
@@ -238,6 +239,29 @@ class ReadinessProbeTest(unittest.TestCase):
         }
         self.assertEqual(subject.probe(request)["status"], "READY")
         self.assertEqual(self.requests["requests"], 1)
+
+    def test_cli_reports_mtls_rejection_without_an_unhandled_transport_traceback(
+        self,
+    ) -> None:
+        request = self.server(tls=True, client_required=True)
+        completed = subprocess.run(
+            [sys.executable, "-I", "-S", "-B", str(Path(subject.__file__))],
+            input=json.dumps(request).encode(),
+            capture_output=True,
+            timeout=5,
+            check=False,
+        )
+        self.assertEqual(completed.returncode, 0)
+        result = json.loads(completed.stdout)
+        self.assertIn(
+            (result["status"], result["code"]),
+            {
+                ("BLOCKED", "PLATFORM_GATE_TLS_FAILED"),
+                ("NOT_READY", "PLATFORM_GATE_TRANSPORT_NOT_READY"),
+            },
+        )
+        self.assertNotIn(b"Traceback", completed.stderr)
+        self.assertEqual(self.requests["requests"], 0)
 
     def test_wrong_ca_cannot_verify_server(self) -> None:
         request = self.server(tls=True)

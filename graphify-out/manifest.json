@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795114352.868251,
-    "seen": 1795114399.2740932,
-    "ast_hash": "852b1f90c5fe2b2b10511e59f684cf3d",
+    "mtime": 1795120781.3718204,
+    "seen": 1795120884.578409,
+    "ast_hash": "3ae4f82ad41c046734f4e0199b9ebf17",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -6949,9 +6949,9 @@
     "semantic_hash": ""
   },
   "tools/platform_workflow.py": {
-    "mtime": 1795110682.1436145,
-    "seen": 1795111035.827793,
-    "ast_hash": "025a33b73cbb5c60d321c43432758460",
+    "mtime": 1795116089.2037086,
+    "seen": 1795120884.577722,
+    "ast_hash": "fc361727ffb3fbd3e1ec123997ea1b1f",
     "semantic_hash": ""
   },
   "tools/qualify_platform_workflow.py": {
@@ -6967,9 +6967,9 @@
     "semantic_hash": ""
   },
   "docs/api/platform-workflow.md": {
-    "mtime": 1795110896.6633914,
-    "seen": 1795111035.83906,
-    "ast_hash": "31ff97fb0908c6acd98a5b9246ef1ffd",
+    "mtime": 1795116086.2982197,
+    "seen": 1795120884.583659,
+    "ast_hash": "b53ac0f43e45de35d2c75f9c61eefc8a",
     "semantic_hash": ""
   },
   "docs/audit/prepared-workflow-20261116.md": {
@@ -7057,9 +7057,9 @@
     "semantic_hash": ""
   },
   "tools/test_platform_readiness.py": {
-    "mtime": 1794903798.8860393,
-    "seen": 1794906513.1820018,
-    "ast_hash": "b78612d05e2c211300cd6d90b80b105d",
+    "mtime": 1795118121.5266066,
+    "seen": 1795120884.57823,
+    "ast_hash": "bb19b9de178a35e9ae511a35b498a5dd",
     "semantic_hash": ""
   },
   "docs/api/platform-readiness.md": {
@@ -7684,6 +7684,30 @@
     "mtime": 1795114352.8672016,
     "seen": 1795114399.282599,
     "ast_hash": "51f4e7f53afbe93b11f61134d993af32",
+    "semantic_hash": ""
+  },
+  "docs/audit/spire-native-workflow-20261119.json": {
+    "mtime": 1795120781.4956295,
+    "seen": 1795120884.5554838,
+    "ast_hash": "67124083136fc9b73febf777d8c43ad4",
+    "semantic_hash": ""
+  },
+  "tools/test_platform_native.py": {
+    "mtime": 1795115606.3875544,
+    "seen": 1795120884.578204,
+    "ast_hash": "d7d2e0cb5b6b42d5a7ca0e94cdd28739",
+    "semantic_hash": ""
+  },
+  "docs/audit/spire-native-workflow-20261119.md": {
+    "mtime": 1795120781.3695464,
+    "seen": 1795120884.585349,
+    "ast_hash": "d1f7c3c6f6594a5e14396ea35fe06692",
+    "semantic_hash": ""
+  },
+  "docs/audit/spire-native-workflow-plan-20261119.md": {
+    "mtime": 1795118860.112508,
+    "seen": 1795120884.585351,
+    "ast_hash": "48f3d6814007be9f5e1345425b541bda",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {

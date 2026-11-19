@@ -7,6 +7,7 @@ from dataclasses import dataclass
 import fcntl
 from graphlib import CycleError, TopologicalSorter
 import hashlib
+import ipaddress
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -33,6 +34,10 @@ TEMPLATE_FIELDS = {
     "env_file",
     "inputs",
     "configuration_sha256",
+}
+SPIRE_RUNTIME_ROLES = {
+    "platform-infrastructure/spire-" + component
+    for component in ("server", "observer", "status-publisher", "telemetry-sender")
 }
 SDK = """import json,sys,traceback
 from pathlib import Path
@@ -326,7 +331,7 @@ def compile_plan(context: Context, workflow_path: Path) -> Plan:
         template_hashes[reference] = "sha256:" + preflight.sha(path)
         value = templates[reference]
         require(
-            set(value) == TEMPLATE_FIELDS
+            set(value) - {"native_lifecycle"} == TEMPLATE_FIELDS
             and isinstance(value["recipes"], list)
             and bool(value["recipes"])
             and all(isinstance(item, str) for item in value["recipes"]),
@@ -476,6 +481,79 @@ def compile_plan(context: Context, workflow_path: Path) -> Plan:
             ),
             "PLATFORM_WORKFLOW_RECIPE_INVALID",
         )
+        native = templates[reference].get("native_lifecycle")
+        if "native_lifecycle" in templates[reference]:
+            require(
+                step["action"] == "start"
+                and source == "infrastructure"
+                and role["owner"] == "spire"
+                and step["role"] in SPIRE_RUNTIME_ROLES
+                and "tools/spire_runtime.py" in context.manifests[source]["files"],
+                "PLATFORM_WORKFLOW_NATIVE_ROLE_OR_EXECUTOR_INVALID",
+            )
+            require(
+                isinstance(native, dict)
+                and set(native)
+                == {
+                    "kind",
+                    "runtime_image",
+                    "installer_image",
+                    "input_directory",
+                    "server",
+                }
+                and native.get("kind") == "spire",
+                "PLATFORM_WORKFLOW_NATIVE_DEFINITION_INVALID",
+            )
+            native = cast(dict[str, Any], native)
+            require(
+                re.fullmatch(r"[a-z][a-z0-9_-]{2,63}", templates[reference]["project"])
+                is not None,
+                "PLATFORM_WORKFLOW_NATIVE_PROJECT_INVALID",
+            )
+            for key in ("runtime_image", "installer_image"):
+                require(
+                    isinstance(native[key], str)
+                    and re.fullmatch(
+                        r"(?:sha256:[a-f0-9]{64}|[a-z0-9][a-z0-9._:/-]*@sha256:[a-f0-9]{64})",
+                        native[key],
+                    )
+                    is not None,
+                    "PLATFORM_WORKFLOW_NATIVE_IMAGE_INVALID",
+                )
+            initial = absolute(native["input_directory"])
+            secret_root = (
+                absolute(templates[reference]["project_directory"]) / "secrets"
+            )
+            require(
+                initial.is_relative_to(secret_root) and initial != secret_root,
+                "PLATFORM_WORKFLOW_NATIVE_INPUT_DIRECTORY_INVALID",
+            )
+            server = native["server"]
+            require(
+                isinstance(server, dict), "PLATFORM_WORKFLOW_NATIVE_OPTIONS_INVALID"
+            )
+            if step["role"] == "platform-infrastructure/spire-server":
+                require(
+                    set(server) == {"bind_address", "public_port"}
+                    and isinstance(server["bind_address"], str)
+                    and type(server["public_port"]) is int
+                    and 1 <= server["public_port"] <= 65535,
+                    "PLATFORM_WORKFLOW_NATIVE_OPTIONS_INVALID",
+                )
+
+                try:
+                    ipaddress.ip_address(server["bind_address"])
+                except ValueError as error:
+                    raise WorkflowError(
+                        "PLATFORM_WORKFLOW_NATIVE_OPTIONS_INVALID"
+                    ) from error
+            else:
+                require(not server, "PLATFORM_WORKFLOW_NATIVE_OPTIONS_INVALID")
+            require(
+                os.environ.get("DRP_SPIRE_DOCKER_SOCKET_APPROVAL")
+                == "operator-root-equivalent-v1",
+                "PLATFORM_WORKFLOW_NATIVE_SOCKET_APPROVAL_REQUIRED",
+            )
         if step["action"] == "start":
             slot = (step["node"], templates[reference]["project"], role["id"])
             require(
@@ -799,6 +877,8 @@ def owner_call(
     *,
     deadline: float | None = None,
 ) -> dict[str, Any]:
+    native = "native_lifecycle" in plan.templates[step["configuration_ref"]]
+
     def remaining(default: int = 1020) -> int:
         if deadline is None:
             return default
@@ -808,6 +888,8 @@ def owner_call(
 
     def invoke(value: dict[str, Any]) -> dict[str, Any]:
         if deadline is None:
+            if native:
+                return sdk(plan, value, evidence, timeout_seconds=1920)
             return sdk(plan, value, evidence)
         return sdk(plan, value, evidence, timeout_seconds=remaining())
 
@@ -835,6 +917,17 @@ def owner_call(
         **template,
         "configuration_sha256": configuration,
     }
+    if native and step["configuration_ref"] in plan.workflow.get("preparations", {}):
+        prepared = plan.workflow["preparations"][step["configuration_ref"]]
+        definition["inputs"] = {
+            **definition["inputs"],
+            **{
+                str(absolute(template["project_directory"]) / relative): row["sha256"]
+                for relative, row in private_source_files(prepared).items()
+            },
+        }
+    if native:
+        definition["expected_runtime"] = None
     observation = action in {"plan", "status"}
     require(
         deadline is None or observation, "PLATFORM_WORKFLOW_GATE_OBSERVATION_REQUIRED"
@@ -848,35 +941,44 @@ def owner_call(
             )
         )
     )
-    package = Path(tempfile.mkdtemp(prefix="definition-", dir=evidence))
-    save(package / "definition.json", definition)
-    archive = evidence / ("definition-" + uuid.uuid4().hex + ".zip")
-    scope = (
-        "step-" + uuid.uuid5(uuid.UUID(plan.workflow["deployment_id"]), step["id"]).hex
-    )
-    manifest = invoke(
-        {
-            "action": "pack",
-            "root": str(package),
-            "files": ["definition.json"],
-            "scope": scope,
-            "output": str(archive),
-        },
-    )["manifest"]
-    delivered = invoke(
-        {
-            "action": "deliver",
-            "binding": binding,
-            "scope": scope,
-            "target": node["artifact_root"],
-            "manifest": manifest,
-            "archive": str(archive),
-        },
-    )
-    require(
-        delivered.get("status") == "ARTIFACT_MATERIALIZED",
-        "PLATFORM_WORKFLOW_DEFINITION_NOT_DELIVERED",
-    )
+
+    def deliver_definition(body: dict[str, Any]) -> tuple[str, str]:
+        package = Path(tempfile.mkdtemp(prefix="definition-", dir=evidence))
+        save(package / "definition.json", body)
+        archive = evidence / ("definition-" + uuid.uuid4().hex + ".zip")
+        scope = (
+            "step-"
+            + uuid.uuid5(uuid.UUID(plan.workflow["deployment_id"]), step["id"]).hex
+        )
+        manifest = invoke(
+            {
+                "action": "pack",
+                "root": str(package),
+                "files": ["definition.json"],
+                "scope": scope,
+                "output": str(archive),
+            }
+        )["manifest"]
+        delivered = invoke(
+            {
+                "action": "deliver",
+                "binding": binding,
+                "scope": scope,
+                "target": node["artifact_root"],
+                "manifest": manifest,
+                "archive": str(archive),
+            }
+        )
+        require(
+            delivered.get("status") == "ARTIFACT_MATERIALIZED",
+            "PLATFORM_WORKFLOW_DEFINITION_NOT_DELIVERED",
+        )
+        return (
+            str(absolute(delivered["path"]) / "definition.json"),
+            hashlib.sha256(preflight.canonical(body) + b"\n").hexdigest(),
+        )
+
+    definition_path, definition_sha256 = deliver_definition(definition)
     request = {
         "schema_version": 1,
         "operation": operation,
@@ -894,23 +996,82 @@ def owner_call(
                 ).encode()
             ).hexdigest()
         ),
-        "procedure": "owner-compose",
+        "procedure": "spire-runtime" if native else "owner-compose",
         "arguments": [
             action,
             "--request",
-            str(absolute(delivered["path"]) / "definition.json"),
+            definition_path,
             "--request-sha256",
-            hashlib.sha256(preflight.canonical(definition) + b"\n").hexdigest(),
+            definition_sha256,
         ],
         "inputs": {
             **definition["inputs"],
-            str(absolute(delivered["path"]) / "definition.json"): hashlib.sha256(
-                preflight.canonical(definition) + b"\n"
-            ).hexdigest(),
+            definition_path: definition_sha256,
         },
-        "environment": node["environment"],
-        "timeout_seconds": remaining(900),
+        "environment": {
+            **node["environment"],
+            **(
+                {"DRP_SPIRE_DOCKER_SOCKET_APPROVAL": "operator-root-equivalent-v1"}
+                if native
+                else {}
+            ),
+        },
+        "timeout_seconds": remaining(1800 if native else 900),
     }
+    if native and action == "status":
+        original = {
+            **request,
+            "operation": str(
+                uuid.uuid5(
+                    uuid.UUID(plan.workflow["deployment_id"]), step["id"] + "/start"
+                )
+            ),
+            "arguments": ["start", *request["arguments"][1:]],
+            "timeout_seconds": 1800,
+        }
+        receipt = invoke({"action": "status", "binding": binding, "request": original})
+        if receipt.get("status") == "NOT_OBSERVED":
+            return {
+                "status": "OWNER_ROLE_ABSENT",
+                "configuration_sha256": configuration,
+            }
+        initial = receipt.get("owner_result")
+        require(
+            receipt.get("status") == "COMMAND_SUCCEEDED"
+            and isinstance(initial, dict)
+            and initial.get("status") == "OWNER_ROLE_RUNNING"
+            and initial.get("configuration_sha256") == configuration,
+            "PLATFORM_WORKFLOW_NATIVE_START_RECONCILIATION_REQUIRED",
+        )
+        initial = cast(dict[str, Any], initial)
+        for key, pattern in {
+            "container_id": r"[a-f0-9]{64}",
+            "native_image_id": r"sha256:[a-f0-9]{64}",
+            "incarnation_sha256": r"[a-f0-9]{64}",
+        }.items():
+            require(
+                isinstance(initial.get(key), str)
+                and re.fullmatch(pattern, initial[key]) is not None,
+                "PLATFORM_WORKFLOW_NATIVE_START_RECEIPT_INVALID",
+            )
+        definition["expected_runtime"] = {
+            key: initial[key]
+            for key in (
+                "configuration_sha256",
+                "container_id",
+                "native_image_id",
+                "incarnation_sha256",
+            )
+        }
+        definition_path, definition_sha256 = deliver_definition(definition)
+        request["arguments"] = [
+            action,
+            "--request",
+            definition_path,
+            "--request-sha256",
+            definition_sha256,
+        ]
+        request["inputs"] = {**definition["inputs"], definition_path: definition_sha256}
     result = invoke({"action": "execute", "binding": binding, "request": request})
     require(
         result.get("status") == "COMMAND_SUCCEEDED",
@@ -1250,7 +1411,12 @@ def plan_owner_step(plan: Plan, step: dict[str, Any], evidence: Path) -> str:
         configuration_call(plan, step["configuration_ref"], "status", evidence)
     planned = owner_call(plan, step, "plan", None, evidence)
     require(
-        planned.get("status") == "OWNER_COMPOSE_PLANNED",
+        planned.get("status")
+        == (
+            "OWNER_NATIVE_PLANNED"
+            if "native_lifecycle" in plan.templates[step["configuration_ref"]]
+            else "OWNER_COMPOSE_PLANNED"
+        ),
         "PLATFORM_WORKFLOW_OWNER_PLAN_FAILED",
     )
     configuration = planned.get("configuration_sha256")
