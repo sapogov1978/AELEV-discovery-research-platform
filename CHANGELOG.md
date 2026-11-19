@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-19 — Per-node owner tool-image preparation
+
+- Host green phase: 142 platform tests (11 new tool/receipt tests), strict typing of both runtime modules, Ruff/Black, 483-file pinned Bandit, architecture traceability, links and secrets PASS. Same-node/stage/source binding, complete scope before effects, exact replay/status and forged/missing/duplicate receipt refusals verified. Native CLI qualification remains pending and is not replaced by SDK mocks.
+
+- History confirms the owner builder and SPIRE tool stages already exist; the root build plan lacks per-node operation images. [Pre-edit plan](docs/audit/node-tool-images-plan-20261119.md) preserves runtime-only inventory, independent placement, exact target receipts, build/start separation and prior no-extension behavior. Optional tool builds and same-node native image references reuse the existing SDK; forecast 60–90 minutes code/checks and 20–30 minutes native qualification. Runtime stack, release/lock, canonical queues and RESUME unchanged.
+
 ## 2026-11-19 — Exact ASGI listener SAST review
 
 - Both canonical and retained pinned scans PASS: 483 files, zero High, 55 reviewed Medium. Twelve mutations of the refreshed fingerprints rejected; six existing audit regressions passed. Linked JSON retains raw report/baseline hashes; original failures and runtime bytes preserved.

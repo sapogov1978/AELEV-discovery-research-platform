@@ -38,7 +38,7 @@ def compile_plan(context: workflow.Context, path: Path) -> workflow.Plan:
     workflow.private(path)
     value = preflight.read(path)
     require(
-        set(value)
+        set(value) - {"tool_builds"}
         == {"schema_version", "mode", "deployment_id", "bindings", "nodes", "builds"}
         and type(value["schema_version"]) is int
         and value["schema_version"] == 1
@@ -67,9 +67,7 @@ def compile_plan(context: workflow.Context, path: Path) -> workflow.Plan:
         row["id"]: row for row in context.inventory["instances"] if "build" in row
     }
     require(
-        isinstance(value["builds"], dict)
-        and set(value["builds"]) == set(instances)
-        and bool(instances),
+        isinstance(value["builds"], dict) and set(value["builds"]) == set(instances),
         "PLATFORM_BUILD_COVERAGE_INCOMPLETE",
     )
     roles = {
@@ -77,8 +75,50 @@ def compile_plan(context: workflow.Context, path: Path) -> workflow.Plan:
         for source, catalog in context.catalogs.items()
         for role in catalog["roles"]
     }
+    tools = value.get("tool_builds", {})
+    require(
+        isinstance(tools, dict) and len(tools) <= 10000 and bool(instances or tools),
+        "PLATFORM_BUILD_TOOL_SCOPE_INVALID",
+    )
+    options_by_id = dict(value["builds"])
+    instance_ids = {row["id"] for row in context.inventory["instances"]}
+    for name, tool in tools.items():
+        require(
+            isinstance(name, str)
+            and re.fullmatch(r"[a-z][a-z0-9_.-]{0,95}", name) is not None
+            and name not in instance_ids,
+            "PLATFORM_BUILD_TOOL_ID_INVALID",
+        )
+        require(
+            isinstance(tool, dict)
+            and set(tool)
+            == {
+                "node",
+                "role",
+                "context",
+                "recipe",
+                "target",
+                "source_sha256",
+                "build_arguments",
+            }
+            and isinstance(tool["node"], str)
+            and tool["node"] in nodes
+            and isinstance(tool["role"], str)
+            and tool["role"] in roles,
+            "PLATFORM_BUILD_TOOL_BINDING_INVALID",
+        )
+        require(
+            roles[tool["role"]][1]["kind"] == "operation",
+            "PLATFORM_BUILD_TOOL_OPERATION_REQUIRED",
+        )
+        instances[name] = {
+            "node": tool["node"],
+            "role": tool["role"],
+            "build": {key: tool[key] for key in ("recipe", "target", "source_sha256")},
+        }
+        options_by_id[name] = {key: tool[key] for key in ("context", "build_arguments")}
     steps = []
-    for name, options in sorted(value["builds"].items()):
+    for name, options in sorted(options_by_id.items()):
         instance = instances[name]
         require(
             isinstance(options, dict)
@@ -147,6 +187,7 @@ def compile_plan(context: workflow.Context, path: Path) -> workflow.Plan:
         steps.append(
             {
                 "id": name,
+                **({"kind": "tool"} if name in tools else {}),
                 "node": instance["node"],
                 "role": instance["role"],
                 "source": source,
@@ -314,7 +355,7 @@ def owner_build(
         "PLATFORM_BUILD_RECEIPT_INVALID",
     )
     return {
-        "instance": step["id"],
+        "tool" if step.get("kind") == "tool" else "instance": step["id"],
         "node": step["node"],
         "role": step["role"],
         "operation": operation,
@@ -356,10 +397,23 @@ def run_plan(
         else:
             workflow.save(identity_path, identity)
         attempt = Path(tempfile.mkdtemp(prefix="attempt-", dir=state))
-        receipts = []
+        receipts: list[dict[str, Any]] = []
+        tool_receipts: list[dict[str, Any]] = []
         for step in plan.steps:
-            receipts.append(owner_build(plan, step, attempt, observe_only=observe_only))
-            workflow.save(attempt / "progress.json", {**identity, "builds": receipts})
+            receipt = owner_build(plan, step, attempt, observe_only=observe_only)
+            (tool_receipts if step.get("kind") == "tool" else receipts).append(receipt)
+            workflow.save(
+                attempt / "progress.json",
+                {
+                    **identity,
+                    "builds": receipts,
+                    **(
+                        {"tool_builds": tool_receipts}
+                        if "tool_builds" in plan.workflow
+                        else {}
+                    ),
+                },
+            )
         result = {
             "status": (
                 "PLATFORM_OWNER_IMAGES_OBSERVED"
@@ -369,6 +423,9 @@ def run_plan(
             "plan_sha256": plan.sha256,
             "mode": plan.workflow["mode"],
             "builds": receipts,
+            **(
+                {"tool_builds": tool_receipts} if "tool_builds" in plan.workflow else {}
+            ),
             "ready_to_start": False,
             "image_admission_verified": False,
             "owner_readiness_verified": False,
@@ -446,25 +503,41 @@ def bind_results(
     )
     required = {step["id"]: step for step in plan.steps}
     supplied: dict[str, dict[str, Any]] = {}
-    for row in expected["builds"]:
+    require(
+        ("tool_builds" in expected) == ("tool_builds" in plan.workflow)
+        and isinstance(expected.get("tool_builds", []), list),
+        "PLATFORM_BUILD_TOOL_RESULT_INVALID",
+    )
+    rows = [
+        (label, row)
+        for label, group in (
+            ("instance", expected["builds"]),
+            ("tool", expected.get("tool_builds", [])),
+        )
+        for row in group
+    ]
+    for label, row in rows:
         require(
             isinstance(row, dict)
-            and isinstance(row.get("instance"), str)
-            and row["instance"] in required
-            and row["instance"] not in supplied,
+            and isinstance(row.get(label), str)
+            and row[label] in required
+            and row[label] not in supplied
+            and ("tool" if required[row[label]].get("kind") == "tool" else "instance")
+            == label,
             "PLATFORM_BUILD_RESULT_COVERAGE_INVALID",
         )
-        step = required[row["instance"]]
+        step = required[row[label]]
         require(
             row.get("node") == step["node"] and row.get("role") == step["role"],
             "PLATFORM_BUILD_RESULT_BINDING_INVALID",
         )
-        supplied[row["instance"]] = row
+        supplied[row[label]] = row
     require(set(supplied) == set(required), "PLATFORM_BUILD_RESULT_COVERAGE_INVALID")
     observed = run_plan(plan, state, observe_only=True)
-    for actual in observed["builds"]:
+    for actual in [*observed["builds"], *observed.get("tool_builds", [])]:
+        name = actual.get("instance", actual.get("tool"))
         require(
-            supplied[actual["instance"]] == actual,
+            supplied[name] == actual,
             "PLATFORM_BUILD_RESULT_DIFFERS_FROM_TARGET_JOURNAL",
         )
     unchanged(plan)
@@ -488,6 +561,28 @@ def bind_results(
         },
         "image_admission_verified": False,
     }
+    if "tool_builds" in plan.workflow:
+        preparation["tool_images"] = {
+            name: {
+                **{
+                    key: step[key]
+                    for key in (
+                        "node",
+                        "role",
+                        "source",
+                        "owner",
+                        "recipe",
+                        "target",
+                        "platform",
+                        "source_sha256",
+                    )
+                },
+                "native_image_id": supplied[name]["owner_result"]["native_image_id"],
+                "node_receipt_sha256": supplied[name]["node_receipt_sha256"],
+            }
+            for name, step in required.items()
+            if step.get("kind") == "tool"
+        }
     if startup_context is not None:
         preparation.update(
             original_build_inventory_sha256=workflow.digest(plan.context.inventory),
@@ -527,8 +622,11 @@ def main() -> int:
                 "plan_sha256": plan.sha256,
                 "builds": [
                     {
-                        key: row[key]
-                        for key in ("id", "node", "role", "recipe", "platform")
+                        **{
+                            key: row[key]
+                            for key in ("id", "node", "role", "recipe", "platform")
+                        },
+                        **({"kind": "tool"} if row.get("kind") == "tool" else {}),
                     }
                     for row in plan.steps
                 ],

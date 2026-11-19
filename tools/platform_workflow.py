@@ -274,6 +274,57 @@ def node_bindings(
     return bindings
 
 
+def native_images(
+    context: Context, step: dict[str, Any], native: dict[str, Any]
+) -> dict[str, str]:
+    """Resolve operator tool outputs only from this node's reconciled receipts."""
+    resolved: dict[str, str] = {}
+    for key, target in (
+        ("runtime_image", "runtime"),
+        ("installer_image", "operator-installer"),
+    ):
+        selected = native[key]
+        if isinstance(selected, dict):
+            require(
+                set(selected) == {"build_tool"}
+                and isinstance(selected["build_tool"], str),
+                "PLATFORM_WORKFLOW_NATIVE_TOOL_REFERENCE_INVALID",
+            )
+            tools = (context.build_preparation or {}).get("tool_images", {})
+            require(
+                isinstance(tools, dict) and selected["build_tool"] in tools,
+                "PLATFORM_WORKFLOW_NATIVE_TOOL_RECEIPT_REQUIRED",
+            )
+            tool = tools[selected["build_tool"]]
+            require(
+                isinstance(tool, dict)
+                and tool.get("node") == step["node"]
+                and tool.get("source") == "infrastructure"
+                and tool.get("owner") == "spire"
+                and tool.get("role") == "platform-infrastructure/spire-operator"
+                and tool.get("target") == target
+                and tool.get("platform")
+                == next(
+                    row["platform"]
+                    for row in context.inventory["nodes"]
+                    if row["id"] == step["node"]
+                ),
+                "PLATFORM_WORKFLOW_NATIVE_TOOL_BINDING_INVALID",
+            )
+            selected = tool.get("native_image_id")
+        require(
+            isinstance(selected, str)
+            and re.fullmatch(
+                r"(?:sha256:[a-f0-9]{64}|[a-z0-9][a-z0-9._:/-]*@sha256:[a-f0-9]{64})",
+                selected,
+            )
+            is not None,
+            "PLATFORM_WORKFLOW_NATIVE_IMAGE_INVALID",
+        )
+        resolved[key] = selected
+    return resolved
+
+
 def compile_plan(context: Context, workflow_path: Path) -> Plan:
     private(workflow_path)
     workflow = preflight.read(workflow_path)
@@ -510,16 +561,7 @@ def compile_plan(context: Context, workflow_path: Path) -> Plan:
                 is not None,
                 "PLATFORM_WORKFLOW_NATIVE_PROJECT_INVALID",
             )
-            for key in ("runtime_image", "installer_image"):
-                require(
-                    isinstance(native[key], str)
-                    and re.fullmatch(
-                        r"(?:sha256:[a-f0-9]{64}|[a-z0-9][a-z0-9._:/-]*@sha256:[a-f0-9]{64})",
-                        native[key],
-                    )
-                    is not None,
-                    "PLATFORM_WORKFLOW_NATIVE_IMAGE_INVALID",
-                )
+            native_images(context, step, native)
             initial = absolute(native["input_directory"])
             secret_root = (
                 absolute(templates[reference]["project_directory"]) / "secrets"
@@ -927,6 +969,10 @@ def owner_call(
             },
         }
     if native:
+        definition["native_lifecycle"] = {
+            **template["native_lifecycle"],
+            **native_images(plan.context, step, template["native_lifecycle"]),
+        }
         definition["expected_runtime"] = None
     observation = action in {"plan", "status"}
     require(
