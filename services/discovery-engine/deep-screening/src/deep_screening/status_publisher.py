@@ -4,10 +4,14 @@ from __future__ import annotations
 
 import json
 import os
+import ssl
+import urllib.error
 import urllib.request
 from typing import cast
 
 from aelev_platform_ui_client import Settings, aggregate, observe, run
+
+from .operator_network import https_origin
 
 PREFIX = "AELEV_DSS_PRESENTATION_"
 COMPONENTS = {
@@ -54,58 +58,81 @@ def description(cfg: Settings) -> bytes:
     ).encode()
 
 
-def _http_state(url: str, expected: bytes, timeout: int) -> str:
-    with urllib.request.urlopen(url, timeout=timeout) as response:
-        body = response.read(1025)
-        return (
-            "ONLINE"
-            if response.status == 200 and body == expected and len(body) <= 1024
-            else "UNKNOWN"
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *_args: object, **_kwargs: object) -> None:
+        raise ValueError("DSS_PROBE_REDIRECT_REFUSED")
+
+
+def probe_endpoint(component: str, path: str) -> tuple[str, str | None]:
+    prefix = PREFIX + component + "_PROBE_"
+    url = os.environ.get(prefix + "URL", "").strip()
+    ca_file = os.environ.get(prefix + "CA_FILE", "").strip()
+    if not url and not ca_file:
+        if os.environ.get("AELEV_DSS_ENVIRONMENT", "local") != "local":
+            raise ValueError("DSS_PROBE_HTTPS_REQUIRED")
+        return f"http://deep-screening-{component.lower()}:8080{path}", None
+    if not url.endswith(path) or not ca_file:
+        raise ValueError("DSS_PROBE_HTTPS_REQUIRED")
+    origin, _ = https_origin(url[: -len(path)])
+    return origin + path, ca_file
+
+
+def _fetch(url: str, timeout: int, ca_file: str | None) -> tuple[int, bytes]:
+    handlers: list[urllib.request.BaseHandler] = [
+        urllib.request.ProxyHandler({}),
+        _NoRedirect(),
+    ]
+    if ca_file is not None:
+        handlers.append(
+            urllib.request.HTTPSHandler(
+                context=ssl.create_default_context(cafile=ca_file)
+            )
         )
+    opener = urllib.request.build_opener(*handlers)
+    try:
+        response = opener.open(url, timeout=timeout)
+    except urllib.error.HTTPError as error:
+        response = error
+    with response:
+        status = response.status
+        if not isinstance(status, int):
+            raise ValueError("DSS_PROBE_HTTP_STATUS_REQUIRED")
+        return status, response.read(1025)
 
 
-def _model_state(url: str, timeout: int) -> str:
-    with urllib.request.urlopen(url, timeout=timeout) as response:
-        body = response.read(1025)
-        if response.status != 200 or len(body) > 1024:
-            return "UNKNOWN"
-        decoded = cast(object, json.loads(body))
-        value = cast(dict[str, object], decoded) if isinstance(decoded, dict) else None
-        if (
-            value is None
-            or value.get("owner") != "deep-screening"
-            or value.get("state") not in {"ONLINE", "OFFLINE", "UNKNOWN"}
-        ):
-            return "UNKNOWN"
-        state = value["state"]
-        return state if isinstance(state, str) else "UNKNOWN"
+def http_probe(component: str, path: str, expected: bytes, timeout: int) -> str:
+    url, ca_file = probe_endpoint(component, path)
+    status, body = _fetch(url, timeout, ca_file)
+    return "ONLINE" if status == 200 and body == expected else "UNKNOWN"
+
+
+def model_state(timeout: int) -> str:
+    ready, ca_file = probe_endpoint("API", "/readyz")
+    status, body = _fetch(
+        ready.removesuffix("/readyz") + "/internal/modelz", timeout, ca_file
+    )
+    if status != 200 or len(body) > 1024:
+        return "UNKNOWN"
+    decoded = cast(object, json.loads(body))
+    value = cast(dict[str, object], decoded) if isinstance(decoded, dict) else None
+    if (
+        value is None
+        or value.get("owner") != "deep-screening"
+        or value.get("state") not in {"ONLINE", "OFFLINE", "UNKNOWN"}
+    ):
+        return "UNKNOWN"
+    return cast(str, value["state"])
 
 
 def probe(cfg: Settings) -> tuple[str, list[dict[str, str]]]:
-    """Probe only owner-private endpoints, without discovering peers."""
     observations = [
         observe(
             "api-storage",
-            lambda: _http_state(
-                "http://deep-screening-api:8080/readyz",
-                b'{"status":"ready"}',
-                cfg.timeout,
-            ),
+            lambda: http_probe("API", "/readyz", b'{"status":"ready"}', cfg.timeout),
         ),
+        observe("model-connector", lambda: model_state(cfg.timeout)),
         observe(
-            "model-connector",
-            lambda: _model_state(
-                "http://deep-screening-api:8080/internal/modelz",
-                cfg.timeout,
-            ),
-        ),
-        observe(
-            "ui",
-            lambda: _http_state(
-                "http://deep-screening-ui:8080/healthz",
-                b'{"status":"ok"}',
-                cfg.timeout,
-            ),
+            "ui", lambda: http_probe("UI", "/healthz", b'{"status":"ok"}', cfg.timeout)
         ),
     ]
     return aggregate(observations), observations

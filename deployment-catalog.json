@@ -17,6 +17,8 @@
     "services/discovery-engine/deep-screening/compose.model-connector.yml": "39d6e129cd344b9b94ff7311e17c727c07ac3c87c230b64c32e3f64441a1719a",
     "services/discovery-engine/deep-screening/compose.yml": "c649bc94dd282023f178cd2548baf6b659adafcce996ec4b6848e5932c6ea18a",
     "services/discovery-engine/deep-screening/deployment/compose.compute-client.spire.yml": "4bc21ee75540d035711d8598befaa5f7f3fc4206a4bc3f36832a725a60329322",
+    "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml": "dec40cc22b4a834b60d120d60d0304986df88d171617683812d72822e4e20c72",
+    "services/discovery-engine/deep-screening/deployment/compose.operator-network.yml": "b1f8e90cdfd89ee81465b8b275a1408ed1ce44557a934568b0cad9cf3ac612d7",
     "services/discovery-engine/zone-ingestion/compose.yml": "8967275e609335309292eef41aa1e74ac5d745dd8a549646a65ef1b9d02a72c5",
     "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml": "97271593ab188ea376439cfc344a67090755523fc1821b7d621f832c39111f35",
     "services/research-management/discovery-scope/compose.yml": "3cfe4125926cf434aeb297a58a969ab5fe8d6c3ec9a055f092e767f332825e80",
@@ -1133,9 +1135,14 @@
       "recipes": [
         "services/discovery-engine/deep-screening/compose.model-connector.yml",
         "services/discovery-engine/deep-screening/compose.yml",
-        "services/discovery-engine/deep-screening/deployment/compose.compute-client.spire.yml"
+        "services/discovery-engine/deep-screening/deployment/compose.compute-client.spire.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
+        "AELEV_DSS_API_BIND_ADDRESS",
+        "AELEV_DSS_API_PUBLIC_PORT",
+        "AELEV_DSS_API_TLS_DIRECTORY_SOURCE",
         "AELEV_DSS_COMPUTE_ADMISSION_DIGEST",
         "AELEV_DSS_COMPUTE_ADMISSION_ROOT",
         "AELEV_DSS_COMPUTE_IMAGE_DIGEST",
@@ -1155,7 +1162,9 @@
         "AELEV_DSS_OIDC_ISSUER",
         "AELEV_DSS_OIDC_JWKS_URL",
         "AELEV_DSS_OIDC_SECRET_ROOT",
-        "AELEV_DSS_OPERATOR_DRY_RUN_JOB_IDS"
+        "AELEV_DSS_OPERATOR_DRY_RUN_JOB_IDS",
+        "AELEV_DSS_OPERATOR_TRUST_DIRECTORY_SOURCE",
+        "AELEV_DSS_SECRET_GID"
       ],
       "compose_profiles": [
         "ui"
@@ -1169,7 +1178,8 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/deep-screening/compose.yml"
+        "services/discovery-engine/deep-screening/compose.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_DSS_COMPUTE_ADMISSION_DIGEST",
@@ -1198,7 +1208,8 @@
       "local_state": true,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/deep-screening/compose.yml"
+        "services/discovery-engine/deep-screening/compose.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_DSS_DATABASE_SECRET_ROOT",
@@ -1217,7 +1228,8 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/deep-screening/compose.yml"
+        "services/discovery-engine/deep-screening/compose.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_DSS_COMPUTE_ADMISSION_DIGEST",
@@ -1269,7 +1281,9 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/deep-screening/compose.yml"
+        "services/discovery-engine/deep-screening/compose.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
         "AELEV_DSS_IMAGE",
@@ -1296,7 +1310,8 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/deep-screening/compose.yml"
+        "services/discovery-engine/deep-screening/compose.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_DSS_COMPUTE_ADMISSION_DIGEST",
@@ -1325,7 +1340,9 @@
       "local_state": true,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/deep-screening/compose.yml"
+        "services/discovery-engine/deep-screening/compose.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
         "AELEV_DSS_IMAGE",
@@ -1356,16 +1373,22 @@
       "local_state": true,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/deep-screening/compose.yml"
+        "services/discovery-engine/deep-screening/compose.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
+        "AELEV_DSS_ENVIRONMENT",
         "AELEV_DSS_IMAGE",
+        "AELEV_DSS_OPERATOR_TRUST_DIRECTORY_SOURCE",
+        "AELEV_DSS_PRESENTATION_API_PROBE_URL",
         "AELEV_DSS_PRESENTATION_UI_AUDIENCE",
         "AELEV_DSS_PRESENTATION_UI_CLIENT_ID",
         "AELEV_DSS_PRESENTATION_UI_DESCRIPTION_REVISION",
         "AELEV_DSS_PRESENTATION_UI_IDENTITY_URL",
         "AELEV_DSS_PRESENTATION_UI_INTERVAL_SECONDS",
         "AELEV_DSS_PRESENTATION_UI_MODULE_ID",
+        "AELEV_DSS_PRESENTATION_UI_PROBE_URL",
         "AELEV_DSS_PRESENTATION_UI_PUBLIC_URL",
         "AELEV_DSS_PRESENTATION_UI_REALM",
         "AELEV_DSS_PRESENTATION_UI_SECRET_ROOT",
@@ -1384,7 +1407,8 @@
       "local_state": true,
       "credentials_required": false,
       "recipes": [
-        "services/discovery-engine/deep-screening/compose.yml"
+        "services/discovery-engine/deep-screening/compose.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_DSS_TELEMETRY_SENDER_IMAGE"
@@ -1401,11 +1425,17 @@
       "local_state": true,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/deep-screening/compose.yml"
+        "services/discovery-engine/deep-screening/compose.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
+        "AELEV_DSS_OPERATOR_CONFIGURATION_ROOT",
+        "AELEV_DSS_OPERATOR_TRUST_DIRECTORY_SOURCE",
         "AELEV_DSS_SECRET_GID",
+        "AELEV_DSS_TELEMETRY_BIND_ADDRESS",
         "AELEV_DSS_TELEMETRY_MEMORY_LIMIT",
+        "AELEV_DSS_TELEMETRY_PUBLIC_PORT",
         "AELEV_DSS_TELEMETRY_SECRET_ROOT",
         "AELEV_DSS_TELEMETRY_SENDER_IMAGE"
       ],
@@ -1421,7 +1451,8 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/deep-screening/compose.yml"
+        "services/discovery-engine/deep-screening/compose.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_DSS_ENVIRONMENT",
@@ -1445,18 +1476,24 @@
       "kind": "runtime",
       "opaque": false,
       "local_state": false,
-      "credentials_required": false,
+      "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/deep-screening/compose.yml"
+        "services/discovery-engine/deep-screening/compose.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
         "AELEV_DSS_KEYCLOAK_ORIGIN",
         "AELEV_DSS_KEYCLOAK_REALM",
         "AELEV_DSS_KEYCLOAK_URL",
+        "AELEV_DSS_OPERATOR_CONFIGURATION_ROOT",
+        "AELEV_DSS_OPERATOR_TRUST_DIRECTORY_SOURCE",
         "AELEV_DSS_PLATFORM_UI_ORIGIN",
+        "AELEV_DSS_UI_BIND_ADDRESS",
         "AELEV_DSS_UI_IMAGE",
         "AELEV_DSS_UI_OIDC_CLIENT_ID",
-        "AELEV_DSS_UI_PUBLIC_PORT"
+        "AELEV_DSS_UI_PUBLIC_PORT",
+        "AELEV_DSS_UI_TLS_DIRECTORY_SOURCE"
       ],
       "compose_profiles": [
         "ui"
@@ -1472,7 +1509,8 @@
       "recipes": [
         "services/discovery-engine/deep-screening/compose.model-connector.yml",
         "services/discovery-engine/deep-screening/compose.yml",
-        "services/discovery-engine/deep-screening/deployment/compose.compute-client.spire.yml"
+        "services/discovery-engine/deep-screening/deployment/compose.compute-client.spire.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_DSS_COMPUTE_ADMISSION_DIGEST",

@@ -8,4 +8,5 @@
 .pytest_cache
 .ruff_cache
 **/__pycache__
-ui
+ui/*
+!ui/nginx.conf

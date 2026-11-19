@@ -20,6 +20,8 @@
 
 Операторский API использует отдельный ASGI app factory и закреплённые FastAPI 0.141.1 / Starlette 1.3.1 / Uvicorn 0.35.0. Вне explicit `AELEV_DSS_ENVIRONMENT=local` обязательны отдельные `AELEV_DSS_API_TLS_CERT_FILE` / `AELEV_DSS_API_TLS_KEY_FILE`, regular private key `0600` для UID 10001. [HTTP parity](../../../docs/audit/deep-http-parity-20261119.md): 32 legacy wire cases, 224 host tests и 49 opt-in SQL skips; это ещё не network/native или общий допуск. Автоматический Swagger не добавляется.
 
+Отдельный [operator network profile](USER_MANUAL.md#независимый-операторский-транспорт) задаёт explicit HTTPS origins/SNI, probes/scrape/delivery, role keys и ресурсы инкарнации. [Native component report](../../../docs/audit/deep-operator-network-20261119.md): все 294 tests с disposable SQL без skips и 22 runtime checks; full startup/SSO/E2E/security/release остаются отдельными gates.
+
 HTTPS к отдельному провайдеру использует тот же каркас, что и Advance: собственную immutable identity-policy, свежий SPIRE SVID перед каждым запросом и точную identity сервера до HTTP. Ротация leaf/CA не требует рестарта; отсутствующие credentials возвращают диагностическое состояние. Настройка и ограниченный local/test PEM описаны в [общем контракте](../../../docs/api/model-compute.md#состояние).
 
 Технический `READY` вычислителя дополняется отдельным владельческим `owner-admission.json`: SHA-256 записи, точные image/descriptor, срок действия, проверенные отчёты и область текущей исследовательской инструкции. Без такого допуска соединитель возвращает `BLOCKED`, worker не выдаёт аренду, а API/UI показывают причину. Порядок описан в [контракте admission](../../../docs/api/model-compute.md#владельческий-допуск).

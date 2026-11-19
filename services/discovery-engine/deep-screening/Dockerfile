@@ -42,6 +42,7 @@ FROM runtime AS test
 ENV XDG_CACHE_HOME=/tmp/aelev-cache
 COPY --from=test-dependencies /opt/aelev/.venv ./.venv
 COPY tests ./tests
+COPY ui/nginx.conf ./ui/nginx.conf
 COPY pyproject.toml poetry.lock model-selection.json compose*.yml .env.example ./
 COPY deployment ./deployment
 COPY compute-runtime ./compute-runtime

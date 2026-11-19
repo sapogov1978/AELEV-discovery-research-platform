@@ -70,6 +70,8 @@ API предоставляет согласованные снимки `/overvie
 
 ## Эксплуатационный механизм и UI
 
+Отдельные operator-network/instance recipes используют explicit HTTPS origins/SNI, whole-directory public configuration и отдельные API/UI keys. Renderer заменяет только rendered readyz на проверку реального API, согласует UI cap 1 MiB, сохраняет API rewrite и запрещает configuration drift/partial/symlink replay. Publisher model projection использует тот же объявленный API origin; sender скрейпит HTTPS и сохраняет собственный journal. [Native component evidence](../../../docs/audit/deep-operator-network-20261119.md) и [руководство](USER_MANUAL.md#независимый-операторский-транспорт) не подменяют full workflow/admission.
+
 Station принимает явный `--native-svid-volume` для существующего публичного compute SVID volume и отдельной read-only identity-policy. Provider overlay не меняет образ, команду или окружение; core overlay подключает control identity только API и worker с сохранением остальных mounts. Consumer/outbox не получают эти keys. Подготовка не запускает runtime, `stop`/`status` доступны без сохранившегося policy-файла, а все действия сохраняют Process Control и внешние тома.
 
 Поставка владеет PostgreSQL и миграциями, Kafka consumer/outbox, worker, API, UI, status publisher, telemetry sender и отдельным вычислительным Compose. Совпадение механизма с Advance Screening не разрешает общий backend, таблицы, тома, credentials, модельный адаптер или человеческий корпус. Status publisher знает только свой module UUID, Platform UI endpoints и приватные API/UI-пробы; по ADR-0161 он публикует максимальный `navigation_order`, поэтому кнопка «Глубокий скрининг» идёт последней без списка соседних сервисов.

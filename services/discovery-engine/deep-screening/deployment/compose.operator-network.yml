@@ -1,0 +1,84 @@
+# Explicit HTTPS operator transport. Select with the owner base and SQL profile.
+services:
+  deep-screening-api:
+    group_add: ["${AELEV_DSS_SECRET_GID:?set this node's secret group}"]
+    depends_on: !reset {}
+    extra_hosts: !reset []
+    environment:
+      AELEV_DSS_API_TLS_CERT_FILE: /run/secrets/api/server.crt
+      AELEV_DSS_API_TLS_KEY_FILE: /run/secrets/api/server.key
+    ports: !override ["${AELEV_DSS_API_BIND_ADDRESS:?set API listener bind}:${AELEV_DSS_API_PUBLIC_PORT:?set published API port}:8080"]
+    volumes:
+      - type: bind
+        source: ${AELEV_DSS_API_TLS_DIRECTORY_SOURCE:?set only this API instance's identity directory}
+        target: /run/secrets/api
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_DSS_OPERATOR_TRUST_DIRECTORY_SOURCE:?set public operator trust directory}
+        target: /run/secrets/operator-trust
+        read_only: true
+        bind: {create_host_path: false}
+    healthcheck:
+      test: [CMD, python, -S, /opt/aelev/src/deep_screening/api_health.py]
+
+  deep-screening-ui:
+    depends_on: !reset {}
+    ports: !override ["${AELEV_DSS_UI_BIND_ADDRESS:?set UI listener bind}:${AELEV_DSS_UI_PUBLIC_PORT:?set published UI port}:8443"]
+    volumes:
+      - type: bind
+        source: ${AELEV_DSS_OPERATOR_CONFIGURATION_ROOT:?set rendered public configuration root}/ui
+        target: /etc/nginx/conf.d
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_DSS_UI_TLS_DIRECTORY_SOURCE:?set only this UI instance's identity directory}
+        target: /run/secrets/ui
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_DSS_OPERATOR_TRUST_DIRECTORY_SOURCE:?set public operator trust directory}
+        target: /run/secrets/operator-trust
+        read_only: true
+        bind: {create_host_path: false}
+    healthcheck:
+      test: [CMD, curl, --fail, --silent, --cacert, /run/secrets/operator-trust/ui-ca.crt, https://127.0.0.1:8443/healthz]
+
+  deep-screening-status-publisher:
+    depends_on: !reset {}
+    extra_hosts: !reset []
+    environment:
+      AELEV_DSS_ENVIRONMENT: ${AELEV_DSS_ENVIRONMENT:?set environment explicitly}
+      AELEV_DSS_PRESENTATION_API_PROBE_URL: ${AELEV_DSS_PRESENTATION_API_PROBE_URL:?set published API HTTPS readyz URL}
+      AELEV_DSS_PRESENTATION_API_PROBE_CA_FILE: /run/secrets/operator-trust/api-ca.crt
+      AELEV_DSS_PRESENTATION_UI_PROBE_URL: ${AELEV_DSS_PRESENTATION_UI_PROBE_URL:?set published UI HTTPS healthz URL}
+      AELEV_DSS_PRESENTATION_UI_PROBE_CA_FILE: /run/secrets/operator-trust/ui-ca.crt
+    volumes:
+      - type: bind
+        source: ${AELEV_DSS_OPERATOR_TRUST_DIRECTORY_SOURCE:?set public operator trust directory}
+        target: /run/secrets/operator-trust
+        read_only: true
+        bind: {create_host_path: false}
+
+  deep-screening-status-provision:
+    extra_hosts: !reset []
+
+  deep-screening-oidc-provision:
+    extra_hosts: !reset []
+
+  deep-screening-telemetry-sender:
+    depends_on: !reset {}
+    extra_hosts: !reset []
+    command: [python, /opt/aelev/delivery.py, run, --config, /etc/aelev/sender.network.json]
+    ports: !override ["${AELEV_DSS_TELEMETRY_BIND_ADDRESS:?set sender listener bind}:${AELEV_DSS_TELEMETRY_PUBLIC_PORT:?set published sender mTLS port}:4318"]
+    volumes:
+      - type: bind
+        source: ${AELEV_DSS_OPERATOR_CONFIGURATION_ROOT:?set rendered public configuration root}/sender
+        target: /etc/aelev
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_DSS_OPERATOR_TRUST_DIRECTORY_SOURCE:?set public operator trust directory}
+        target: /run/secrets/operator-trust
+        read_only: true
+        bind: {create_host_path: false}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-19 — Deep operator network scope
+
+- [Native component PASS](docs/audit/deep-operator-network-20261119.md): все 294 Deep tests с actual disposable SQL без skips, 22 runtime checks, full type/style. Canonical API/SQL, built UI и sender на disjoint networks/published TLS; actual auth/actor/revision, SQL loss/restart, upstream trust/name faults, truthful model/probes, scrape и exact pending durability. Два instance models/13 base roles и 88 catalogue IDs сохранены. 103 private files byte-архивированы, own Engine/watch остановлены; 162 остальных контейнера сохранены. Full owner workflow/SSO/E2E/security/release не заявлены; следующий согласованный блок — общий подготовленный запуск.
+
+- До transport edits закреплён [план](docs/audit/deep-operator-network-plan-20261119.md), прогноз 60–90 минут: HTTPS UI/probes/scrape/delivery, role keys и per-instance resources без domain/SQL/Kafka/recovery rewrite. Совместная проверка выявила existing readyz/1 MiB отличие и overlap скопированного client CIDR; rendered readyz заменяет прежний блок, новые Deep examples используют отдельный subnet и порты. Старый base profile не переключается; native validation впереди.
+
 ## 2026-11-19 — Deep ASGI HTTP scope
 
 - [Deep host PASS](docs/audit/deep-http-parity-20261119.md): 224 passed / 49 opt-in SQL skipped, полные Pyright/Ruff без замечаний; 32 pre-edit wire cases совпадают. Наблюдаемый HTTP результат отделён от native SQL/network и релизного допуска. Девять новых dependency packages сохраняют все прежние locked versions; primary tracked source восстановлен после ошибки пути generated patches. Прогноз 60–90 минут; host фаза заняла около 20 минут, следующий scope — native transport.

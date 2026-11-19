@@ -77,20 +77,20 @@ def test_description_declares_only_owner_controlled_functional_section(
 
 
 def test_probe_uses_only_owner_private_endpoints() -> None:
-    observed: list[tuple[str, bytes, int]] = []
-    model_observed: list[tuple[str, int]] = []
+    observed: list[tuple[str, str, bytes, int]] = []
+    model_observed: list[int] = []
 
-    def probe(url: str, expected: bytes, timeout: int) -> str:
-        observed.append((url, expected, timeout))
+    def probe(component: str, path: str, expected: bytes, timeout: int) -> str:
+        observed.append((component, path, expected, timeout))
         return "ONLINE"
 
-    def model_probe(url: str, timeout: int) -> str:
-        model_observed.append((url, timeout))
+    def model_probe(timeout: int) -> str:
+        model_observed.append(timeout)
         return "ONLINE"
 
     with (
-        patch.object(status_publisher, "_http_state", Mock(side_effect=probe)),
-        patch.object(status_publisher, "_model_state", Mock(side_effect=model_probe)),
+        patch.object(status_publisher, "http_probe", Mock(side_effect=probe)),
+        patch.object(status_publisher, "model_state", Mock(side_effect=model_probe)),
     ):
         state, components = status_publisher.probe(settings())
 
@@ -102,14 +102,16 @@ def test_probe_uses_only_owner_private_endpoints() -> None:
     ]
     assert observed == [
         (
-            "http://deep-screening-api:8080/readyz",
+            "API",
+            "/readyz",
             b'{"status":"ready"}',
             5,
         ),
         (
-            "http://deep-screening-ui:8080/healthz",
+            "UI",
+            "/healthz",
             b'{"status":"ok"}',
             5,
         ),
     ]
-    assert model_observed == [("http://deep-screening-api:8080/internal/modelz", 5)]
+    assert model_observed == [5]

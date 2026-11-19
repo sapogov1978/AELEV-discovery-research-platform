@@ -36,6 +36,33 @@ docker compose --env-file .env --profile ui up -d --build
 
 Самостоятельный UI доступен на `http://127.0.0.1:18086`, API и исходные Prometheus-метрики — на `http://127.0.0.1:18186`. UI входит через собственный `deep-screening-ui` с PKCE; API требует Bearer token с точной аудиторией и операторской ролью и берёт actor из проверенного subject. Собственный status publisher инъектирует функциональный раздел и составное состояние в Platform UI и публикует максимальный `navigation_order`, чтобы кнопка «Глубокий скрининг» располагалась последней. Собственный telemetry sender собирает только API Deep Screening, сохраняет журнал в `deep-screening-telemetry-data` и передаёт серии с `owner_id=deep-screening` центральному delivery.
 
+## Независимый операторский транспорт
+
+Для нового сетевого размещения выберите дополнительно `deployment/compose.operator-network.yml` и `deployment/compose.instance-resources.yml`; прежний ограниченный local profile остаётся явным. Скопируйте публичные inputs из `deployment/operator-network.env.example` в отдельный ignored env-файл инкарнации. Задайте уникальные project/CIDR/bind/ports, свои URL issuer/JWKS/Platform UI/SQL/Kafka/egress и абсолютные каталоги inputs. Каждый API/UI/sender/publisher и каждая реплика получает отдельный workspace и project; client bridge не заменяет опубликованный адрес внешней capability. Base SQL-only workflow не выбирает эти рецепты автоматически.
+
+Доставьте API только `server.crt`/`server.key` в `AELEV_DSS_API_TLS_DIRECTORY_SOURCE`, UI — другую пару в `AELEV_DSS_UI_TLS_DIRECTORY_SOURCE`. Private key — regular `0600` для UID 10001 (API) либо 101 (UI); группы не разрешают чтение чужого ключа. Публичный каталог `AELEV_DSS_OPERATOR_TRUST_DIRECTORY_SOURCE` содержит `api-ca.crt`/`ui-ca.crt` и читается этими ролями. Leaf каждой роли содержит фактические DNS/IP identities и IP SAN 127.0.0.1 для собственной TLS-пробы. OIDC CA остаётся в собственном identity-каталоге; API получает уже объявленную supplementary secret group узла. SQL/Kafka/compute/provider keys не переиспользуются.
+
+До запуска отрендерите только публичные конфигурации Deep:
+
+```sh
+python3 -S src/deep_screening/operator_network.py \
+  --api-url https://deep-api.node.example:18186 \
+  --api-server-name deep-api.node.example \
+  --ui-url https://deep-ui.node.example:18086 \
+  --identity-url https://identity.node.example:18443 \
+  --platform-ui-url https://shell.node.example:18082 \
+  --delivery-url https://delivery.node.example:14318 \
+  --observability observability --ui-template ui/nginx.conf \
+  --output runtime/operator-network
+docker compose --env-file .env --env-file .env.operator \
+  -f compose.yml -f deployment/compose.operator-network.yml \
+  -f deployment/compose.instance-resources.yml --profile '*' config --quiet
+```
+
+`api-server-name` — точная DNS identity сертификата; для IP route она обязательна отдельно и используется Nginx/Prometheus. Операторские probes используют exact HTTPS URLs/CA из env; model projection идёт через тот же API origin. Replay публичного render допускается только при одинаковых files/bytes; drift/partial/symlink отклоняются. API/UI/sender получают только собственные whole-directory mounts. UI использует 1 MiB cap и реальную API readiness, не требует соседнего API на том же узле. Sender сохраняет собственный journal; его локальный TLS remote-write внутри bundle использует DNS `localhost`, который должен присутствовать в sender server SAN. Полная доставка в центральный Gateway и публикация Platform UI проверяются отдельно.
+
+Instance profile создаёт новые project-scoped journals/SQL identity/client networks. Не применяйте его как команду переключения существующих непустых томов; approved recovery/backup/handoff сохраняют точные старые привязки. Подготовка и `config` не запускают роли, не выдают admission и не выполняют `RESUME`. [Pre-edit scope и основания](../../../docs/audit/deep-operator-network-plan-20261119.md) описывают границы native-проверки.
+
 ## Вычислительный модуль
 
 [model-selection.json](model-selection.json) по [ADR-0012](../../../docs/adr/20261109-0012-opaque-compute-providers.md) закрепляет только task `SENSOR_SURFACE`, обязательную возможность `INFERENCE` и отсутствие допущенного выпуска. Семейство, model ID, движок, веса, prompts и provider credentials принадлежат непрозрачному поставщику и не входят в DRP. Пока точный immutable image не поставлен, не испытан и не допущен, обработка остаётся недоступной.

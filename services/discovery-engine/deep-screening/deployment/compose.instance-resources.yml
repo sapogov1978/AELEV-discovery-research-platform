@@ -1,0 +1,50 @@
+# Select explicitly for one independently placed incarnation per stable project.
+services:
+  deep-screening-api: {}
+  deep-screening-consumer: {}
+  deep-screening-database-identity-preparer: {}
+  deep-screening-migrator: {}
+  deep-screening-oidc-provision: {}
+  deep-screening-outbox: {}
+  deep-screening-status-provision: {}
+  deep-screening-status-publisher: {}
+  deep-screening-telemetry-data-init: {}
+  deep-screening-telemetry-sender: {}
+  deep-screening-topic-provisioner: {}
+  deep-screening-ui: {}
+  deep-screening-worker: {}
+
+networks:
+  deep-screening-data:
+    name: ${AELEV_DSS_COMPOSE_PROJECT:?set stable instance project}_data
+  deep-screening-database:
+    name: ${AELEV_DSS_COMPOSE_PROJECT:?set stable instance project}_database-client
+    external: false
+  deep-screening-events:
+    name: ${AELEV_DSS_COMPOSE_PROJECT:?set stable instance project}_events-client
+    external: false
+    ipam:
+      config: [{subnet: "${AELEV_DSS_EVENTS_SUBNET:?set this instance's Kafka client subnet}"}]
+  deep-screening-identity:
+    name: ${AELEV_DSS_COMPOSE_PROJECT:?set stable instance project}_identity-client
+    external: false
+  deep-screening-operator:
+    name: ${AELEV_DSS_COMPOSE_PROJECT:?set stable instance project}_operator
+  deep-screening-telemetry:
+    name: ${AELEV_DSS_COMPOSE_PROJECT:?set stable instance project}_telemetry
+  deep-screening-telemetry-uplink:
+    name: ${AELEV_DSS_COMPOSE_PROJECT:?set stable instance project}_telemetry-uplink
+  deep-screening-egress:
+    name: ${AELEV_DSS_COMPOSE_PROJECT:?set stable instance project}_egress-client
+    external: false
+
+volumes:
+  deep-screening-database-identity:
+    name: ${AELEV_DSS_COMPOSE_PROJECT:?set stable instance project}_database-identity
+    external: false
+  deep-screening-status-data:
+    name: ${AELEV_DSS_COMPOSE_PROJECT:?set stable instance project}_status-data
+    external: false
+  deep-screening-telemetry-data:
+    name: ${AELEV_DSS_COMPOSE_PROJECT:?set stable instance project}_telemetry-data
+    external: false
