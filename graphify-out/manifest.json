@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795111009.4037967,
-    "seen": 1795111035.828885,
-    "ast_hash": "3152e7cdb06ce5d582005d0e76d3dd62",
+    "mtime": 1795114352.868251,
+    "seen": 1795114399.2740932,
+    "ast_hash": "852b1f90c5fe2b2b10511e59f684cf3d",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -7672,6 +7672,18 @@
     "mtime": 1795111009.40071,
     "seen": 1795111035.840457,
     "ast_hash": "9abda30855356518088b219a5cd1410e",
+    "semantic_hash": ""
+  },
+  "docs/audit/integrated-owner-builds-20261119.json": {
+    "mtime": 1795114352.9881818,
+    "seen": 1795114399.242435,
+    "ast_hash": "9d6bb9f2263b0dae85bbd627155e2dce",
+    "semantic_hash": ""
+  },
+  "docs/audit/integrated-owner-builds-20261119.md": {
+    "mtime": 1795114352.8672016,
+    "seen": 1795114399.282599,
+    "ast_hash": "51f4e7f53afbe93b11f61134d993af32",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-19 — Complete runtime source image preparation
+
+- [Actual root CLI qualification](docs/audit/integrated-owner-builds-20261119.md) completed 85 source builds for the 105-role placement, producing 41 inspected Linux/ARM64 images. Native replay and status preserve all operation IDs, target receipt hashes, journal bytes and timestamps. Both sealed source trees remain exact; four actual provider/fencer signatures verify per CLI. The first native GHCR authentication refusal was resolved with an existing private host credential, then its temporary copy removed; checks and opaque pins were preserved. Own Engine/watch stopped, 162 other containers unchanged, minimum free space 16.9325 GiB. Forecast before builds 60–90 minutes / report 10–15, cached build phase about seven minutes. Final runtime inputs, SPIRE lifecycle integration, all functional/security/release outcomes remain open; no canonical runtime/RESUME/OpenAI/publication.
+
 ## 2026-11-19 — Explicit build-to-startup handoff
 
 - Native Linux/Python 3.13.7 повторил все 122 platform-controller tests; 51 frozen input совпадает с tested code. Источники read-only, сеть выключена, SDK receipts моделируются unit fixtures; реальная 85-image интеграция этим не объявлена. Code/host/native фаза заняла около 10 минут в пределах прогноза, runtime/RESUME не запускались.
