@@ -1331,10 +1331,10 @@
     "semantic_hash": ""
   },
   "services/discovery-engine/base-screening/src/base_screening/runtime.py": {
-    "mtime": 1794828289.4551976,
-    "seen": 1794832009.060559,
-    "ast_hash": "a13ea7cab32b4988ec57828926451e79",
-    "semantic_hash": "a13ea7cab32b4988ec57828926451e79"
+    "mtime": 1795068835.1711712,
+    "seen": 1795070941.1775439,
+    "ast_hash": "ca7a881c129e0dffe8f600cfa131fe1c",
+    "semantic_hash": ""
   },
   "services/discovery-engine/base-screening/src/base_screening/schema.py": {
     "mtime": 1794828289.4554384,
@@ -1367,9 +1367,9 @@
     "semantic_hash": "103dfb3f857b3097c7389f236c409613"
   },
   "services/discovery-engine/base-screening/src/base_screening/status_publisher.py": {
-    "mtime": 1794828289.4563305,
-    "seen": 1794832009.0605671,
-    "ast_hash": "f2099fc1208220e9f6d0cad292dbac51",
+    "mtime": 1795069009.5242853,
+    "seen": 1795070941.177823,
+    "ast_hash": "629af50d162b94c6d46166b7aab1d081",
     "semantic_hash": ""
   },
   "services/discovery-engine/base-screening/src/base_screening/technical_recheck_projection.py": {
@@ -1680,9 +1680,9 @@
     "semantic_hash": "af77fc491c109245bf318bd3fc5dc495"
   },
   "services/discovery-engine/base-screening/test/test_status_publisher.py": {
-    "mtime": 1794828289.4707558,
-    "seen": 1794832009.060652,
-    "ast_hash": "564e9c49785267f91198a68080ebd21d",
+    "mtime": 1795069131.6308715,
+    "seen": 1795070941.1808908,
+    "ast_hash": "a66f60267dd2b6e2d414bce9e5fed493",
     "semantic_hash": ""
   },
   "services/discovery-engine/base-screening/test/test_technical_rechecks.py": {
@@ -1698,10 +1698,10 @@
     "semantic_hash": "68dda742b70d5bd1f72065c0cb7e9e9a"
   },
   "services/discovery-engine/base-screening/test/test_triage_policy_gate.py": {
-    "mtime": 1794828289.4713414,
-    "seen": 1794832009.060656,
-    "ast_hash": "c91cff0af833067fd498ba140bdfd013",
-    "semantic_hash": "c91cff0af833067fd498ba140bdfd013"
+    "mtime": 1795069044.4810648,
+    "seen": 1795070941.1810088,
+    "ast_hash": "bd655f4ad40b464af5964d44ae3cd381",
+    "semantic_hash": ""
   },
   "services/discovery-engine/base-screening/test/test_zone_snapshot.py": {
     "mtime": 1794828289.4715497,
@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795067708.7326365,
-    "seen": 1795067779.8574662,
-    "ast_hash": "658a4bbb3c95254b548576c48c2477a3",
+    "mtime": 1795070864.4518392,
+    "seen": 1795070941.202774,
+    "ast_hash": "0c8d9b2a1f84a61df6115c121c898fb3",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -5323,9 +5323,9 @@
     "semantic_hash": ""
   },
   "services/discovery-engine/base-screening/SPEC.md": {
-    "mtime": 1794828289.425332,
-    "seen": 1794832009.061719,
-    "ast_hash": "c377a10929c6ec48df2d37d0ddef52c2",
+    "mtime": 1795068950.3469572,
+    "seen": 1795070941.22494,
+    "ast_hash": "a5b9aec4a43660566ab47a341bf27270",
     "semantic_hash": ""
   },
   "services/discovery-engine/base-screening/TASKS.md": {
@@ -5341,9 +5341,9 @@
     "semantic_hash": ""
   },
   "services/discovery-engine/base-screening/deployment/README.md": {
-    "mtime": 1794828289.438668,
-    "seen": 1794832009.061723,
-    "ast_hash": "45d3f17c9e313cc5827865a871bbcf01",
+    "mtime": 1795068950.3455737,
+    "seen": 1795070941.2250419,
+    "ast_hash": "1ae1da3b991d501b1120025e3a62ba38",
     "semantic_hash": ""
   },
   "services/discovery-engine/base-screening/deployment/USER_MANUAL.md": {
@@ -5359,9 +5359,9 @@
     "semantic_hash": ""
   },
   "services/discovery-engine/base-screening/deployment/environment.md": {
-    "mtime": 1794828289.440068,
-    "seen": 1794832009.061728,
-    "ast_hash": "0c3933efc5a3abcb52a93dac428d3cd5",
+    "mtime": 1795068950.3495808,
+    "seen": 1795070941.225155,
+    "ast_hash": "6ec8710c86845ac89b23006dbef21a50",
     "semantic_hash": ""
   },
   "services/discovery-engine/base-screening/deployment/reports/20261018-0077-rollout.md": {
@@ -6823,9 +6823,9 @@
     "semantic_hash": ""
   },
   "deployment-catalog.json": {
-    "mtime": 1795063413.335845,
-    "seen": 1795065879.493674,
-    "ast_hash": "9f753c997c54ab41393db006a5f970be",
+    "mtime": 1795069111.6205275,
+    "seen": 1795070941.1578088,
+    "ast_hash": "c8c3585acf088659691a1362e74c4566",
     "semantic_hash": ""
   },
   "deployment-owners.json": {
@@ -7309,9 +7309,9 @@
     "semantic_hash": ""
   },
   "docs/audit/production-ready-goal-20261119.md": {
-    "mtime": 1795067764.5356581,
-    "seen": 1795067779.8649049,
-    "ast_hash": "9d40637a1ff46c59497c0e6c61004103",
+    "mtime": 1795070864.450496,
+    "seen": 1795070941.2146392,
+    "ast_hash": "9ca2fedb984e912046782440200f8704",
     "semantic_hash": ""
   },
   "docs/audit/pms-operator-network-20261119.json": {
@@ -7375,9 +7375,9 @@
     "semantic_hash": ""
   },
   "tools/test_operator_compose_models.py": {
-    "mtime": 1795063388.8944943,
-    "seen": 1795065879.5165691,
-    "ast_hash": "06a13980572741a89127fcce3b5a7a91",
+    "mtime": 1795068863.4970996,
+    "seen": 1795070941.201984,
+    "ast_hash": "6fc8507f194ea80ce9d0a0da17c9383a",
     "semantic_hash": ""
   },
   "docs/audit/zone-operator-network-20261119.md": {
@@ -7387,9 +7387,45 @@
     "semantic_hash": ""
   },
   "docs/audit/base-operator-network-plan-20261119.md": {
-    "mtime": 1795067708.7309344,
-    "seen": 1795067779.8644018,
-    "ast_hash": "9427cb73c095113f798c3fad063e0181",
+    "mtime": 1795070918.4770901,
+    "seen": 1795070941.213908,
+    "ast_hash": "c01e5f64e7493d08ac5ef2ea8099ed6a",
+    "semantic_hash": ""
+  },
+  "docs/audit/base-operator-network-20261119.json": {
+    "mtime": 1795070733.8102472,
+    "seen": 1795070941.1579561,
+    "ast_hash": "32f3829ae13fc128730021fe94137b6c",
+    "semantic_hash": ""
+  },
+  "docs/audit/base-operator-network-bindings-20261119.json": {
+    "mtime": 1795070733.9458263,
+    "seen": 1795070941.157959,
+    "ast_hash": "87f0743ae22798959196c49d9675bca2",
+    "semantic_hash": ""
+  },
+  "services/discovery-engine/base-screening/src/base_screening/operator_network.py": {
+    "mtime": 1795068835.1703882,
+    "seen": 1795070941.1762,
+    "ast_hash": "43fa038fb852a9e2d671b9fc85f46e2b",
+    "semantic_hash": ""
+  },
+  "services/discovery-engine/base-screening/test/test_operator_network.py": {
+    "mtime": 1795069044.480178,
+    "seen": 1795070941.179861,
+    "ast_hash": "d18691a04f6eb08cbcec9335b4df6b6f",
+    "semantic_hash": ""
+  },
+  "docs/audit/base-operator-network-20261119.md": {
+    "mtime": 1795070864.4491048,
+    "seen": 1795070941.2139049,
+    "ast_hash": "afa8b225a96234bf129b8d540f8f438c",
+    "semantic_hash": ""
+  },
+  "services/discovery-engine/base-screening/deployment/operator-network.md": {
+    "mtime": 1795068950.3448274,
+    "seen": 1795070941.225159,
+    "ast_hash": "9613815733d0c10a44667fcdbfc8b916",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {

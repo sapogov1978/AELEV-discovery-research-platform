@@ -49,7 +49,7 @@
 
 ## Следующий этап Base
 
-Следующий owner — Base. [Предварительный план](base-operator-network-plan-20261119.md) подготовлен до source edits: четыре роли, API/UI/probes/scrape и оба внешних telemetry направления; 3–5 часов с проверками. Найдены и разобраны legacy co-location в sender и порядок `set` перед Nginx `rewrite break`. Base code/dependencies/queues пока не менялись. Ограниченный component PASS не заменит настоящую Platform UI publication и доставку в Delivery Gateway.
+Base получил [native component PASS](base-operator-network-20261119.md) по [заранее закреплённому плану](base-operator-network-plan-20261119.md): canonical API/UI/sender с собственной SQL и раздельными networks, HTTPS/JWT/SSE/Swagger HTTP routes, TLS failures, реальный supervised scrape и loss/recovery. Published sender принял четыре signal kinds по mTLS, сохранил 14 pending records/22 851 bytes после restart; отсутствующий Gateway явно оставил full-delivery gate открытым. 453 host/438 actual native image tests прошли с отдельным учётом skips, 175 native installer tests и type/style/SAST checks прошли. 100 source bindings, 53 backend image files, три UI configs, 12 соседних ролей и 88 role IDs сверены. Первый native retry исправил только expected SDK envelope digest в оснастке и использовал прежнюю SQL fixture. Все 8505 private fixture files проверены перед удалением; свой Engine/watch остановлены, 159 остальных контейнеров сохранены. Dependencies и canonical queues не изменялись. Полная Platform UI publication, Keycloak/browser login, доставка в Delivery Gateway, admission и все шесть результатов цели открыты. Следующий независимый owner scope проходит тот же history-first протокол.
 
 ## Операторский транспорт Zone
 

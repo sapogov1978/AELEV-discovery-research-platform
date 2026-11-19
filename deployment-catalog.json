@@ -9,6 +9,7 @@
     "services/discovery-engine/advance-screening/deployment/compose.compute.spire.yml": "ff5302a3c2491b7dbea0e48b053fc9bf4672526d8a33f6097d147055824a7909",
     "services/discovery-engine/advance-screening/deployment/compose.compute.yml": "4b2e05c3773baa2d20892cda6f71912b9de6fbdda4250bdd0785d9d5b6db7ed5",
     "services/discovery-engine/base-screening/compose.yml": "316d59e4ffe8485803a4e477757774fc8e0007d242f1ef589aac96f499ada404",
+    "services/discovery-engine/base-screening/deployment/compose.operator-network.yml": "be93ffcc004d2b6b46d9ad382a825a202f22af7c335da4651d1ee3edb22daf9d",
     "services/discovery-engine/deep-screening/compose.compute.spire.yml": "00210ad7e2b97006de5bdde5a5e61b09df76acb8a2d15d346c489fa296f753a8",
     "services/discovery-engine/deep-screening/compose.compute.yml": "c13e5e244ac8f6c1f16d5dd26c10ad6de059e2e2c5a13c49ec9704f92989a13a",
     "services/discovery-engine/deep-screening/compose.model-connector.yml": "39d6e129cd344b9b94ff7311e17c727c07ac3c87c230b64c32e3f64441a1719a",
@@ -458,11 +459,14 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/base-screening/compose.yml"
+        "services/discovery-engine/base-screening/compose.yml",
+        "services/discovery-engine/base-screening/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
+        "AELEV_BSS_API_BIND_ADDRESS",
         "AELEV_BSS_API_IMAGE",
         "AELEV_BSS_API_RESTART_POLICY",
+        "AELEV_BSS_API_TLS_DIRECTORY_SOURCE",
         "AELEV_BSS_DATABASE_SECRET_ROOT",
         "AELEV_BSS_EGRESS_CLIENT_CERT_PATH",
         "AELEV_BSS_EGRESS_GATEWAY_CA_PATH",
@@ -891,10 +895,14 @@
       "local_state": true,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/base-screening/compose.yml"
+        "services/discovery-engine/base-screening/compose.yml",
+        "services/discovery-engine/base-screening/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
+        "AELEV_BSS_ENVIRONMENT",
         "AELEV_BSS_IMAGE",
+        "AELEV_BSS_OPERATOR_TRUST_DIRECTORY_SOURCE",
+        "AELEV_BSS_PRESENTATION_API_PROBE_URL",
         "AELEV_BSS_PRESENTATION_UI_AUDIENCE",
         "AELEV_BSS_PRESENTATION_UI_CLIENT_ID",
         "AELEV_BSS_PRESENTATION_UI_DESCRIPTION_REVISION",
@@ -902,6 +910,7 @@
         "AELEV_BSS_PRESENTATION_UI_INTERVAL_SECONDS",
         "AELEV_BSS_PRESENTATION_UI_MEMORY_LIMIT",
         "AELEV_BSS_PRESENTATION_UI_MODULE_ID",
+        "AELEV_BSS_PRESENTATION_UI_PROBE_URL",
         "AELEV_BSS_PRESENTATION_UI_PUBLIC_URL",
         "AELEV_BSS_PRESENTATION_UI_REALM",
         "AELEV_BSS_PRESENTATION_UI_SECRET_ROOT",
@@ -941,11 +950,15 @@
       "local_state": true,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/base-screening/compose.yml"
+        "services/discovery-engine/base-screening/compose.yml",
+        "services/discovery-engine/base-screening/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
+        "AELEV_BSS_OPERATOR_TRUST_DIRECTORY_SOURCE",
         "AELEV_BSS_SECRET_GID",
+        "AELEV_BSS_TELEMETRY_BIND_ADDRESS",
         "AELEV_BSS_TELEMETRY_MEMORY_LIMIT",
+        "AELEV_BSS_TELEMETRY_PUBLIC_PORT",
         "AELEV_BSS_TELEMETRY_RESTART_POLICY",
         "AELEV_BSS_TELEMETRY_SECRET_ROOT",
         "AELEV_BSS_TELEMETRY_SENDER_IMAGE"
@@ -1058,19 +1071,24 @@
       "kind": "runtime",
       "opaque": false,
       "local_state": false,
-      "credentials_required": false,
+      "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/base-screening/compose.yml"
+        "services/discovery-engine/base-screening/compose.yml",
+        "services/discovery-engine/base-screening/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
+        "AELEV_BSS_OPERATOR_TRUST_DIRECTORY_SOURCE",
         "AELEV_BSS_PLATFORM_UI_ORIGIN",
+        "AELEV_BSS_UI_BIND_ADDRESS",
         "AELEV_BSS_UI_IDENTITY_ORIGIN",
         "AELEV_BSS_UI_IDENTITY_REALM",
         "AELEV_BSS_UI_IDENTITY_URL",
         "AELEV_BSS_UI_IMAGE",
         "AELEV_BSS_UI_OIDC_CLIENT_ID",
         "AELEV_BSS_UI_PUBLIC_PORT",
-        "AELEV_BSS_UI_RESTART_POLICY"
+        "AELEV_BSS_UI_RESTART_POLICY",
+        "AELEV_BSS_UI_TLS_DIRECTORY_SOURCE",
+        "AELEV_BSS_UI_TLS_SECRET_GID"
       ],
       "compose_profiles": []
     },

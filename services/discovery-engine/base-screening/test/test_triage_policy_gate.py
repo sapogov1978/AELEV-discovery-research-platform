@@ -48,6 +48,8 @@ def test_handoff_uses_the_localized_policy_profile_used_for_screening() -> None:
     )
 
     assert document.assessment_profile.subject_area == "регулирование публичных данных"
-    assert document.assessment_profile.positive_terms == ("регулируемый публичный сервис",)
+    assert document.assessment_profile.positive_terms == (
+        "регулируемый публичный сервис",
+    )
     assert document.assessment_profile.excluded_topics == ("азартные игры",)
     assert document.assessment_profile.excluded_terms == ("казино",)

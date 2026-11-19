@@ -1,12 +1,12 @@
 # Base: план независимого operator transport — 19 ноября 2026
 
-Статус: предварительная проверка выполнена, реализация Base ещё не начата. Основание source — `f022e3a`; предыдущий [Zone workflow](zone-operator-network-20261119.md) завершён и имеет собственные bindings. Все шесть результатов [цели](production-ready-goal-20261119.md) открыты. Прогноз следующего блока — 3–5 часов с проверками; это не переносит суточный review с 11:42:27 UTC / 12:42:27 Europe/Belgrade.
+Статус: [native component PASS](base-operator-network-20261119.md) получен, evidence и очистка проверены; полная интеграция остаётся открытой. Предварительная проверка была выполнена до source edits на `f022e3a`, план закреплён commit `9442f0c`; предыдущий [Zone workflow](zone-operator-network-20261119.md) имеет собственные bindings. Все шесть результатов [цели](production-ready-goal-20261119.md) открыты. Прогноз блока до реализации — 3–5 часов с проверками; это не переносит суточный review с 11:42:27 UTC / 12:42:27 Europe/Belgrade.
 
 ## История и найденный пробел
 
 Проверены CHANGELOG, текущие runtime/UI/status/Prometheus recipes, история DRP (`2a988d7`, `322fd65`, `0061d11`, `84cef33`) и точная история runtime исходного AELEV (`5edfe9d`, `90557b3`). Поиск прежних `ssl_certfile` и `ssl_certificate` в соответствующих runtime/UI paths не нашёл готовой реализации. Прежние egress, Kafka, policy-localization, SQL/schema, UI и delivery доказательства переиспользуются; они не подтверждают новый operator route.
 
-Текущий API использует Uvicorn без server TLS. UI, probes и scrape обращаются к Docker aliases по HTTP. Sender слушает `0.0.0.0:4318`, но не публикует этот порт, а четыре `destinations` закреплены за `https://delivery:4318`; `extra_hosts` направляет `delivery` на текущий host. Publisher также получает локальные overrides `keycloak`/`host.docker.internal`. Поэтому scope охватывает четыре существующие роли и оба telemetry направления, без изменения доменной логики.
+На момент предварительной проверки API использовал Uvicorn без server TLS. UI, probes и scrape обращались к Docker aliases по HTTP. Sender слушал `0.0.0.0:4318`, но не публиковал этот порт, а четыре `destinations` были закреплены за `https://delivery:4318`; `extra_hosts` направлял `delivery` на текущий host. Publisher также получал локальные overrides `keycloak`/`host.docker.internal`. Поэтому scope охватывает четыре существующие роли и оба telemetry направления, без изменения доменной логики.
 
 Принятый стек уже содержит FastAPI 0.141.1, Starlette 1.3.1 и Uvicorn 0.35.0. Dependencies, locks, base images/OS families, SQLite 3.53.4, runtime users и restart budgets сохраняются. Отдельный вопрос HTTP frameworks Scope/Deep этим планом не решается.
 

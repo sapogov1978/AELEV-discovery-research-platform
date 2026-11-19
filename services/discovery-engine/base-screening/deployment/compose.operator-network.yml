@@ -1,0 +1,76 @@
+# Explicit routed transport. Start each role through the owner workflow.
+services:
+  base-screening-api:
+    environment:
+      AELEV_BSS_API_TLS_CERT_FILE: /run/secrets/api/server.crt
+      AELEV_BSS_API_TLS_KEY_FILE: /run/secrets/api/server.key
+    ports: !override ["${AELEV_BSS_API_BIND_ADDRESS:?set API bind address}:${AELEV_BSS_HTTP_PORT:?set API published port}:8080"]
+    depends_on: !reset {}
+    volumes:
+      - type: bind
+        source: ${AELEV_BSS_API_TLS_DIRECTORY_SOURCE:?set this API instance's identity directory}
+        target: /run/secrets/api
+        read_only: true
+        bind: {create_host_path: false}
+
+  base-screening-ui:
+    group_add: ["${AELEV_BSS_UI_TLS_SECRET_GID:?set this UI instance's TLS group}"]
+    ports: !override ["${AELEV_BSS_UI_BIND_ADDRESS:?set UI bind address}:${AELEV_BSS_UI_PUBLIC_PORT:?set UI published port}:8443"]
+    configs:
+      - source: base-screening-api-proxy
+        target: /etc/aelev/base-screening-api-proxy.conf
+      - source: base-screening-ui-listener
+        target: /etc/aelev/base-screening-ui-listener.conf
+    volumes:
+      - type: bind
+        source: ${AELEV_BSS_UI_TLS_DIRECTORY_SOURCE:?set this UI instance's identity directory}
+        target: /run/secrets/ui
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AELEV_BSS_OPERATOR_TRUST_DIRECTORY_SOURCE:?set this instance's public CA directory}
+        target: /run/secrets/operator-trust
+        read_only: true
+        bind: {create_host_path: false}
+
+  base-screening-status-publisher:
+    environment:
+      AELEV_BSS_ENVIRONMENT: ${AELEV_BSS_ENVIRONMENT:?set Base environment}
+      AELEV_BSS_PRESENTATION_API_PROBE_URL: ${AELEV_BSS_PRESENTATION_API_PROBE_URL:?set API readyz HTTPS URL}
+      AELEV_BSS_PRESENTATION_API_PROBE_CA_FILE: /run/secrets/operator-trust/api-ca.crt
+      AELEV_BSS_PRESENTATION_UI_PROBE_URL: ${AELEV_BSS_PRESENTATION_UI_PROBE_URL:?set UI healthz HTTPS URL}
+      AELEV_BSS_PRESENTATION_UI_PROBE_CA_FILE: /run/secrets/operator-trust/ui-ca.crt
+    depends_on: !reset {}
+    extra_hosts: !reset []
+    volumes:
+      - type: bind
+        source: ${AELEV_BSS_OPERATOR_TRUST_DIRECTORY_SOURCE:?set this instance's public CA directory}
+        target: /run/secrets/operator-trust
+        read_only: true
+        bind: {create_host_path: false}
+
+  base-screening-telemetry-sender:
+    ports: ["${AELEV_BSS_TELEMETRY_BIND_ADDRESS:?set sender bind address}:${AELEV_BSS_TELEMETRY_PUBLIC_PORT:?set sender published port}:4318"]
+    depends_on: !reset {}
+    extra_hosts: !reset []
+    configs:
+      - source: base-screening-network-prometheus
+        target: /etc/aelev/prometheus.yml
+      - source: base-screening-network-sender
+        target: /etc/aelev/sender.local.json
+    volumes:
+      - type: bind
+        source: ${AELEV_BSS_OPERATOR_TRUST_DIRECTORY_SOURCE:?set this instance's public CA directory}
+        target: /run/secrets/operator-trust
+        read_only: true
+        bind: {create_host_path: false}
+
+configs:
+  base-screening-api-proxy:
+    file: ${AELEV_BSS_OPERATOR_CONFIGURATION_ROOT:?set rendered owner configuration}/api-proxy.conf
+  base-screening-ui-listener:
+    file: ${AELEV_BSS_OPERATOR_CONFIGURATION_ROOT:?set rendered owner configuration}/ui-listener.conf
+  base-screening-network-prometheus:
+    file: ${AELEV_BSS_OPERATOR_CONFIGURATION_ROOT:?set rendered owner configuration}/prometheus.yml
+  base-screening-network-sender:
+    file: ${AELEV_BSS_OPERATOR_CONFIGURATION_ROOT:?set rendered owner configuration}/sender.local.json

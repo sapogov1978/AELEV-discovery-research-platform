@@ -25,6 +25,7 @@ from base_screening.observability import (
     instrument_api,
     validate_telemetry_credentials,
 )
+from base_screening.operator_network import api_tls_files
 from base_screening.parallel_workers import run_parallel_workers, validate_concurrency
 from base_screening.repository import Repository
 from base_screening.transport import DeltaConsumer, OutboxPublisher
@@ -176,6 +177,7 @@ def _run(arguments: argparse.Namespace) -> None:
         run(repository)
         return
     if arguments.command == "api":
+        certificate, key = api_tls_files()
         api = _api(repository)
         instrument_api(api, telemetry_provider)
         uvicorn.run(
@@ -184,6 +186,8 @@ def _run(arguments: argparse.Namespace) -> None:
             port=8080,
             log_config=None,
             access_log=False,
+            ssl_certfile=certificate,
+            ssl_keyfile=key,
         )
         return
     if arguments.command in {"triage-worker", "triage-once"}:

@@ -1,0 +1,222 @@
+{
+  "status": "PASS",
+  "full_platform_e2e_verified": false,
+  "image_admission_verified": false,
+  "physical_distribution_verified": false,
+  "queue_resume_issued": false,
+  "inference_requested": false,
+  "sql_fixture": {
+    "scope": "base-operator-1795069511491781763",
+    "platform_preflight_exercised": false,
+    "source_release_admission_exercised": false,
+    "inference_requested": false,
+    "queue_resume_issued": false,
+    "qualifier_sha256": "61eb43085f046e6d3c734cadf201b648544d6156431452a40b4a3514aa21476a",
+    "drift_refused": "PLATFORM_WORKFLOW_PREPARATION_FAILED",
+    "status": "PASS",
+    "tasks": 16,
+    "preparations": 12,
+    "role_versions_unchanged_on_replay": true,
+    "fresh_workspace_observations": 12,
+    "runtime_status_steps": 0,
+    "native_owner_images": {
+      "advance-screening": "sha256:f653355cd99bc357c3d386e0610797d2ae02875061da9eac4e1bf836f01cead6",
+      "base-screening": "sha256:b4ceb17baee3b2af48f278f48a2f6fc7dcd15054cc8eb44b192ca7132172d594",
+      "deep-screening": "sha256:3a9ce74dcf6b336bab304dfa7b7a3ca14d6d62e3b1951e2ed685ac956f4ac8fd",
+      "discovery-scope": "sha256:672ed72760546ff009847e2b66edab76c5070c4122a3a1e726c34e5af3106e7f",
+      "policy-management": "sha256:e06e488b674aa4de403801cec9139690c009048eba9e6a21a2ad53bcca7398ae",
+      "zone-ingestion": "sha256:5d2386f64377cc3c6fa27eda8956d467aff7042f9c766e70ac6ecaede845e638"
+    },
+    "database_observations": [
+      {
+        "database": "policy_management",
+        "revisions": [
+          "20261014_0007"
+        ]
+      },
+      {
+        "database": "discovery_scope",
+        "revisions": [
+          "20261029_0002"
+        ]
+      },
+      {
+        "database": "zone_ingestion",
+        "revisions": [
+          "20261015_0020"
+        ]
+      },
+      {
+        "database": "base_screening",
+        "revisions": [
+          "20261112_0078"
+        ]
+      },
+      {
+        "database": "advance_screening",
+        "revisions": [
+          "20261111_0015"
+        ]
+      },
+      {
+        "database": "deep_screening",
+        "revisions": [
+          "20261111_0009"
+        ]
+      }
+    ],
+    "infrastructure_catalog_sha256": "c01900feaa1feec4072a063b7eb6697373609aca06cdf4e1b390559d881acc11",
+    "research_catalog_sha256": "949d47b5aadf3dbdd9920f46dbeadf5021c234e678cf07e79786ffb8443cb125"
+  },
+  "cleanup_verified": true,
+  "held_for_route_debug": false,
+  "route": {
+    "status": "PASS",
+    "canonical_api_entrypoint": true,
+    "real_owner_sql": true,
+    "full_oidc_login_verified": false,
+    "full_telemetry_delivery_verified": false,
+    "source_release_admission_verified": false,
+    "full_platform_e2e_verified": false,
+    "canonical_status_publication_verified": false,
+    "queue_resume_issued": false,
+    "inference_requested": false,
+    "runtime": {
+      "api": {
+        "id": "e33eb7e005ec",
+        "image": "sha256:b4ceb17baee3b2af48f278f48a2f6fc7dcd15054cc8eb44b192ca7132172d594",
+        "command": [
+          "api"
+        ],
+        "networks": [
+          "base-operator-1795069511491781763-api_base-screening-telemetry",
+          "base-operator-1795069511491781763-clients",
+          "base-operator-1795069511491781763-route",
+          "base-operator-1795069511491781763-route-api"
+        ]
+      },
+      "ui": {
+        "id": "779f1259abe7",
+        "image": "sha256:04b06ae2d8dc268a0bacdeb24e110389b499fd807bfe6a4a930d78788ed7a8bc",
+        "command": [
+          "nginx",
+          "-g",
+          "daemon off;"
+        ],
+        "networks": [
+          "base-operator-1795069511491781763-route-ui"
+        ]
+      },
+      "telemetry-sender": {
+        "id": "4fa9d8e6e13c",
+        "image": "sha256:795bac50fd86b47f470bd9ddb6370ea6c2c94e4d7a397c003f3ffcb873479410",
+        "command": [
+          "python",
+          "/opt/aelev/delivery.py",
+          "run",
+          "--config",
+          "/etc/aelev/sender.local.json"
+        ],
+        "networks": [
+          "base-operator-1795069511491781763-telemetry-sender_base-screening-telemetry",
+          "base-operator-1795069511491781763-telemetry-sender_base-screening-telemetry-uplink"
+        ]
+      }
+    },
+    "https_readyz_routes": 2,
+    "backend_jwt_signature_and_role_checks": 6,
+    "swagger_routes": 2,
+    "sse_routes": 2,
+    "sql_private_key_unique": true,
+    "build_journals_reconciled": true,
+    "limited_ui_starts_without_api": true,
+    "ui_wrong_ca_502": true,
+    "ui_wrong_name_502": true,
+    "ui_restored_200": true,
+    "owner_probes": [
+      "ONLINE",
+      [
+        {
+          "id": "api-storage",
+          "state": "ONLINE",
+          "observed_at": "2026-11-19T06:41:32.246988+00:00"
+        },
+        {
+          "id": "ui",
+          "state": "ONLINE",
+          "observed_at": "2026-11-19T06:41:32.253721+00:00"
+        }
+      ]
+    ],
+    "owner_probes_during_api_loss": [
+      "UNKNOWN",
+      [
+        {
+          "id": "api-storage",
+          "state": "UNKNOWN",
+          "observed_at": "2026-11-19T06:41:54.708557+00:00"
+        },
+        {
+          "id": "ui",
+          "state": "ONLINE",
+          "observed_at": "2026-11-19T06:41:54.715104+00:00"
+        }
+      ]
+    ],
+    "owner_probes_after_api_restore": [
+      "ONLINE",
+      [
+        {
+          "id": "api-storage",
+          "state": "ONLINE",
+          "observed_at": "2026-11-19T06:42:16.580534+00:00"
+        },
+        {
+          "id": "ui",
+          "state": "ONLINE",
+          "observed_at": "2026-11-19T06:42:16.588925+00:00"
+        }
+      ]
+    ],
+    "canonical_sender_mtls_four_kinds": true,
+    "sender_duplicate_receipts": 4,
+    "sender_missing_client_certificate_refused": true,
+    "sender_before_restart": {
+      "records": 14,
+      "pending": 14,
+      "bytes": 22851,
+      "failed": 2,
+      "capacity": 1073741824,
+      "worker_alive": 1,
+      "admission_pressure": 0,
+      "blocking_errors": {
+        "traces": "transport_failure",
+        "metrics": "transport_failure"
+      }
+    },
+    "sender_after_restart": {
+      "records": 14,
+      "pending": 14,
+      "bytes": 22851,
+      "failed": 4,
+      "capacity": 1073741824,
+      "worker_alive": 1,
+      "admission_pressure": 0,
+      "blocking_errors": {
+        "logs": "transport_failure",
+        "traces": "transport_failure",
+        "otlp_metrics": "transport_failure",
+        "metrics": "transport_failure"
+      }
+    },
+    "prometheus_loss_down_and_recovery_up": true,
+    "prometheus_target": {
+      "url": "https://172.16.9.1:19711/metrics",
+      "health": "up",
+      "last_error": ""
+    }
+  },
+  "route_attempt_seconds": 216.757,
+  "route_attempt": 1,
+  "route_qualifier_sha256": "8ee47202f9e307c9fc04d7d06367e9031203774193dc4572e5e23740cec53f64"
+}

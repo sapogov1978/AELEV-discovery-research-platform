@@ -76,7 +76,13 @@ def test_probe_uses_owner_unique_network_aliases(
         requested.append(url)
         return Response(b'{"status":"ok"}' if "-ui:" in url else b'{"status":"ready"}')
 
-    monkeypatch.setattr(status_publisher.urllib.request, "urlopen", open_url)
+    class Opener:
+        open = staticmethod(open_url)
+
+    def build_opener(*_handlers: object) -> Opener:
+        return Opener()
+
+    monkeypatch.setattr(status_publisher.urllib.request, "build_opener", build_opener)
 
     state, observations = status_publisher.probe(_settings())
 

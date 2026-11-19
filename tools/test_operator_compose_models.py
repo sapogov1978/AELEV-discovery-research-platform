@@ -30,6 +30,7 @@ class OperatorComposeGroupsTest(unittest.TestCase):
         for owner, group, prefix, setting in (
             ("policy-management", "research-management", "PMS", "TELEMETRY_SECRET_GID"),
             ("zone-ingestion", "discovery-engine", "ZIS", "SECRET_GID"),
+            ("base-screening", "discovery-engine", "BSS", "SECRET_GID"),
         ):
             directory = root / "services" / group / owner
             for gid in ("0", "20"):
