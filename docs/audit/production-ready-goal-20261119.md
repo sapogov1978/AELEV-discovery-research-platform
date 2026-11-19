@@ -63,6 +63,8 @@ Base получил [native component PASS](base-operator-network-20261119.md) �
 
 ## Операторский транспорт PMS
 
+После Advance component PASS начинается [PMS canonical scope](pms-canonical-operator-plan-20261119.md): history подтвердил существующие API/UI HTTPS, но не штатный API с положительной SQL readiness, built UI и canonical sender. Новый план сохраняет эти реализации и добавляет только недостающий published sender/explicit Delivery origin/whole-directory configuration и limited proxy ordering fix. Прогноз до source edits — 45–60 минут code/checks и 45–60 минут native qualification; три роли не выдаются за все восемь runtime или полный OIDC/E2E.
+
 Следующая предварительная проверка выявила отдельное решение для stdlib HTTP API Scope/Deep. [Три подхода и конкретный compatibility scope](operator-api-server-review-20261119.md) вынесены на интервью до dependency/code правок; оценка предпочтительного ASGI-варианта — 6–8 часов. Это не отменяет PMS PASS и не переписывает ранее закрытые SPIRE/SQL/Kafka блоки.
 
 Блок завершился [native component PASS](pms-operator-network-20261119.md): три раздельные сети и опубликованный endpoint, 40 owner/174 tools tests, четыре Compose combinations, 14 соседних ролей сохранены. Полный runtime, canonical API entrypoint, artifact admission и успешная доставка метрик не подтверждаются этим компонентным сценарием; параметры полного owner workflow остаются следующим уровнем проверки. Следующий history-first scope — операторский transport следующего владельца, без повторной реализации SQL/Kafka/SPIRE.
