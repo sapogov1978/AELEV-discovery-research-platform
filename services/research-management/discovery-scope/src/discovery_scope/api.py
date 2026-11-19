@@ -1,17 +1,25 @@
-"""Small owner-local HTTP API for scope configuration and inspection."""
+"""Bounded owner ASGI API; domain commands and storage remain with this owner."""
 
 from __future__ import annotations
 
+import asyncio
 import json
 import os
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import cast
-from urllib.parse import urlsplit
+from urllib.parse import quote
+
+import uvicorn
+from fastapi import FastAPI, Request, Response
+from sqlalchemy.exc import SQLAlchemyError
+from starlette.concurrency import run_in_threadpool
+from starlette.requests import ClientDisconnect
 
 from .auth import Authenticator, OidcAuthenticator, OperatorIdentity
+from .operator_network import api_tls_files
 from .storage import Repository, database_url
 
 MAX_BODY = 4 * 1024 * 1024
+BODY_TIMEOUT_SECONDS = 10.0
 OPERATOR_ROLE = "discovery.scope.operator"
 
 
@@ -21,59 +29,86 @@ def encode(value: object) -> bytes:
     ).encode()
 
 
-class Handler(BaseHTTPRequestHandler):
-    repository: Repository
-    authenticator: Authenticator | None = None
-    server_version = "AELEVDiscoveryScope/1"
+def response(
+    status: int, value: object, *, headers: dict[str, str] | None = None
+) -> Response:
+    return Response(
+        content=encode(value),
+        status_code=status,
+        headers={
+            "Content-Type": "application/json; charset=utf-8",
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff",
+            **(headers or {}),
+        },
+    )
 
-    def log_message(self, format: str, *args: object) -> None:
-        return
 
-    def _send(
-        self, status: int, value: object, *, headers: dict[str, str] | None = None
-    ) -> None:
-        body = encode(value)
-        self.send_response(status)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
-        self.send_header("X-Content-Type-Options", "nosniff")
-        for name, content in (headers or {}).items():
-            self.send_header(name, content)
-        self.end_headers()
-        self.wfile.write(body)
+def raw_route(request: Request) -> str:
+    raw = request.scope.get("raw_path")
+    if isinstance(raw, bytes):
+        return raw.decode("latin-1").split("?", 1)[0]
+    return quote(request.url.path, safe="/")
 
-    def _authorize(self) -> OperatorIdentity | None:
-        try:
-            return authorize(self.headers.get("Authorization", ""), self.authenticator)
-        except AuthorizationError as error:
-            headers = {"WWW-Authenticate": "Bearer"} if error.status == 401 else None
-            self._send(error.status, {"error": error.code}, headers=headers)
-            return None
 
-    def do_GET(self) -> None:  # noqa: N802
-        path = urlsplit(self.path).path
-        if path == "/healthz":
-            self._send(200, {"status": "ok"})
-            return
+class CommandBodyError(Exception):
+    def __init__(self, status: int, code: str) -> None:
+        super().__init__(code)
+        self.status, self.code = status, code
+
+
+async def command_body(request: Request) -> bytes:
+    values = request.headers.getlist("content-length")
+    if (
+        len(values) != 1
+        or not values[0].isascii()
+        or not values[0].isdecimal()
+        or "transfer-encoding" in request.headers
+    ):
+        raise CommandBodyError(413, "DSC_COMMAND_SIZE_INVALID")
+    try:
+        length = int(values[0])
+    except ValueError:
+        raise CommandBodyError(413, "DSC_COMMAND_SIZE_INVALID") from None
+    if not 1 <= length <= MAX_BODY:
+        raise CommandBodyError(413, "DSC_COMMAND_SIZE_INVALID")
+    body = bytearray()
+    try:
+        async with asyncio.timeout(BODY_TIMEOUT_SECONDS):
+            async for chunk in request.stream():
+                if len(body) + len(chunk) > length:
+                    raise CommandBodyError(413, "DSC_COMMAND_SIZE_INVALID")
+                body.extend(chunk)
+    except TimeoutError:
+        raise CommandBodyError(408, "DSC_COMMAND_TIMEOUT") from None
+    except ClientDisconnect:
+        raise CommandBodyError(400, "DSC_COMMAND_JSON_INVALID") from None
+    if len(body) != length:
+        raise CommandBodyError(413, "DSC_COMMAND_SIZE_INVALID")
+    return bytes(body)
+
+
+def create_app(
+    repository: Repository, authenticator: Authenticator | None = None
+) -> FastAPI:
+    app = FastAPI(
+        docs_url=None, redoc_url=None, openapi_url=None, redirect_slashes=False
+    )
+
+    def read(path: str, authorization: str) -> Response:
         if path == "/readyz":
             try:
-                self.repository.verify_schema()
+                repository.verify_schema()
             except Exception:
-                self._send(503, {"status": "not-ready"})
-            else:
-                self._send(200, {"status": "ready"})
-            return
+                return response(503, {"status": "not-ready"})
+            return response(200, {"status": "ready"})
         if path == "/scope":
-            if self._authorize() is None:
-                return
-            self._send(200, self.repository.snapshot())
-            return
+            authorize(authorization, authenticator)
+            return response(200, repository.snapshot())
         if path == "/internal/statusz":
-            self._send(200, self.repository.process_state())
-            return
+            return response(200, repository.process_state())
         if path == "/metrics":
-            snapshot = self.repository.snapshot()
+            snapshot = repository.snapshot()
             body = (
                 "# TYPE aelev_discovery_scope_entries gauge\n"
                 f"aelev_discovery_scope_entries {snapshot['entry_count']}\n"
@@ -84,43 +119,54 @@ class Handler(BaseHTTPRequestHandler):
                 "aelev_discovery_scope_outbox_pending "
                 f"{snapshot['unpublished_events']}\n"
             ).encode()
-            self.send_response(200)
-            self.send_header("Content-Type", "text/plain; version=0.0.4")
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
-            return
-        self._send(404, {"error": "DSC_ROUTE_NOT_FOUND"})
-
-    def do_PUT(self) -> None:  # noqa: N802
-        if urlsplit(self.path).path != "/scope":
-            self._send(404, {"error": "DSC_ROUTE_NOT_FOUND"})
-            return
-        identity = self._authorize()
-        if identity is None:
-            return
-        try:
-            length = int(self.headers.get("Content-Length", "0"))
-        except ValueError:
-            length = 0
-        if length < 1 or length > MAX_BODY:
-            self._send(413, {"error": "DSC_COMMAND_SIZE_INVALID"})
-            return
-        try:
-            value = cast(object, json.loads(self.rfile.read(length)))
-            result = self.repository.replace(
-                value,
-                actor_id=identity.subject,
-                idempotency_key=self.headers.get("X-AELEV-Command-Id", ""),
+            return Response(
+                content=body, headers={"Content-Type": "text/plain; version=0.0.4"}
             )
-        except json.JSONDecodeError:
-            self._send(400, {"error": "DSC_COMMAND_JSON_INVALID"})
-        except ValueError as error:
-            code = str(error)
-            status = 409 if code.endswith("CONFLICT") else 400
-            self._send(status, {"error": code})
-        else:
-            self._send(200, result)
+        return response(404, {"error": "DSC_ROUTE_NOT_FOUND"})
+
+    async def dispatch(request: Request) -> Response:
+        path = raw_route(request)
+        authorization = request.headers.get("Authorization", "")
+        if request.method == "GET" and path == "/healthz":
+            return response(200, {"status": "ok"})
+        try:
+            if request.method == "GET":
+                return await run_in_threadpool(read, path, authorization)
+            if path != "/scope":
+                return response(404, {"error": "DSC_ROUTE_NOT_FOUND"})
+            identity = await run_in_threadpool(authorize, authorization, authenticator)
+            try:
+                value = cast(object, json.loads(await command_body(request)))
+            except CommandBodyError as error:
+                return response(
+                    error.status, {"error": error.code}, headers={"Connection": "close"}
+                )
+            except (json.JSONDecodeError, UnicodeError):
+                return response(400, {"error": "DSC_COMMAND_JSON_INVALID"})
+            try:
+                result = await run_in_threadpool(
+                    repository.replace,
+                    value,
+                    actor_id=identity.subject,
+                    idempotency_key=request.headers.get("X-AELEV-Command-Id", ""),
+                )
+            except ValueError as error:
+                code = str(error)
+                return response(
+                    409 if code.endswith("CONFLICT") else 400, {"error": code}
+                )
+            return response(200, result)
+        except AuthorizationError as error:
+            return response(
+                error.status,
+                {"error": error.code},
+                headers={"WWW-Authenticate": "Bearer"} if error.status == 401 else None,
+            )
+        except SQLAlchemyError:
+            return response(503, {"error": "DSC_STORAGE_UNAVAILABLE"})
+
+    app.add_api_route("/{path:path}", dispatch, methods=["GET", "PUT"])
+    return app
 
 
 class AuthorizationError(Exception):
@@ -148,14 +194,30 @@ def authorize(
 
 
 def serve() -> None:
+    certificate, key = api_tls_files()
+    port = int(os.environ.get("AELEV_DSC_HTTP_PORT", "8080"))
+    if not 1 <= port <= 65535:
+        raise ValueError("DSC_HTTP_PORT_INVALID")
     repository = Repository(database_url())
     repository.verify_schema()
-    Handler.repository = repository
-    Handler.authenticator = OidcAuthenticator(
+    authenticator = OidcAuthenticator(
         issuer=os.environ["AELEV_DSC_OIDC_ISSUER"],
         audience=os.environ["AELEV_DSC_OIDC_AUDIENCE"],
         jwks_url=os.environ["AELEV_DSC_OIDC_JWKS_URL"],
         ca_file=os.environ["AELEV_DSC_OIDC_CA_FILE"],
     )
-    port = int(os.environ.get("AELEV_DSC_HTTP_PORT", "8080"))
-    ThreadingHTTPServer(("0.0.0.0", port), Handler).serve_forever()
+    uvicorn.run(
+        create_app(repository, authenticator),
+        host="0.0.0.0",
+        port=port,
+        ssl_certfile=certificate,
+        ssl_keyfile=key,
+        log_config=None,
+        access_log=False,
+        server_header=False,
+        proxy_headers=False,
+        limit_concurrency=128,
+        backlog=128,
+        timeout_keep_alive=5,
+        timeout_graceful_shutdown=30,
+    )

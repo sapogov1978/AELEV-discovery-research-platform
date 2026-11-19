@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-19 — Approved Scope/Deep ASGI implementation scope
+
+- Первая HTTP-фаза Scope прошла 100 host tests без skips, включая 19 захваченных до переноса wire cases, bounded body/deadline/no-mutation, реальную загрузку TLS key и fail-closed startup. Полные Pyright/Ruff owner checks PASS; прежняя частично неизвестная annotation реального SQLAlchemy driver в тесте из `fe8b544` описана test-only Protocol без изменения вызова. Старые lock package versions сохранены, добавлен согласованный framework/test scope. Это HTTP-only proof, не native HTTPS/SQL/publication допуск: следующий scope — сетевой профиль Scope, Deep ещё не изменён.
+
+- После повторной history/contract проверки выбран [pre-edit scope](docs/audit/scope-deep-asgi-plan-20261119.md) уже согласованной ASGI-унификации: Scope HTTP parity 60–90 минут, его HTTPS profile 60–90 минут, Deep 3–4 часа, общая native/source/catalog проверка 1 час (итого 6–8 часов). Разобраны конфликты automatic 422, повторного URL decoding, blocking SQL/JWKS, body bounds, readiness и key permissions; выбран explicit owner dispatch и `0600` API key без domain/storage/lifecycle изменений. План фиксирует официальные и внутренние основания до code/dependency edits; runtime proof и общий допуск ещё не объявлены.
+
 ## 2026-11-19 — Platform UI network component evidence
 
 - Инфраструктурный feature `9cfd7af` закрывает согласованный компонентный UI network scope: 29 actual OIDC/TLS/fault checks, 295 host/294 Linux tests + macOS-only skip, 95 infrastructure roles. [Цель](docs/audit/production-ready-goal-20261119.md) фиксирует точный отчёт/ограничения и следующий уже согласованный ASGI Scope/Deep блок на 6–8 часов. Устранён устаревший статус «требуется выбор» в [server review](docs/audit/operator-api-server-review-20261119.md); повторное согласование не требуется. Прогноз этой документальной синхронизации — 5–10 минут с link/graph проверкой; DRP runtime/locks/очереди не меняются.

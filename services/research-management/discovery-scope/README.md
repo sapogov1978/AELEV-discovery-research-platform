@@ -8,6 +8,8 @@
 
 ## Компоненты
 
+Операторский API перенесён на собственный ASGI app factory с закреплённым FastAPI/Starlette/Uvicorn. HTTP-compatible local profile остаётся явным; вне `AELEV_DSC_ENVIRONMENT=local` сервер требует отдельные `AELEV_DSC_API_TLS_CERT_FILE` / `AELEV_DSC_API_TLS_KEY_FILE` с regular private key `0600` для UID 10001. [HTTP parity](../../../docs/audit/scope-http-parity-20261119.md) подтверждает 19 прежних wire cases и 100 host tests, но не подменяет следующий native network/SQL допуск. Swagger автоматически не добавляется.
+
 Финальная стадия собственного Dockerfile имеет имя `runtime`: закреплённый owner-build использует `--target runtime`. Обычная сборка без target выбирает ту же финальную стадию. [Именованные стадии Docker](https://docs.docker.com/build/building/multi-stage/) не меняют base digest, зависимости, UID, entrypoint или содержимое поставки.
 
 Полный локальный и распределённый запуск SQL-ролей описан в [сетевом TLS-профиле](USER_MANUAL.md#сетевая-postgresql); PostgreSQL и каждая роль могут размещаться независимо.

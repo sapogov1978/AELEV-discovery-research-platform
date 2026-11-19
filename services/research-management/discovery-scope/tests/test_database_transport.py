@@ -2,12 +2,19 @@
 
 import os
 from pathlib import Path
+from typing import Protocol, cast
 
 import pytest
 from sqlalchemy import URL, make_url
 from sqlalchemy.dialects.postgresql.psycopg import PGDialect_psycopg
 
 from discovery_scope.storage import database_url
+
+
+class ConnectionArguments(Protocol):
+    def create_connect_args(
+        self, url: URL
+    ) -> tuple[list[object], dict[str, object]]: ...
 
 
 @pytest.fixture(autouse=True)
@@ -165,7 +172,8 @@ def test_file_url_delivers_all_ha_endpoints_to_the_driver(
     file_url(monkeypatch, tmp_path)
     monkeypatch.setenv("AELEV_DSC_DATABASE_HOST", "unused-legacy-host.test")
     url = make_url(database_url())
-    _, options = PGDialect_psycopg().create_connect_args(url)
+    dialect = cast(ConnectionArguments, PGDialect_psycopg())
+    _, options = dialect.create_connect_args(url)
     assert options["host"] == "node-a.test,node-b.test,node-c.test"
     assert options["port"] == "15432,25432,35432"
     assert options["target_session_attrs"] == "read-write"

@@ -2817,9 +2817,9 @@
     "ast_empty": true
   },
   "services/research-management/discovery-scope/pyproject.toml": {
-    "mtime": 1794828289.5566454,
-    "seen": 1794832009.060986,
-    "ast_hash": "590ecdd9324ef20929a8e3edcb44e7e7",
+    "mtime": 1795098062.941717,
+    "seen": 1795098705.5396612,
+    "ast_hash": "5c17a15efecd5bc159950ee6e79abb0c",
     "semantic_hash": ""
   },
   "services/research-management/discovery-scope/src/discovery_scope/__init__.py": {
@@ -2829,9 +2829,9 @@
     "semantic_hash": "0070ff9711d803026e895fa0d050c143"
   },
   "services/research-management/discovery-scope/src/discovery_scope/api.py": {
-    "mtime": 1794828289.5571165,
-    "seen": 1794832009.060989,
-    "ast_hash": "056c7dbfaa10920d69b2cb3e8f23906d",
+    "mtime": 1795098242.7200916,
+    "seen": 1795098705.539685,
+    "ast_hash": "5193b18967d1c506e4823c74e88c064a",
     "semantic_hash": ""
   },
   "services/research-management/discovery-scope/src/discovery_scope/contracts.py": {
@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795097198.3814442,
-    "seen": 1795097210.654403,
-    "ast_hash": "43844ce38f6bf716f9a7d94c608c2fe3",
+    "mtime": 1795098728.3529804,
+    "seen": 1795098971.0869062,
+    "ast_hash": "dd2c8cbeb16c43c95a91607a769fafa6",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -5815,9 +5815,9 @@
     "semantic_hash": ""
   },
   "services/research-management/discovery-scope/CHANGELOG.md": {
-    "mtime": 1795045521.2973604,
-    "seen": 1795047686.328494,
-    "ast_hash": "1f0ef61fdcb3a69e652abefdd4bafb78",
+    "mtime": 1795098728.3533556,
+    "seen": 1795098971.094953,
+    "ast_hash": "101436cc7e997342b5e2c8d302a5420b",
     "semantic_hash": ""
   },
   "services/research-management/discovery-scope/ENDPOINTS.md": {
@@ -5827,15 +5827,15 @@
     "semantic_hash": ""
   },
   "services/research-management/discovery-scope/README.md": {
-    "mtime": 1795032450.0879805,
-    "seen": 1795036610.0629709,
-    "ast_hash": "3ce7a1ef670d3bda0f3bf470d05c8d47",
+    "mtime": 1795098960.1269958,
+    "seen": 1795098971.094971,
+    "ast_hash": "7cd2663304dd088eb6abd38e0fff18a2",
     "semantic_hash": ""
   },
   "services/research-management/discovery-scope/SPEC.md": {
-    "mtime": 1795045521.2964966,
-    "seen": 1795047686.328529,
-    "ast_hash": "99d89cdfc72583f7af5ecc396f47f141",
+    "mtime": 1795098062.943668,
+    "seen": 1795098705.551193,
+    "ast_hash": "7c2c5445665d0956b060722681437489",
     "semantic_hash": ""
   },
   "services/research-management/discovery-scope/TASKS.md": {
@@ -7141,9 +7141,9 @@
     "semantic_hash": ""
   },
   "services/research-management/discovery-scope/tests/test_database_transport.py": {
-    "mtime": 1795006268.8243394,
-    "seen": 1795010241.322334,
-    "ast_hash": "ec14f38581b354f6e8575d9093f58fa0",
+    "mtime": 1795098621.0503635,
+    "seen": 1795098705.5399702,
+    "ast_hash": "acd946bf786e4a6bbcaaa22b0a3c8f67",
     "semantic_hash": ""
   },
   "services/research-management/policy-management/deployment/prepare_database_client_identity.py": {
@@ -7510,6 +7510,42 @@
     "mtime": 1795093219.2512567,
     "seen": 1795093261.4714508,
     "ast_hash": "ec3af7c724f4f1c5696929a18afafb51",
+    "semantic_hash": ""
+  },
+  "services/research-management/discovery-scope/src/discovery_scope/operator_network.py": {
+    "mtime": 1795098242.6539767,
+    "seen": 1795098705.539767,
+    "ast_hash": "cec14ce7b7e03b80344e61a2321e9dd8",
+    "semantic_hash": ""
+  },
+  "services/research-management/discovery-scope/tests/fixtures/legacy-http-golden.json": {
+    "mtime": 1795098152.1071417,
+    "seen": 1795098705.5398898,
+    "ast_hash": "135296029290721a871be9d7a0db4a17",
+    "semantic_hash": ""
+  },
+  "services/research-management/discovery-scope/tests/test_api_asgi.py": {
+    "mtime": 1795098395.1859524,
+    "seen": 1795098705.5399098,
+    "ast_hash": "34d66d9ffd05e55aea95d99c747e72c0",
+    "semantic_hash": ""
+  },
+  "services/research-management/discovery-scope/tests/test_api_tls.py": {
+    "mtime": 1795098347.4018135,
+    "seen": 1795098705.5399308,
+    "ast_hash": "8e64acee42f3a9ae203f10e6bf1a0f33",
+    "semantic_hash": ""
+  },
+  "docs/audit/scope-deep-asgi-plan-20261119.md": {
+    "mtime": 1795098621.0510635,
+    "seen": 1795098705.546633,
+    "ast_hash": "31cd7c62fb963dd1b8bac9d90f6dbd77",
+    "semantic_hash": ""
+  },
+  "docs/audit/scope-http-parity-20261119.md": {
+    "mtime": 1795098960.1260676,
+    "seen": 1795098971.090807,
+    "ast_hash": "1233484a497cc44567d1111c665d4dac",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {
