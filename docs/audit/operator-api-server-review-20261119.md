@@ -1,6 +1,6 @@
 # Scope и Deep: выбор HTTP runtime до реализации
 
-Статус: требуется выбор владельца. Код, зависимости и locks Scope/Deep этим документом не меняются. Это следующий preimplementation review [шестипунктной цели](production-ready-goal-20261119.md), после [PMS transport PASS](pms-operator-network-20261119.md).
+Статус: вариант 3 (ASGI-унификация) согласован владельцем «ок, делай» 19 ноября 2026 в 12:54:53 UTC по [суточному review](goal-review-20261119.md). Код, зависимости и locks Scope/Deep этим документальным уточнением не меняются. После завершённого Platform UI network block начинается отдельный preimplementation scope [шестипунктной цели](production-ready-goal-20261119.md); прогноз обоих owners сохраняется 6–8 часов. Согласование повторно не запрашивается, следующий суточный review — 20 ноября 12:54:53 UTC.
 
 ## История и подтверждённый состав
 
@@ -25,7 +25,7 @@
 
 В [CONVENTIONS](../../CONVENTIONS.md) закреплено: “dependency lines remain pinned unless a reviewed compatibility change explicitly replaces them.” Документ требует compatibility review, а не сам по себе отдельную пользовательскую кнопку approval. На интервью вынесен существенный выбор реализации в сочетании с прежним требованием владельца сохранять согласованный стек. Три подхода разобраны; зависимые HTTP/dependency правки приостановлены до выбора, в соответствии с пользовательским правилом.
 
-## Конкретный scope предпочтительного варианта
+## Конкретный scope согласованного варианта
 
 - Добавить только перечисленные framework pins и зафиксировать их совместимые transitives отдельно в каждом owner lock. Python 3.13.7, OS/base image families, Poetry, PostgreSQL, Kafka, provider contracts и их lifecycle сохраняются. Новые сборки/SBOM/security gates обязательны; один факт использования версий PMS не является допуском новых образов.
 - Scope: перенести `GET /healthz`, `/readyz`, `/scope`, `/internal/statusz`, `/metrics` и `PUT /scope`. Сохранить status codes и JSON/error envelopes, canonical probe bodies, audience/role, actor из подписанного `sub`, command idempotency, 4 MiB limit, SQL schema/outbox и Kafka events. Не добавлять автоматически публичные Swagger/OpenAPI endpoints, которых сейчас нет в контракте.
@@ -34,7 +34,7 @@
 - Сохранить owner-private credentials и отдельные inputs каждой роли. API HTTPS, Nginx upstream с проверкой CA/identity, publisher probes и Prometheus используют явные routed endpoints; IP origin учитывает уже доказанное ограничение Nginx/DNS identity. Поведение limited local compatibility задаётся явно.
 - До реализации сверить текущие tests и существующие native SQL/Kafka/reconciliation evidence. Повторно использовать доказанное, добавить только недостающие contract/security/regression cases. После реализации — native owner suites и настоящий HTTPS route/negative/replay прогон; затем точные bindings, CHANGELOG, graph, commit. Рабочее переключение и canonical queues отдельны от такого выпуска.
 
-## Прогноз после выбора
+## Согласованный прогноз
 
 | Блок | Оценка |
 |---|---|

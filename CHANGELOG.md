@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-19 — Platform UI network component evidence
+
+- Инфраструктурный feature `9cfd7af` закрывает согласованный компонентный UI network scope: 29 actual OIDC/TLS/fault checks, 295 host/294 Linux tests + macOS-only skip, 95 infrastructure roles. [Цель](docs/audit/production-ready-goal-20261119.md) фиксирует точный отчёт/ограничения и следующий уже согласованный ASGI Scope/Deep блок на 6–8 часов. Устранён устаревший статус «требуется выбор» в [server review](docs/audit/operator-api-server-review-20261119.md); повторное согласование не требуется. Прогноз этой документальной синхронизации — 5–10 минут с link/graph проверкой; DRP runtime/locks/очереди не меняются.
+
 ## 2026-11-19 — Confirmed daily approach
 
 - Владелец подтвердил показанный в чате план и ASGI-унификацию Scope/Deep; согласование принято в 12:54:53 UTC. Первый блок — Platform UI (4–6 часов), затем Scope/Deep (6–8 часов), полный owner workflow и прикладной E2E. Следующий суточный review — 20 ноября 12:54:53 UTC. Уточнение плана сохраняет все шесть исходов, прежние proofs и запрет canonical RESUME без соответствующей области; DRP runtime и locks этим документальным действием не меняются.

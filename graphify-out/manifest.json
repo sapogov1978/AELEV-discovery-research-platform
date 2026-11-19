@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795093219.2525475,
-    "seen": 1795093261.4677591,
-    "ast_hash": "428bdf644664c4d97abb878fa26e1349",
+    "mtime": 1795097198.3814442,
+    "seen": 1795097210.654403,
+    "ast_hash": "43844ce38f6bf716f9a7d94c608c2fe3",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -7309,9 +7309,9 @@
     "semantic_hash": ""
   },
   "docs/audit/production-ready-goal-20261119.md": {
-    "mtime": 1795093219.2518191,
-    "seen": 1795093261.471714,
-    "ast_hash": "b265e62b1d26c1eeddb5181982f847ec",
+    "mtime": 1795097614.1577,
+    "seen": 1795097624.922011,
+    "ast_hash": "a014f40a28389e85f34871db8ff76b61",
     "semantic_hash": ""
   },
   "docs/audit/pms-operator-network-20261119.json": {
@@ -7345,9 +7345,9 @@
     "semantic_hash": ""
   },
   "docs/audit/operator-api-server-review-20261119.md": {
-    "mtime": 1795055934.8648517,
-    "seen": 1795056056.044925,
-    "ast_hash": "17fcda58891bfbf092f84b18241d841b",
+    "mtime": 1795097614.1588862,
+    "seen": 1795097624.921796,
+    "ast_hash": "4f454fdedaca2a0166d30d487abdf4b3",
     "semantic_hash": ""
   },
   "docs/audit/zone-operator-network-20261119.json": {
