@@ -49,6 +49,8 @@
 
 ## Операторский транспорт PMS
 
+Следующая предварительная проверка выявила отдельное решение для stdlib HTTP API Scope/Deep. [Три подхода и конкретный compatibility scope](operator-api-server-review-20261119.md) вынесены на интервью до dependency/code правок; оценка предпочтительного ASGI-варианта — 6–8 часов. Это не отменяет PMS PASS и не переписывает ранее закрытые SPIRE/SQL/Kafka блоки.
+
 Блок завершился [native component PASS](pms-operator-network-20261119.md): три раздельные сети и опубликованный endpoint, 40 owner/174 tools tests, четыре Compose combinations, 14 соседних ролей сохранены. Полный runtime, canonical API entrypoint, artifact admission и успешная доставка метрик не подтверждаются этим компонентным сценарием; параметры полного owner workflow остаются следующим уровнем проверки. Следующий history-first scope — операторский transport следующего владельца, без повторной реализации SQL/Kafka/SPIRE.
 
 Первый native сетевой проход выявил IP-SAN конфликт Nginx 1.29.0. Вариант 2 сохраняет выбранный IP endpoint, но требует отдельно объявленный DNS SAN для upstream verification; он передаётся также Prometheus. [Официальное основание и границы](../../services/research-management/policy-management/SPEC.md#независимый-операторский-транспорт), прогноз дополнения — 15–20 минут. Два более ранних FAIL оснастки (права временных каталогов и strict CA keyUsage) сохранены отдельно; они не являются вариантами продуктовой архитектуры.

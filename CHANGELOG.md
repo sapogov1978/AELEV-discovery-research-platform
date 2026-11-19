@@ -2,6 +2,8 @@
 
 ## 2026-11-19 — Six-part production-ready goal
 
+- После PMS PASS предварительная сверка Scope/Deep выявила сохранённый stdlib HTTP runtime вместо ASGI остальных четырёх owners. [Compatibility review](docs/audit/operator-api-server-review-20261119.md) документирует официальную рекомендацию Python, три подхода, endpoint/dependency scope и прогноз 6–8 часов предпочтительной миграции. Dependency/code изменения этих двух owners ожидают выбора; они не выданы за уже согласованный новый стек или завершённую security приёмку.
+
 - [PMS operator transport](docs/audit/pms-operator-network-20261119.md) получил native component PASS: три отдельные сети/published endpoint, реальные HTTPS proxy/probes/scrape, отказы на неверные CA/identity, честный `UNKNOWN`/503/down при недоступной SQL, восстановление маршрута. 40 owner и 174 tools tests прошли; 14 соседних ролей и все 88 catalog IDs сохранены, B310 уменьшен на один. Свой Engine/watchdog остановлены, 159 остальных контейнеров неизменны. Raw evidence сохраняет отсутствие image/full-runtime/SQL/OIDC/full-telemetry/E2E admission; верхнеуровневая цель открыта.
 
 - После сверки прежних API/SPIRE/SQL/Kafka работ начинается ограниченный PMS operator-network блок пункта 1: Uvicorn HTTPS, UI upstream с CA/hostname, точные HTTPS probes/scrape. Явный overlay сохраняет limited local compatibility, private Kafka/SQL identities и telemetry delivery. [План и официальные основания](docs/audit/production-ready-goal-20261119.md#операторский-транспорт-pms), прогноз — 90–120 минут. Полный runtime и остальные пять владельцев этим изменением ещё не подтверждены.
