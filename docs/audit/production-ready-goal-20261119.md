@@ -27,6 +27,8 @@
 
 ## Уже подтверждено
 
+- Инфраструктурный Keycloak получил [native network profile](https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/696a190f17e1cb1154c8f169e3e2b2e54f3d8227/keycloak/test/network-profile-result-20261119.md) после проверки истории и совместного scope: отдельные SQL/Keycloak networks, published mTLS/JDBC verify-full и HTTPS management, реальный OIDC/admin token, два JDBC trust/name refusals, fresh SQL/journal/identity restore. 83 host/83 packaged tests PASS; добавлена одна operation при прежних 57 infrastructure runtime ролях. Предшествующий directory-recovery defect отдельно исправлен в `1ae4103`. Рабочие очереди/контейнеры сохранены. Этот component proof не закрывает full installer, distributed recovery, replicas или общий release admission; все шесть результатов остаются открытыми. Следующая предварительная проверка — сетевой API/transport Platform UI, с обязательным повторным history/conflict review до изменений.
+
 - Три подписанных component release закреплены в [первом installer scope](installer-scope-20261116.md); их component evidence не подменяет functional-owner admission и общий E2E.
 - [Полный инфраструктурный clean-room](https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/9ae915f22f8da12d0146fa05747d0efd439ea14f/docs/audit/full-local-2d597d8-20261118.md) подтвердил 12 функций exact functional source `2d597d8`, не последующих изменений целиком.
 - [Общий SQL workflow](owner-sql-workflow-20261118.md) подтвердил шесть native builds, 12 private workspaces, 16 canonical tasks/replay и шесть heads. Этот блок не повторяется без новой причины.

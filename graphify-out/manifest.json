@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795082098.2171729,
-    "seen": 1795082110.0331142,
-    "ast_hash": "da5347f19b6a466563d209bbf9198afb",
+    "mtime": 1795086785.7239814,
+    "seen": 1795086796.1246028,
+    "ast_hash": "17b26cc8ceccfc17aa6a05ab1bd3a182",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -7309,9 +7309,9 @@
     "semantic_hash": ""
   },
   "docs/audit/production-ready-goal-20261119.md": {
-    "mtime": 1795082098.2188582,
-    "seen": 1795082110.037106,
-    "ast_hash": "0dce9a38293daa922121011ea8431acb",
+    "mtime": 1795086785.7228107,
+    "seen": 1795086796.12882,
+    "ast_hash": "c61435be4d6c3b77c4dfb1093589f4d5",
     "semantic_hash": ""
   },
   "docs/audit/pms-operator-network-20261119.json": {

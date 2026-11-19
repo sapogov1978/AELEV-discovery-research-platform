@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-19 — Keycloak prerequisite for full owner startup
+
+- Карта общей цели обновлена ссылкой на exact infrastructure `696a190`: canonical Keycloak/SQL native network profile и fresh restore прошли 83 host/83 packaged tests, действующие JDBC/OIDC/readiness и negative trust/name проверки. Предшествующий recovery mapping/permissions repair `1ae4103` переиспользуется. Это компонентный результат инфраструктуры, не допуск всего установщика; distributed recovery/replica/release gates и все шесть конечных результатов открыты. Следующий блок — history/compatibility review Platform UI API transport, прогноз предварительной проверки 10–15 минут; DRP runtime и locks не менялись.
+
 ## 2026-11-19 — Six-part production-ready goal
 
 - [PMS canonical operator workflow](docs/audit/pms-canonical-operator-20261119.md) завершился component PASS: API с собственной SQL, built UI и sender на раздельных networks, HTTPS/JWT/Swagger, actual Nginx red/green, TLS faults, probes/scrape loss/recovery и mTLS duplicate receipts до/после restart. 9 pending records/15 511 bytes сохранены; missing Gateway отражён честно. 121 packaged PMS и 176 native installer tests прошли со skips отдельно; 32 unique Compose models, два instance resource scopes, 105 source bindings и actual image bytes сверены. Base quickstart/endpoints/ports/TLS/internal/CIDR и 88 IDs сохранены; новый resource recipe относится к 14 прежним roles. SQL v2 повторно не запускалась для HTTP v3. 8755 files byte-архивированы до cleanup, свой Engine/watch остановлены, 159 остальных контейнеров сохранены. Full runtime/Platform UI/OIDC/telemetry/admission и все шесть результатов открыты; canonical queues/RESUME/OpenAI не затронуты.
