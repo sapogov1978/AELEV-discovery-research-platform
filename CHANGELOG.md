@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-19 — Daily approach review
+
+- По установленному сроку 11:42:27 UTC подготовлен [суточный review](docs/audit/goal-review-20261119.md): выполненные component proofs отделены от шести открытых исходов, Platform UI source ещё не менялся. История выявила уже реализованный TLS и реальные оставшиеся endpoint/proxy-trust gaps; предложен следующий scope на 4–6 часов с RFC/ASGI/Python/Uvicorn/Nginx основаниями и совместным конфликтным анализом. Новый функциональный блок ждёт подтверждения подхода; прежний Scope/Deep server choice остаётся отдельным вопросом. Подготовка review/проверка документации оценивается в 5–10 минут; runtime/locks не меняются.
+
 ## 2026-11-19 — Keycloak prerequisite for full owner startup
 
 - Карта общей цели обновлена ссылкой на exact infrastructure `696a190`: canonical Keycloak/SQL native network profile и fresh restore прошли 83 host/83 packaged tests, действующие JDBC/OIDC/readiness и negative trust/name проверки. Предшествующий recovery mapping/permissions repair `1ae4103` переиспользуется. Это компонентный результат инфраструктуры, не допуск всего установщика; distributed recovery/replica/release gates и все шесть конечных результатов открыты. Следующий блок — history/compatibility review Platform UI API transport, прогноз предварительной проверки 10–15 минут; DRP runtime и locks не менялись.

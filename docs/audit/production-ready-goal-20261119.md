@@ -25,6 +25,8 @@
 
 Правило суточного пересмотра подхода сохраняется; создание этой цели не начинает новый 24-часовой интервал. Текущий ранее установленный срок — 19 ноября 2026, 11:42:27 UTC / 12:42:27 Europe/Belgrade. Разовые предыдущие пропуски не переносятся на следующие интервалы.
 
+Срок наступил; подготовлен [review 19 ноября](goal-review-20261119.md) с фактическим результатом и следующим scope. Подтверждение подхода ожидается. Platform UI source-блок до ответа не начинается, сам review не переносит следующий срок автоматически.
+
 ## Уже подтверждено
 
 - Инфраструктурный Keycloak получил [native network profile](https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/696a190f17e1cb1154c8f169e3e2b2e54f3d8227/keycloak/test/network-profile-result-20261119.md) после проверки истории и совместного scope: отдельные SQL/Keycloak networks, published mTLS/JDBC verify-full и HTTPS management, реальный OIDC/admin token, два JDBC trust/name refusals, fresh SQL/journal/identity restore. 83 host/83 packaged tests PASS; добавлена одна operation при прежних 57 infrastructure runtime ролях. Предшествующий directory-recovery defect отдельно исправлен в `1ae4103`. Рабочие очереди/контейнеры сохранены. Этот component proof не закрывает full installer, distributed recovery, replicas или общий release admission; все шесть результатов остаются открытыми. Следующая предварительная проверка — сетевой API/transport Platform UI, с обязательным повторным history/conflict review до изменений.

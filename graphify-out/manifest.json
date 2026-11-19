@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795086785.7239814,
-    "seen": 1795086796.1246028,
-    "ast_hash": "17b26cc8ceccfc17aa6a05ab1bd3a182",
+    "mtime": 1795088989.4836671,
+    "seen": 1795089009.874706,
+    "ast_hash": "e4343c06cbc237616342014e0dc1df8f",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -7309,9 +7309,9 @@
     "semantic_hash": ""
   },
   "docs/audit/production-ready-goal-20261119.md": {
-    "mtime": 1795086785.7228107,
-    "seen": 1795086796.12882,
-    "ast_hash": "c61435be4d6c3b77c4dfb1093589f4d5",
+    "mtime": 1795088989.4842362,
+    "seen": 1795089009.886244,
+    "ast_hash": "182d1f5019dd81dde3277d4aba0aae70",
     "semantic_hash": ""
   },
   "docs/audit/pms-operator-network-20261119.json": {
@@ -7504,6 +7504,12 @@
     "mtime": 1795082241.9266734,
     "seen": 1795082296.704076,
     "ast_hash": "f44c0dc545be33f8fd886488c408e7fd",
+    "semantic_hash": ""
+  },
+  "docs/audit/goal-review-20261119.md": {
+    "mtime": 1795089057.085534,
+    "seen": 1795089118.671731,
+    "ast_hash": "6e4fe3c1ce409d01790b739806bdb6ff",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {
