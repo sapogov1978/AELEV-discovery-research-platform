@@ -88,6 +88,7 @@ COPY contracts ./contracts
 COPY kafka ./kafka
 COPY README.md SPEC.md USER_MANUAL.md TASKS.md ENDPOINTS.md index.md CHANGELOG.md ./
 COPY ui/Dockerfile ui/package.json ui/vite.config.ts ui/nginx.conf ./ui/
+COPY ui/api-proxy.conf ui/ui-listener.conf ./ui/
 COPY --from=swagger-assets /assets ./swagger-assets
 RUN install -d --owner=10001 --group=10001 \
     /tmp/aelev-home /tmp/aelev-cache /opt/aelev/.pytest_cache /opt/aelev/.ruff_cache

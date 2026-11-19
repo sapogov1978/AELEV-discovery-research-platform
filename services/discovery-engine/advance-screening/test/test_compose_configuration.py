@@ -110,8 +110,9 @@ def test_topic_deployment_image_and_protocol_are_independent_of_queue_roles() ->
     deployment = services["topic-provisioner"]
     assert deployment["image"] == "aelev/test-provisioner:local"
     assert deployment["environment"]["AELEV_ASC_ENVIRONMENT"] == "local"
-    assert deployment["environment"]["AELEV_ASC_KAFKA_SECURITY_PROTOCOL"] == (
-        services["api"]["environment"]["AELEV_ASC_KAFKA_SECURITY_PROTOCOL"]
+    assert (
+        deployment["environment"]["AELEV_ASC_KAFKA_SECURITY_PROTOCOL"]
+        == (services["api"]["environment"]["AELEV_ASC_KAFKA_SECURITY_PROTOCOL"])
     )
     assert set(deployment["networks"]) == {"events"}
     assert {mount["target"] for mount in deployment["volumes"]} == {

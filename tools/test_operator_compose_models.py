@@ -31,6 +31,7 @@ class OperatorComposeGroupsTest(unittest.TestCase):
             ("policy-management", "research-management", "PMS", "TELEMETRY_SECRET_GID"),
             ("zone-ingestion", "discovery-engine", "ZIS", "SECRET_GID"),
             ("base-screening", "discovery-engine", "BSS", "SECRET_GID"),
+            ("advance-screening", "discovery-engine", "ASC", "SECRET_GID"),
         ):
             directory = root / "services" / group / owner
             for gid in ("0", "20"):
@@ -74,7 +75,10 @@ class OperatorComposeGroupsTest(unittest.TestCase):
                         "--profile",
                         "*",
                         "--file",
-                        str(directory / "compose.yml"),
+                        str(
+                            directory
+                            / ("compose.source.yml" if prefix == "ASC" else "compose.yml")
+                        ),
                     ]
                     models = []
                     for overlay in (False, True):

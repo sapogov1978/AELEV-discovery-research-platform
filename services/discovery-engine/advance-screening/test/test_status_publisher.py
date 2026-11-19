@@ -79,9 +79,7 @@ def test_model_probe_accepts_only_owned_bounded_state() -> None:
         {"owner": "advance-screening", "state": "OFFLINE"},
         separators=(",", ":"),
     ).encode()
-    with patch.object(
-        status_publisher.urllib.request, "urlopen", return_value=Response(payload)
-    ):
+    with patch.object(status_publisher, "_response", return_value=(200, payload)):
         assert (
             status_publisher._model_state(  # pyright: ignore[reportPrivateUsage]
                 "http://owner.invalid/internal/modelz", 5

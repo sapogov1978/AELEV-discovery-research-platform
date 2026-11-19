@@ -24,4 +24,6 @@ docker compose --env-file .env --profile runtime --profile ui up -d --build
 
 Подготовка core описана в [USER_MANUAL.md](USER_MANUAL.md), compute provider — в [compute-runtime/README.md](compute-runtime/README.md). Контракты и гарантии находятся в [SPEC.md](SPEC.md).
 
+Независимое размещение operator/telemetry-ролей использует [operator-network profile](deployment/operator-network.md) с явными HTTPS/mTLS endpoints; обычный ограниченный локальный запуск сохраняется.
+
 HTTPS к отдельному провайдеру использует собственную immutable identity-policy и свежий SPIRE SVID перед каждым запросом; точная identity сервера проверяется до HTTP. Ротация leaf/CA не требует рестарта. Отсутствующие credentials дают диагностическое состояние; настройка и local/test PEM описаны в [общем контракте](../../../docs/api/model-compute.md#состояние).

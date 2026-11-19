@@ -1,5 +1,7 @@
 # Поставка Advance Screening
 
+Независимые HTTPS/mTLS endpoints API/UI/status/sender настраиваются отдельным [operator-network profile](operator-network.md). Он сохраняет limited local recipe и compute/SPIRE overlays; входами SDK остаются canonical source и явный overlay.
+
 Core запускается обычным `compose.yml`; непрозрачный provider — отдельным [compose.compute.yml](compose.compute.yml). Provider recipe содержит ровно один exact image и не задаёт ему `environment`, `command` или `entrypoint`.
 
 Скопируйте [compute.env.example](compute.env.example) в закрытый файл станции, заполните immutable image, TLS root, путь к отдельному ignored provider secret, его read group, egress-сеть и resource limits, затем используйте [station entry](../compute-runtime/README.md). Значение credential и внутренняя model configuration не входят в DRP; recipe монтирует только generic read-only файл `/run/secrets/provider/credential.env`.

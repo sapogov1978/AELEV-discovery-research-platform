@@ -93,7 +93,9 @@ def test_unsafe_or_partial_file_is_not_a_heartbeat(marker: Path, defect: str) ->
         marker.write_bytes(
             b"x" * 4097
             if defect == "large"
-            else raw[:-1] if defect == "partial" else raw
+            else raw[:-1]
+            if defect == "partial"
+            else raw
         )
         marker.chmod(0o644 if defect == "public" else 0o600)
     assert not signal.healthy(root=str(marker.parent))

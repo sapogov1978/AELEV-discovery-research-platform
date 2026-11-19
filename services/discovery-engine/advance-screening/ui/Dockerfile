@@ -15,12 +15,14 @@ ENV AELEV_ASC_KEYCLOAK_URL=$AELEV_ASC_KEYCLOAK_URL \
     AELEV_ASC_PLATFORM_UI_ORIGIN=$AELEV_ASC_PLATFORM_UI_ORIGIN
 RUN npm test -- --maxWorkers=1 && npm run build
 
-FROM nginxinc/nginx-unprivileged:1.29.0-alpine@sha256:82dcf28da5a8cd97d43e8f8a64de766658b0c5fb9072368c5f0a9048c417a934
+FROM nginxinc/nginx-unprivileged:1.29.0-alpine@sha256:82dcf28da5a8cd97d43e8f8a64de766658b0c5fb9072368c5f0a9048c417a934 AS runtime
 USER 0:0
 RUN apk upgrade --no-cache
 ARG AELEV_ASC_KEYCLOAK_ORIGIN
 ARG AELEV_ASC_PLATFORM_UI_ORIGIN
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY api-proxy.conf /etc/aelev/advance-screening-api-proxy.conf
+COPY ui-listener.conf /etc/aelev/advance-screening-ui-listener.conf
 RUN keycloak_authority="${AELEV_ASC_KEYCLOAK_ORIGIN#https://}" \
     && platform_authority="${AELEV_ASC_PLATFORM_UI_ORIGIN#https://}" \
     && test "${keycloak_authority}" != "${AELEV_ASC_KEYCLOAK_ORIGIN}" \
@@ -34,5 +36,5 @@ RUN keycloak_authority="${AELEV_ASC_KEYCLOAK_ORIGIN#https://}" \
       -e "s|__PLATFORM_UI_ORIGIN__|${AELEV_ASC_PLATFORM_UI_ORIGIN}|g" \
       /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
-EXPOSE 8080
+EXPOSE 8080 8443
 USER 101:101

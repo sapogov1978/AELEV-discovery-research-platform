@@ -1,0 +1,19 @@
+# Explicit owner-compose lifecycle: recovery enrollment/handoff is separate.
+# Legacy standalone source policies and accumulated recovery budgets are preserved.
+services:
+  advance-screening-consumer:
+    restart: "no"
+  advance-screening-worker:
+    restart: "no"
+  advance-screening-outbox:
+    restart: "no"
+  advance-screening-durable-delivery:
+    restart: "no"
+  advance-screening-api:
+    restart: "no"
+  advance-screening-ui:
+    restart: "no"
+  advance-screening-status-publisher:
+    restart: "no"
+  advance-screening-telemetry-sender:
+    restart: "no"

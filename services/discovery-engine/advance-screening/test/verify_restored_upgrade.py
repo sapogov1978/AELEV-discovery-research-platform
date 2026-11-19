@@ -78,9 +78,9 @@ def main() -> None:
             command.upgrade(cfg, "head")
         repository.verify_schema()
         after = snapshot(engine)
-        assert all(
-            after.get(table) == proof for table, proof in before.items()
-        ), "RESTORED_UPGRADE_CHANGED_CANONICAL_ROWS"
+        assert all(after.get(table) == proof for table, proof in before.items()), (
+            "RESTORED_UPGRADE_CHANGED_CANONICAL_ROWS"
+        )
         assert set(after) - set(before) == {
             "stage_training_cycle",
             "stage_model_selection",

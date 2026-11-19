@@ -104,9 +104,9 @@ def child(repository: Repository, phase: str) -> None:
         timeout=50,
         capture_output=True,
     )
-    assert (
-        result.returncode == {"input": 71, "output": 72}[phase]
-    ), "CRASH_BOUNDARY_NOT_REACHED"
+    assert result.returncode == {"input": 71, "output": 72}[phase], (
+        "CRASH_BOUNDARY_NOT_REACHED"
+    )
 
 
 def consume(observer: Consumer, expected: int) -> list[bytes]:

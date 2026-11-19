@@ -87,6 +87,7 @@ ENV HOME=/tmp/aelev-home \
 COPY --from=poetry-test /opt/aelev/.venv ./.venv
 RUN node --version && pyright --version
 COPY pyproject.toml ./pyproject.toml
+COPY poetry.lock ./poetry.lock
 COPY Dockerfile ./Dockerfile
 COPY compose.yml .env.example ./
 COPY vendor ./vendor
@@ -102,6 +103,7 @@ COPY README.md SPEC.md USER_MANUAL.md TASKS.md ENDPOINTS.md index.md CHANGELOG.m
 COPY ui/Dockerfile ./ui/Dockerfile
 COPY ui/package.json ./ui/package.json
 COPY ui/vite.config.ts ./ui/vite.config.ts
+COPY ui/nginx.conf ui/api-proxy.conf ui/ui-listener.conf ./ui/
 COPY --from=swagger-assets /assets ./swagger-assets
 RUN install -d --owner=10001 --group=10001 \
     /tmp/aelev-home /tmp/aelev-cache /opt/aelev/.pytest_cache /opt/aelev/.ruff_cache

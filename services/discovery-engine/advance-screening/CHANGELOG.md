@@ -1,5 +1,7 @@
 # История advance-screening
 
+- 2026-11-19: [operator-network scope](../../../docs/audit/advance-operator-network-20261119.md) получил native component PASS: canonical API/SQL, UI и sender на раздельных networks, HTTPS/JWT/Swagger, три owner observations OFFLINE → UNKNOWN → OFFLINE, actual scrape up/down/up и mTLS receipts с повтором до/после restart. Четыре network roles и отдельный явно выбираемый managed-lifecycle overlay восьми runtime (`restart: no`); source/wrapper defaults и R20 local fix сохранены. 364 host tests/357 actual packaged tests прошли, skips отдельно; 175 installer tests, types/style/SAST и 20 Compose combinations прошли. Прогноз до правок — 2–3 часа; stack/locks, compute/SPIRE и canonical queues не менялись. Full Platform UI/OIDC/telemetry delivery, Recovery enrollment, admission и E2E остаются открытыми.
+
 - 2026-11-14: собственная зависимость Platform UI client обновлена до immutable SDK 1.1.2 (SHA-256 d7fc03eee7df98d906a5390505a15e67c008fbeccd856f73ac0d5c67f62efb86): operator prepare явно задаёт SKI/AKI. Runtime/protocol Python-модули побайтно совместимы с 1.1.1; существующие credentials, UUID/sequence, журналы и восстановительные бюджеты этим handoff не меняются.
 
 - 2026-11-14: OpenTelemetry API/SDK/OTLP HTTP exporter и согласованные транзитивные пакеты обновлены в прежней patch-линии до 1.45.2 для устранения GHSA-mf5v-w3w3-f6cg. Предметный поток, Kafka-контракты и pause state сохраняются.

@@ -48,9 +48,13 @@ Provider status `READY` не равен production admission. Автоматич
 
 Status publisher передаёт Platform UI только owner-local `ONLINE|OFFLINE|UNKNOWN`. Telemetry имеет ограниченную кардинальность и не содержит URL, текста документов, operator comments или provider credentials.
 
+Полный [operator-network profile](deployment/operator-network.md) задаёт API server TLS, самостоятельный UI HTTPS listener и три явные защищённые пробы API/model connector/UI. Model observation остаётся владельческой projection, не прямым provider RPC; неизвестный вычислитель не становится ONLINE из-за готовности API/UI. Sender имеет опубликованный mTLS ingest и четыре явных Delivery Gateway направления; HTTPS scrape проверяет API CA/name. Limited local recipe, wrapper/source, browser runtime-config, API reports, identities/groups, journals и compute/SPIRE overlays сохраняются. История, совместимость, официальные основания и прогноз закреплены в [предварительном плане](../../../docs/audit/advance-operator-network-plan-20261119.md).
+
 Готовность egress требует двух независимо свежих публичных отчётов: клиентского и серверного. Серверный отчёт допускает отдельный явно настроенный read-only каталог оператора шлюза; собственные credentials, approval и canonical state шлюза не монтируются. Прежнее соседнее расположение отчётов сохраняется по умолчанию. Отсутствующий, устаревший или истёкший отчёт блокирует положительный агрегированный показатель.
 
 ## Поставка
+
+Для общего owner-compose executor явно выбирается отдельный [managed-lifecycle overlay](deployment/compose.managed-lifecycle.yml): native restart восьми runtime-ролей равен `no`, чтобы не создавать второго lifecycle writer. Базовые standalone recipes и их конечные policies сохраняются. Overlay не выдаёт полномочия recovery, не регистрирует target, не переносит/сбрасывает history/budget/holds и не выполняет RESUME; handoff и полный recovery admission проверяются отдельно. [План и официальные основания](../../../docs/audit/advance-operator-network-plan-20261119.md#граница-результата) фиксируют этот scope до правки.
 
 Station принимает явный `--native-svid-volume` для существующего публичного SVID volume и отдельной read-only identity-policy. Отдельный provider overlay не меняет образ, команду или окружение; core overlay меняет только control-identity mounts worker. API продолжает читать проекцию worker. Подготовка не запускает runtime, `stop`/`status` доступны без сохранившегося policy-файла, а все действия сохраняют Process Control и внешние тома.
 

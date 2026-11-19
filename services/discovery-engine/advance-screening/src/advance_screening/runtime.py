@@ -117,6 +117,9 @@ def main() -> None:
         finally:
             repository.close()
         return
+    from .operator_network import api_tls_files
+
+    certificate, key = api_tls_files()
     issuer = require_setting("AELEV_ASC_OIDC_ISSUER")
     app = create_app(
         repository,
@@ -138,6 +141,8 @@ def main() -> None:
         access_log=False,
         log_config=None,
         timeout_graceful_shutdown=20,
+        ssl_certfile=certificate,
+        ssl_keyfile=key,
     )
 
 

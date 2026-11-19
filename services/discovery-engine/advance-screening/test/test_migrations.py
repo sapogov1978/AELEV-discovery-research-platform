@@ -162,12 +162,14 @@ def test_search_reuses_matches_for_empty_pages_and_keeps_statistics_light(
         statements.append(statement)
 
     with migrated.engine.begin() as connection:
-        connection.execute(text("""
+        connection.execute(
+            text("""
             UPDATE stage_job SET context=jsonb_build_object('url',
                 CASE WHEN job_id IN ('test-accept','test-reject')
                 THEN 'https://Example.ORG:8443/path?literal=%_!*'
                 ELSE 'https://other.invalid/' END)
-        """))
+        """)
+        )
     event.listen(migrated.engine, "before_cursor_execute", capture)
     try:
         result = migrated.jobs(selection="all", search="*.org", limit=1, offset=1)
