@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-11-19 — Explicit build-to-startup handoff
+
+- Native Linux/Python 3.13.7 повторил все 122 platform-controller tests; 51 frozen input совпадает с tested code. Источники read-only, сеть выключена, SDK receipts моделируются unit fixtures; реальная 85-image интеграция этим не объявлена. Code/host/native фаза заняла около 10 минут в пределах прогноза, runtime/RESUME не запускались.
+
+- Host green phase: 122 platform-controller tests, full strict mypy двух executable modules и Ruff PASS. Handoff сохраняет final inputs и original receipts без rebuild; запрещены 11 source/node/artifact mutations, forged receipt и concurrent final-context drift; CLI вызывает оба preflight. Первая negative fixture делила исходные mutable dictionaries и исправлена независимыми deep copies. Это unit/component result; реальные 85 builds/runtime ещё не запускались.
+
+- До первой 85-image batch [совместная проверка](docs/audit/build-to-startup-handoff-plan-20261119.md) выявила цикл receipt/inventory/final-image env. Добавляется explicit original build inventory с двумя штатными preflights и authoritative target receipt reconciliation; final config/credentials получают свой startup fingerprint. Source/node/executor/role/artifact/args guards, opaque pins, qualification/deployment границы и legacy flow сохраняются. Прогноз 45–60 минут, зелёная фаза ещё не заявлена; runtime/RESUME не запускались.
+
 ## 2026-11-19 — Explicit final build targets
 
 - Native default/explicit-target builds match for all three recipes; Scope/Deep UI IDs also equal the earlier operator images. Catalogue source hashes remain valid, no runtime or tag changes. Exact logs/bindings and compatibility boundary are in the [startup plan](docs/audit/integrated-owner-startup-plan-20261119.md); this closes build target selection only.

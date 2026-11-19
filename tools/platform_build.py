@@ -381,11 +381,58 @@ def run_plan(
         return result
 
 
+def context_snapshot(context: workflow.Context) -> dict[str, Any]:
+    return copy.deepcopy(
+        {
+            "lock": context.lock,
+            "inventory": context.inventory,
+            "roots": {name: str(root) for name, root in context.roots.items()},
+            "manifests": context.manifests,
+            "catalogs": context.catalogs,
+            "build_preparation": context.build_preparation,
+        }
+    )
+
+
+def build_identity(context: workflow.Context) -> dict[str, Any]:
+    value = context_snapshot(context)
+    inventory = value["inventory"]
+    inventory.pop("connections", None)
+    for node in inventory["nodes"]:
+        node.pop("identity", None)
+    inventory["nodes"].sort(key=lambda node: node["id"])
+    for instance in inventory["instances"]:
+        for field in (
+            "configuration_ref",
+            "configuration_sha256",
+            "credentials",
+            "state",
+            "endpoints",
+            "desired",
+        ):
+            instance.pop(field, None)
+    inventory["instances"].sort(key=lambda instance: instance["id"])
+    return value
+
+
 def bind_results(
-    plan: workflow.Plan, result_path: Path, state: Path
+    plan: workflow.Plan,
+    result_path: Path,
+    state: Path,
+    *,
+    startup_context: workflow.Context | None = None,
 ) -> workflow.Context:
     """Bind native outputs after reconciliation with the target journals."""
     unchanged(plan)
+    startup_snapshot = (
+        copy.deepcopy(startup_context) if startup_context is not None else plan.context
+    )
+    startup_fingerprint = workflow.digest(context_snapshot(startup_snapshot))
+    if startup_context is not None:
+        require(
+            build_identity(plan.context) == build_identity(startup_snapshot),
+            "PLATFORM_BUILD_STARTUP_BINDING_CHANGED",
+        )
     workflow.private(result_path)
     body = result_path.read_bytes()
     expected = preflight.read(result_path)
@@ -420,28 +467,39 @@ def bind_results(
             supplied[actual["instance"]] == actual,
             "PLATFORM_BUILD_RESULT_DIFFERS_FROM_TARGET_JOURNAL",
         )
-    inventory = copy.deepcopy(plan.context.inventory)
+    unchanged(plan)
+    if startup_context is not None:
+        require(
+            workflow.digest(context_snapshot(startup_context)) == startup_fingerprint,
+            "PLATFORM_BUILD_STARTUP_CONTEXT_CHANGED",
+        )
+    inventory = copy.deepcopy(startup_snapshot.inventory)
     for row in inventory["instances"]:
         if row["id"] in supplied:
             row.pop("build")
             row["image"] = supplied[row["id"]]["owner_result"]["native_image_id"]
-    preflight.check_image_bindings(plan.context.lock, inventory)
-    return workflow.Context(
-        lock=plan.context.lock,
-        inventory=inventory,
-        roots=plan.context.roots,
-        manifests=plan.context.manifests,
-        catalogs=plan.context.catalogs,
-        build_preparation={
-            "build_plan_sha256": plan.sha256,
-            "result_sha256": hashlib.sha256(body).hexdigest(),
-            "bindings": plan.bindings,
-            "node_environments": {
-                name: node["environment"]
-                for name, node in plan.workflow["nodes"].items()
-            },
-            "image_admission_verified": False,
+    preflight.check_image_bindings(startup_snapshot.lock, inventory)
+    preparation = {
+        "build_plan_sha256": plan.sha256,
+        "result_sha256": hashlib.sha256(body).hexdigest(),
+        "bindings": plan.bindings,
+        "node_environments": {
+            name: node["environment"] for name, node in plan.workflow["nodes"].items()
         },
+        "image_admission_verified": False,
+    }
+    if startup_context is not None:
+        preparation.update(
+            original_build_inventory_sha256=workflow.digest(plan.context.inventory),
+            startup_inventory_sha256=workflow.digest(startup_snapshot.inventory),
+        )
+    return workflow.Context(
+        lock=startup_snapshot.lock,
+        inventory=inventory,
+        roots=startup_snapshot.roots,
+        manifests=startup_snapshot.manifests,
+        catalogs=startup_snapshot.catalogs,
+        build_preparation=preparation,
     )
 
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+from dataclasses import replace
 import json
 from pathlib import Path
 import tempfile
@@ -348,6 +349,162 @@ class PlatformBuildTest(unittest.TestCase):
                     plan, self.write("forged.json", result), self.root / "state"
                 )
 
+    def startup_context(self) -> subject.workflow.Context:
+        inventory = copy.deepcopy(self.context.inventory)
+        inventory["instances"][0].update(
+            configuration_ref="config:final-env-with-built-image",
+            configuration_sha256="sha256:" + "d" * 64,
+            credentials=[{"kind": "identity", "reference": "credential:final"}],
+            state=[{"kind": "volume", "reference": "state:final"}],
+            endpoints=[{"id": "operator", "port": 12345}],
+        )
+        inventory["nodes"][0]["identity"] = {"configuration_ref": "config:issued-agent"}
+        inventory["connections"] = [{"from": "worker-a", "to": "external:compute"}]
+        return replace(copy.deepcopy(self.context), inventory=inventory)
+
+    def test_final_runtime_inputs_handoff_observes_receipt_without_rebuild(
+        self,
+    ) -> None:
+        plan = self.plan()
+        startup = self.startup_context()
+        original = copy.deepcopy(startup.inventory)
+        with mock.patch.object(subject.workflow, "sdk", side_effect=self.sdk) as sdk:
+            result = subject.run_plan(plan, self.root / "state")
+            sdk.reset_mock()
+            bound = subject.bind_results(
+                plan,
+                self.write("result.json", result),
+                self.root / "state",
+                startup_context=startup,
+            )
+        self.assertEqual(
+            [c.args[1]["action"] for c in sdk.call_args_list],
+            ["pack", "deliver", "status"],
+        )
+        self.assertEqual(startup.inventory, original)
+        self.assertIn("build", self.context.inventory["instances"][0])
+        self.assertEqual(
+            bound.inventory["instances"][0]["configuration_sha256"],
+            original["instances"][0]["configuration_sha256"],
+        )
+        self.assertEqual(
+            bound.inventory["instances"][0]["image"], self.projection["native_image_id"]
+        )
+        self.assertEqual(bound.inventory["connections"], original["connections"])
+        self.assertEqual(bound.inventory["instances"][1], original["instances"][1])
+        self.assertFalse(bound.build_preparation["image_admission_verified"])
+        self.assertEqual(
+            bound.build_preparation["startup_inventory_sha256"],
+            subject.workflow.digest(original),
+        )
+        self.assertEqual(
+            bound.build_preparation["original_build_inventory_sha256"],
+            subject.workflow.digest(self.context.inventory),
+        )
+
+    def test_handoff_cannot_change_build_source_placement_artifacts_or_executor(
+        self,
+    ) -> None:
+        plan = self.plan()
+        for field in [
+            "lock",
+            "root",
+            "manifest",
+            "catalog",
+            "role",
+            "node",
+            "platform",
+            "executor",
+            "recipe",
+            "image",
+            "coverage",
+        ]:
+            startup = self.startup_context()
+            if field == "lock":
+                startup.lock["sources"][0]["admission_status"] = "RELEASE_ADMITTED"
+            elif field == "root":
+                startup.roots["research-platform"] = self.root / "other-source"
+            elif field == "manifest":
+                startup.manifests["research-platform"]["files"]["service/Dockerfile"][
+                    "sha256"
+                ] = ("f" * 64)
+            elif field == "catalog":
+                startup.catalogs["research-platform"]["roles"][0][
+                    "owner"
+                ] = "other-owner"
+            elif field == "role":
+                startup.inventory["instances"][0]["role"] = "research/other"
+            elif field == "node":
+                startup.inventory["instances"][0]["node"] = "other-node"
+            elif field == "platform":
+                startup.inventory["nodes"][0]["platform"] = "linux/amd64"
+            elif field == "executor":
+                startup.inventory["nodes"][0]["executor"][
+                    "reference"
+                ] = "operator:other"
+            elif field == "recipe":
+                startup.inventory["instances"][0]["build"]["target"] = "other-stage"
+            elif field == "image":
+                startup.inventory["instances"][1]["image"] = (
+                    "example/provider@sha256:" + "b" * 64
+                )
+            else:
+                startup.inventory["instances"].pop()
+            with (
+                self.subTest(field=field),
+                mock.patch.object(subject, "run_plan") as observe,
+            ):
+                with self.assertRaisesRegex(
+                    subject.BuildError, "STARTUP_BINDING_CHANGED"
+                ):
+                    subject.bind_results(
+                        plan,
+                        self.write("unused-result.json", {}),
+                        self.root / "state",
+                        startup_context=startup,
+                    )
+                observe.assert_not_called()
+
+    def test_handoff_still_refuses_forged_target_receipt(self) -> None:
+        plan = self.plan()
+        startup = self.startup_context()
+        with mock.patch.object(subject.workflow, "sdk", side_effect=self.sdk):
+            result = subject.run_plan(plan, self.root / "state")
+            forged = copy.deepcopy(result)
+            forged["builds"][0]["owner_result"]["native_image_id"] = (
+                "sha256:" + "f" * 64
+            )
+            with self.assertRaisesRegex(
+                subject.BuildError, "DIFFERS_FROM_TARGET_JOURNAL"
+            ):
+                subject.bind_results(
+                    plan,
+                    self.write("forged.json", forged),
+                    self.root / "state",
+                    startup_context=startup,
+                )
+
+    def test_handoff_refuses_concurrent_final_configuration_mutation(self) -> None:
+        plan = self.plan()
+        startup = self.startup_context()
+        with mock.patch.object(subject.workflow, "sdk", side_effect=self.sdk):
+            result = subject.run_plan(plan, self.root / "state")
+
+        def mutate(*args, **kwargs):
+            startup.inventory["instances"][0]["configuration_sha256"] = (
+                "sha256:" + "e" * 64
+            )
+            return result
+
+        with mock.patch.object(subject, "run_plan", side_effect=mutate):
+            with self.assertRaisesRegex(subject.BuildError, "STARTUP_CONTEXT_CHANGED"):
+                subject.bind_results(
+                    plan,
+                    self.write("result.json", result),
+                    self.root / "state",
+                    startup_context=startup,
+                )
+
     def test_mismatched_result_plan_scope_or_node_blocks_before_sdk(self) -> None:
         plan = self.plan()
         with mock.patch.object(subject.workflow, "sdk", side_effect=self.sdk):
@@ -361,9 +518,10 @@ class PlatformBuildTest(unittest.TestCase):
                 "RESULT_BINDING_INVALID",
             ),
         ]:
-            with self.subTest(field=field), mock.patch.object(
-                subject.workflow, "sdk"
-            ) as sdk:
+            with (
+                self.subTest(field=field),
+                mock.patch.object(subject.workflow, "sdk") as sdk,
+            ):
                 changed = {**result, field: value}
                 with self.assertRaisesRegex(subject.BuildError, code):
                     subject.bind_results(
@@ -405,13 +563,95 @@ class PlatformBuildTest(unittest.TestCase):
             "--state",
             "state",
         ]
-        with mock.patch.object(subject.sys, "argv", args), mock.patch.object(
-            subject.workflow,
-            "load_context",
-            side_effect=subject.BuildError("PLATFORM_PREFLIGHT_REQUIRED"),
-        ) as preflight_check, mock.patch.object(subject.workflow, "sdk") as sdk:
+        with (
+            mock.patch.object(subject.sys, "argv", args),
+            mock.patch.object(
+                subject.workflow,
+                "load_context",
+                side_effect=subject.BuildError("PLATFORM_PREFLIGHT_REQUIRED"),
+            ) as preflight_check,
+            mock.patch.object(subject.workflow, "sdk") as sdk,
+        ):
             self.assertEqual(subject.main(), 2)
         preflight_check.assert_called_once()
+        sdk.assert_not_called()
+
+    def test_startup_cli_preflights_final_and_original_inventory_before_handoff(
+        self,
+    ) -> None:
+        plan = self.plan()
+        startup = self.startup_context()
+        original = self.write("build-inventory.json", self.context.inventory)
+        arguments = [
+            "platform_workflow",
+            "plan",
+            "--sources",
+            "sources",
+            "--inventory",
+            "startup-inventory",
+            "--cosign",
+            "cosign",
+            "--workflow",
+            "workflow",
+            "--build-plan",
+            "build-plan",
+            "--build-result",
+            "build-result",
+            "--build-state",
+            "build-state",
+            "--build-inventory",
+            str(original),
+        ]
+        startup_plan = mock.Mock(sha256="f" * 64, steps=[])
+        with (
+            mock.patch.object(subject.workflow.sys, "argv", arguments),
+            mock.patch.object(
+                subject.workflow, "load_context", side_effect=[startup, self.context]
+            ) as preflight,
+            mock.patch.object(
+                subject, "compile_plan", return_value=plan
+            ) as compile_build,
+            mock.patch.object(subject, "bind_results", return_value=startup) as handoff,
+            mock.patch.object(
+                subject.workflow, "compile_plan", return_value=startup_plan
+            ),
+        ):
+            self.assertEqual(subject.workflow.main(), 0)
+        self.assertEqual(
+            [c.args[2] for c in preflight.call_args_list],
+            [Path("startup-inventory"), original],
+        )
+        compile_build.assert_called_once_with(self.context, Path("build-plan"))
+        handoff.assert_called_once_with(
+            plan, Path("build-result"), Path("build-state"), startup_context=startup
+        )
+
+    def test_original_build_inventory_alone_cannot_trigger_handoff(self) -> None:
+        original = self.write("build-inventory.json", self.context.inventory)
+        arguments = [
+            "platform_workflow",
+            "plan",
+            "--sources",
+            "sources",
+            "--inventory",
+            "inventory",
+            "--cosign",
+            "cosign",
+            "--workflow",
+            "workflow",
+            "--build-inventory",
+            str(original),
+        ]
+        with (
+            mock.patch.object(subject.workflow.sys, "argv", arguments),
+            mock.patch.object(
+                subject.workflow, "load_context", return_value=self.context
+            ),
+            mock.patch.object(subject, "bind_results") as bind,
+            mock.patch.object(subject.workflow, "sdk") as sdk,
+        ):
+            self.assertEqual(subject.workflow.main(), 2)
+        bind.assert_not_called()
         sdk.assert_not_called()
 
 

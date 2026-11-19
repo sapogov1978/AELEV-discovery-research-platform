@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795109115.8293984,
-    "seen": 1795109157.41205,
-    "ast_hash": "2b29e47f360cfb12b0fdf2e784e13bfe",
+    "mtime": 1795111009.4037967,
+    "seen": 1795111035.828885,
+    "ast_hash": "3152e7cdb06ce5d582005d0e76d3dd62",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -6949,9 +6949,9 @@
     "semantic_hash": ""
   },
   "tools/platform_workflow.py": {
-    "mtime": 1794919171.239246,
-    "seen": 1794921166.219774,
-    "ast_hash": "fb94ee4808530669aa4653fd9dd06ad9",
+    "mtime": 1795110682.1436145,
+    "seen": 1795111035.827793,
+    "ast_hash": "025a33b73cbb5c60d321c43432758460",
     "semantic_hash": ""
   },
   "tools/qualify_platform_workflow.py": {
@@ -6967,9 +6967,9 @@
     "semantic_hash": ""
   },
   "docs/api/platform-workflow.md": {
-    "mtime": 1795106956.6277199,
-    "seen": 1795106970.882257,
-    "ast_hash": "36e448ed7006a099df84ba4563d065ab",
+    "mtime": 1795110896.6633914,
+    "seen": 1795111035.83906,
+    "ast_hash": "31ff97fb0908c6acd98a5b9246ef1ffd",
     "semantic_hash": ""
   },
   "docs/audit/prepared-workflow-20261116.md": {
@@ -6985,21 +6985,21 @@
     "semantic_hash": ""
   },
   "tools/platform_build.py": {
-    "mtime": 1794890941.2519798,
-    "seen": 1794891179.069752,
-    "ast_hash": "6581d30e48aac9ae41ffd88b2fec2df6",
+    "mtime": 1795110681.7763672,
+    "seen": 1795111035.82773,
+    "ast_hash": "60c74016ded829a145a91e75268fcd2b",
     "semantic_hash": ""
   },
   "tools/test_platform_build.py": {
-    "mtime": 1794890938.7834508,
-    "seen": 1794891179.0704799,
-    "ast_hash": "f71981717ed56125be0a0f2e7766dc6b",
+    "mtime": 1795110716.9480934,
+    "seen": 1795111035.828602,
+    "ast_hash": "0d54945d660e9c27226b79598f208f45",
     "semantic_hash": ""
   },
   "docs/api/platform-build.md": {
-    "mtime": 1794891089.1665745,
-    "seen": 1794891179.081101,
-    "ast_hash": "c8ca1188a374d7e44365c24eba0c55d0",
+    "mtime": 1795110896.6595469,
+    "seen": 1795111035.838859,
+    "ast_hash": "98a6cdd9bc2b739440d6d77758ea93e8",
     "semantic_hash": ""
   },
   "docs/audit/platform-owner-build-20261117.md": {
@@ -7666,6 +7666,12 @@
     "mtime": 1795109115.828084,
     "seen": 1795109157.416974,
     "ast_hash": "26704fc11067708b75e7e6898ede0e7a",
+    "semantic_hash": ""
+  },
+  "docs/audit/build-to-startup-handoff-plan-20261119.md": {
+    "mtime": 1795111009.40071,
+    "seen": 1795111035.840457,
+    "ast_hash": "9abda30855356518088b219a5cd1410e",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {

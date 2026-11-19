@@ -1487,6 +1487,7 @@ def main() -> int:
     parser.add_argument("--build-plan", type=Path)
     parser.add_argument("--build-result", type=Path)
     parser.add_argument("--build-state", type=Path)
+    parser.add_argument("--build-inventory", type=Path)
     args = parser.parse_args()
     try:
         require(
@@ -1499,15 +1500,30 @@ def main() -> int:
             or all(value is not None for value in preparation),
             "PLATFORM_WORKFLOW_BUILD_INPUTS_REQUIRED_TOGETHER",
         )
+        require(
+            args.build_inventory is None or args.build_plan is not None,
+            "PLATFORM_WORKFLOW_BUILD_INPUTS_REQUIRED_TOGETHER",
+        )
         if args.build_plan is not None:
             import platform_build
 
             try:
-                build_plan = platform_build.compile_plan(context, args.build_plan)
+                build_context = context
+                if args.build_inventory is not None:
+                    private(args.build_inventory)
+                    build_context = load_context(
+                        args.lock, args.sources, args.build_inventory, args.cosign
+                    )
+                build_plan = platform_build.compile_plan(build_context, args.build_plan)
                 context = platform_build.bind_results(
                     build_plan,
                     cast(Path, args.build_result),
                     cast(Path, args.build_state),
+                    **(
+                        {"startup_context": context}
+                        if args.build_inventory is not None
+                        else {}
+                    ),
                 )
             except platform_build.BuildError as error:
                 # Script entrypoint and imported module may own distinct
