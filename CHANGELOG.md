@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-19 — Explicit final build targets
+
+- Native default/explicit-target builds match for all three recipes; Scope/Deep UI IDs also equal the earlier operator images. Catalogue source hashes remain valid, no runtime or tag changes. Exact logs/bindings and compatibility boundary are in the [startup plan](docs/audit/integrated-owner-startup-plan-20261119.md); this closes build target selection only.
+
+- Полная матрица 105 runtime roles / 32 Dockerfiles выявила три unnamed final stages. У Scope/Deep UI добавлено только `AS runtime`; инфраструктурный Keycloak получает такое же имя своей последней стадии в своём репозитории. [Совместный scope/официальные основания](docs/audit/integrated-owner-startup-plan-20261119.md) сверены до правки, прогноз 15–20 минут и native default/target identity gate. Pins, инструкции, USER/entrypoint, base/default builds и runtime сохраняются; прежние sealed candidates не переписываются.
+
 ## 2026-11-19 — Integrated owner startup pre-edit plan
 
 - [План общего запуска](docs/audit/integrated-owner-startup-plan-20261119.md) переиспользует прежние release builders, preflight/workspace/build/bootstrap/readiness/SQL/Kafka APIs. Прогноз до сборки exact candidates — 20–30 минут, complete placement — 30–45, configurations и runtime — по 90–120, fault/handoff — 30–60. Выявленные две retired quickstart SQL instances удаляются только из обновляемого inventory; все runtime/replica/transport/admission границы сохраняются. Candidate qualification не выдаётся за deployment или окончательный допуск; рабочая установка/очереди не переключаются.

@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795107217.64141,
-    "seen": 1795108004.211274,
-    "ast_hash": "372aa6af927e7a4181b1dae7ef0b9e6f",
+    "mtime": 1795109115.8293984,
+    "seen": 1795109157.41205,
+    "ast_hash": "2b29e47f360cfb12b0fdf2e784e13bfe",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -5563,9 +5563,9 @@
     "semantic_hash": ""
   },
   "services/discovery-engine/deep-screening/ui/CHANGELOG.md": {
-    "mtime": 1794828289.5088189,
-    "seen": 1794832009.061783,
-    "ast_hash": "d4bbafbdf42f5b5de35f39dafc5c3c88",
+    "mtime": 1795108961.4649563,
+    "seen": 1795109157.4215648,
+    "ast_hash": "7f4882a3c188298d15d991ba22c4cc7c",
     "semantic_hash": ""
   },
   "services/discovery-engine/deep-screening/ui/README.md": {
@@ -5857,9 +5857,9 @@
     "semantic_hash": ""
   },
   "services/research-management/discovery-scope/ui/CHANGELOG.md": {
-    "mtime": 1794828289.5613627,
-    "seen": 1794832009.0618591,
-    "ast_hash": "9da6c69ca76efc99ba2ae6c3dbcacc18",
+    "mtime": 1795108961.4644558,
+    "seen": 1795109157.422872,
+    "ast_hash": "f44c59aa8538e1c17eb1a086681ed731",
     "semantic_hash": ""
   },
   "services/research-management/discovery-scope/ui/README.md": {
@@ -7663,9 +7663,9 @@
     "semantic_hash": ""
   },
   "docs/audit/integrated-owner-startup-plan-20261119.md": {
-    "mtime": 1795107217.6405773,
-    "seen": 1795108004.225215,
-    "ast_hash": "b824eb28af2c299224c2101871079508",
+    "mtime": 1795109115.828084,
+    "seen": 1795109157.416974,
+    "ast_hash": "26704fc11067708b75e7e6898ede0e7a",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {

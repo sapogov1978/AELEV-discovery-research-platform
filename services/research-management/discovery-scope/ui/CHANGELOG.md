@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-11-19: final stage is named `runtime` for the existing owner-build contract. Base digest, build args, runtime instructions and default output remain; native default/target identity is checked separately. Estimate for the shared three-owner scope: 15–20 minutes.
+
 - 2026-10-29: исправлена регрессия каскада после перехода на `PlatformPage`: SDK 0.1.4 предоставляет точный digest `/presentation/v6.css`, а канонический слой загружается после предметных стилей и снова принимается встроенным handshake.
 
 - 2026-10-29: отдельный `FilterOwnerPage` заменён единым `PlatformPage` в режиме `filter`; базовая геометрия и элементы управления поступают из `/presentation/v6.css`, локальными остаются только предметные режимы, метрики и поля.

@@ -1,5 +1,7 @@
 # История изменений Deep Screening UI
 
+- 2026-11-19: последняя стадия названа `runtime` для существующего owner-build API. Base digest, args, инструкции и default output сохраняются; gate — native сравнение default/target. Прогноз общего трёх-owner scope — 15–20 минут, UI logic и runtime не переключаются.
+
 - 2026-11-09: UI получил собственный OIDC/PKCE-клиент `deep-screening-ui`, standalone `login-required` и встроенный `check-sso`; Bearer token добавляется только к owner-local API после обновления. Platform UI token не принимается, а при отсутствии отдельной сессии встроенный экран предлагает открыть собственный origin для входа. В bridge добавлена владельческая синхронизация языка для экрана входа.
 
 - 2026-10-29: модельная сводка показывает настроенный «Собственный выпуск» либо «Удалённый пилот» и не выдаёт удалённый режим за LoRA-capable выпуск; endpoint, model ID и credential остаются вне UI.
