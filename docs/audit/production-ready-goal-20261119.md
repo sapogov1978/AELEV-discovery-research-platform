@@ -47,6 +47,10 @@
 
 Первый блок завершился [native PASS](owner-kafka-workflow-20261119.md): шесть provisioners, две identity-задачи, 21 topic, replay и 12 ACL denials. Это Kafka-фаза пункта 1; весь пункт ещё открыт. Следующая область — остальные inputs/identity/dependencies runtime-ролей, затем полный подготовленный запуск.
 
+## Следующий этап Base
+
+Следующий owner — Base. [Предварительный план](base-operator-network-plan-20261119.md) подготовлен до source edits: четыре роли, API/UI/probes/scrape и оба внешних telemetry направления; 3–5 часов с проверками. Найдены и разобраны legacy co-location в sender и порядок `set` перед Nginx `rewrite break`. Base code/dependencies/queues пока не менялись. Ограниченный component PASS не заменит настоящую Platform UI publication и доставку в Delivery Gateway.
+
 ## Операторский транспорт Zone
 
 Независимо от открытого интервью начат [Zone transport scope](../../services/discovery-engine/zone-ingestion/SPEC.md#независимый-операторский-транспорт): пять уже существующих ролей, без новых runtime dependencies. История и прежний worker-egress E2E проверены до изменения; E2E не покрывает operator route. Прогноз — 60–90 минут code/checks и 60–90 native canonical API/SQL/routed proof. Состояние Scope/Deep source/locks сохраняется до ответа; эта работа не считается согласием на ASGI migration.
