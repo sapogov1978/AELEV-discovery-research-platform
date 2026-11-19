@@ -51,6 +51,7 @@ from policy_management.observability import (
     measured_stage,
     validate_telemetry_credentials,
 )
+from policy_management.operator_network import api_tls_files
 from policy_management.repository import Repository
 from policy_management.schema_release import release
 
@@ -395,12 +396,15 @@ def main() -> None:
             ),
             telemetry_provider=telemetry_provider,
         )
+        certificate, key = api_tls_files()
         uvicorn.run(
             app,
             host="0.0.0.0",
             port=8080,
             log_config=None,
             access_log=False,
+            ssl_certfile=certificate,
+            ssl_keyfile=key,
         )
         return
     if arguments.role == "localization-consumer":

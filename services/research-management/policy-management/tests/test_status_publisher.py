@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from aelev_platform_ui_client import Settings
@@ -76,7 +77,14 @@ def test_probe_uses_owner_unique_aliases_and_canonical_probe_bodies(
         body = b'{"status":"ok"}' if "-ui:" in url else b'{"status":"ready"}'
         return Response(body)
 
-    monkeypatch.setattr(status_publisher.urllib.request, "urlopen", open_url)
+    def build_opener(*_handlers: object) -> SimpleNamespace:
+        return SimpleNamespace(open=open_url)
+
+    monkeypatch.setattr(
+        status_publisher.urllib.request,
+        "build_opener",
+        build_opener,
+    )
 
     state, observations = status_publisher.probe(settings())
 

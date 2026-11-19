@@ -1,0 +1,60 @@
+# Explicit routed operator transport; use the same profile in both full modes.
+services:
+  policy-management-api:
+    environment:
+      AELEV_PMS_API_TLS_CERT_FILE: /run/secrets/api/server.crt
+      AELEV_PMS_API_TLS_KEY_FILE: /run/secrets/api/server.key
+    group_add: ["${AELEV_PMS_API_TLS_SECRET_GID:?set this instance's API TLS group}"]
+    ports: !override ["${AELEV_PMS_API_BIND_ADDRESS:?set API bind address}:${AELEV_PMS_API_PUBLIC_PORT:?set API published port}:8080"]
+    depends_on: !reset {}
+    volumes:
+      - type: bind
+        source: ${AELEV_PMS_API_TLS_DIRECTORY_SOURCE:?set this instance's API server identity directory}
+        target: /run/secrets/api
+        read_only: true
+        bind: {create_host_path: false}
+
+  policy-management-ui:
+    ports: !override ["${AELEV_PMS_UI_BIND_ADDRESS:?set UI bind address}:${AELEV_PMS_UI_PUBLIC_PORT:?set UI published port}:8443"]
+    depends_on: !reset {}
+    configs:
+      - source: policy-management-api-proxy
+        target: /etc/aelev/policy-management-api-proxy.conf
+    volumes:
+      - type: bind
+        source: ${AELEV_PMS_OPERATOR_TRUST_DIRECTORY_SOURCE:?set this instance's public API/UI CA directory}
+        target: /run/secrets/operator-trust
+        read_only: true
+        bind: {create_host_path: false}
+
+  policy-management-status-publisher:
+    environment:
+      AELEV_PMS_ENVIRONMENT: ${AELEV_PMS_ENVIRONMENT:?set PMS environment}
+      AELEV_PMS_PRESENTATION_API_PROBE_URL: ${AELEV_PMS_PRESENTATION_API_PROBE_URL:?set published API readyz HTTPS URL}
+      AELEV_PMS_PRESENTATION_API_PROBE_CA_FILE: /run/secrets/operator-trust/api-ca.crt
+      AELEV_PMS_PRESENTATION_UI_PROBE_URL: ${AELEV_PMS_PRESENTATION_UI_PROBE_URL:?set published UI healthz HTTPS URL}
+      AELEV_PMS_PRESENTATION_UI_PROBE_CA_FILE: /run/secrets/operator-trust/ui-ca.crt
+    depends_on: !reset {}
+    volumes:
+      - type: bind
+        source: ${AELEV_PMS_OPERATOR_TRUST_DIRECTORY_SOURCE:?set this instance's public API/UI CA directory}
+        target: /run/secrets/operator-trust
+        read_only: true
+        bind: {create_host_path: false}
+
+  policy-management-telemetry-sender:
+    configs:
+      - source: policy-management-network-prometheus
+        target: /etc/aelev/prometheus.yml
+    volumes:
+      - type: bind
+        source: ${AELEV_PMS_OPERATOR_TRUST_DIRECTORY_SOURCE:?set this instance's public API/UI CA directory}
+        target: /run/secrets/operator-trust
+        read_only: true
+        bind: {create_host_path: false}
+
+configs:
+  policy-management-api-proxy:
+    file: ${AELEV_PMS_OPERATOR_CONFIGURATION_ROOT:?set rendered owner configuration}/api-proxy.conf
+  policy-management-network-prometheus:
+    file: ${AELEV_PMS_OPERATOR_CONFIGURATION_ROOT:?set rendered owner configuration}/prometheus.yml

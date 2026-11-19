@@ -7,9 +7,11 @@ flowchart LR
     TranslationRequest -->|Kafka| Translator["Translator Service"]
     Translator -->|Kafka results| TranslationConsumer["Translation result consumer"]
     TranslationConsumer -->|PostgreSQL mTLS| Policy
-    API --> UI["Owner UI"]
-    Policy --> Status["Platform UI status publisher"]
+    UI["Owner UI"] -->|HTTPS, explicit endpoint, CA and hostname| API
+    Status["Platform UI status publisher"] -->|HTTPS readyz, explicit endpoint| API
+    Status -->|HTTPS healthz, explicit endpoint| UI
     API --> Telemetry["Telemetry sender"]
+    Telemetry -->|HTTPS metrics scrape, explicit endpoint| API
     AdminSource["Own Kafka admin source"] --> AdminPrep["Offline admin identity preparer"]
     AdminPrep --> AdminIdentity[("Local admin identity, UID 10001, 0600")]
     AdminIdentity -. read-only .-> Topics["Own topic provisioner"]

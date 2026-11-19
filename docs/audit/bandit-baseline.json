@@ -91,7 +91,6 @@
     "services/research-management/policy-management/src/policy_management/local_health.py|B108|6338de487037833877e89fedf2c071b4d1fc738885b6a10135ec8464712e0c0d": 1,
     "services/research-management/policy-management/src/policy_management/restore.py|B608|b306b01688005b2e2b1b7ffdbce75ae5c3d5f0826fbf42716552805e36e380c9": 1,
     "services/research-management/policy-management/src/policy_management/runtime.py|B104|4d0697e87e38f4d6572b9808e48e555c7602018346a32a06615cac3c8ca1d2a4": 1,
-    "services/research-management/policy-management/src/policy_management/status_publisher.py|B310|b53e4af41b4950273acd7c83a7b74e12bbb0fd54aabdaf99cb2c974595a2f47d": 1,
     "tools/local_quickstart.py|B310|9982cd762db67c2a13e70c73c76d785f6c1d7241f1943e31fbd9e84bceae7023": 1
   },
   "reviewed_infrastructure_1_1_7": {

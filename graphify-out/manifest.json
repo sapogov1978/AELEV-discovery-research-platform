@@ -3157,9 +3157,9 @@
     "semantic_hash": "4f414e299662b2992aad7563648cf93e"
   },
   "services/research-management/policy-management/src/policy_management/runtime.py": {
-    "mtime": 1795035897.6794288,
-    "seen": 1795036610.0463,
-    "ast_hash": "7dead3e849b8c06461a416fe6cc3a01d",
+    "mtime": 1795052279.4979298,
+    "seen": 1795054106.997257,
+    "ast_hash": "117ce114738c49c51c6663dfaaa70256",
     "semantic_hash": ""
   },
   "services/research-management/policy-management/src/policy_management/schema_release.py": {
@@ -3169,9 +3169,9 @@
     "semantic_hash": "6d51f7606368deaed17a423cfd677fb5"
   },
   "services/research-management/policy-management/src/policy_management/status_publisher.py": {
-    "mtime": 1794828289.5790248,
-    "seen": 1794832009.0610838,
-    "ast_hash": "da11b5ce9de1d0614fefd2d7b4607c4b",
+    "mtime": 1795053529.6872034,
+    "seen": 1795054106.997283,
+    "ast_hash": "e376638181c7d210557009544668a926",
     "semantic_hash": ""
   },
   "services/research-management/policy-management/tests/conftest.py": {
@@ -3253,9 +3253,9 @@
     "semantic_hash": ""
   },
   "services/research-management/policy-management/tests/test_status_publisher.py": {
-    "mtime": 1794828289.5828812,
-    "seen": 1794832009.061105,
-    "ast_hash": "6a9b15291e02773b897c260ed94cc731",
+    "mtime": 1795053587.5770838,
+    "seen": 1795054106.997695,
+    "ast_hash": "985820c66ad45eceacc09a7f4c8f483d",
     "semantic_hash": ""
   },
   "services/research-management/policy-management/ui/package.json": {
@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795047939.7881596,
-    "seen": 1795047949.87065,
-    "ast_hash": "901fff67b194b02d4e1fb023a14fc291",
+    "mtime": 1795054045.067072,
+    "seen": 1795054106.998951,
+    "ast_hash": "900e691ec909416280f972193ee1bd80",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -5905,27 +5905,27 @@
     "semantic_hash": ""
   },
   "services/research-management/policy-management/CHANGELOG.md": {
-    "mtime": 1795046425.7258627,
-    "seen": 1795047686.3287199,
-    "ast_hash": "f6ab41274ccec301da5d578ed78bd163",
+    "mtime": 1795054045.0674548,
+    "seen": 1795054107.0094001,
+    "ast_hash": "f24d7f89c347544af52678a06a3ea8cc",
     "semantic_hash": ""
   },
   "services/research-management/policy-management/ENDPOINTS.md": {
-    "mtime": 1794828289.5680454,
-    "seen": 1794832009.061873,
-    "ast_hash": "0eb00116c3346f76b6dee9f145b98cf1",
+    "mtime": 1795052629.1664448,
+    "seen": 1795054107.009401,
+    "ast_hash": "30b1776707427f2fefb709a79a29818a",
     "semantic_hash": ""
   },
   "services/research-management/policy-management/README.md": {
-    "mtime": 1795045521.2957184,
-    "seen": 1795047686.328738,
-    "ast_hash": "5afe13ac34aa2f93ce992d26f6a02c53",
+    "mtime": 1795052629.1651793,
+    "seen": 1795054107.009402,
+    "ast_hash": "f5edf387595450b86c48e401c2b15f8e",
     "semantic_hash": ""
   },
   "services/research-management/policy-management/SPEC.md": {
-    "mtime": 1795046857.9137795,
-    "seen": 1795047686.3287392,
-    "ast_hash": "1df9e3faf40bd12daf1da0f027f89799",
+    "mtime": 1795053397.413434,
+    "seen": 1795054107.009403,
+    "ast_hash": "a7a7204bb64d3879dc9034c839f15666",
     "semantic_hash": ""
   },
   "services/research-management/policy-management/TASKS.md": {
@@ -5935,9 +5935,9 @@
     "semantic_hash": ""
   },
   "services/research-management/policy-management/USER_MANUAL.md": {
-    "mtime": 1795047266.295839,
-    "seen": 1795047686.328757,
-    "ast_hash": "a1761bd3ad1966230d691a29a8ca3046",
+    "mtime": 1795054045.0680568,
+    "seen": 1795054107.0094268,
+    "ast_hash": "e2b01244563bca449f97740954b1fb54",
     "semantic_hash": ""
   },
   "services/research-management/policy-management/index.md": {
@@ -6037,9 +6037,9 @@
     "semantic_hash": ""
   },
   "docs/audit/bandit-baseline.json": {
-    "mtime": 1794828289.2801535,
-    "seen": 1794832009.060142,
-    "ast_hash": "ccc3d6f08860a922108dfb2e5d301a65",
+    "mtime": 1795053506.1630783,
+    "seen": 1795054106.9816918,
+    "ast_hash": "410178f0cb9e5496ed23b6b542163084",
     "semantic_hash": ""
   },
   "docs/audit/container-security-exceptions.json": {
@@ -6823,9 +6823,9 @@
     "semantic_hash": ""
   },
   "deployment-catalog.json": {
-    "mtime": 1795046426.3012192,
-    "seen": 1795047686.307434,
-    "ast_hash": "ce8ebc2348dfc404b1f45eb5b64a5283",
+    "mtime": 1795052642.6174572,
+    "seen": 1795054106.981648,
+    "ast_hash": "b9bd95387bde809ec1b2b0535a0cf877",
     "semantic_hash": ""
   },
   "deployment-owners.json": {
@@ -7309,9 +7309,39 @@
     "semantic_hash": ""
   },
   "docs/audit/production-ready-goal-20261119.md": {
-    "mtime": 1795047586.377496,
-    "seen": 1795047686.324435,
-    "ast_hash": "ee2b33d45068f41f113562d88885c399",
+    "mtime": 1795054045.0677283,
+    "seen": 1795054107.003768,
+    "ast_hash": "16bc32411fabc812acc9621e24eb85d1",
+    "semantic_hash": ""
+  },
+  "docs/audit/pms-operator-network-20261119.json": {
+    "mtime": 1795053987.6781793,
+    "seen": 1795054106.982047,
+    "ast_hash": "4ea8689dff95f3392e10f7a043e4519e",
+    "semantic_hash": ""
+  },
+  "docs/audit/pms-operator-network-bindings-20261119.json": {
+    "mtime": 1795053987.6800463,
+    "seen": 1795054106.982049,
+    "ast_hash": "833319fd1ffd44d52c2e5605fcb335aa",
+    "semantic_hash": ""
+  },
+  "services/research-management/policy-management/src/policy_management/operator_network.py": {
+    "mtime": 1795053425.7076044,
+    "seen": 1795054106.997205,
+    "ast_hash": "117400f8a0e849db739cb9c21ebf8079",
+    "semantic_hash": ""
+  },
+  "services/research-management/policy-management/tests/test_operator_network.py": {
+    "mtime": 1795053529.7970097,
+    "seen": 1795054106.997622,
+    "ast_hash": "c6c6d1736f6042309c6311bf732ebd41",
+    "semantic_hash": ""
+  },
+  "docs/audit/pms-operator-network-20261119.md": {
+    "mtime": 1795054045.0661893,
+    "seen": 1795054107.003746,
+    "ast_hash": "b5fa6d3a8dbfd8b719f10074829f3a41",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {

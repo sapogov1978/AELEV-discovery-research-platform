@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "base_source": "1325a008811aaa97a125245b98d9784a7708ba2b",
+  "raw_report_sha256": "8e6a9d3ea117baea6dafa21e66347d6d7a150103c5a685d20b51b48046095f13",
+  "qualifier_sha256": "a86300900802740dcef12f03f71625be04a7d7414b40f7078f4c193138898738",
+  "source_files": {
+    "services/research-management/policy-management/deployment/compose.operator-network.yml": "be1239541698204b3204e551161bb0aeb8e70103da9b7bd73dc4b7e7d25a38cf",
+    "services/research-management/policy-management/src/policy_management/operator_network.py": "a1ccb0acc4c9cb985f27b808ba029861cd7b86651016e66be7db297c11ad1121",
+    "services/research-management/policy-management/tests/test_operator_network.py": "07e17cdd49c30c42916ab777c621c0acfb763674bcefc58087d470dab7bc3c2e",
+    "services/research-management/policy-management/ui/api-proxy.conf": "72220c2e31b4b61a87fef87e11f1377a0bf6e7012fe8c0993beb1c2a0827e093",
+    "services/research-management/policy-management/.env.example": "6bfbc52e1eb1e64aa414de8be19d48a65b04d8d6cce04f6b2c9230f58595ca35",
+    "services/research-management/policy-management/Dockerfile": "87bce90bac818d0ea8b3ce8d25ca607348e5a5bc90dc2f5d299e2b329dd57638",
+    "services/research-management/policy-management/alembic/env.py": "9a14ca3ebf3b5b2deb2607304c8e34e0dcb02312e72147713abc1dd6e42d9f67",
+    "services/research-management/policy-management/alembic/versions/20261012_0001_initial.py": "e3426048cb97b05f0b830dbaafb3ed3ed0670cb9f78808c2b9addf346c937338",
+    "services/research-management/policy-management/alembic/versions/20261012_0002_localization_retries.py": "c20d47f8ef2b4ad22e0a66a009e166b36d59b7add65624767a78bfbfa3c59f88",
+    "services/research-management/policy-management/alembic/versions/20261013_0003_policy_version_crud.py": "b2edf8e3e8f19d4824f5d565f886190537805538dd53f2a542e1cc6859a374a4",
+    "services/research-management/policy-management/alembic/versions/20261013_0004_singleton_policy.py": "00a13f763b122ece37836a3790c55c1bb10c87fd30026fa07db5cee4d67ed9dd",
+    "services/research-management/policy-management/alembic/versions/20261013_0005_symmetric_topic_declaration.py": "fb094674878a73305a6272097a7f348aa492d9e011c0b9868ae27dc242029e88",
+    "services/research-management/policy-management/alembic/versions/20261013_0006_translation_execution_duration.py": "31c10769d7bc0cf475ac087a2561235255d795dd6b823a786cd21336bfde5db6",
+    "services/research-management/policy-management/alembic/versions/20261014_0007_target_actions_contract.py": "b46b7ac3bad964c1bd91c3b48be0d2b375d35a9de1fdcea177c16bb4d72ed7cc",
+    "services/research-management/policy-management/compose.yml": "45aee75d268903732d6e39de195244e748d9219436c1cddec59072aec0aefcef",
+    "services/research-management/policy-management/contracts/policy-management-v3.json": "9920b14f9c0cc0291f4e82909eb769be93ff2bb3dddd94e2302006de806ae162",
+    "services/research-management/policy-management/contracts/policy-management-v4.json": "a19e69bcf08a9e33b22fd9ffb07f0ede417472461f1be0a3f239e6d81bcc3b7c",
+    "services/research-management/policy-management/deployment/compose.database-network.yml": "3672c6545fd96eb087eebb3d5f2d77e92be25a2aa1c1be9b5f99dfe9d64c0425",
+    "services/research-management/policy-management/deployment/compose.kafka-network.yml": "feaaf61c339d9de3852db8eb1a833d7b0ffdb3664f1487e0667e8a3aa6062914",
+    "services/research-management/policy-management/deployment/prepare_database_client_identity.py": "3ad0e9a68f4a803e0817f06d31bc49e4cb5445ff0556f13250a4b01887512b8d",
+    "services/research-management/policy-management/deployment/prepare_kafka_identity.py": "1a265f96d80e03e66fedca57bc47e8fff7b5d08ca1151ae1e091a651f7b8716c",
+    "services/research-management/policy-management/observability/dashboard.json": "1a121b868fcfe3b471618534d9e040693e8b7987cc4c230d815a4ad7714e4354",
+    "services/research-management/policy-management/observability/prometheus.yml": "ede85240719bce22dc9ed848dabb74bb511e2c802a44d2fa51260d819e41ad62",
+    "services/research-management/policy-management/observability/rules.yml": "3d264ecbe32430cfdc34c6aa637d19c352303749292768c5b64af5ad6ef54721",
+    "services/research-management/policy-management/observability/sender.local.json": "ed36f95c46df9187b6724dde19dc78b72cabb42051448af2d5b2223bccf46457",
+    "services/research-management/policy-management/poetry.lock": "f6bbe4b73f23d30807ed2c845a1e8226d873f16614c13ad3dc02d9baaaf8bcdd",
+    "services/research-management/policy-management/pyproject.toml": "8390b709403b3865e4129dea4291615a397431d468668e6c9fe30ebf35db5286",
+    "services/research-management/policy-management/src/policy_management/__init__.py": "23ba28e768fc6e3e78e5b4fa9b09051f18da64b704c56f0440ab5b153505642a",
+    "services/research-management/policy-management/src/policy_management/api.py": "e0baeb4e8a6e9d5b1ddd73e60dbf598bca1dbd7bad87b0ae7cab4ec47fac6af8",
+    "services/research-management/policy-management/src/policy_management/auth.py": "7cc68e942bca79a7407ce62a0cfa17e2993c013e7013237ee65aada439fc3019",
+    "services/research-management/policy-management/src/policy_management/contracts.py": "29ca184a3c4bdf6bc6c0b302dc9ca51985f22827c133a445159804bd96864434",
+    "services/research-management/policy-management/src/policy_management/dashboard_publisher.py": "e42dcb8412a3f1c140c7905757b63cd6139da492667910143fb5601a3143e5d3",
+    "services/research-management/policy-management/src/policy_management/documentation.py": "cc8e3c6576827e42f589cdf840d2befac8f2521a1b5d8de6e53331b08b2574e3",
+    "services/research-management/policy-management/src/policy_management/domain.py": "227cd0346390601f3614300224f3e051afb55715ebee6a633dcdb4b0bf289193",
+    "services/research-management/policy-management/src/policy_management/environment.py": "c330ff2e267c437e7f3a446e8b6696d798cd50a171ac6d0329cf593b4a7309cd",
+    "services/research-management/policy-management/src/policy_management/evidence_recovery.py": "ced10ca69fca9707bb505a9156f8c861c7302013f52223d093fb1ca298f86cd9",
+    "services/research-management/policy-management/src/policy_management/heartbeat.py": "5e5e09908374c5b1b0dc936a9e8f35319b8ba655b55d426bc093843eb5fd1e8e",
+    "services/research-management/policy-management/src/policy_management/local_health.py": "62154639ec6b99b2e72d71f3b893a33c88fcbde0303fa89555b66eff5d07b38a",
+    "services/research-management/policy-management/src/policy_management/migration.py": "385a8e5733d3f5cf3d44263707a394080f1bb67cc9f9ca3d6a2523e2104664ea",
+    "services/research-management/policy-management/src/policy_management/observability.py": "f2289b85a1d89f13553f49dfc1baf297c031f92f8d6c6f48e22f6c530d1c3ab6",
+    "services/research-management/policy-management/src/policy_management/oidc_provision.py": "7b3886add66c264f9e3e9dc7e38faf70a0418374ea8cea75e6cebcd0411318df",
+    "services/research-management/policy-management/src/policy_management/repository.py": "8fd01c3497dccf47d125891cff797303ef7acd1f7059010d3e74e71da69cda8d",
+    "services/research-management/policy-management/src/policy_management/restore.py": "f771fb0125b09409b71a00e8fe0bc9bf3a6ff3dcbce4724c8b5efe15f4775e7b",
+    "services/research-management/policy-management/src/policy_management/runtime.py": "80da717c0511ad89ab9f9095454529c9e0a5014b47c9b94a6b2b54b2958fbbeb",
+    "services/research-management/policy-management/src/policy_management/schema_release.py": "4533be6890efdadaad9c5027b79e12ad6b4510ef97b597421b2fad2c2d74716c",
+    "services/research-management/policy-management/src/policy_management/status_publisher.py": "443734cd1d99f505a951775765cb16bc177d32b9c30764aca8116b17bade6b7d",
+    "services/research-management/policy-management/test/compose.database-tls.yml": "a5e5b005d865b1d9f206f41c7e5c3f830299018e1ff47c8d8a38d4eabf49fe30",
+    "services/research-management/policy-management/test/database-network/pg_hba.conf": "1ff0d2186ca2d8d6e0001189db821f6d4d3851814afb40b946825cade7e4a0c8",
+    "services/research-management/policy-management/tests/conftest.py": "5473c04d3654334825b5a59bfd27eb12df8f0a1ec13381d1b1b83b935f3ff779",
+    "services/research-management/policy-management/tests/test_alembic_url.py": "62db14b5aa3614a5b5789fc8b25e6c6425db8e924b6d03468e73e02160dc1e8b",
+    "services/research-management/policy-management/tests/test_api.py": "cf7cefa100fd4334f58a3705c5eda2499709733e928ed898860300e5dabeca2d",
+    "services/research-management/policy-management/tests/test_auth.py": "dcc52093754abb676b419399920f8bf0d9421f034cc5b50c0883e8dab17f8e28",
+    "services/research-management/policy-management/tests/test_contracts.py": "b47b3d6e0893cb460218a864eccc592ee4c6a0124498de211a8f6f5f09d4701d",
+    "services/research-management/policy-management/tests/test_database_transport.py": "88be79f0f0c90067f4870f39abebaab18bb6c7ebaf2de7e75fc29fa997ead7ee",
+    "services/research-management/policy-management/tests/test_domain.py": "c3b3523aaf63fa8c560ac1a49d300a4ea65cb149175c39152cad5485091fae67",
+    "services/research-management/policy-management/tests/test_evidence_recovery.py": "b4098b1c00beb0f847b9429e862751e55fa17c60394a5e44e2184ff4ae732ab8",
+    "services/research-management/policy-management/tests/test_kafka_identity.py": "5a65eba3cf86620465cc646a84d44c124cea26ccb26abb949d38661eba53df7e",
+    "services/research-management/policy-management/tests/test_kafka_integration.py": "3c39d5563f59c6443c2b6081f6ee8d1387e08fec7d44e2b4441d5084385e620f",
+    "services/research-management/policy-management/tests/test_local_health.py": "b8c4cd6dc77bc9428e128bb1b2b8042fb9bc19a67cbc914be9398cdf2d88ff42",
+    "services/research-management/policy-management/tests/test_observability.py": "345e17fd7029145ab5f606404a64beb051f6dab235ceadd4be364d5b1c3e6044",
+    "services/research-management/policy-management/tests/test_oidc_provision.py": "75b7bcb84bdee95b0d79e5b9d5d07a1a868273a1b5b325c7ae368f4e5c9a1df8",
+    "services/research-management/policy-management/tests/test_publisher_health.py": "55df76d1db87ec54605493135cd16e2e6b192262d967193f0067cad08a23bd6b",
+    "services/research-management/policy-management/tests/test_repository_integration.py": "ffbee2435dc30775d8186b9603ff70d2aa3321cb60d44606a3ed20bc999d6386",
+    "services/research-management/policy-management/tests/test_runtime.py": "b4d026428f9a6098af9d66e35516f820cdaf6ac8fbdeddfa4a34eaf3f3af95af",
+    "services/research-management/policy-management/tests/test_status_publisher.py": "727859d0c7ac9423822c519ce4210595c5038ebe601dcd07e3c324d420f19958",
+    "services/research-management/policy-management/ui/Dockerfile": "8a292a427088a5449266f51d9872182141192d454b3105b3b86953f21df29a2a",
+    "services/research-management/policy-management/ui/nginx.conf": "d12293da52e8aba9f7b3139ec931eaf6343f60f47976bb3dd836eb408ef45851",
+    "services/research-management/policy-management/ui/package-lock.json": "4ca8bdff665c06015a1976414a80c63dbf52db5987cc08ea2ad3a6ab9868a97f",
+    "services/research-management/policy-management/ui/package.json": "782a91de2066df4f01aa8addbf10bca8041a6c8c8f8e8ede4441dcac3c4ea57e",
+    "services/research-management/policy-management/ui/tsconfig.json": "83efc1798334967d5a907f26b8cba31fa213f16b5ac0ed5c02fd38e7cf0ceb66"
+  },
+  "native_checks": {
+    "owner_tests": 40,
+    "root_tools_tests": 174,
+    "python": "3.13.7",
+    "architecture": "aarch64",
+    "prometheus_version_observed": "3.13.5"
+  },
+  "test_logs_sha256": {
+    "native-tests-v2.log": "2eb6bd4672278f35d1decda91488706bfb122a4c4f5bd7747fda7d8506c61444",
+    "native-root-tools.log": "19fe08c9bc5ac84e066387c51202b010c6ab433f37dea07f63a1e8f9b47e3bc9"
+  },
+  "compose_scope": {
+    "status": "PASS",
+    "base_compose_byte_identical": true,
+    "changed_roles": {
+      "policy-management-api": [
+        "environment",
+        "group_add",
+        "ports",
+        "volumes"
+      ],
+      "policy-management-status-publisher": [
+        "depends_on",
+        "environment",
+        "volumes"
+      ],
+      "policy-management-telemetry-sender": [
+        "configs",
+        "volumes"
+      ],
+      "policy-management-ui": [
+        "configs",
+        "depends_on",
+        "ports",
+        "volumes"
+      ]
+    },
+    "unchanged_roles": 14,
+    "model_combinations": 4,
+    "existing_mounts_and_environment_preserved": true,
+    "catalog_runtime_ids_changed": false
+  },
+  "outer_preservation": {
+    "other_containers_preserved": 159,
+    "container_id_set_preserved": true,
+    "own_engine_stopped": true,
+    "fields_checked": [
+      "name",
+      "image",
+      "running",
+      "paused",
+      "started_at"
+    ]
+  },
+  "prior_attempts": [
+    {
+      "attempt": "first",
+      "status": "FAIL",
+      "seconds": 17.088,
+      "cleanup": {
+        "baseline_preserved": true,
+        "containers_removed": 1,
+        "networks_removed": 3,
+        "volumes_removed": 0
+      },
+      "report_sha256": "e2ce711051f802294eabf2919f99fb6c04f07c948f553a19dc8389f2e7dfe8c3"
+    },
+    {
+      "attempt": "second",
+      "status": "FAIL",
+      "seconds": 17.787,
+      "cleanup": {
+        "baseline_preserved": true,
+        "containers_removed": 1,
+        "networks_removed": 3,
+        "volumes_removed": 0
+      },
+      "report_sha256": "4f38d180234e97c244cc258eab418a7f9637496be908cad480b234098bc181e8"
+    },
+    {
+      "attempt": "third",
+      "status": "FAIL",
+      "seconds": 22.755,
+      "cleanup": {
+        "baseline_preserved": true,
+        "containers_removed": 2,
+        "networks_removed": 3,
+        "volumes_removed": 0
+      },
+      "report_sha256": "aa12fc4c09975e6d58263b215f93fbb45b0eb290dfb6cc8f95f293e633b54899"
+    },
+    {
+      "attempt": "fourth",
+      "status": "FAIL",
+      "seconds": 22.12,
+      "cleanup": {
+        "baseline_preserved": true,
+        "containers_removed": 2,
+        "networks_removed": 3,
+        "volumes_removed": 0
+      },
+      "report_sha256": "7bbdc86ddeee63cd7746725672e79ad0ebf7a860bbd2b65ea49c844209c5b13b"
+    },
+    {
+      "attempt": "fifth",
+      "status": "FAIL",
+      "seconds": 12.792,
+      "cleanup": {
+        "baseline_preserved": true,
+        "containers_removed": 3,
+        "networks_removed": 3,
+        "volumes_removed": 0
+      },
+      "report_sha256": "141b9c4616725971546449bc2c316ecd8f94f622a0d6e0c63896fd1727691a45"
+    }
+  ],
+  "canonical_runtime_entrypoint_exercised": false,
+  "full_ui_assets_qualified": false,
+  "private_fixture_exported_to_git": false
+}

@@ -19,7 +19,8 @@
     "services/research-management/discovery-scope/deployment/compose.database-network.yml": "ae228de0d2b6ec3cac4973c313e37ab04cae2efe399c82d35ec55b8945649298",
     "services/research-management/policy-management/compose.yml": "45aee75d268903732d6e39de195244e748d9219436c1cddec59072aec0aefcef",
     "services/research-management/policy-management/deployment/compose.database-network.yml": "3672c6545fd96eb087eebb3d5f2d77e92be25a2aa1c1be9b5f99dfe9d64c0425",
-    "services/research-management/policy-management/deployment/compose.kafka-network.yml": "feaaf61c339d9de3852db8eb1a833d7b0ffdb3664f1487e0667e8a3aa6062914"
+    "services/research-management/policy-management/deployment/compose.kafka-network.yml": "feaaf61c339d9de3852db8eb1a833d7b0ffdb3664f1487e0667e8a3aa6062914",
+    "services/research-management/policy-management/deployment/compose.operator-network.yml": "be1239541698204b3204e551161bb0aeb8e70103da9b7bd73dc4b7e7d25a38cf"
   },
   "roles": [
     {
@@ -1744,11 +1745,15 @@
       "credentials_required": true,
       "recipes": [
         "services/research-management/policy-management/compose.yml",
-        "services/research-management/policy-management/deployment/compose.database-network.yml"
+        "services/research-management/policy-management/deployment/compose.database-network.yml",
+        "services/research-management/policy-management/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
         "AELEV_PMS_ALEMBIC_CONFIG",
+        "AELEV_PMS_API_BIND_ADDRESS",
         "AELEV_PMS_API_PUBLIC_PORT",
+        "AELEV_PMS_API_TLS_DIRECTORY_SOURCE",
+        "AELEV_PMS_API_TLS_SECRET_GID",
         "AELEV_PMS_CONTRACT_ROOT",
         "AELEV_PMS_DATABASE_CA_FILE",
         "AELEV_PMS_DATABASE_CLIENT_CERT_FILE",
@@ -2135,10 +2140,14 @@
       "local_state": true,
       "credentials_required": true,
       "recipes": [
-        "services/research-management/policy-management/compose.yml"
+        "services/research-management/policy-management/compose.yml",
+        "services/research-management/policy-management/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
+        "AELEV_PMS_ENVIRONMENT",
         "AELEV_PMS_IMAGE",
+        "AELEV_PMS_OPERATOR_TRUST_DIRECTORY_SOURCE",
+        "AELEV_PMS_PRESENTATION_API_PROBE_URL",
         "AELEV_PMS_PRESENTATION_UI_AUDIENCE",
         "AELEV_PMS_PRESENTATION_UI_CLIENT_ID",
         "AELEV_PMS_PRESENTATION_UI_DESCRIPTION_REVISION",
@@ -2146,6 +2155,7 @@
         "AELEV_PMS_PRESENTATION_UI_INTERVAL_SECONDS",
         "AELEV_PMS_PRESENTATION_UI_MEMORY_LIMIT",
         "AELEV_PMS_PRESENTATION_UI_MODULE_ID",
+        "AELEV_PMS_PRESENTATION_UI_PROBE_URL",
         "AELEV_PMS_PRESENTATION_UI_PUBLIC_URL",
         "AELEV_PMS_PRESENTATION_UI_REALM",
         "AELEV_PMS_PRESENTATION_UI_SECRET_GID",
@@ -2185,9 +2195,11 @@
       "local_state": true,
       "credentials_required": true,
       "recipes": [
-        "services/research-management/policy-management/compose.yml"
+        "services/research-management/policy-management/compose.yml",
+        "services/research-management/policy-management/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
+        "AELEV_PMS_OPERATOR_TRUST_DIRECTORY_SOURCE",
         "AELEV_PMS_TELEMETRY_MEMORY_LIMIT",
         "AELEV_PMS_TELEMETRY_RESTART_POLICY",
         "AELEV_PMS_TELEMETRY_SECRET_GID",
@@ -2312,12 +2324,15 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/research-management/policy-management/compose.yml"
+        "services/research-management/policy-management/compose.yml",
+        "services/research-management/policy-management/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
         "AELEV_PMS_API_PUBLIC_URL",
         "AELEV_PMS_OIDC_ISSUER",
+        "AELEV_PMS_OPERATOR_TRUST_DIRECTORY_SOURCE",
         "AELEV_PMS_PLATFORM_UI_ORIGIN",
+        "AELEV_PMS_UI_BIND_ADDRESS",
         "AELEV_PMS_UI_CONTAINER_PORT",
         "AELEV_PMS_UI_IDENTITY_ORIGIN",
         "AELEV_PMS_UI_IMAGE",

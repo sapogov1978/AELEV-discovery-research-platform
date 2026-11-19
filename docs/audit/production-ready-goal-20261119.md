@@ -47,4 +47,16 @@
 
 Первый блок завершился [native PASS](owner-kafka-workflow-20261119.md): шесть provisioners, две identity-задачи, 21 topic, replay и 12 ACL denials. Это Kafka-фаза пункта 1; весь пункт ещё открыт. Следующая область — остальные inputs/identity/dependencies runtime-ролей, затем полный подготовленный запуск.
 
+## Операторский транспорт PMS
+
+Блок завершился [native component PASS](pms-operator-network-20261119.md): три раздельные сети и опубликованный endpoint, 40 owner/174 tools tests, четыре Compose combinations, 14 соседних ролей сохранены. Полный runtime, canonical API entrypoint, artifact admission и успешная доставка метрик не подтверждаются этим компонентным сценарием; параметры полного owner workflow остаются следующим уровнем проверки. Следующий history-first scope — операторский transport следующего владельца, без повторной реализации SQL/Kafka/SPIRE.
+
+Первый native сетевой проход выявил IP-SAN конфликт Nginx 1.29.0. Вариант 2 сохраняет выбранный IP endpoint, но требует отдельно объявленный DNS SAN для upstream verification; он передаётся также Prometheus. [Официальное основание и границы](../../services/research-management/policy-management/SPEC.md#независимый-операторский-транспорт), прогноз дополнения — 15–20 минут. Два более ранних FAIL оснастки (права временных каталогов и strict CA keyUsage) сохранены отдельно; они не являются вариантами продуктовой архитектуры.
+
+До изменения проверены CHANGELOG и histories API/UI/status/telemetry в DRP до `1325a00`, исходный PMS `98e6d00`, действующие SPIRE bootstrap и certificate lifecycle. SPIRE/SQL/Kafka уже реализованы и не переписываются. Найден отдельный пробел: HTTP-only API и фиксированные Docker aliases UI/probes/scrape.
+
+План, объявленный до реализации: 90–120 минут на согласованный owner-local HTTPS listener, UI upstream verification, exact routed probes, scrape configuration и checks. [SPEC](../../services/research-management/policy-management/SPEC.md#независимый-операторский-транспорт) содержит официальные ссылки Uvicorn 0.35.0/Nginx/Prometheus/Python/Compose и совместные границы. Внутренние основания — ADR-0015, существующие probe, PKI lifecycle и owner contracts.
+
+Первая проверка scope исключила переиспользование private Kafka/SQL keys, новое PKI issuance, автоматический restart/RESUME и обязательное соседство proxy. Выбран явный network profile с отдельным API certificate directory и public CA inputs; local limited profile сохранён. Новый server leaf требует существующего lifecycle gate и адресного rolling restart, без ложного обещания hot reload. Сначала transport/negative/replay и полное сравнение Compose; затем native listener/UI/scrape qualification. Функциональный E2E, постоянные identities, исходные release gates и оставшиеся владельцы остаются отдельными результатами.
+
 Статус шести результатов: открыты. Выполненный ограниченный блок имеет собственный evidence report; наличие этой карты не объявляет общую приёмку завершённой.

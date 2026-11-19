@@ -1,5 +1,13 @@
 # История policy-management
 
+- 2026-11-19: транспортный блок завершился [native component PASS](../../../docs/audit/pms-operator-network-20261119.md): 40 owner tests, три отдельные сети, проверяемый Nginx upstream, честные probes и scrape при намеренно недоступной SQL. API constructor/source и Nginx config квалифицированы отдельно от canonical full runtime, новых image assets, OIDC login и положительной SQL/telemetry приёмки. Существующие очереди, identities и рабочие контейнеры не переключались.
+
+- 2026-11-19: после сверки fingerprint history (`6910fda`, `fa59d75`) PMS probes целиком используют явный opener без environment proxy/redirect; прежний `urlopen` удалён вместе с единственным PMS B310 baseline entry. Новое исключение не добавляется. Scheme ограничен HTTP limited local либо HTTPS с CA; прогноз до коррекции — 5–10 минут с regressions и pinned Bandit. Основание — официальный `urllib.request` handler contract.
+
+- 2026-11-19: native Nginx 1.29.0 выявил IP-SAN конфликт первоначального renderer. Вариант 2 требует явный DNS identity при IP origin, передаёт его Nginx/Prometheus и сохраняет endpoint. Основание — официальный source `X509_check_host`; прогноз дополнения 15–20 минут с отрицательными TLS checks. Verification и стек сохраняются.
+
+- 2026-11-19: после сверки DRP до `1325a00` и исходного PMS `98e6d00` добавляется явный operator-network profile: HTTPS API, отдельная server identity, проверяемые UI upstream/status probes/scrape по published endpoints. Limited local UI совместим, вне local API требует TLS. Стек, OIDC, Kafka/SQL private keys и telemetry remote_write сохраняются. Public config renderer не выдаёт identities и не перезаписывает адреса при replay. Предварительно разобраны credential/renewal/placement конфликты; прогноз до реализации — 90–120 минут с transport/native/Compose проверками, их результат фиксируется отдельно.
+
 - 2026-11-19: Первый native общий trial после успешных admin/runtime preparers воспроизвёл invalid зависимость unprofiled роли от выключенного `provision`. Вариант 3 сохраняет явный workflow DAG и убирает только новые автоматические `depends_on` из Kafka overlay, по уже действующему SQL pattern. Прогноз — 10–15 минут с default-model/native проверкой; SDK и рабочие роли не переписываются.
 
 - 2026-11-19: Явный Kafka identity profile использует owner-local offline bootstrap раздельных admin/runtime томов UID `10001`, сохраняя ключи `0600`, marker/replay и закрытый отказ на drift/частичное состояние. Native OS preflight доказал несовместимость root-owned source keys и nonroot runtime до реализации. Прогноз — 30–45 минут с проверками; source workspace/SQL/stack и base quickstart сохраняются.

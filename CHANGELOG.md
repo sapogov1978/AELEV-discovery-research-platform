@@ -2,6 +2,10 @@
 
 ## 2026-11-19 — Six-part production-ready goal
 
+- [PMS operator transport](docs/audit/pms-operator-network-20261119.md) получил native component PASS: три отдельные сети/published endpoint, реальные HTTPS proxy/probes/scrape, отказы на неверные CA/identity, честный `UNKNOWN`/503/down при недоступной SQL, восстановление маршрута. 40 owner и 174 tools tests прошли; 14 соседних ролей и все 88 catalog IDs сохранены, B310 уменьшен на один. Свой Engine/watchdog остановлены, 159 остальных контейнеров неизменны. Raw evidence сохраняет отсутствие image/full-runtime/SQL/OIDC/full-telemetry/E2E admission; верхнеуровневая цель открыта.
+
+- После сверки прежних API/SPIRE/SQL/Kafka работ начинается ограниченный PMS operator-network блок пункта 1: Uvicorn HTTPS, UI upstream с CA/hostname, точные HTTPS probes/scrape. Явный overlay сохраняет limited local compatibility, private Kafka/SQL identities и telemetry delivery. [План и официальные основания](docs/audit/production-ready-goal-20261119.md#операторский-транспорт-pms), прогноз — 90–120 минут. Полный runtime и остальные пять владельцев этим изменением ещё не подтверждены.
+
 - Общий native Kafka owner workflow завершился PASS за 171.096 с: шесть canonical provisioners, две offline identity-задачи, 21 topic, неизменные IDs/config и восемь task receipts при replay, 12 настоящих ACL denials и отказ на env drift. 174 tools/13 PMS identity tests, 475-file pinned Bandit без расширения baseline, style/types/links/secrets прошли. [Точный отчёт и bindings](docs/audit/owner-kafka-workflow-20261119.md) сохраняют full-runtime/release/E2E flags false; Kafka-фаза пункта 1 закрыта, вся цель ещё не достигнута.
 
 - Закрытые evidence экспортированы до удаления трёх native fixture roots; свой Engine/watchdog остановлены. Внутри восстановлены 0 containers/0 volumes/3 стандартные networks, все 159 остальных внешних контейнеров сохранили прежние image/name/states/StartedAt. Shared Docker, рабочие очереди и данные не переключались.

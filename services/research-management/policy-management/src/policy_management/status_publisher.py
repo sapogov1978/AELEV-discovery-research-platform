@@ -4,9 +4,13 @@ from __future__ import annotations
 
 import json
 import os
+import ssl
 import urllib.request
+from urllib.parse import urlsplit
 
 from aelev_platform_ui_client import Settings, aggregate, observe, run
+
+from policy_management.operator_network import https_origin
 
 PREFIX = "AELEV_PMS_PRESENTATION_"
 COMPONENTS = {
@@ -52,8 +56,28 @@ def description(cfg: Settings) -> bytes:
     ).encode()
 
 
-def _http_state(url: str, expected: bytes, timeout: int) -> str:
-    with urllib.request.urlopen(url, timeout=timeout) as response:
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *_args: object, **_kwargs: object) -> None:
+        raise ValueError("PMS_PROBE_REDIRECT_REFUSED")
+
+
+def _http_state(
+    url: str, expected: bytes, timeout: int, *, ca_file: str | None = None
+) -> str:
+    if urlsplit(url).scheme != ("http" if ca_file is None else "https"):
+        raise ValueError("PMS_PROBE_SCHEME_INVALID")
+    handlers: list[urllib.request.BaseHandler] = [
+        urllib.request.ProxyHandler({}),
+        _NoRedirect(),
+    ]
+    if ca_file is not None:
+        handlers.append(
+            urllib.request.HTTPSHandler(
+                context=ssl.create_default_context(cafile=ca_file)
+            )
+        )
+    opener = urllib.request.build_opener(*handlers)
+    with opener.open(url, timeout=timeout) as response:
         body = response.read(1025)
         return (
             "ONLINE"
@@ -62,21 +86,38 @@ def _http_state(url: str, expected: bytes, timeout: int) -> str:
         )
 
 
+def _probe_state(component: str, path: str, expected: bytes, timeout: int) -> str:
+    prefix = PREFIX + component + "_PROBE_"
+    url = os.environ.get(prefix + "URL", "").strip()
+    ca_file = os.environ.get(prefix + "CA_FILE", "").strip()
+    if not url and not ca_file:
+        if os.environ.get("AELEV_PMS_ENVIRONMENT", "local") != "local":
+            raise ValueError("PMS_PROBE_HTTPS_REQUIRED")
+        legacy = f"http://policy-management-{component.lower()}:8080{path}"
+        return _http_state(legacy, expected, timeout)
+    if not url.endswith(path) or not ca_file:
+        raise ValueError("PMS_PROBE_HTTPS_REQUIRED")
+    origin, _ = https_origin(url[: -len(path)])
+    return _http_state(origin + path, expected, timeout, ca_file=ca_file)
+
+
 def probe(cfg: Settings) -> tuple[str, list[dict[str, str]]]:
-    """Probe only owner-private local endpoints without Docker discovery."""
+    """Observe explicit verified endpoints, or the limited local profile."""
     observations = [
         observe(
             "api-storage",
-            lambda: _http_state(
-                "http://policy-management-api:8080/readyz",
+            lambda: _probe_state(
+                "API",
+                "/readyz",
                 b'{"status":"ready"}',
                 cfg.timeout,
             ),
         ),
         observe(
             "ui",
-            lambda: _http_state(
-                "http://policy-management-ui:8080/healthz",
+            lambda: _probe_state(
+                "UI",
+                "/healthz",
                 b'{"status":"ok"}',
                 cfg.timeout,
             ),

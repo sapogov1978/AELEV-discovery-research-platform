@@ -20,6 +20,7 @@ RUN apk upgrade --no-cache
 ARG VITE_KEYCLOAK_ORIGIN
 ARG VITE_PLATFORM_UI_ORIGIN
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY api-proxy.conf /etc/aelev/policy-management-api-proxy.conf
 RUN keycloak_authority="${VITE_KEYCLOAK_ORIGIN#https://}" \
     && platform_authority="${VITE_PLATFORM_UI_ORIGIN#https://}" \
     && test "${keycloak_authority}" != "${VITE_KEYCLOAK_ORIGIN}" \
