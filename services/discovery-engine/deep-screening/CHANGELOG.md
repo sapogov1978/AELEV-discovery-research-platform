@@ -1,5 +1,9 @@
 # История Deep Screening
 
+- 2026-11-19: [HTTP/host green phase](../../../docs/audit/deep-http-parity-20261119.md): 224 passed / 49 opt-in SQL skipped, полные Pyright/Ruff PASS; все 32 legacy wire cases совпадают. Собственная SQL readiness, body bounds/deadline и actual TLS loading проверены; девять новых lock packages не изменили прежние версии. Ошибка пути двух generated patches исправлена с проверкой восстановления primary tracked source. Native transport/SQL/security/release остаются открытыми.
+
+- 2026-11-19: начинается согласованный ASGI HTTP scope (60–90 минут): 32 legacy wire captures предшествуют server edits; bounded 1 MiB/10s body, actual SQL readiness, отдельный API key `0600` и HTTPS вне explicit local. Framework pins совпадают с Scope; storage/research/reconciliation semantics и очереди сохраняются. [План и официальные основания](../../../docs/audit/scope-deep-asgi-plan-20261119.md); зелёная/native фазы ещё не заявлены.
+
 - 2026-11-19: Runtime и topic-provisioner получают уже объявленную собственную secret group при сохранённых UID `10001`, mounts/networks и commands. Native preflight сначала воспроизвёл unreadable root-owned `0640`; группа разрешает только предусмотренное чтение. Прогноз общего handoff блока — 30–45 минут; SQL bootstrap и данные сохраняются.
 
 - 2026-11-18: мигратор использует только `deep-screening-database`, без унаследованной events/data network dependency. Сети рабочих ролей сохраняются; пакетная проверка шести canonical migrators выявила зависимость до правки. Регрессия реальным Compose сначала упала на прежней модели. Прогноз общего исправления — 15–20 минут с native repeat; интерфейс и схема БД прежние.

@@ -3,18 +3,20 @@
 from __future__ import annotations
 
 import json
+import socket
 import threading
+import time
 from collections.abc import Generator
 from contextlib import contextmanager
 from http.client import HTTPConnection
-from http.server import ThreadingHTTPServer
 from typing import Any
 from urllib.parse import quote
 
+import uvicorn
 from sqlalchemy import text
 from test_compute_reconciliation import command, held
 
-from deep_screening.api import Handler
+from deep_screening.api import create_app
 from deep_screening.auth import OperatorIdentity
 from deep_screening.storage import Repository
 
@@ -33,24 +35,35 @@ class TestAuthenticator:
 
 @contextmanager
 def server(owned: Repository) -> Generator[int]:
-    class LocalHandler(Handler):
-        repository = owned
-        authenticator = TestAuthenticator()
-
-        def log_message(self, format: str, *args: object) -> None:
-            pass
-
-    instance = ThreadingHTTPServer(("127.0.0.1", 0), LocalHandler)
+    listener = socket.socket()
+    listener.bind(("127.0.0.1", 0))
+    instance = uvicorn.Server(
+        uvicorn.Config(
+            create_app(owned, TestAuthenticator()),
+            host="127.0.0.1",
+            port=0,
+            log_config=None,
+            access_log=False,
+            lifespan="off",
+        )
+    )
     thread = threading.Thread(
-        target=instance.serve_forever, kwargs={"poll_interval": 0.01}, daemon=True
+        target=instance.run, kwargs={"sockets": [listener]}, daemon=True
     )
     thread.start()
     try:
-        yield instance.server_port
+        deadline = time.monotonic() + 5
+        while (
+            not instance.started and thread.is_alive() and time.monotonic() < deadline
+        ):
+            time.sleep(0.01)
+        assert instance.started, "ASGI HTTP fixture did not start"
+        yield listener.getsockname()[1]
     finally:
-        instance.shutdown()
-        instance.server_close()
+        instance.should_exit = True
         thread.join(timeout=5)
+        listener.close()
+        assert not thread.is_alive()
 
 
 def call(

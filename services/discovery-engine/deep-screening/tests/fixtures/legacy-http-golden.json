@@ -1,0 +1,607 @@
+{
+  "source_parent": "834ff78",
+  "unit_fixtures_only": true,
+  "legacy_api_sha256": "0865b8521d5e6d37b2141bf8c337e4fd20d9dcd5425e74581ac7b2bf8490b550",
+  "cases": [
+    {
+      "name": "/healthz",
+      "method": "GET",
+      "path": "/healthz",
+      "body": null,
+      "headers": {
+        "Authorization": "Bearer valid"
+      },
+      "admitted": true,
+      "expected": {
+        "status": 200,
+        "body": "eyJzdGF0dXMiOiJvayJ9",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    },
+    {
+      "name": "/readyz",
+      "method": "GET",
+      "path": "/readyz",
+      "body": null,
+      "headers": {
+        "Authorization": "Bearer valid"
+      },
+      "admitted": true,
+      "expected": {
+        "status": 200,
+        "body": "eyJzdGF0dXMiOiJyZWFkeSJ9",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    },
+    {
+      "name": "/overview",
+      "method": "GET",
+      "path": "/overview",
+      "body": null,
+      "headers": {
+        "Authorization": "Bearer valid"
+      },
+      "admitted": true,
+      "expected": {
+        "status": 200,
+        "body": "eyJzY2hlbWFfdmVyc2lvbiI6MSwib3duZXIiOiJkZWVwLXNjcmVlbmluZyIsInNuYXBzaG90X2F0IjoiMjAyNi0xMS0xOVQwMDowMDowMFoiLCJwcm9kdWN0X3N0YXRlIjoiT1BFUkFUSU9OQUwiLCJwcm9jZXNzaW5nIjp7InN0YXRlIjoiVU5BVkFJTEFCTEUiLCJyZXF1ZXN0ZWQiOmZhbHNlLCJjb21tYW5kX2F2YWlsYWJsZSI6ZmFsc2UsImJsb2NrZXIiOiJEU1NfTU9ERUxfTk9UX0NPTkZJR1VSRUQiLCJyZXZpc2lvbiI6Mn0sImlucHV0Ijp7ImNvbnRyYWN0cyI6WyJBZHZhbmNlU2NyZWVuaW5nU2l0ZUFjY2VwdGVkIiwiVXNlclJlc2VhcmNoVGFyZ2V0QWRtaXR0ZWRWMiJdLCJzY29wZV9tb2RlIjoiSU5URVJORVQiLCJzY29wZV9yZXZpc2lvbiI6MSwicXVldWVfZGVwdGgiOjMsInJlY2VpdmVkIjo0LCJ1c2VyX2xpc3RfZG9tYWlucyI6MCwiYWN0aXZlIjowLCJyZXZpZXciOjEsImVucmljaG1lbnRfcGVuZGluZyI6MCwidGVjaG5pY2FsX2ZhaWx1cmVzIjowLCJjb25uZWN0ZWQiOnRydWUsImVycm9yIjoiIiwiaXRlbXMiOltdfSwic3VyZmFjZSI6eyJzZW5zb3JfY2FuZGlkYXRlcyI6MSwic3VpdGFibGUiOjEsInVuc3VpdGFibGUiOjAsInNlY3Rpb25zIjowLCJwYWdlcyI6MCwicGFja2FnZXMiOjB9LCJhY3Rpdml0eSI6eyJjb21wbGV0ZWRfbGFzdF9ob3VyIjowLCJjb21wbGV0ZWRfbGFzdF8yNF9ob3VycyI6MCwib2JzZXJ2ZWRfYXQiOiIyMDI2LTExLTE5VDAwOjAwOjAwWiJ9LCJtb2RlbCI6eyJjb21wdXRlX21vZGUiOiJPUEFRVUVfUFJPVklERVIiLCJzdGF0ZSI6Ik5PVF9DT05GSUdVUkVEIiwiYmxvY2tlciI6IkRTU19NT0RFTF9OT1RfQ09ORklHVVJFRCIsInJlbGVhc2VfZGlnZXN0IjpudWxsLCJjYXBhYmlsaXRpZXMiOlsiSU5GRVJFTkNFIl0sIm9ic2VydmVkX2F0IjpudWxsfSwiZ2F0ZXMiOlt7ImlkIjoiZHVyYWJsZS1pbnB1dC1jb25zdW1lciIsInN0YXRlIjoiT05MSU5FIiwicmVhc29uIjoiIn0seyJpZCI6Im1vZGVsLWNvbm5lY3RvciIsInN0YXRlIjoiQkxPQ0tFRCIsInJlYXNvbiI6IkRTU19NT0RFTF9OT1RfQ09ORklHVVJFRCJ9LHsiaWQiOiJzdXJmYWNlLXBhY2thZ2UtY29udHJhY3QiLCJzdGF0ZSI6Ik9OTElORSIsInJlYXNvbiI6IiJ9XX0=",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    },
+    {
+      "name": "/surfaces",
+      "method": "GET",
+      "path": "/surfaces",
+      "body": null,
+      "headers": {
+        "Authorization": "Bearer valid"
+      },
+      "admitted": true,
+      "expected": {
+        "status": 200,
+        "body": "eyJvd25lciI6ImRlZXAtc2NyZWVuaW5nIiwic25hcHNob3RfYXQiOiIyMDI2LTExLTE5VDAwOjAwOjAwWiIsIml0ZW1zIjpbXSwidG90YWwiOjAsImNvdmVyYWdlX2tub3duIjowLCJjb3ZlcmFnZV91bmtub3duIjowfQ==",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    },
+    {
+      "name": "/model/status",
+      "method": "GET",
+      "path": "/model/status",
+      "body": null,
+      "headers": {
+        "Authorization": "Bearer valid"
+      },
+      "admitted": true,
+      "expected": {
+        "status": 200,
+        "body": "eyJvd25lciI6ImRlZXAtc2NyZWVuaW5nIiwiY29tcHV0ZV9tb2RlIjoiT1BBUVVFX1BST1ZJREVSIiwic3RhdGUiOiJOT1RfQ09ORklHVVJFRCIsImJsb2NrZXIiOiJEU1NfTU9ERUxfTk9UX0NPTkZJR1VSRUQiLCJyZWxlYXNlX2RpZ2VzdCI6bnVsbCwiY2FwYWJpbGl0aWVzIjpbIklORkVSRU5DRSJdLCJvYnNlcnZlZF9hdCI6bnVsbCwicGxhY2VtZW50IjoiU0VQQVJBVEVfQ09NUFVURV9NT0RVTEUiLCJwcm9jZXNzaW5nX2FjdGl2ZSI6ZmFsc2V9",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    },
+    {
+      "name": "/internal/modelz",
+      "method": "GET",
+      "path": "/internal/modelz",
+      "body": null,
+      "headers": {
+        "Authorization": "Bearer valid"
+      },
+      "admitted": true,
+      "expected": {
+        "status": 200,
+        "body": "eyJvd25lciI6ImRlZXAtc2NyZWVuaW5nIiwic3RhdGUiOiJPRkZMSU5FIn0=",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    },
+    {
+      "name": "/metrics",
+      "method": "GET",
+      "path": "/metrics",
+      "body": null,
+      "headers": {
+        "Authorization": "Bearer valid"
+      },
+      "admitted": true,
+      "expected": {
+        "status": 200,
+        "body": "IyBIRUxQIGFlbGV2X2RlZXBfc2NyZWVuaW5nX2J1aWxkX2luZm8gU3RhdGljIGJ1aWxkIGlkZW50aXR5LgojIFRZUEUgYWVsZXZfZGVlcF9zY3JlZW5pbmdfYnVpbGRfaW5mbyBnYXVnZQphZWxldl9kZWVwX3NjcmVlbmluZ19idWlsZF9pbmZve293bmVyPSJkZWVwLXNjcmVlbmluZyIsc3RhdGU9Ik9QRVJBVElPTkFMIn0gMQojIEhFTFAgYWVsZXZfZGVlcF9zY3JlZW5pbmdfcHJvY2Vzc2luZ19hY3RpdmUgV2hldGhlciBkb21haW4gcHJvY2Vzc2luZyBpcyBhY3RpdmUuCiMgVFlQRSBhZWxldl9kZWVwX3NjcmVlbmluZ19wcm9jZXNzaW5nX2FjdGl2ZSBnYXVnZQphZWxldl9kZWVwX3NjcmVlbmluZ19wcm9jZXNzaW5nX2FjdGl2ZSAwCiMgSEVMUCBhZWxldl9kZWVwX3NjcmVlbmluZ19tb2RlbF9yZWFkeSBXaGV0aGVyIHRoZSBjb25uZWN0ZWQgbW9kZWwgbW9kdWxlIGlzIHJlYWR5LgojIFRZUEUgYWVsZXZfZGVlcF9zY3JlZW5pbmdfbW9kZWxfcmVhZHkgZ2F1Z2UKYWVsZXZfZGVlcF9zY3JlZW5pbmdfbW9kZWxfcmVhZHkgMAojIEhFTFAgYWVsZXZfZGVlcF9zY3JlZW5pbmdfcXVldWVfZGVwdGggQWNjZXB0ZWQgc2l0ZXMgd2FpdGluZyBmb3Igd29yay4KIyBUWVBFIGFlbGV2X2RlZXBfc2NyZWVuaW5nX3F1ZXVlX2RlcHRoIGdhdWdlCmFlbGV2X2RlZXBfc2NyZWVuaW5nX3F1ZXVlX2RlcHRoIDMKIyBIRUxQIGFlbGV2X2RlZXBfc2NyZWVuaW5nX2VucmljaG1lbnRfcGVuZGluZyBEb21haW5zIGF3YWl0aW5nIG1vZGVsIGVucmljaG1lbnQuCiMgVFlQRSBhZWxldl9kZWVwX3NjcmVlbmluZ19lbnJpY2htZW50X3BlbmRpbmcgZ2F1Z2UKYWVsZXZfZGVlcF9zY3JlZW5pbmdfZW5yaWNobWVudF9wZW5kaW5nIDAKIyBIRUxQIGFlbGV2X2RlZXBfc2NyZWVuaW5nX3N1cmZhY2VfbG9jYXRpb25zIEN1cnJlbnQgZGlzY292ZXJlZCBzdXJmYWNlIGxvY2F0aW9ucy4KIyBUWVBFIGFlbGV2X2RlZXBfc2NyZWVuaW5nX3N1cmZhY2VfbG9jYXRpb25zIGdhdWdlCmFlbGV2X2RlZXBfc2NyZWVuaW5nX3N1cmZhY2VfbG9jYXRpb25zIDAKIyBIRUxQIGFlbGV2X2RlZXBfc2NyZWVuaW5nX3N1cmZhY2Vfc2VjdGlvbnMgQ3VycmVudCBkaXNjb3ZlcmVkIHNlY3Rpb25zLgojIFRZUEUgYWVsZXZfZGVlcF9zY3JlZW5pbmdfc3VyZmFjZV9zZWN0aW9ucyBnYXVnZQphZWxldl9kZWVwX3NjcmVlbmluZ19zdXJmYWNlX3NlY3Rpb25zIDAKIyBIRUxQIGFlbGV2X2RlZXBfc2NyZWVuaW5nX3N1cmZhY2VfcGFnZXMgQ3VycmVudCBkaXNjb3ZlcmVkIHBhZ2VzLgojIFRZUEUgYWVsZXZfZGVlcF9zY3JlZW5pbmdfc3VyZmFjZV9wYWdlcyBnYXVnZQphZWxldl9kZWVwX3NjcmVlbmluZ19zdXJmYWNlX3BhZ2VzIDAKIyBIRUxQIGFlbGV2X2RlZXBfc2NyZWVuaW5nX3N1cmZhY2VfcGFja2FnZXNfdG90YWwgQ3JlYXRlZCBzZW5zb3Igc3VyZmFjZSBwYWNrYWdlcy4KIyBUWVBFIGFlbGV2X2RlZXBfc2NyZWVuaW5nX3N1cmZhY2VfcGFja2FnZXNfdG90YWwgY291bnRlcgphZWxldl9kZWVwX3NjcmVlbmluZ19zdXJmYWNlX3BhY2thZ2VzX3RvdGFsIDAK",
+        "headers": {
+          "content-type": "text/plain; version=0.0.4",
+          "cache-control": "no-store"
+        }
+      }
+    },
+    {
+      "name": "/missing",
+      "method": "GET",
+      "path": "/missing",
+      "body": null,
+      "headers": {
+        "Authorization": "Bearer valid"
+      },
+      "admitted": true,
+      "expected": {
+        "status": 404,
+        "body": "eyJkZXRhaWwiOiJub3QgZm91bmQifQ==",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    },
+    {
+      "name": "/overview/",
+      "method": "GET",
+      "path": "/overview/",
+      "body": null,
+      "headers": {
+        "Authorization": "Bearer valid"
+      },
+      "admitted": true,
+      "expected": {
+        "status": 404,
+        "body": "eyJkZXRhaWwiOiJub3QgZm91bmQifQ==",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    },
+    {
+      "name": "/docs",
+      "method": "GET",
+      "path": "/docs",
+      "body": null,
+      "headers": {
+        "Authorization": "Bearer valid"
+      },
+      "admitted": true,
+      "expected": {
+        "status": 404,
+        "body": "eyJkZXRhaWwiOiJub3QgZm91bmQifQ==",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    },
+    {
+      "name": "anonymous",
+      "method": "GET",
+      "path": "/overview",
+      "body": null,
+      "headers": {},
+      "admitted": true,
+      "expected": {
+        "status": 401,
+        "body": "",
+        "headers": {
+          "www-authenticate": "Bearer"
+        }
+      }
+    },
+    {
+      "name": "invalid-token",
+      "method": "GET",
+      "path": "/overview",
+      "body": null,
+      "headers": {
+        "Authorization": "Bearer bad"
+      },
+      "admitted": true,
+      "expected": {
+        "status": 401,
+        "body": "",
+        "headers": {
+          "www-authenticate": "Bearer"
+        }
+      }
+    },
+    {
+      "name": "no-role",
+      "method": "GET",
+      "path": "/overview",
+      "body": null,
+      "headers": {
+        "Authorization": "Bearer no-role"
+      },
+      "admitted": true,
+      "expected": {
+        "status": 403,
+        "body": "eyJkZXRhaWwiOiJEU1NfT1BFUkFUT1JfRk9SQklEREVOIn0=",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    },
+    {
+      "name": "queue",
+      "method": "GET",
+      "path": "/compute-submissions?limit=10&offset=2&state=ALL",
+      "body": null,
+      "headers": {
+        "Authorization": "Bearer valid"
+      },
+      "admitted": true,
+      "expected": {
+        "status": 200,
+        "body": "eyJpdGVtcyI6W10sIm9mZnNldCI6MiwibGltaXQiOjEwLCJzdGF0ZSI6IkFMTCJ9",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    },
+    {
+      "name": "duplicate-query",
+      "method": "GET",
+      "path": "/compute-submissions?limit=1&limit=2",
+      "body": null,
+      "headers": {
+        "Authorization": "Bearer valid"
+      },
+      "admitted": true,
+      "expected": {
+        "status": 400,
+        "body": "eyJkZXRhaWwiOiJEU1NfQ09NUFVURV9SRUNPTkNJTElBVElPTl9QQUdFX0lOVkFMSUQifQ==",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    },
+    {
+      "name": "history",
+      "method": "GET",
+      "path": "/jobs/a%253Ab/compute-submissions?before_attempt=3",
+      "body": null,
+      "headers": {
+        "Authorization": "Bearer valid"
+      },
+      "admitted": true,
+      "expected": {
+        "status": 200,
+        "body": "eyJqb2JfaWQiOiJhJTNBYiIsIml0ZW1zIjpbXSwiYmVmb3JlX2F0dGVtcHQiOjN9",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    },
+    {
+      "name": "bad-cursor",
+      "method": "GET",
+      "path": "/jobs/job/compute-submissions?before_attempt=x",
+      "body": null,
+      "headers": {
+        "Authorization": "Bearer valid"
+      },
+      "admitted": true,
+      "expected": {
+        "status": 400,
+        "body": "eyJkZXRhaWwiOiJEU1NfQ09NUFVURV9SRUNPTkNJTElBVElPTl9DVVJTT1JfSU5WQUxJRCJ9",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    },
+    {
+      "name": "bad-job",
+      "method": "GET",
+      "path": "/jobs/a%2Fb/compute-submissions",
+      "body": null,
+      "headers": {
+        "Authorization": "Bearer valid"
+      },
+      "admitted": true,
+      "expected": {
+        "status": 400,
+        "body": "eyJkZXRhaWwiOiJEU1NfQ09NUFVURV9SRUNPTkNJTElBVElPTl9ST1VURV9JTlZBTElEIn0=",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    },
+    {
+      "name": "details",
+      "method": "GET",
+      "path": "/jobs/a%3Ab/compute-submissions/sub",
+      "body": null,
+      "headers": {
+        "Authorization": "Bearer valid"
+      },
+      "admitted": true,
+      "expected": {
+        "status": 200,
+        "body": "eyJqb2JfaWQiOiJhOmIiLCJzdWJtaXNzaW9uX2lkIjoic3ViIn0=",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    },
+    {
+      "name": "missing-submission",
+      "method": "GET",
+      "path": "/jobs/job/compute-submissions/missing",
+      "body": null,
+      "headers": {
+        "Authorization": "Bearer valid"
+      },
+      "admitted": true,
+      "expected": {
+        "status": 404,
+        "body": "eyJkZXRhaWwiOiJEU1NfQ09NUFVURV9TVUJNSVNTSU9OX05PVF9GT1VORCJ9",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    },
+    {
+      "name": "get-command",
+      "method": "GET",
+      "path": "/jobs/job/compute-submissions/sub/reconciliation",
+      "body": null,
+      "headers": {
+        "Authorization": "Bearer valid"
+      },
+      "admitted": true,
+      "expected": {
+        "status": 405,
+        "body": "eyJkZXRhaWwiOiJtZXRob2Qgbm90IGFsbG93ZWQifQ==",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    },
+    {
+      "name": "worker-pause",
+      "method": "POST",
+      "path": "/processes/worker/commands",
+      "body": "eyJhY3Rpb24iOiAiUEFVU0UiLCAiZXhwZWN0ZWRfcmV2aXNpb24iOiAyfQ==",
+      "headers": {
+        "X-AELEV-Actor": "forged",
+        "Authorization": "Bearer valid"
+      },
+      "admitted": true,
+      "expected": {
+        "status": 200,
+        "body": "eyJhY3Rpb24iOiJQQVVTRSIsImFjdG9yIjoic2lnbmVkLWFjdG9yIiwicmV2aXNpb24iOjN9",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    },
+    {
+      "name": "worker-conflict",
+      "method": "POST",
+      "path": "/processes/worker/commands",
+      "body": "eyJhY3Rpb24iOiAiUEFVU0UifQ==",
+      "headers": {
+        "Authorization": "Bearer valid"
+      },
+      "admitted": true,
+      "expected": {
+        "status": 409,
+        "body": "eyJkZXRhaWwiOiJEU1NfUFJPQ0VTU19SRVZJU0lPTl9DT05GTElDVCJ9",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    },
+    {
+      "name": "resume-not-ready",
+      "method": "POST",
+      "path": "/processes/worker/commands",
+      "body": "eyJhY3Rpb24iOiAiUkVTVU1FIiwgImV4cGVjdGVkX3JldmlzaW9uIjogMn0=",
+      "headers": {
+        "Authorization": "Bearer valid"
+      },
+      "admitted": true,
+      "expected": {
+        "status": 400,
+        "body": "eyJkZXRhaWwiOiJEU1NfTU9ERUxfTk9UX1JFQURZIn0=",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    },
+    {
+      "name": "decision",
+      "method": "POST",
+      "path": "/jobs/a%253Ab/decision",
+      "body": "eyJleHBlY3RlZF9yZXZpc2lvbiI6IDJ9",
+      "headers": {
+        "X-AELEV-Command-Id": "stable-decision",
+        "Authorization": "Bearer valid"
+      },
+      "admitted": true,
+      "expected": {
+        "status": 200,
+        "body": "eyJqb2JfaWQiOiJhJTNBYiIsImFjdG9yIjoic2lnbmVkLWFjdG9yIiwiY29tbWFuZF9pZCI6InN0YWJsZS1kZWNpc2lvbiJ9",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    },
+    {
+      "name": "reconciliation",
+      "method": "POST",
+      "path": "/jobs/a%3Ab/compute-submissions/sub/reconciliation",
+      "body": "eyJkZWNpc2lvbiI6ICJSRVRSWSJ9",
+      "headers": {
+        "Idempotency-Key": "stable-reconciliation",
+        "Authorization": "Bearer valid"
+      },
+      "admitted": true,
+      "expected": {
+        "status": 200,
+        "body": "eyJqb2JfaWQiOiJhOmIiLCJzdWJtaXNzaW9uX2lkIjoic3ViIiwicmVxdWVzdCI6eyJkZWNpc2lvbiI6IlJFVFJZIn0sImFjdG9yIjoic2lnbmVkLWFjdG9yIiwiY29tbWFuZF9pZCI6InN0YWJsZS1yZWNvbmNpbGlhdGlvbiJ9",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    },
+    {
+      "name": "unknown-post",
+      "method": "POST",
+      "path": "/missing",
+      "body": "e30=",
+      "headers": {
+        "Authorization": "Bearer valid"
+      },
+      "admitted": true,
+      "expected": {
+        "status": 405,
+        "body": "eyJkZXRhaWwiOiJub3QgYWRtaXR0ZWQifQ==",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    },
+    {
+      "name": "array",
+      "method": "POST",
+      "path": "/processes/worker/commands",
+      "body": "W10=",
+      "headers": {
+        "Authorization": "Bearer valid"
+      },
+      "admitted": true,
+      "expected": {
+        "status": 400,
+        "body": "eyJkZXRhaWwiOiJEU1NfQ09NTUFORF9JTlZBTElEIn0=",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    },
+    {
+      "name": "malformed-json",
+      "method": "POST",
+      "path": "/processes/worker/commands",
+      "body": "ew==",
+      "headers": {
+        "Authorization": "Bearer valid"
+      },
+      "admitted": true,
+      "expected": {
+        "status": 400,
+        "body": "eyJkZXRhaWwiOiJFeHBlY3RpbmcgcHJvcGVydHkgbmFtZSBlbmNsb3NlZCBpbiBkb3VibGUgcXVvdGVzOiBsaW5lIDEgY29sdW1uIDIgKGNoYXIgMSkifQ==",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    },
+    {
+      "name": "anonymous-post",
+      "method": "POST",
+      "path": "/processes/worker/commands",
+      "body": "e30=",
+      "headers": {},
+      "admitted": true,
+      "expected": {
+        "status": 401,
+        "body": "",
+        "headers": {
+          "www-authenticate": "Bearer"
+        }
+      }
+    },
+    {
+      "name": "unadmitted-post",
+      "method": "POST",
+      "path": "/processes/worker/commands",
+      "body": "e30=",
+      "headers": {
+        "Authorization": "Bearer valid"
+      },
+      "admitted": false,
+      "expected": {
+        "status": 405,
+        "body": "eyJkZXRhaWwiOiJub3QgYWRtaXR0ZWQifQ==",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    },
+    {
+      "name": "unadmitted-queue",
+      "method": "GET",
+      "path": "/compute-submissions",
+      "body": null,
+      "headers": {
+        "Authorization": "Bearer valid"
+      },
+      "admitted": false,
+      "expected": {
+        "status": 503,
+        "body": "eyJkZXRhaWwiOiJEU1NfUkVQT1NJVE9SWV9VTkFWQUlMQUJMRSJ9",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    }
+  ]
+}

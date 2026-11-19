@@ -1911,9 +1911,9 @@
     "ast_empty": true
   },
   "services/discovery-engine/deep-screening/pyproject.toml": {
-    "mtime": 1794828289.4905083,
-    "seen": 1794832009.060714,
-    "ast_hash": "75251fd563ed614ee98988d3e84a9cfa",
+    "mtime": 1795105325.480685,
+    "seen": 1795105651.633211,
+    "ast_hash": "266da6cf90ef89ba53dbcc381c3be59a",
     "semantic_hash": ""
   },
   "services/discovery-engine/deep-screening/src/deep_screening/__init__.py": {
@@ -1923,9 +1923,9 @@
     "semantic_hash": ""
   },
   "services/discovery-engine/deep-screening/src/deep_screening/api.py": {
-    "mtime": 1794828289.4912674,
-    "seen": 1794832009.060717,
-    "ast_hash": "0b02673684cb94cfc01c33b3c5d3e42c",
+    "mtime": 1795105559.2721682,
+    "seen": 1795105651.6332538,
+    "ast_hash": "e4290915ff038d0fa486628b7ddb12ca",
     "semantic_hash": ""
   },
   "services/discovery-engine/deep-screening/src/deep_screening/consumer.py": {
@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795104737.1713207,
-    "seen": 1795104788.737291,
-    "ast_hash": "e187145c1bd3a8735579549fb7aca1b8",
+    "mtime": 1795105633.041584,
+    "seen": 1795105651.648643,
+    "ast_hash": "42b633d1afdc8d77ec51eee66c0c546d",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -5515,21 +5515,21 @@
     "semantic_hash": ""
   },
   "services/discovery-engine/deep-screening/CHANGELOG.md": {
-    "mtime": 1795045521.2977629,
-    "seen": 1795047686.32764,
-    "ast_hash": "1361f31d124528ae54f7c7bf2a8f6dba",
+    "mtime": 1795105633.0406294,
+    "seen": 1795105651.663393,
+    "ast_hash": "2f7a14a0999624e5b1b9157c283032a5",
     "semantic_hash": ""
   },
   "services/discovery-engine/deep-screening/README.md": {
-    "mtime": 1794828289.4795702,
-    "seen": 1794832009.061772,
-    "ast_hash": "224481df9513d2446718277791b1545f",
+    "mtime": 1795105633.0394895,
+    "seen": 1795105651.6633952,
+    "ast_hash": "ef67e9588037feffdeb9bdd0b74be8f0",
     "semantic_hash": ""
   },
   "services/discovery-engine/deep-screening/SPEC.md": {
-    "mtime": 1795045521.2969005,
-    "seen": 1795047686.327659,
-    "ast_hash": "23f17d1848924aefaccc9debee6ebaf0",
+    "mtime": 1795105633.0401134,
+    "seen": 1795105651.663397,
+    "ast_hash": "5b451d258bf925484fc4d82a3d8f4d3f",
     "semantic_hash": ""
   },
   "services/discovery-engine/deep-screening/TASKS.md": {
@@ -6313,9 +6313,9 @@
     "semantic_hash": ""
   },
   "services/discovery-engine/deep-screening/tests/test_api_auth.py": {
-    "mtime": 1794828289.5003784,
-    "seen": 1794832009.060758,
-    "ast_hash": "b9440d2e10a32b0f5187c663227ffbdc",
+    "mtime": 1795105494.2313507,
+    "seen": 1795105651.634326,
+    "ast_hash": "0212cc7fdfd516e268288902c18420eb",
     "semantic_hash": ""
   },
   "services/discovery-engine/deep-screening/tests/test_auth.py": {
@@ -6679,9 +6679,9 @@
     "semantic_hash": ""
   },
   "services/discovery-engine/deep-screening/tests/test_compute_reconciliation_api.py": {
-    "mtime": 1794828289.5032902,
-    "seen": 1794832009.060771,
-    "ast_hash": "e7a2c530841f7e62965ea3420234e0f0",
+    "mtime": 1795105559.1811192,
+    "seen": 1795105651.634547,
+    "ast_hash": "97ec69ab1d8abbd7d656eea7a5b5494c",
     "semantic_hash": ""
   },
   "services/discovery-engine/deep-screening/ui/src/ComputeRequestJournal.tsx": {
@@ -7582,6 +7582,42 @@
     "mtime": 1795100860.564018,
     "seen": 1795104788.741357,
     "ast_hash": "79b2d68b895e4a16840ebc133584e1cd",
+    "semantic_hash": ""
+  },
+  "services/discovery-engine/deep-screening/src/deep_screening/operator_network.py": {
+    "mtime": 1795105559.0785291,
+    "seen": 1795105651.633829,
+    "ast_hash": "538cb4787de91daba6888f57c1e0abd3",
+    "semantic_hash": ""
+  },
+  "services/discovery-engine/deep-screening/tests/fixtures/legacy-http-golden.json": {
+    "mtime": 1795105090.034403,
+    "seen": 1795105651.634203,
+    "ast_hash": "a595b73f3965b46589435d59b48b5a10",
+    "semantic_hash": ""
+  },
+  "services/discovery-engine/deep-screening/tests/http_contract_fixture.py": {
+    "mtime": 1795105559.1146586,
+    "seen": 1795105651.6342049,
+    "ast_hash": "ad1b3fe5d7a3f0209bc566561776b598",
+    "semantic_hash": ""
+  },
+  "services/discovery-engine/deep-screening/tests/test_api_asgi.py": {
+    "mtime": 1795105559.17224,
+    "seen": 1795105651.634324,
+    "ast_hash": "7d13e95768bfdcdb4adc3d77191e5bb3",
+    "semantic_hash": ""
+  },
+  "services/discovery-engine/deep-screening/tests/test_api_tls.py": {
+    "mtime": 1795105557.766132,
+    "seen": 1795105651.634329,
+    "ast_hash": "2be46c8be9ad059f57dcc21051268a66",
+    "semantic_hash": ""
+  },
+  "docs/audit/deep-http-parity-20261119.md": {
+    "mtime": 1795105633.0389466,
+    "seen": 1795105651.655922,
+    "ast_hash": "169e183aee8960ef6b5c994230ec52d9",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {

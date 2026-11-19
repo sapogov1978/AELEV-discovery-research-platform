@@ -2,19 +2,25 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 from datetime import UTC, datetime
-from http import HTTPStatus
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Protocol, cast
-from urllib.parse import parse_qs, unquote, urlsplit
+from urllib.parse import parse_qs, quote, unquote
 from uuid import uuid4
+
+import uvicorn
+from fastapi import FastAPI, Request, Response
+from sqlalchemy.exc import SQLAlchemyError
+from starlette.concurrency import run_in_threadpool
+from starlette.requests import ClientDisconnect
 
 from .auth import OidcAuthenticator, OperatorIdentity
 from .compute_reconciliation import Reconciliation, ReconciliationConflict
 from .intake_projection import AcceptanceProjection
 from .model_connector import ModelConnector, platform_state
+from .operator_network import api_tls_files
 from .storage import Repository, database_url
 
 
@@ -82,9 +88,7 @@ def overview(
     processing_state = (
         "RUNNING"
         if worker_state == "RUNNING" and model_ready
-        else "PAUSED"
-        if worker_state == "PAUSED" and model_ready
-        else "UNAVAILABLE"
+        else "PAUSED" if worker_state == "PAUSED" and model_ready else "UNAVAILABLE"
     )
     snapshot_at = _now()
     dry_run_jobs = operator_dry_run_job_ids()
@@ -257,115 +261,149 @@ aelev_deep_screening_surface_packages_total {packages}
 """
 
 
-class Handler(BaseHTTPRequestHandler):
-    server_version = "AELEV-Deep-Screening/1.0"
-    projection = AcceptanceProjection()
-    connector = ModelConnector.environment()
-    repository: Repository | None = None
-    authenticator: Authenticator | None = None
+MAX_BODY = 1_048_576
+BODY_TIMEOUT_SECONDS = 10.0
 
-    def _json(self, status: HTTPStatus, value: object) -> None:
-        body = json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode()
-        self.send_response(status)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
-        self.send_header("X-Content-Type-Options", "nosniff")
-        self.end_headers()
-        self.wfile.write(body)
 
-    def _authorize(self) -> OperatorIdentity | None:
-        authorization = self.headers.get("Authorization", "")
-        scheme, separator, token = authorization.partition(" ")
-        if scheme != "Bearer" or separator != " " or not token:
-            self.send_response(HTTPStatus.UNAUTHORIZED)
-            self.send_header("WWW-Authenticate", "Bearer")
-            self.send_header("Content-Length", "0")
-            self.end_headers()
-            return None
-        if self.authenticator is None:
-            self._json(
-                HTTPStatus.SERVICE_UNAVAILABLE,
-                {"detail": "DSS_OIDC_UNAVAILABLE"},
-            )
-            return None
-        try:
-            identity = self.authenticator.authenticate(token)
-        except ValueError:
-            self.send_response(HTTPStatus.UNAUTHORIZED)
-            self.send_header("WWW-Authenticate", "Bearer")
-            self.send_header("Content-Length", "0")
-            self.end_headers()
-            return None
-        if "discovery.web.operator" not in identity.roles:
-            self._json(HTTPStatus.FORBIDDEN, {"detail": "DSS_OPERATOR_FORBIDDEN"})
-            return None
-        return identity
+def response(status: int, value: object) -> Response:
+    return Response(
+        json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode(),
+        status_code=status,
+        headers={
+            "Content-Type": "application/json; charset=utf-8",
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff",
+        },
+    )
 
-    def do_GET(self) -> None:  # noqa: N802
-        route = self.path.split("?", 1)[0]
-        if route == "/healthz":
-            self._json(HTTPStatus.OK, {"status": "ok"})
-        elif route == "/readyz":
-            self._json(HTTPStatus.OK, {"status": "ready"})
-        elif route in {"/overview", "/model/status", "/surfaces"}:
-            if self._authorize() is None:
-                return
-            if route == "/overview":
-                self._json(
-                    HTTPStatus.OK,
-                    overview(self.projection, self.connector, self.repository),
-                )
-            elif route == "/model/status":
-                self._json(HTTPStatus.OK, model_status(self.connector))
-            else:
-                self._json(HTTPStatus.OK, surfaces(self.repository))
-        elif route == "/compute-submissions":
-            if self._authorize() is None:
-                return
-            if self.repository is None:
-                self._json(
-                    HTTPStatus.SERVICE_UNAVAILABLE,
-                    {"detail": "DSS_REPOSITORY_UNAVAILABLE"},
-                )
-                return
+
+class AuthorizationError(Exception):
+    def __init__(self, status: int, code: str) -> None:
+        super().__init__(code)
+        self.status = status
+
+
+def authorize(
+    authorization: str, authenticator: Authenticator | None
+) -> OperatorIdentity:
+    scheme, separator, token = authorization.partition(" ")
+    if scheme != "Bearer" or separator != " " or not token:
+        raise AuthorizationError(401, "")
+    if authenticator is None:
+        raise AuthorizationError(503, "DSS_OIDC_UNAVAILABLE")
+    try:
+        identity = authenticator.authenticate(token)
+    except ValueError:
+        raise AuthorizationError(401, "") from None
+    if "discovery.web.operator" not in identity.roles:
+        raise AuthorizationError(403, "DSS_OPERATOR_FORBIDDEN")
+    return identity
+
+
+class CommandBodyError(Exception):
+    def __init__(self, status: int, code: str) -> None:
+        super().__init__(code)
+        self.status = status
+
+
+async def command_body(request: Request) -> bytes:
+    lengths = request.headers.getlist("content-length")
+    if (
+        len(lengths) != 1
+        or not lengths[0].isascii()
+        or not lengths[0].isdecimal()
+        or "transfer-encoding" in request.headers
+    ):
+        raise CommandBodyError(400, "DSS_COMMAND_SIZE_INVALID")
+    try:
+        length = int(lengths[0])
+    except ValueError:
+        raise CommandBodyError(400, "DSS_COMMAND_SIZE_INVALID") from None
+    if not 1 <= length <= MAX_BODY:
+        raise CommandBodyError(400, "DSS_COMMAND_SIZE_INVALID")
+    body = bytearray()
+    try:
+        async with asyncio.timeout(BODY_TIMEOUT_SECONDS):
+            async for chunk in request.stream():
+                if len(body) + len(chunk) > length:
+                    raise CommandBodyError(400, "DSS_COMMAND_SIZE_INVALID")
+                body.extend(chunk)
+    except TimeoutError:
+        raise CommandBodyError(408, "DSS_COMMAND_TIMEOUT") from None
+    except ClientDisconnect:
+        raise CommandBodyError(400, "DSS_COMMAND_SIZE_INVALID") from None
+    if len(body) != length:
+        raise CommandBodyError(400, "DSS_COMMAND_SIZE_INVALID")
+    return bytes(body)
+
+
+def raw_route(request: Request) -> str:
+    raw = request.scope.get("raw_path")
+    return (
+        raw.decode("latin-1").split("?", 1)[0]
+        if isinstance(raw, bytes)
+        else quote(request.url.path, safe="/")
+    )
+
+
+def create_app(
+    repository: Repository | None = None,
+    authenticator: Authenticator | None = None,
+    *,
+    projection: AcceptanceProjection | None = None,
+    connector: ModelConnector | None = None,
+) -> FastAPI:
+    app = FastAPI(
+        docs_url=None, redoc_url=None, openapi_url=None, redirect_slashes=False
+    )
+    projection = projection if projection is not None else AcceptanceProjection()
+    connector = connector if connector is not None else ModelConnector.environment()
+
+    def read(route: str, query_string: str, authorization: str) -> Response:
+        if route == "/readyz":
             try:
-                query = parse_qs(urlsplit(self.path).query)
+                if repository is None:
+                    raise RuntimeError("DSS_REPOSITORY_UNAVAILABLE")
+                repository.verify_schema()
+            except Exception:
+                return response(503, {"status": "not-ready"})
+            return response(200, {"status": "ready"})
+        if route in {"/overview", "/model/status", "/surfaces"}:
+            authorize(authorization, authenticator)
+            if route == "/overview":
+                return response(200, overview(projection, connector, repository))
+            if route == "/model/status":
+                return response(200, model_status(connector))
+            return response(200, surfaces(repository))
+        if route == "/compute-submissions":
+            authorize(authorization, authenticator)
+            if repository is None:
+                return response(503, {"detail": "DSS_REPOSITORY_UNAVAILABLE"})
+            try:
+                query = parse_qs(query_string)
                 if any(len(values) != 1 for values in query.values()):
                     raise ValueError("DSS_COMPUTE_RECONCILIATION_PAGE_INVALID")
-                offset = int(query.get("offset", ["0"])[0])
-                limit = int(query.get("limit", ["25"])[0])
-                state = query.get("state", ["PENDING"])[0]
-                self._json(
-                    HTTPStatus.OK,
-                    Reconciliation(self.repository.engine).queue(
-                        offset=offset, limit=limit, state=state
-                    ),
+                result = Reconciliation(repository.engine).queue(
+                    offset=int(query.get("offset", ["0"])[0]),
+                    limit=int(query.get("limit", ["25"])[0]),
+                    state=query.get("state", ["PENDING"])[0],
                 )
+                return response(200, result)
             except (ValueError, TypeError):
-                self._json(
-                    HTTPStatus.BAD_REQUEST,
-                    {"detail": "DSS_COMPUTE_RECONCILIATION_PAGE_INVALID"},
+                return response(
+                    400, {"detail": "DSS_COMPUTE_RECONCILIATION_PAGE_INVALID"}
                 )
-        elif route.startswith("/jobs/") and "/compute-submissions" in route:
-            if self._authorize() is None:
-                return
-            if self.repository is None:
-                self._json(
-                    HTTPStatus.SERVICE_UNAVAILABLE,
-                    {"detail": "DSS_REPOSITORY_UNAVAILABLE"},
-                )
-                return
+        if route.startswith("/jobs/") and "/compute-submissions" in route:
+            authorize(authorization, authenticator)
+            if repository is None:
+                return response(503, {"detail": "DSS_REPOSITORY_UNAVAILABLE"})
             try:
                 job_id, submission_id, is_command = compute_route(route)
                 if is_command:
-                    self._json(
-                        HTTPStatus.METHOD_NOT_ALLOWED, {"detail": "method not allowed"}
-                    )
-                    return
-                reconciliation = Reconciliation(self.repository.engine)
+                    return response(405, {"detail": "method not allowed"})
+                reconciliation = Reconciliation(repository.engine)
                 if submission_id is None:
-                    query = parse_qs(urlsplit(self.path).query)
+                    query = parse_qs(query_string)
                     values = query.get("before_attempt")
                     before = None
                     if values is not None:
@@ -377,95 +415,77 @@ class Handler(BaseHTTPRequestHandler):
                     result = reconciliation.list(job_id, before_attempt=before)
                 else:
                     result = reconciliation.details(job_id, submission_id)
-                self._json(HTTPStatus.OK, result)
+                return response(200, result)
             except KeyError:
-                self._json(
-                    HTTPStatus.NOT_FOUND, {"detail": "DSS_COMPUTE_SUBMISSION_NOT_FOUND"}
-                )
+                return response(404, {"detail": "DSS_COMPUTE_SUBMISSION_NOT_FOUND"})
             except ValueError as error:
-                self._json(HTTPStatus.BAD_REQUEST, {"detail": str(error)})
-        elif route == "/internal/modelz":
-            self._json(
-                HTTPStatus.OK,
+                return response(400, {"detail": str(error)})
+        if route == "/internal/modelz":
+            return response(
+                200,
                 {
                     "owner": "deep-screening",
-                    "state": platform_state(self.connector.status()),
+                    "state": platform_state(connector.status()),
                 },
             )
-        elif route == "/metrics":
-            body = metrics(self.projection, self.connector, self.repository).encode()
-            self.send_response(HTTPStatus.OK)
-            self.send_header("Content-Type", "text/plain; version=0.0.4")
-            self.send_header("Content-Length", str(len(body)))
-            self.send_header("Cache-Control", "no-store")
-            self.end_headers()
-            self.wfile.write(body)
-        else:
-            self._json(HTTPStatus.NOT_FOUND, {"detail": "not found"})
+        if route == "/metrics":
+            return Response(
+                metrics(projection, connector, repository).encode(),
+                headers={
+                    "Content-Type": "text/plain; version=0.0.4",
+                    "Cache-Control": "no-store",
+                },
+            )
+        return response(404, {"detail": "not found"})
 
-    def do_POST(self) -> None:  # noqa: N802
-        route = self.path.split("?", 1)[0]
-        identity = self._authorize()
-        if identity is None:
-            return
-        if self.repository is None:
-            self._json(HTTPStatus.METHOD_NOT_ALLOWED, {"detail": "not admitted"})
-            return
+    def write(
+        route: str,
+        command: dict[str, object],
+        identity: OperatorIdentity,
+        decision_key: str,
+        reconciliation_key: str,
+    ) -> Response:
+        assert repository is not None
         try:
-            length = int(self.headers.get("Content-Length", "0"))
-            if not 1 <= length <= 1_048_576:
-                raise ValueError("DSS_COMMAND_SIZE_INVALID")
-            loaded: object = json.loads(self.rfile.read(length))
-            if not isinstance(loaded, dict):
-                raise ValueError("DSS_COMMAND_INVALID")
-            command = cast(dict[str, object], loaded)
             if route == "/processes/worker/commands":
                 result = process_command(
-                    self.repository,
-                    self.connector,
-                    command,
-                    identity.subject,
+                    repository, connector, command, identity.subject
                 )
             elif route.startswith("/jobs/") and "/compute-submissions" in route:
                 job_id, submission_id, is_command = compute_route(route)
                 if not is_command or submission_id is None:
-                    self._json(
-                        HTTPStatus.METHOD_NOT_ALLOWED, {"detail": "method not allowed"}
-                    )
-                    return
-                result = Reconciliation(self.repository.engine).command(
+                    return response(405, {"detail": "method not allowed"})
+                result = Reconciliation(repository.engine).command(
                     job_id,
                     submission_id,
                     command,
                     actor=identity.subject,
-                    command_id=self.headers.get("Idempotency-Key") or str(uuid4()),
+                    command_id=reconciliation_key or str(uuid4()),
                 )
             elif route.startswith("/jobs/") and route.endswith("/decision"):
                 job_id = unquote(route[len("/jobs/") : -len("/decision")]).strip("/")
                 if not job_id:
                     raise ValueError("DSS_OPERATOR_JOB_ID_INVALID")
-                idempotency_key = self.headers.get("X-AELEV-Command-Id") or str(uuid4())
-                result = self.repository.operator_decide(
+                result = repository.operator_decide(
                     job_id,
                     command,
                     expected_revision=int(
                         cast(int, command.get("expected_revision", -1))
                     ),
                     actor_id=identity.subject,
-                    idempotency_key=idempotency_key,
+                    idempotency_key=decision_key or str(uuid4()),
                     dry_run=job_id in operator_dry_run_job_ids(),
                 )
             else:
-                self._json(HTTPStatus.METHOD_NOT_ALLOWED, {"detail": "not admitted"})
-                return
-            self._json(HTTPStatus.OK, result)
+                return response(405, {"detail": "not admitted"})
+            return response(200, result)
         except KeyError:
-            self._json(HTTPStatus.NOT_FOUND, {"detail": "DSS_JOB_NOT_FOUND"})
+            return response(404, {"detail": "DSS_JOB_NOT_FOUND"})
         except ReconciliationConflict as error:
-            self._json(HTTPStatus.CONFLICT, {"detail": str(error)})
-        except (ValueError, TypeError, json.JSONDecodeError) as error:
+            return response(409, {"detail": str(error)})
+        except (ValueError, TypeError) as error:
             status = (
-                HTTPStatus.CONFLICT
+                409
                 if str(error)
                 in {
                     "DSS_PROCESS_REVISION_CONFLICT",
@@ -473,21 +493,58 @@ class Handler(BaseHTTPRequestHandler):
                     "DSS_OPERATOR_IDEMPOTENCY_CONFLICT",
                     "DSS_COMPUTE_RECONCILIATION_REQUIRED",
                 }
-                else HTTPStatus.BAD_REQUEST
+                else 400
             )
-            self._json(status, {"detail": str(error)})
+            return response(status, {"detail": str(error)})
 
-    def log_message(self, format: str, *args: object) -> None:
-        print(
-            json.dumps(
-                {"event": "deep_screening_http", "message": format % args},
-                ensure_ascii=False,
-            ),
-            flush=True,
-        )
+    async def dispatch(request: Request) -> Response:
+        route = raw_route(request)
+        if request.method == "GET" and route == "/healthz":
+            return response(200, {"status": "ok"})
+        authorization = request.headers.get("Authorization", "")
+        try:
+            if request.method == "GET":
+                return await run_in_threadpool(
+                    read,
+                    route,
+                    request.scope["query_string"].decode("latin-1"),
+                    authorization,
+                )
+            identity = await run_in_threadpool(authorize, authorization, authenticator)
+            if repository is None:
+                return response(405, {"detail": "not admitted"})
+            try:
+                loaded: object = json.loads(await command_body(request))
+                if not isinstance(loaded, dict):
+                    raise ValueError("DSS_COMMAND_INVALID")
+            except CommandBodyError as error:
+                reply = response(error.status, {"detail": str(error)})
+                reply.headers["Connection"] = "close"
+                return reply
+            except (ValueError, UnicodeError) as error:
+                return response(400, {"detail": str(error)})
+            return await run_in_threadpool(
+                write,
+                route,
+                cast(dict[str, object], loaded),
+                identity,
+                request.headers.get("X-AELEV-Command-Id", ""),
+                request.headers.get("Idempotency-Key", ""),
+            )
+        except AuthorizationError as error:
+            if error.status == 401:
+                return Response(status_code=401, headers={"WWW-Authenticate": "Bearer"})
+            return response(error.status, {"detail": str(error)})
+        except SQLAlchemyError:
+            return response(503, {"detail": "DSS_REPOSITORY_UNAVAILABLE"})
+
+    app.add_api_route("/", dispatch, methods=["GET", "POST"])
+    app.add_api_route("/{path:path}", dispatch, methods=["GET", "POST"])
+    return app
 
 
 def serve() -> None:
+    certificate, key = api_tls_files()
     port = int(os.environ.get("AELEV_DSS_HTTP_PORT", "8080"))
     if not 1 <= port <= 65535:
         raise ValueError("DSS_HTTP_PORT_INVALID")
@@ -496,16 +553,31 @@ def serve() -> None:
         or os.environ.get("AELEV_DSS_DATABASE_URL")
         or os.environ.get("AELEV_DSS_DATABASE_PASSWORD_FILE")
     )
+    repository = None
+    projection = AcceptanceProjection()
     if configured:
-        Handler.repository = Repository(database_url())
-        Handler.repository.verify_schema()
+        repository = Repository(database_url())
+        repository.verify_schema()
     else:
-        Handler.projection.fail("PostgreSQL is not configured")
-    Handler.authenticator = OidcAuthenticator(
+        projection.fail("PostgreSQL is not configured")
+    authenticator = OidcAuthenticator(
         issuer=os.environ["AELEV_DSS_OIDC_ISSUER"],
         audience=os.environ["AELEV_DSS_OIDC_AUDIENCE"],
         jwks_url=os.environ["AELEV_DSS_OIDC_JWKS_URL"],
         ca_file=os.environ["AELEV_DSS_OIDC_CA_FILE"],
     )
-    server = ThreadingHTTPServer(("0.0.0.0", port), Handler)
-    server.serve_forever()
+    uvicorn.run(
+        create_app(repository, authenticator, projection=projection),
+        host="0.0.0.0",
+        port=port,
+        ssl_certfile=certificate,
+        ssl_keyfile=key,
+        log_config=None,
+        access_log=False,
+        server_header=False,
+        proxy_headers=False,
+        limit_concurrency=128,
+        backlog=128,
+        timeout_keep_alive=5,
+        timeout_graceful_shutdown=30,
+    )

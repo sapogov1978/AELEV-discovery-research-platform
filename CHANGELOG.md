@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-19 — Deep ASGI HTTP scope
+
+- [Deep host PASS](docs/audit/deep-http-parity-20261119.md): 224 passed / 49 opt-in SQL skipped, полные Pyright/Ruff без замечаний; 32 pre-edit wire cases совпадают. Наблюдаемый HTTP результат отделён от native SQL/network и релизного допуска. Девять новых dependency packages сохраняют все прежние locked versions; primary tracked source восстановлен после ошибки пути generated patches. Прогноз 60–90 минут; host фаза заняла около 20 минут, следующий scope — native transport.
+
+- После history-first проверки (`1325a00`, `db06e6f`, `475de6c`) исходный suite прошёл без ошибок с 49 opt-in SQL skips, до замены сервера сняты 32 legacy wire cases. Начинается согласованная [ASGI HTTP-фаза](docs/audit/scope-deep-asgi-plan-20261119.md), прогноз 60–90 минут: те же framework pins, owner routes/envelopes/auth/actor/reconciliation сохраняются; bounded body/deadline, SQL readiness и TLS вне explicit local добавляются без изменения domain/storage/queues. Native transport/security/release ещё не заявлены.
+
 ## 2026-11-19 — Scope operator network scope
 
 - [Native component PASS](docs/audit/scope-operator-network-20261119.md): 121 host/121 ARM64 tests, full Pyright/Ruff, 21 runtime checks; canonical API/SQL, built UI, actual sender/scrape на раздельных networks, TLS failures, command replay/actor и pending restart durability. Все 88 IDs сохранены; SQL-only recipe selection совместим. 119 private files byte-архивированы, свой Engine/watch остановлены. 158 остальных контейнеров неизменны; параллельное изменение чужого schedule_service отражено отдельно. Full startup/SSO/Platform UI/Delivery/security/release не заявлены; следующий согласованный блок — Deep ASGI.
