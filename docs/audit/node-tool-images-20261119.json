@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "status": "NATIVE_NODE_TOOL_IMAGES_PASS",
+  "scope": {
+    "runtime_inventory_instances": 105,
+    "unchanged_owner_contexts_reused_as_immutable_images": 81,
+    "runtime_builds": 4,
+    "tool_builds": 3,
+    "full_runtime_started": false
+  },
+  "sources": {
+    "infrastructure": {
+      "admission_sha256": "e2c4a39763eb067c6aec45b053f8e1dfac2258e9f87815be6b3d1a6c95d7dfcb",
+      "archive_sha256": "912e8b5bd541985b1f507d43316a74ede232343cceefe02a9562f45e0416c2f4",
+      "every_member_hash_and_mode_verified": true,
+      "files": 1458,
+      "manifest_sha256": "b4b546e0387a37d611131e33dd6416bd7acb39c406322081769a69eeb42fa823",
+      "node_materialization_status": "ARTIFACT_MATERIALIZED",
+      "published": false,
+      "release_admitted": false,
+      "repeat_same_generation": true,
+      "source_commit": "234418fa96062122a8e28209125a7240a5932906",
+      "version": "1.1.8"
+    },
+    "research-platform": {
+      "admission_sha256": "1d3ed53f601d5f5439fbb84391a5a7c8badfe9a23c89e35210ba45dea5972763",
+      "archive_sha256": "96e3d16b3ed19e4a8f13487e674e25b101f1ccef05a08e3163e3adfce7ab1d5c",
+      "every_member_hash_and_mode_verified": true,
+      "files": 1477,
+      "manifest_sha256": "4784d14786b4e12894a555e13d24a990e23b178c4d323e053b6988cc4c17999c",
+      "node_materialization_status": "ARTIFACT_MATERIALIZED",
+      "published": false,
+      "release_admitted": false,
+      "repeat_same_generation": true,
+      "source_commit": "8ec8c24af4b095cc300687f60f2f45fb2ab3a50d",
+      "version": "1.0.0-rc.2"
+    }
+  },
+  "host_platform_tests": 142,
+  "native_platform_tests": 142,
+  "native_unit_skips": 0,
+  "native_unit_network": "none",
+  "root_build_preflight_exercised": true,
+  "runtime_component_uses_reduced_context": true,
+  "build_proof": {
+    "status": "NATIVE_TOOL_BUILDS_REPLAY_PASS",
+    "runtime_builds": 4,
+    "tool_builds": 3,
+    "unique_native_images": 4,
+    "images": [
+      "sha256:6233bc7e8328a3f5700f70ec0697ff7f30e27a1986b7b65bb07effc1367f6058",
+      "sha256:977381cc4f119269bf81182033f64731575e9b78590cc7c584e105f208abeaf0",
+      "sha256:bcb0f13e299e563395a0c76307fbb86487037c984a8a1fe29c644892dba4d09a",
+      "sha256:c180c35fa43450582d8473e3237ca70a5f5d5a2f82ee7204ab2de37c48987ec0"
+    ],
+    "platform": "linux/arm64",
+    "runtime_receipts": [
+      {
+        "instance": "instance-043",
+        "node": "node-local",
+        "role": "platform-infrastructure/spire-observer",
+        "operation": "13b18f5b-eb32-5f7b-99ab-44900ec2162a",
+        "node_receipt_sha256": "94f5cac891b9f7c7fde569d53cbfb8997881a4e1fa2d0b6bbef945a602417d89",
+        "owner_result": {
+          "status": "OWNER_IMAGE_BUILT",
+          "native_image_id": "sha256:bcb0f13e299e563395a0c76307fbb86487037c984a8a1fe29c644892dba4d09a",
+          "build_output_id": "sha256:bcb0f13e299e563395a0c76307fbb86487037c984a8a1fe29c644892dba4d09a",
+          "context_sha256": "5c6725fef23354168e25323a7cabfeb541c6877b1ebc89166589ea987a24b3d9",
+          "parameters_sha256": "9b2af238d06cf5dbdd4a19b8ac3a550f0a398284e8f175d7290b40f09762ad20",
+          "build_metadata_sha256": "f020c34df57fd1865e06663156a0af04d0c57375754e882d17c99472a08f7b2b",
+          "platform": "linux/arm64"
+        }
+      },
+      {
+        "instance": "instance-044",
+        "node": "node-local",
+        "role": "platform-infrastructure/spire-server",
+        "operation": "4f0ebf35-eae9-5094-9c7c-e3c8236c17b3",
+        "node_receipt_sha256": "8cf21ff70077db1c001fc326420c7e8f61ef307e85edfb23b585ebf9aa279ca0",
+        "owner_result": {
+          "status": "OWNER_IMAGE_BUILT",
+          "native_image_id": "sha256:bcb0f13e299e563395a0c76307fbb86487037c984a8a1fe29c644892dba4d09a",
+          "build_output_id": "sha256:bcb0f13e299e563395a0c76307fbb86487037c984a8a1fe29c644892dba4d09a",
+          "context_sha256": "5c6725fef23354168e25323a7cabfeb541c6877b1ebc89166589ea987a24b3d9",
+          "parameters_sha256": "ebf9da14a464c8207605ddb7b9ecb77b231f92a9fbf91e73d84d5c44a33d705a",
+          "build_metadata_sha256": "6112c3b4c807870d6fe6d591bb37f3a407f3f51c5a6567acb741f252f44fa147",
+          "platform": "linux/arm64"
+        }
+      },
+      {
+        "instance": "instance-045",
+        "node": "node-local",
+        "role": "platform-infrastructure/spire-status-publisher",
+        "operation": "dfc74a8f-e8f0-5bad-891e-4f2a04cbc25f",
+        "node_receipt_sha256": "81da3104841178151459e9acaa70766141b8a09989ab60f8cf5e99790898f7db",
+        "owner_result": {
+          "status": "OWNER_IMAGE_BUILT",
+          "native_image_id": "sha256:bcb0f13e299e563395a0c76307fbb86487037c984a8a1fe29c644892dba4d09a",
+          "build_output_id": "sha256:bcb0f13e299e563395a0c76307fbb86487037c984a8a1fe29c644892dba4d09a",
+          "context_sha256": "5c6725fef23354168e25323a7cabfeb541c6877b1ebc89166589ea987a24b3d9",
+          "parameters_sha256": "f9ba87d36267954705e5782f3d1f5c935a013de687ffe3a3c9abd60bec72b18c",
+          "build_metadata_sha256": "8acfa1efe6cebcf39b4893f905eb059b6e9542ff0544a7fdcd6f8c34c5d5f847",
+          "platform": "linux/arm64"
+        }
+      },
+      {
+        "instance": "instance-046",
+        "node": "node-local",
+        "role": "platform-infrastructure/spire-telemetry-sender",
+        "operation": "21fa9f13-e5da-509c-8f24-8865e4391140",
+        "node_receipt_sha256": "530f4d4145c51034179b77522f5cb88c540053818be4111a3d78f8c8d82c99af",
+        "owner_result": {
+          "status": "OWNER_IMAGE_BUILT",
+          "native_image_id": "sha256:6233bc7e8328a3f5700f70ec0697ff7f30e27a1986b7b65bb07effc1367f6058",
+          "build_output_id": "sha256:6233bc7e8328a3f5700f70ec0697ff7f30e27a1986b7b65bb07effc1367f6058",
+          "context_sha256": "5c6725fef23354168e25323a7cabfeb541c6877b1ebc89166589ea987a24b3d9",
+          "parameters_sha256": "2b5ff57029a07e18a79f8ca883215ed21755610a494a463d499d5ae9e804f6ef",
+          "build_metadata_sha256": "ff01b793bfdc04f04585cd89aaed6212eb7b298b39f61fa4669695a0bfce9f2f",
+          "platform": "linux/arm64"
+        }
+      }
+    ],
+    "tool_receipts": [
+      {
+        "tool": "spire-certificate-delivery",
+        "node": "node-local",
+        "role": "platform-infrastructure/spire-operator",
+        "operation": "3d9b85cd-c404-5a2a-99ce-901997cf5743",
+        "node_receipt_sha256": "b9e75a1a58cdfc81257d6f2d2815722161b40cc6506e1c36321bd44ebab56711",
+        "owner_result": {
+          "status": "OWNER_IMAGE_BUILT",
+          "native_image_id": "sha256:c180c35fa43450582d8473e3237ca70a5f5d5a2f82ee7204ab2de37c48987ec0",
+          "build_output_id": "sha256:c180c35fa43450582d8473e3237ca70a5f5d5a2f82ee7204ab2de37c48987ec0",
+          "context_sha256": "5c6725fef23354168e25323a7cabfeb541c6877b1ebc89166589ea987a24b3d9",
+          "parameters_sha256": "030b13b8f30d84d06ce642e71c9db8809a5e2332130d9cc6d0f666ebe3588d66",
+          "build_metadata_sha256": "fd97e7299cfbfffec6d405fbcd60f3eb9320d07acaba6da61ab313bb9f67c790",
+          "platform": "linux/arm64"
+        }
+      },
+      {
+        "tool": "spire-installer",
+        "node": "node-local",
+        "role": "platform-infrastructure/spire-operator",
+        "operation": "8a35ee35-ce00-5b22-b67b-7ad68a768137",
+        "node_receipt_sha256": "f973232cf368259fb45d7892c351a22838d528475d3cfb79c87f2fb6b4eceb76",
+        "owner_result": {
+          "status": "OWNER_IMAGE_BUILT",
+          "native_image_id": "sha256:977381cc4f119269bf81182033f64731575e9b78590cc7c584e105f208abeaf0",
+          "build_output_id": "sha256:977381cc4f119269bf81182033f64731575e9b78590cc7c584e105f208abeaf0",
+          "context_sha256": "5c6725fef23354168e25323a7cabfeb541c6877b1ebc89166589ea987a24b3d9",
+          "parameters_sha256": "b60b31cca11cef1d7664970a3b19f32afebcdd16e31b6f63ea43676aedf95383",
+          "build_metadata_sha256": "c3e3f9755d2b2f0ac1d0afaca9ed9983668cc9b97e3e06cf7135c69302bb132e",
+          "platform": "linux/arm64"
+        }
+      },
+      {
+        "tool": "spire-runtime",
+        "node": "node-local",
+        "role": "platform-infrastructure/spire-operator",
+        "operation": "43b76c92-adc6-597d-a2c5-fd946b4ed88e",
+        "node_receipt_sha256": "ab3a84b798fa515edd0a0ffe44b6bae9f3dfe44db59721a907c7f20e453dea81",
+        "owner_result": {
+          "status": "OWNER_IMAGE_BUILT",
+          "native_image_id": "sha256:bcb0f13e299e563395a0c76307fbb86487037c984a8a1fe29c644892dba4d09a",
+          "build_output_id": "sha256:bcb0f13e299e563395a0c76307fbb86487037c984a8a1fe29c644892dba4d09a",
+          "context_sha256": "5c6725fef23354168e25323a7cabfeb541c6877b1ebc89166589ea987a24b3d9",
+          "parameters_sha256": "9398233494ba40ca7ab8b9b4c44c60577b69eec0753c78133d51e2c07b41a803",
+          "build_metadata_sha256": "783a3e336339984e7c663c98a131c85978d25dd80413fefe4454e728af0a3935",
+          "platform": "linux/arm64"
+        }
+      }
+    ],
+    "authoritative_journal_bytes_sizes_mtimes_unchanged": true,
+    "signature_preflight_exercised_for_every_root_cli": true,
+    "root_runtime_started": false,
+    "image_admission_verified": false,
+    "full_platform_e2e_verified": false,
+    "queue_resume_issued": false,
+    "inference_requested": false
+  },
+  "native_reference_proof": {
+    "agent": {
+      "id": "41d336fd3777d27c14d31d23acc18d5cc9978f5f060622ad958e0ab1dd17f1e6",
+      "image": "sha256:bcb0f13e299e563395a0c76307fbb86487037c984a8a1fe29c644892dba4d09a",
+      "restart_policy": {
+        "MaximumRetryCount": 3,
+        "Name": "on-failure"
+      },
+      "restarts": 0,
+      "running": true,
+      "started_at": "2026-11-19T21:12:35.512060212Z"
+    },
+    "baseline_preserved": true,
+    "cleanup": {
+      "containers": 2,
+      "networks": 2,
+      "volumes": 13
+    },
+    "full_platform_e2e_verified": false,
+    "image_admission_verified": false,
+    "inference_requested": false,
+    "physical_distribution_verified": false,
+    "queue_resume_issued": false,
+    "real_svid": {
+      "expires_at": "2026-11-19T21:17:36+00:00",
+      "serial": "267743283846555864508701781808290506595",
+      "spiffe_id": "spiffe://native-workflow.test/fixture-owner/native-node"
+    },
+    "replay_preserved_incarnations": true,
+    "root_release_preflight_exercised": false,
+    "scope": "aelev_spire_native_f2e81086",
+    "separate_runtime_volumes": true,
+    "server": {
+      "id": "da35ba780ee7fcf716196406c136ec1038b52e464483078282b15c17e55bd656",
+      "image": "sha256:bcb0f13e299e563395a0c76307fbb86487037c984a8a1fe29c644892dba4d09a",
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "no"
+      },
+      "restarts": 0,
+      "running": true,
+      "started_at": "2026-11-19T21:12:19.025822302Z"
+    },
+    "source_files_unchanged": true,
+    "status": "NATIVE_SERVER_AGENT_COMPONENT_PASS",
+    "stopped_failures": [
+      "PLATFORM_WORKFLOW_OWNER_OUTCOME_NOT_CONFIRMED",
+      "PLATFORM_WORKFLOW_CURRENT_PROCESS_NOT_RUNNING"
+    ],
+    "stopped_server_not_restarted": true
+  },
+  "outer_preservation": {
+    "status": "PASS",
+    "other_containers_unchanged": 161,
+    "before_count": 162,
+    "after_count": 162,
+    "removed": [],
+    "added": [],
+    "changed": [],
+    "owned_engine_stopped": true,
+    "watch_stop_issued": true,
+    "private_registry_credential_copy_exists": false,
+    "minimum_free_gib": 47.34191131591797,
+    "disk_floor_gib": 15,
+    "foreign_resources_mutated_by_this_task": false
+  },
+  "evidence_sha256": {
+    "plan-ready.stdout": "b369f356da954a48676d8525f85e29cd66fa447167f4d4606a47269d782b7a2e",
+    "build.stdout": "530a784d42fa455be1ef920d467fc5b4f5611470408eb009324c9b2a016fc7d0",
+    "repeat.stdout": "15b9930725d88ff8849f16b5a4aabeef5c27b13ecb5e0fb0d61f7be5e6d304f8",
+    "status.stdout": "db2b19d87ca59018a8390755eaef7402d7f362143455424e03c95c79478b11b1",
+    "native-unit.stderr": "7c5eb02cb846e326d1a0809b262ef7b77dc394c157be8a1bebdd824e35011130",
+    "build-proof.json": "49914b0055932b2f935e9dd72251ec1f972d28e3c7e8b13863beacd1cbdf716c",
+    "reconciled-tool-images.json": "6f09cee1d078a0fb0edc3f50c5a191dac0c955b2181ad9d86e91da5526bbd09f",
+    "native-proof/result.json": "aac8dd613842afb0ef4491b91d3c8c744fa3af4ddc4cded75f46b65c6cd9527a",
+    "outer-preservation.json": "ad7aa6f02795aa50aa3830f7e386b23945b0ba43440e7b0bc6d1e9ec44fa4eab"
+  },
+  "setup_history": [
+    "Owner-context guard refused changed SPIRE README/SPEC before build effects; four runtime builds retained instead of reusing those contexts.",
+    "First root plan refused Cosign path outside operator mount; same checksum-verified existing binary selected inside the mounted evidence.",
+    "Docker Desktop credential lookup inconclusive; existing GitHub CLI credential used with unchanged scopes, private copy deleted after verification."
+  ],
+  "image_admission_verified": false,
+  "full_platform_e2e_verified": false,
+  "production_ready": false,
+  "physical_distribution_verified": false,
+  "queue_resume_issued": false,
+  "inference_requested": false,
+  "remote_actions_started": false,
+  "published": false,
+  "tracked_release_lock_changed": false
+}

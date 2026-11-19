@@ -2,6 +2,8 @@
 
 ## 2026-11-19 — Per-node owner tool-image preparation
 
+- [Native qualification PASS](docs/audit/node-tool-images-20261119.md): real full-inventory root preflight, four runtime/three tool builds, unchanged replay/status/target journals and receipt-referenced Server → Agent with real SVID. 142 host/native tests, strict types/style and SAST PASS. Owned fixtures cleaned, Engine/watch stopped, all 161 other containers unchanged, temporary registry copy deleted. Exact bindings, setup refusals and component/full-runtime distinction retained; full startup/security/release remains open.
+
 - Host green phase: 142 platform tests (11 new tool/receipt tests), strict typing of both runtime modules, Ruff/Black, 483-file pinned Bandit, architecture traceability, links and secrets PASS. Same-node/stage/source binding, complete scope before effects, exact replay/status and forged/missing/duplicate receipt refusals verified. Native CLI qualification remains pending and is not replaced by SDK mocks.
 
 - History confirms the owner builder and SPIRE tool stages already exist; the root build plan lacks per-node operation images. [Pre-edit plan](docs/audit/node-tool-images-plan-20261119.md) preserves runtime-only inventory, independent placement, exact target receipts, build/start separation and prior no-extension behavior. Optional tool builds and same-node native image references reuse the existing SDK; forecast 60–90 minutes code/checks and 20–30 minutes native qualification. Runtime stack, release/lock, canonical queues and RESUME unchanged.
