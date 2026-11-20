@@ -1,0 +1,42 @@
+# Explicit node-local client bridges for one independently placed incarnation.
+services:
+  advance-screening-api: {}
+  advance-screening-consumer: {}
+  advance-screening-dashboard-publisher: {}
+  advance-screening-durable-delivery: {}
+  advance-screening-migrator: {}
+  advance-screening-oidc-provision: {}
+  advance-screening-outbox: {}
+  advance-screening-status-provision: {}
+  advance-screening-status-publisher: {}
+  advance-screening-telemetry-data-init: {}
+  advance-screening-telemetry-sender: {}
+  advance-screening-topic-provisioner: {}
+  advance-screening-ui: {}
+  advance-screening-worker: {}
+
+networks:
+  advance-screening-compute-access:
+    name: ${AELEV_ASC_COMPOSE_PROJECT:?set stable instance project}_advance-screening-compute-access
+    external: false
+  advance-screening-data:
+    name: ${AELEV_ASC_COMPOSE_PROJECT:?set stable instance project}_advance-screening-data
+    external: false
+  advance-screening-egress:
+    name: ${AELEV_ASC_COMPOSE_PROJECT:?set stable instance project}_advance-screening-egress
+    external: false
+  advance-screening-events:
+    name: ${AELEV_ASC_COMPOSE_PROJECT:?set stable instance project}_advance-screening-events
+    external: false
+  advance-screening-identity:
+    name: ${AELEV_ASC_COMPOSE_PROJECT:?set stable instance project}_advance-screening-identity
+    external: false
+  advance-screening-operator:
+    name: ${AELEV_ASC_COMPOSE_PROJECT:?set stable instance project}_advance-screening-operator
+    external: false
+  advance-screening-telemetry:
+    name: ${AELEV_ASC_COMPOSE_PROJECT:?set stable instance project}_advance-screening-telemetry
+    external: false
+  advance-screening-telemetry-uplink:
+    name: ${AELEV_ASC_COMPOSE_PROJECT:?set stable instance project}_advance-screening-telemetry-uplink
+    external: false

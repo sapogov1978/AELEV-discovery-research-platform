@@ -1,0 +1,40 @@
+# Explicit node-local client bridges for one independently placed incarnation.
+services:
+  zone-ingestion-api: {}
+  zone-ingestion-dashboard-publisher: {}
+  zone-ingestion-database-identity-preparer: {}
+  zone-ingestion-migrator: {}
+  zone-ingestion-oidc-provision: {}
+  zone-ingestion-operator-ingress: {}
+  zone-ingestion-publisher: {}
+  zone-ingestion-status-provision: {}
+  zone-ingestion-status-publisher: {}
+  zone-ingestion-telemetry-data-init: {}
+  zone-ingestion-telemetry-sender: {}
+  zone-ingestion-temporary-zone-consumer: {}
+  zone-ingestion-topic-provisioner: {}
+  zone-ingestion-ui: {}
+  zone-ingestion-worker: {}
+
+networks:
+  zone-ingestion-database:
+    name: ${AELEV_ZIS_COMPOSE_PROJECT:?set stable instance project}_zone-ingestion-database
+    external: false
+  zone-ingestion-events:
+    name: ${AELEV_ZIS_COMPOSE_PROJECT:?set stable instance project}_zone-ingestion-events
+    external: false
+  zone-ingestion-identity:
+    name: ${AELEV_ZIS_COMPOSE_PROJECT:?set stable instance project}_zone-ingestion-identity
+    external: false
+  zone-ingestion-object-storage:
+    name: ${AELEV_ZIS_COMPOSE_PROJECT:?set stable instance project}_zone-ingestion-object-storage
+    external: false
+  zone-ingestion-operator-access:
+    name: ${AELEV_ZIS_COMPOSE_PROJECT:?set stable instance project}_zone-ingestion-operator-access
+    external: false
+  zone-ingestion-telemetry:
+    name: ${AELEV_ZIS_COMPOSE_PROJECT:?set stable instance project}_zone-ingestion-telemetry
+    external: false
+  zone-ingestion-zone-egress:
+    name: ${AELEV_ZIS_COMPOSE_PROJECT:?set stable instance project}_zone-ingestion-zone-egress
+    external: false

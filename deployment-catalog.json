@@ -8,10 +8,12 @@
     "services/discovery-engine/advance-screening/deployment/compose.compute-client.spire.yml": "1734e40b6ad7923c29f2682e624d9852c47395d917c312b8240e412e7659738d",
     "services/discovery-engine/advance-screening/deployment/compose.compute.spire.yml": "ff5302a3c2491b7dbea0e48b053fc9bf4672526d8a33f6097d147055824a7909",
     "services/discovery-engine/advance-screening/deployment/compose.compute.yml": "4b2e05c3773baa2d20892cda6f71912b9de6fbdda4250bdd0785d9d5b6db7ed5",
+    "services/discovery-engine/advance-screening/deployment/compose.instance-resources.yml": "d458ec9045f91ebc1610411b4666bca6a6fcdf7ab57c37f301c1e8bc59d4f645",
     "services/discovery-engine/advance-screening/deployment/compose.managed-lifecycle.yml": "bc037c71af2ffccfb64f4f1a7bb1709ad2d1242c401b75011cf0af56a02356a9",
     "services/discovery-engine/advance-screening/deployment/compose.operator-identities.yml": "ea4448cab7071286d51636337c42d094ae02c5b3065105086822dc38cd8ed800",
     "services/discovery-engine/advance-screening/deployment/compose.operator-network.yml": "367584dac6091a8cf4db4d001156c62c8ef928f0a8d6a5b880d4ad4c7520beec",
     "services/discovery-engine/base-screening/compose.yml": "316d59e4ffe8485803a4e477757774fc8e0007d242f1ef589aac96f499ada404",
+    "services/discovery-engine/base-screening/deployment/compose.instance-resources.yml": "9762ccbebc99ff76bf9d7305d4818fbd2a2170750142395acf80a4a3319ba4c4",
     "services/discovery-engine/base-screening/deployment/compose.operator-identities.yml": "db8ef7af71b2a630a21cb6540c65c8cedfd6df0dd0523c1a9070e02298ebdfd5",
     "services/discovery-engine/base-screening/deployment/compose.operator-network.yml": "be93ffcc004d2b6b46d9ad382a825a202f22af7c335da4651d1ee3edb22daf9d",
     "services/discovery-engine/deep-screening/compose.compute.spire.yml": "00210ad7e2b97006de5bdde5a5e61b09df76acb8a2d15d346c489fa296f753a8",
@@ -23,6 +25,7 @@
     "services/discovery-engine/deep-screening/deployment/compose.operator-identities.yml": "a765c7bce8efce95f517057d243d4eb6447d29eb731ff8562af208836b6f9de3",
     "services/discovery-engine/deep-screening/deployment/compose.operator-network.yml": "b1f8e90cdfd89ee81465b8b275a1408ed1ce44557a934568b0cad9cf3ac612d7",
     "services/discovery-engine/zone-ingestion/compose.yml": "8967275e609335309292eef41aa1e74ac5d745dd8a549646a65ef1b9d02a72c5",
+    "services/discovery-engine/zone-ingestion/deployment/compose.instance-resources.yml": "01d7644dd4594b715b48328d96a202622eb7a76327ac4907ae4a90e731403d07",
     "services/discovery-engine/zone-ingestion/deployment/compose.operator-identities.yml": "2ab9adfcf4db34add70325b59f961bf2e87f85932b7437c707385dc8c56dfe9e",
     "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml": "97271593ab188ea376439cfc344a67090755523fc1821b7d621f832c39111f35",
     "services/research-management/discovery-scope/compose.yml": "3cfe4125926cf434aeb297a58a969ab5fe8d6c3ec9a055f092e767f332825e80",
@@ -47,6 +50,7 @@
       "credentials_required": true,
       "recipes": [
         "services/discovery-engine/advance-screening/compose.source.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.instance-resources.yml",
         "services/discovery-engine/advance-screening/deployment/compose.managed-lifecycle.yml",
         "services/discovery-engine/advance-screening/deployment/compose.operator-identities.yml",
         "services/discovery-engine/advance-screening/deployment/compose.operator-network.yml"
@@ -130,6 +134,7 @@
       "credentials_required": true,
       "recipes": [
         "services/discovery-engine/advance-screening/compose.source.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.instance-resources.yml",
         "services/discovery-engine/advance-screening/deployment/compose.managed-lifecycle.yml"
       ],
       "configuration_variables": [
@@ -162,7 +167,8 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/advance-screening/compose.source.yml"
+        "services/discovery-engine/advance-screening/compose.source.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_ASC_GRAFANA_FOLDER_UID",
@@ -185,6 +191,7 @@
       "credentials_required": true,
       "recipes": [
         "services/discovery-engine/advance-screening/compose.source.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.instance-resources.yml",
         "services/discovery-engine/advance-screening/deployment/compose.managed-lifecycle.yml"
       ],
       "configuration_variables": [
@@ -217,7 +224,8 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/advance-screening/compose.source.yml"
+        "services/discovery-engine/advance-screening/compose.source.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_ASC_DATABASE_SECRET_ROOT",
@@ -245,7 +253,8 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/advance-screening/compose.source.yml"
+        "services/discovery-engine/advance-screening/compose.source.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_ASC_IMAGE",
@@ -275,6 +284,7 @@
       "credentials_required": true,
       "recipes": [
         "services/discovery-engine/advance-screening/compose.source.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.instance-resources.yml",
         "services/discovery-engine/advance-screening/deployment/compose.managed-lifecycle.yml"
       ],
       "configuration_variables": [
@@ -307,7 +317,8 @@
       "local_state": true,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/advance-screening/compose.source.yml"
+        "services/discovery-engine/advance-screening/compose.source.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_ASC_IMAGE",
@@ -340,6 +351,7 @@
       "credentials_required": true,
       "recipes": [
         "services/discovery-engine/advance-screening/compose.source.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.instance-resources.yml",
         "services/discovery-engine/advance-screening/deployment/compose.managed-lifecycle.yml",
         "services/discovery-engine/advance-screening/deployment/compose.operator-network.yml"
       ],
@@ -378,7 +390,8 @@
       "local_state": true,
       "credentials_required": false,
       "recipes": [
-        "services/discovery-engine/advance-screening/compose.source.yml"
+        "services/discovery-engine/advance-screening/compose.source.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_ASC_TELEMETRY_SENDER_IMAGE"
@@ -396,6 +409,7 @@
       "credentials_required": true,
       "recipes": [
         "services/discovery-engine/advance-screening/compose.source.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.instance-resources.yml",
         "services/discovery-engine/advance-screening/deployment/compose.managed-lifecycle.yml",
         "services/discovery-engine/advance-screening/deployment/compose.operator-network.yml"
       ],
@@ -419,7 +433,8 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/advance-screening/compose.source.yml"
+        "services/discovery-engine/advance-screening/compose.source.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_ASC_ENVIRONMENT",
@@ -446,6 +461,7 @@
       "credentials_required": true,
       "recipes": [
         "services/discovery-engine/advance-screening/compose.source.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.instance-resources.yml",
         "services/discovery-engine/advance-screening/deployment/compose.managed-lifecycle.yml",
         "services/discovery-engine/advance-screening/deployment/compose.operator-identities.yml",
         "services/discovery-engine/advance-screening/deployment/compose.operator-network.yml"
@@ -494,6 +510,7 @@
       "recipes": [
         "services/discovery-engine/advance-screening/compose.source.yml",
         "services/discovery-engine/advance-screening/deployment/compose.compute-client.spire.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.instance-resources.yml",
         "services/discovery-engine/advance-screening/deployment/compose.managed-lifecycle.yml"
       ],
       "configuration_variables": [
@@ -539,6 +556,7 @@
       "credentials_required": true,
       "recipes": [
         "services/discovery-engine/base-screening/compose.yml",
+        "services/discovery-engine/base-screening/deployment/compose.instance-resources.yml",
         "services/discovery-engine/base-screening/deployment/compose.operator-identities.yml",
         "services/discovery-engine/base-screening/deployment/compose.operator-network.yml"
       ],
@@ -611,7 +629,8 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/base-screening/compose.yml"
+        "services/discovery-engine/base-screening/compose.yml",
+        "services/discovery-engine/base-screening/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_BSS_GRAFANA_FOLDER_UID",
@@ -632,7 +651,8 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/base-screening/compose.yml"
+        "services/discovery-engine/base-screening/compose.yml",
+        "services/discovery-engine/base-screening/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_BSS_DATABASE_SECRET_ROOT",
@@ -684,7 +704,8 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/base-screening/compose.yml"
+        "services/discovery-engine/base-screening/compose.yml",
+        "services/discovery-engine/base-screening/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_BSS_CONSUMER_IMAGE",
@@ -736,7 +757,8 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/base-screening/compose.yml"
+        "services/discovery-engine/base-screening/compose.yml",
+        "services/discovery-engine/base-screening/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_BSS_DATABASE_SECRET_ROOT",
@@ -782,7 +804,8 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/base-screening/compose.yml"
+        "services/discovery-engine/base-screening/compose.yml",
+        "services/discovery-engine/base-screening/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_BSS_IMAGE",
@@ -811,7 +834,8 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/base-screening/compose.yml"
+        "services/discovery-engine/base-screening/compose.yml",
+        "services/discovery-engine/base-screening/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_BSS_DATABASE_SECRET_ROOT",
@@ -860,7 +884,8 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/base-screening/compose.yml"
+        "services/discovery-engine/base-screening/compose.yml",
+        "services/discovery-engine/base-screening/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_BSS_DATABASE_SECRET_ROOT",
@@ -912,7 +937,8 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/base-screening/compose.yml"
+        "services/discovery-engine/base-screening/compose.yml",
+        "services/discovery-engine/base-screening/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_BSS_DATABASE_SECRET_ROOT",
@@ -962,7 +988,8 @@
       "local_state": true,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/base-screening/compose.yml"
+        "services/discovery-engine/base-screening/compose.yml",
+        "services/discovery-engine/base-screening/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_BSS_IMAGE",
@@ -995,6 +1022,7 @@
       "credentials_required": true,
       "recipes": [
         "services/discovery-engine/base-screening/compose.yml",
+        "services/discovery-engine/base-screening/deployment/compose.instance-resources.yml",
         "services/discovery-engine/base-screening/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
@@ -1032,7 +1060,8 @@
       "local_state": true,
       "credentials_required": false,
       "recipes": [
-        "services/discovery-engine/base-screening/compose.yml"
+        "services/discovery-engine/base-screening/compose.yml",
+        "services/discovery-engine/base-screening/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_BSS_TELEMETRY_SENDER_IMAGE"
@@ -1050,6 +1079,7 @@
       "credentials_required": true,
       "recipes": [
         "services/discovery-engine/base-screening/compose.yml",
+        "services/discovery-engine/base-screening/deployment/compose.instance-resources.yml",
         "services/discovery-engine/base-screening/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
@@ -1072,7 +1102,8 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/base-screening/compose.yml"
+        "services/discovery-engine/base-screening/compose.yml",
+        "services/discovery-engine/base-screening/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_BSS_EGRESS_CLIENT_CERT_PATH",
@@ -1123,7 +1154,8 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/base-screening/compose.yml"
+        "services/discovery-engine/base-screening/compose.yml",
+        "services/discovery-engine/base-screening/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_BSS_DATABASE_SECRET_ROOT",
@@ -1173,6 +1205,7 @@
       "credentials_required": true,
       "recipes": [
         "services/discovery-engine/base-screening/compose.yml",
+        "services/discovery-engine/base-screening/deployment/compose.instance-resources.yml",
         "services/discovery-engine/base-screening/deployment/compose.operator-identities.yml",
         "services/discovery-engine/base-screening/deployment/compose.operator-network.yml"
       ],
@@ -2696,6 +2729,7 @@
       "credentials_required": true,
       "recipes": [
         "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.instance-resources.yml",
         "services/discovery-engine/zone-ingestion/deployment/compose.operator-identities.yml",
         "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml"
       ],
@@ -2750,7 +2784,8 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/zone-ingestion/compose.yml"
+        "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_ZIS_GRAFANA_FOLDER_UID",
@@ -2771,7 +2806,8 @@
       "local_state": true,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/zone-ingestion/compose.yml"
+        "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_ZIS_DATABASE_SECRET_ROOT",
@@ -2787,7 +2823,8 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/zone-ingestion/compose.yml"
+        "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_ZIS_IMAGE",
@@ -2803,7 +2840,8 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/zone-ingestion/compose.yml"
+        "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_ZIS_IMAGE",
@@ -2833,6 +2871,7 @@
       "credentials_required": true,
       "recipes": [
         "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.instance-resources.yml",
         "services/discovery-engine/zone-ingestion/deployment/compose.operator-identities.yml",
         "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml"
       ],
@@ -2874,7 +2913,8 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/zone-ingestion/compose.yml"
+        "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_ZIS_ARTIFACT_MODE",
@@ -2905,7 +2945,8 @@
       "local_state": true,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/zone-ingestion/compose.yml"
+        "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_ZIS_IMAGE",
@@ -2938,6 +2979,7 @@
       "credentials_required": true,
       "recipes": [
         "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.instance-resources.yml",
         "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
@@ -2977,7 +3019,8 @@
       "local_state": true,
       "credentials_required": false,
       "recipes": [
-        "services/discovery-engine/zone-ingestion/compose.yml"
+        "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_ZIS_TELEMETRY_SENDER_IMAGE"
@@ -2995,6 +3038,7 @@
       "credentials_required": true,
       "recipes": [
         "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.instance-resources.yml",
         "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
@@ -3015,7 +3059,8 @@
       "local_state": true,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/zone-ingestion/compose.yml"
+        "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_ZIS_ARTIFACT_MODE",
@@ -3048,7 +3093,8 @@
       "local_state": false,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/zone-ingestion/compose.yml"
+        "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_ZIS_ENVIRONMENT",
@@ -3074,6 +3120,7 @@
       "credentials_required": true,
       "recipes": [
         "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.instance-resources.yml",
         "services/discovery-engine/zone-ingestion/deployment/compose.operator-identities.yml",
         "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml"
       ],
@@ -3120,7 +3167,8 @@
       "local_state": true,
       "credentials_required": true,
       "recipes": [
-        "services/discovery-engine/zone-ingestion/compose.yml"
+        "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.instance-resources.yml"
       ],
       "configuration_variables": [
         "AELEV_ZIS_ARTIFACT_MODE",

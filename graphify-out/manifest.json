@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795165997.211185,
-    "seen": 1795166021.586616,
-    "ast_hash": "dd3df18c17185bc1fe1019e139d288ed",
+    "mtime": 1795166454.8811076,
+    "seen": 1795166466.305851,
+    "ast_hash": "9ea44979740b8a3744e1be50c9ff2308",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -4579,9 +4579,9 @@
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/CHANGELOG.md": {
-    "mtime": 1795163331.186683,
-    "seen": 1795163469.152896,
-    "ast_hash": "3cc836d61e693bde366a9bfd7cdf172b",
+    "mtime": 1795166343.9634278,
+    "seen": 1795166466.310549,
+    "ast_hash": "487cd24be3227f529c143a7644292229",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ENDPOINTS.md": {
@@ -4591,15 +4591,15 @@
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/README.md": {
-    "mtime": 1795163331.1856773,
-    "seen": 1795163469.152918,
-    "ast_hash": "12d2bef779d2773975a74ffa299e27ed",
+    "mtime": 1795166343.96265,
+    "seen": 1795166466.3105679,
+    "ast_hash": "54ac55be7488e62da5f66c8757435dcb",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/SPEC.md": {
-    "mtime": 1795163331.1860633,
-    "seen": 1795163469.152919,
-    "ast_hash": "50a05756bde8f3b6dcc0baf8ce64536a",
+    "mtime": 1795166343.962458,
+    "seen": 1795166466.310569,
+    "ast_hash": "3502675209218fcbe22c9ce2d190b636",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/TASKS.md": {
@@ -5305,9 +5305,9 @@
     "semantic_hash": ""
   },
   "services/discovery-engine/base-screening/CHANGELOG.md": {
-    "mtime": 1795163331.1853757,
-    "seen": 1795163469.155214,
-    "ast_hash": "582cc67d4c599fb89dd2137babdb8a30",
+    "mtime": 1795166343.961965,
+    "seen": 1795166466.312917,
+    "ast_hash": "897eeee1b254d5a1805c3ecf0598d77d",
     "semantic_hash": ""
   },
   "services/discovery-engine/base-screening/ENDPOINTS.md": {
@@ -5317,15 +5317,15 @@
     "semantic_hash": ""
   },
   "services/discovery-engine/base-screening/README.md": {
-    "mtime": 1795163331.1843152,
-    "seen": 1795163469.155233,
-    "ast_hash": "3335f03accc8068f9a97a83fe46f6a3b",
+    "mtime": 1795166343.9610372,
+    "seen": 1795166466.312937,
+    "ast_hash": "f9f04dc4bc6dd3880fd4c2ff966b8a0d",
     "semantic_hash": ""
   },
   "services/discovery-engine/base-screening/SPEC.md": {
-    "mtime": 1795163331.1847088,
-    "seen": 1795163469.155233,
-    "ast_hash": "ed07d9415d1ea0e1d1956aa69320e35e",
+    "mtime": 1795166343.9606912,
+    "seen": 1795166466.312938,
+    "ast_hash": "52d46b3911c38b582cca9b3444419068",
     "semantic_hash": ""
   },
   "services/discovery-engine/base-screening/TASKS.md": {
@@ -5635,9 +5635,9 @@
     "semantic_hash": ""
   },
   "services/discovery-engine/zone-ingestion/CHANGELOG.md": {
-    "mtime": 1795163331.1839929,
-    "seen": 1795163469.156373,
-    "ast_hash": "3e123a6fed17405fadb4b355e1d9b048",
+    "mtime": 1795166343.965007,
+    "seen": 1795166466.314003,
+    "ast_hash": "6df8d63069358b540efe0b649b3f62e6",
     "semantic_hash": ""
   },
   "services/discovery-engine/zone-ingestion/ENDPOINTS.md": {
@@ -5647,15 +5647,15 @@
     "semantic_hash": ""
   },
   "services/discovery-engine/zone-ingestion/README.md": {
-    "mtime": 1795163331.18315,
-    "seen": 1795163469.156393,
-    "ast_hash": "9697e95014fe854c1068f8ee583e67bb",
+    "mtime": 1795166343.964569,
+    "seen": 1795166466.314023,
+    "ast_hash": "d1269866d9c4633e433ee56d39754214",
     "semantic_hash": ""
   },
   "services/discovery-engine/zone-ingestion/SPEC.md": {
-    "mtime": 1795163331.1836054,
-    "seen": 1795163469.156394,
-    "ast_hash": "3009e64dc02d54b97df846dc70c4102b",
+    "mtime": 1795166343.9641821,
+    "seen": 1795166466.314024,
+    "ast_hash": "b56170223e763181f646504a8805d50f",
     "semantic_hash": ""
   },
   "services/discovery-engine/zone-ingestion/TASKS.md": {
@@ -6823,9 +6823,9 @@
     "semantic_hash": ""
   },
   "deployment-catalog.json": {
-    "mtime": 1795165799.26398,
-    "seen": 1795166021.5712168,
-    "ast_hash": "8c93c343896f9a8f90583dcd5562c077",
+    "mtime": 1795166385.7188342,
+    "seen": 1795166466.290506,
+    "ast_hash": "b27b218eeb15853cd53331edba7626a4",
     "semantic_hash": ""
   },
   "deployment-owners.json": {
@@ -7879,15 +7879,45 @@
     "semantic_hash": ""
   },
   "docs/audit/full-runtime-configuration-plan-20261120.md": {
-    "mtime": 1795165756.2333434,
-    "seen": 1795166021.590752,
-    "ast_hash": "9c70fe979af5e50142caced367553910",
+    "mtime": 1795166343.958953,
+    "seen": 1795166466.3096828,
+    "ast_hash": "813234d2a579cb185e1f67de1386c8cf",
     "semantic_hash": ""
   },
   "docs/audit/full-runtime-models-20261120.md": {
     "mtime": 1795165997.209736,
     "seen": 1795166021.590753,
     "ast_hash": "04a8135909108ef212432fbacde577b4",
+    "semantic_hash": ""
+  },
+  "docs/audit/client-network-models-20261120.json": {
+    "mtime": 1795166454.8802385,
+    "seen": 1795166466.290655,
+    "ast_hash": "9ec44cc1bcc292ccf44a2835a4bee555",
+    "semantic_hash": ""
+  },
+  "services/discovery-engine/advance-screening/deployment/compose.instance-resources.yml": {
+    "mtime": 1795166343.962205,
+    "seen": 1795166466.2919931,
+    "ast_hash": "e83b905c0bed7cd44dd025d9db83cb04",
+    "semantic_hash": ""
+  },
+  "services/discovery-engine/base-screening/deployment/compose.instance-resources.yml": {
+    "mtime": 1795166343.9601798,
+    "seen": 1795166466.295546,
+    "ast_hash": "3d2f685713028a805045c96a2cce1ff7",
+    "semantic_hash": ""
+  },
+  "services/discovery-engine/zone-ingestion/deployment/compose.instance-resources.yml": {
+    "mtime": 1795166343.9638352,
+    "seen": 1795166466.300939,
+    "ast_hash": "beaa45b17150175d0d2b803be57fabfa",
+    "semantic_hash": ""
+  },
+  "docs/audit/client-network-models-20261120.md": {
+    "mtime": 1795166454.8804927,
+    "seen": 1795166466.30963,
+    "ast_hash": "fcf1dfaec9d7b2c4b1ad2df9387087dc",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {

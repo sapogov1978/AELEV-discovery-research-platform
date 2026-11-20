@@ -1,0 +1,41 @@
+# Explicit node-local client bridges for one independently placed incarnation.
+services:
+  base-screening-api: {}
+  base-screening-dashboard-publisher: {}
+  base-screening-delivery-worker: {}
+  base-screening-delta-consumer: {}
+  base-screening-migrator: {}
+  base-screening-oidc-provision: {}
+  base-screening-outbox-publisher: {}
+  base-screening-policy-projection-consumer: {}
+  base-screening-snapshot-recovery-worker: {}
+  base-screening-status-provision: {}
+  base-screening-status-publisher: {}
+  base-screening-telemetry-data-init: {}
+  base-screening-telemetry-sender: {}
+  base-screening-topic-provisioner: {}
+  base-screening-triage-worker: {}
+  base-screening-ui: {}
+
+networks:
+  base-screening-data:
+    name: ${AELEV_BSS_COMPOSE_PROJECT:?set stable instance project}_base-screening-data
+    external: false
+  base-screening-egress:
+    name: ${AELEV_BSS_COMPOSE_PROJECT:?set stable instance project}_base-screening-egress
+    external: false
+  base-screening-events:
+    name: ${AELEV_BSS_COMPOSE_PROJECT:?set stable instance project}_base-screening-events
+    external: false
+  base-screening-identity:
+    name: ${AELEV_BSS_COMPOSE_PROJECT:?set stable instance project}_base-screening-identity
+    external: false
+  base-screening-operator-access:
+    name: ${AELEV_BSS_COMPOSE_PROJECT:?set stable instance project}_base-screening-operator-access
+    external: false
+  base-screening-telemetry:
+    name: ${AELEV_BSS_COMPOSE_PROJECT:?set stable instance project}_base-screening-telemetry
+    external: false
+  base-screening-telemetry-uplink:
+    name: ${AELEV_BSS_COMPOSE_PROJECT:?set stable instance project}_base-screening-telemetry-uplink
+    external: false

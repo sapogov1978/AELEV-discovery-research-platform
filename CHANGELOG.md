@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-20 — Node-local client network preparation scope
+
+- [Compatibility PASS](docs/audit/client-network-models-20261120.md): actual before/after normalization preserves all service fields and changes only top-level network names/external flags for 26 runtime models; three replica project pairs have disjoint network names. All 105 models still render/image-match; all 101 catalog IDs/kinds/state/opaque flags preserved, 45 existing roles gain explicit resource recipe. Native networks, real inputs and full startup remain separate gates.
+
+- History confirms fixture-created client bridges for Base/Advance/Zone; opt-in instance-resource overlays reuse the Scope/Deep/PMS pattern so each assigned project creates its own bridges. Only top-level network names/external flags change; service definitions, peer endpoints, TLS, ports, volumes, runtime/recovery and legacy remain unchanged. [Whole-scope checks, official/internal grounds and 20–30 minute forecast](docs/audit/full-runtime-configuration-plan-20261120.md). This is input preparation, not a return to co-located runtime routing.
+
 ## 2026-11-20 — Complete runtime configuration pre-edit scope
 
 - [105/105 planning models PASS](docs/audit/full-runtime-models-20261120.md) after image-only MinIO binding and Scope recipe-membership fixes. All intended image fields match; MinIO has exactly ten image-only deltas with byte-identical base, Scope preserves exact preparer recipe authorization. Seven MinIO and 25 Scope checks pass; catalogs retain every role/kind. Real inputs, node networks, current source/image receipts, root preflight and runtime startup remain open.

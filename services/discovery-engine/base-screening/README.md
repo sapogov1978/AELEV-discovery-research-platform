@@ -1,5 +1,7 @@
 # Base Screening
 
+Для независимо размещаемой инкарнации доступен opt-in `deployment/compose.instance-resources.yml`: собственные client bridges создаются на назначенном узле, внешние peer endpoints сохраняются. [Границы и правила](SPEC.md).
+
 Для полного prepared workflow доступен opt-in `deployment/compose.operator-identities.yml`: отдельные offline задачи доставляют API/UI TLS-пары из operator-owned inputs в volumes своей инкарнации с runtime UID и `0600`. [Контракт и предварительная проверка совместимости](../../../docs/audit/operator-identity-delivery-plan-20261120.md). Старые профили не переключаются; полный runtime/admission проверяется отдельно.
 
 Базовый отсев получает домены Zone Ingestion, ограниченно читает публичную страницу и отсеивает доказанно неподходящие сайты. Остальной материал передаётся дальше через Kafka.

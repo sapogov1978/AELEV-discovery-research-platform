@@ -1,0 +1,40 @@
+{
+  "status": "CLIENT_NETWORK_MODEL_COMPATIBILITY_PASS",
+  "runtime_models_valid": 105,
+  "affected_runtime_models": 26,
+  "authorized_runtime_and_operation_roles": 45,
+  "changed_fields": [
+    "top_level_network.name",
+    "top_level_network.external"
+  ],
+  "all_services_endpoints_ports_identities_volumes_lifecycle_preserved": true,
+  "replica_namespaces": [
+    {
+      "owner": "base-screening",
+      "network_names_disjoint": true,
+      "service_fields_preserved": true,
+      "source_sha256": "9762ccbebc99ff76bf9d7305d4818fbd2a2170750142395acf80a4a3319ba4c4"
+    },
+    {
+      "owner": "advance-screening",
+      "network_names_disjoint": true,
+      "service_fields_preserved": true,
+      "source_sha256": "d458ec9045f91ebc1610411b4666bca6a6fcdf7ab57c37f301c1e8bc59d4f645"
+    },
+    {
+      "owner": "zone-ingestion",
+      "network_names_disjoint": true,
+      "service_fields_preserved": true,
+      "source_sha256": "01d7644dd4594b715b48328d96a202622eb7a76327ac4907ae4a90e731403d07"
+    }
+  ],
+  "runtime_inputs_prepared": false,
+  "runtime_started": false,
+  "egress_admission_verified": false,
+  "physical_distribution_verified": false,
+  "evidence_sha256": {
+    "client-networks-result.json": "6a2855ae8bc200740008246b7ce8ec69431ff320198147ebb8503b0ee2d792c2",
+    "model-audit.json": "8ccff373a46612e27cd8205a5f0583d12b88d25a194f330f9ef0ec97493c2f60",
+    "model-audit.json-before-client-networks": "d60de548be4d317796e4c6adc5ee24aa75b80ce4d15b09eee69b5dc61ac74dff"
+  }
+}
