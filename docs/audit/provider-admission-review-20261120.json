@@ -1,0 +1,2122 @@
+{
+  "schema_version": 1,
+  "status": "AUDIT_PACKAGE_COMPLETE_ADMISSION_OPEN",
+  "recorded_at": "2026-11-20T21:02:12.477446+00:00",
+  "purpose": "Independent exact-source provider admission input review, not a new provider release, quality admission or production acceptance.",
+  "authority": {
+    "parallel_plan_confirmed_at": "2026-11-20T20:38:17Z",
+    "daily_review_due_at": "2026-11-21T20:38:17Z",
+    "original_eta_minutes": [
+      60,
+      90
+    ],
+    "approved_host_rescan_eta_minutes": [
+      20,
+      30
+    ]
+  },
+  "history_first": [
+    {
+      "provider": "translation",
+      "head": "8c2534f2e956278ec2b67eb9c47df26e9aed7d2b",
+      "working_tree_clean": true,
+      "remote_fetch_performed": false
+    },
+    {
+      "provider": "advance",
+      "head": "e1ef027816665195dfc910a428a1e0daefd50775",
+      "working_tree_clean": true,
+      "remote_fetch_performed": false
+    },
+    {
+      "provider": "deep",
+      "head": "7ab9cb50d3204013412588d833b38bd5d2597fae",
+      "working_tree_clean": true,
+      "remote_fetch_performed": false
+    }
+  ],
+  "retained_bindings": {
+    "schema_version": 1,
+    "status": "RETAINED_EXACT_PROVIDER_BINDINGS_REVALIDATED",
+    "recorded_at": "2026-11-20T20:42:28.930694+00:00",
+    "platform_lock_sha256": "00ab29f902fa423afe3c0262bef548381f1af710e527293da369e844c13ccb5b",
+    "providers": [
+      {
+        "id": "translation",
+        "repository_root": "/Users/ksap/TranslationProvider",
+        "git_head": "8c2534f2e956278ec2b67eb9c47df26e9aed7d2b",
+        "source_commit": "846381021f53421d6046d8622c2b12e61277ffd7",
+        "image": "ghcr.io/sapogov1978/aelev-translation-provider@sha256:9d1929bbf30c510f902b3ff2a80a905025ffe42ec915102d316385c02a9bcd9a",
+        "release_tag": "v0.2.1",
+        "release_report": "/Users/ksap/TranslationProvider/docs/audit/provider-release-v0.2.1-20261113.json",
+        "release_report_sha256": "6096329bbee3fc6e39c786d828357b5dae28e3bed018170e5ca6cfb8f9c53a77",
+        "sigstore_identity": "https://github.com/sapogov1978/AELEV-translation-provider/.github/workflows/release.yml@refs/tags/v0.2.1",
+        "oidc_issuer": "https://token.actions.githubusercontent.com",
+        "documentation_only_changes_since_artifact": [
+          "CHANGELOG.md",
+          "README.md",
+          "TASKS.md",
+          "USER_MANUAL.md",
+          "docs/audit/provider-release-v0.2.1-20261113.json",
+          "docs/audit/provider-release-v0.2.1-20261113.md"
+        ],
+        "retained_evidence_root": "/Users/ksap/.local/share/aelev/evidence/translator-mtls-20261113-_ejt87iv/release-v021",
+        "retained_evidence_verified": {
+          "release-digest.txt": {
+            "sha256": "38a64c09cbae2f55b0242fc3000b828834e55be6e524ca43dbf1ad44c67b4b74",
+            "bytes": 119
+          },
+          "signature.json": {
+            "sha256": "00a905246b872945b343e01fff8b4e0e52eba0234ba6db1416b3c1e088facb2c",
+            "bytes": 339
+          },
+          "manifest.json": {
+            "sha256": "9d1929bbf30c510f902b3ff2a80a905025ffe42ec915102d316385c02a9bcd9a",
+            "bytes": 1611
+          },
+          "provenance.json": {
+            "sha256": "974c8313eaaef046650d0f7902fb648f918995bdd340604a51dc2e269a1d2dcd",
+            "bytes": 182196
+          },
+          "sbom.json": {
+            "sha256": "59272ddba090cf35398ce7041680e87fa4c689ac43c65152535c2a74eb531a9f",
+            "bytes": 6995054
+          },
+          "supply-chain-verification.json": {
+            "sha256": "a0a3d35ac279f83ce80f95aff88f1e7e80b595956d0b9ac05e51ae82176540be",
+            "bytes": 766
+          },
+          "security-amd64.json": {
+            "sha256": "fafae6e039fc036ab31899c26d312c9d98379334fadb5b54b10cd24ddc515042",
+            "bytes": 54563
+          },
+          "security-arm64.json": {
+            "sha256": "f1d2c6eaf7533aa4b3571c66b0dd57f176290ba47c5e0a5b4f12d980e7d9f6b6",
+            "bytes": 54627
+          },
+          "vulnerabilities-amd64.json": {
+            "sha256": "785898929c5c5431790b07a2c9b1faa7ae83395768e3ff21bea782f54e4394cb",
+            "bytes": 1226404
+          },
+          "vulnerabilities-arm64.json": {
+            "sha256": "fce6b13c76f227a6471d591f0221f127f95ae9d2c166d99e26bdd1d386020d7c",
+            "bytes": 1268777
+          },
+          "native-tests.json": {
+            "sha256": "dcefca2b8f15789c66f85a616f3a180b47a97fa09a74b09d23b213f7d6d45d13",
+            "bytes": 298
+          },
+          "quality-main/quality.json": {
+            "sha256": "c61dd01bff62fc65e5ae7ef131b6984437cefe0607bc020cc2fbf505eababd10",
+            "bytes": 3184
+          },
+          "quality-main/raw.json": {
+            "sha256": "d73418b9a1119b802c543f729c6f18ecd85dfc8f50a917630b589a8e9f28528d",
+            "bytes": 14889
+          },
+          "quality-main/provider.log": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "startup-failure-classification.json": {
+            "sha256": "8ddc55a949a0748418eb10385ed6a5426ee8c2999e21f49faa321c6ca432da6e",
+            "bytes": 515
+          },
+          "quality.json": {
+            "sha256": "eb759becb3ab5c32766ed8328a4eeb17eceb6adaea5c1933b0a255e71b8f8527",
+            "bytes": 556
+          },
+          "network_quality_attempt0.py": {
+            "sha256": "58e66954411b19b729748560dd4235d3b45b8a0f3879f9b846b7a88ff1b0d3bd",
+            "bytes": 9650
+          },
+          "network_quality.py": {
+            "sha256": "224b16723bbb466381122a44b47d562fa236415434a4e7c40127d66633802711",
+            "bytes": 10124
+          }
+        },
+        "runtime_profile_sha256": "957d0dd388a52fa4250cbeeae616e1d89edafaa46c7b89564e5e9646f9f010a9",
+        "platforms": {
+          "amd64": {
+            "recorded_at": "2026-11-13T13:48:34.468545+00:00",
+            "native_image_id": "sha256:ee72877b67b362babcf3c4f9f0dbfc6a186b96cbf6761876c450d662c1dc14cd",
+            "security_report_sha256": "fafae6e039fc036ab31899c26d312c9d98379334fadb5b54b10cd24ddc515042",
+            "raw_scan_sha256": "785898929c5c5431790b07a2c9b1faa7ae83395768e3ff21bea782f54e4394cb",
+            "reviewed_profile_sha256": "957d0dd388a52fa4250cbeeae616e1d89edafaa46c7b89564e5e9646f9f010a9",
+            "existing_source_policy_reassessment": "EXACT_EQUAL",
+            "raw_severity_counts": {
+              "CRITICAL": 1,
+              "HIGH": 35,
+              "LOW": 88,
+              "MEDIUM": 106,
+              "UNKNOWN": 4
+            },
+            "scan_created_at": "2026-11-13T13:48:32.592951256Z",
+            "spdx_sha256": "07bede6516220ab7a777b99193ff0d9e17912776c70bde2cefe7b99656b9047d",
+            "spdx_packages": 114,
+            "purl_count": 113,
+            "old_cve_ids": [
+              "CVE-2023-45853",
+              "CVE-2025-69720",
+              "CVE-2026-16742",
+              "CVE-2026-41992",
+              "CVE-2026-53613",
+              "CVE-2026-53615",
+              "CVE-2026-54369",
+              "CVE-2026-76844",
+              "CVE-2026-78410",
+              "CVE-2026-85091",
+              "CVE-2026-9538"
+            ],
+            "native_runtime_probe_rerun": false,
+            "retained_reviewed_package_findings_count": 36
+          },
+          "arm64": {
+            "recorded_at": "2026-11-13T13:53:10.147376+00:00",
+            "native_image_id": "sha256:9d1929bbf30c510f902b3ff2a80a905025ffe42ec915102d316385c02a9bcd9a",
+            "security_report_sha256": "f1d2c6eaf7533aa4b3571c66b0dd57f176290ba47c5e0a5b4f12d980e7d9f6b6",
+            "raw_scan_sha256": "fce6b13c76f227a6471d591f0221f127f95ae9d2c166d99e26bdd1d386020d7c",
+            "reviewed_profile_sha256": "957d0dd388a52fa4250cbeeae616e1d89edafaa46c7b89564e5e9646f9f010a9",
+            "existing_source_policy_reassessment": "EXACT_EQUAL",
+            "raw_severity_counts": {
+              "CRITICAL": 1,
+              "HIGH": 35,
+              "LOW": 88,
+              "MEDIUM": 106,
+              "UNKNOWN": 4
+            },
+            "scan_created_at": "2026-11-13T14:53:04.443684+01:00",
+            "spdx_sha256": "fb31a64e0d1caed40deeb7ee3f3ccbf800951898954d9ca072c12936fdf936f9",
+            "spdx_packages": 114,
+            "purl_count": 113,
+            "old_cve_ids": [
+              "CVE-2023-45853",
+              "CVE-2025-69720",
+              "CVE-2026-16742",
+              "CVE-2026-41992",
+              "CVE-2026-53613",
+              "CVE-2026-53615",
+              "CVE-2026-54369",
+              "CVE-2026-76844",
+              "CVE-2026-78410",
+              "CVE-2026-85091",
+              "CVE-2026-9538"
+            ],
+            "native_runtime_probe_rerun": false,
+            "retained_reviewed_package_findings_count": 36
+          }
+        },
+        "quality_scope": "Twenty repository-owned synthetic translation segments, each actual source/output pair reviewed. Full opaque mTLS requests through the real candidate worker. Not an independent linguistic benchmark, current-policy platform E2E or all-language admission.",
+        "historical_remaining_gates": [
+          "SIGNED_NETWORK_WORKER_PAIR",
+          "PERMANENT_DEPLOYMENT_IDENTITIES",
+          "PHYSICAL_MULTIHOST",
+          "FULL_INFRASTRUCTURE_CLEAN_ROOM",
+          "PLATFORM_END_TO_END",
+          "DEPLOYMENT_SITE_ADMISSION"
+        ],
+        "new_registry_signature_verification_executed": false,
+        "opaque_contract_digest": "sha256:dc768ce179a2a8cbccd1e5281be43fa60c5cd4de655fdec022dea6ae8816f9ef"
+      },
+      {
+        "id": "advance",
+        "repository_root": "/Users/ksap/AELEV-advance-screening-provider",
+        "git_head": "e1ef027816665195dfc910a428a1e0daefd50775",
+        "source_commit": "e7fb2530bb2e2b3ef187501b33c715a836cc1f9e",
+        "image": "ghcr.io/sapogov1978/aelev-advance-screening-provider@sha256:e39ff8422fd0dcdea3d947c28d2db41e9618713b1a43c3118554b361a4db8662",
+        "release_tag": "v0.1.5",
+        "release_report": "/Users/ksap/AELEV-advance-screening-provider/docs/audit/provider-release-v0.1.5-20261113.json",
+        "release_report_sha256": "d986627600b21d5a4ebcf7b6228a5a8756b1973a718c5d6d75b4b980332f73b6",
+        "sigstore_identity": "https://github.com/sapogov1978/AELEV-advance-screening-provider/.github/workflows/release.yml@refs/tags/v0.1.5",
+        "oidc_issuer": "https://token.actions.githubusercontent.com",
+        "documentation_only_changes_since_artifact": [
+          "CHANGELOG.md",
+          "README.md",
+          "USER_MANUAL.md",
+          "docs/audit/provider-release-v0.1.5-20261113.json",
+          "docs/audit/provider-release-v0.1.5-20261113.md"
+        ],
+        "retained_evidence_root": "/Users/ksap/.local/share/aelev/evidence/provider-trust-rotation-20261113/advance-release",
+        "retained_evidence_verified": {
+          "real-material-live.json": {
+            "sha256": "4b3c776a157ee9e9a8d59425b8ce3e863d09d0074ff8a64bf6e5e0c9d39dff9f",
+            "bytes": 14240
+          },
+          "live-provider.log": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "signature.json": {
+            "sha256": "bdd50d8e6c2175e88885e5e744b8cb019efd5600d56db35ca8e99a3386b59767",
+            "bytes": 345
+          },
+          "manifest.json": {
+            "sha256": "e39ff8422fd0dcdea3d947c28d2db41e9618713b1a43c3118554b361a4db8662",
+            "bytes": 1611
+          },
+          "provenance.json": {
+            "sha256": "47f371c83292ed2831b984081c9394322a088c2bfb2687037cf59db5d5d4a3f0",
+            "bytes": 167786
+          },
+          "sbom.json": {
+            "sha256": "07fd229ea22c4a3481c5c2d5a0aa3a98dd19dda45c72107a3c79a8f9ff515059",
+            "bytes": 6995054
+          },
+          "supply-chain-verification.json": {
+            "sha256": "fc9f016a1ee1ce74c98ddd4eb58564e334cf53334fdcd3adebe056b019ed7f19",
+            "bytes": 778
+          },
+          "security-amd64.json": {
+            "sha256": "6518ebe8734127e52f222abb265cbea1d9778bde85b62039648b76d04b492000",
+            "bytes": 53921
+          },
+          "security-arm64.json": {
+            "sha256": "6c0b488606194d1977a055a6a62a6062849dd0a80d4e650607ab936f523c0691",
+            "bytes": 53985
+          },
+          "vulnerabilities-amd64.json": {
+            "sha256": "e95610c6fa800760e1286c6eb20cc532cf604ccc1b31caa0166f557b21a7674d",
+            "bytes": 1225489
+          },
+          "vulnerabilities-arm64.json": {
+            "sha256": "7fa6c2dbb3596bea312b9d01000940a6076d6d0dece4f51bb8af49b3a5048c1b",
+            "bytes": 1267774
+          },
+          "inference-baseline.json": {
+            "sha256": "6a4d20c162198eb3e7c66d772f20404c551b66708d6eb90b364fb1095b5127a5",
+            "bytes": 898
+          }
+        },
+        "runtime_profile_sha256": "68f73ef521b1c8fed3b2fcc6eade548eb79edc17cde1919e08b188778bb47239",
+        "platforms": {
+          "amd64": {
+            "recorded_at": "2026-11-13T12:53:32.444746+00:00",
+            "native_image_id": "sha256:4e4e4e6e7d4008db36e85e35e488c6652dffb43515c3dd85edb95f5dc70ddef3",
+            "security_report_sha256": "6518ebe8734127e52f222abb265cbea1d9778bde85b62039648b76d04b492000",
+            "raw_scan_sha256": "e95610c6fa800760e1286c6eb20cc532cf604ccc1b31caa0166f557b21a7674d",
+            "reviewed_profile_sha256": "68f73ef521b1c8fed3b2fcc6eade548eb79edc17cde1919e08b188778bb47239",
+            "existing_source_policy_reassessment": "EXACT_EQUAL",
+            "raw_severity_counts": {
+              "CRITICAL": 1,
+              "HIGH": 35,
+              "LOW": 88,
+              "MEDIUM": 106,
+              "UNKNOWN": 4
+            },
+            "scan_created_at": "2026-11-13T12:53:30.802254336Z",
+            "spdx_sha256": "2189063cf952db557c915da3e697b5aef3c30bf5e0031640425ae6b17f5160ab",
+            "spdx_packages": 114,
+            "purl_count": 113,
+            "old_cve_ids": [
+              "CVE-2023-45853",
+              "CVE-2025-69720",
+              "CVE-2026-16742",
+              "CVE-2026-41992",
+              "CVE-2026-53613",
+              "CVE-2026-53615",
+              "CVE-2026-54369",
+              "CVE-2026-76844",
+              "CVE-2026-78410",
+              "CVE-2026-85091",
+              "CVE-2026-9538"
+            ],
+            "native_runtime_probe_rerun": false,
+            "retained_reviewed_package_findings_count": 36
+          },
+          "arm64": {
+            "recorded_at": "2026-11-13T13:34:27.090602+00:00",
+            "native_image_id": "sha256:e39ff8422fd0dcdea3d947c28d2db41e9618713b1a43c3118554b361a4db8662",
+            "security_report_sha256": "6c0b488606194d1977a055a6a62a6062849dd0a80d4e650607ab936f523c0691",
+            "raw_scan_sha256": "7fa6c2dbb3596bea312b9d01000940a6076d6d0dece4f51bb8af49b3a5048c1b",
+            "reviewed_profile_sha256": "68f73ef521b1c8fed3b2fcc6eade548eb79edc17cde1919e08b188778bb47239",
+            "existing_source_policy_reassessment": "EXACT_EQUAL",
+            "raw_severity_counts": {
+              "CRITICAL": 1,
+              "HIGH": 35,
+              "LOW": 88,
+              "MEDIUM": 106,
+              "UNKNOWN": 4
+            },
+            "scan_created_at": "2026-11-13T14:34:20.625629+01:00",
+            "spdx_sha256": "f454aef398c781c4320fe3d550e0a918dfcdcad8a0ff515faf932cf2b3bfc7cd",
+            "spdx_packages": 114,
+            "purl_count": 113,
+            "old_cve_ids": [
+              "CVE-2023-45853",
+              "CVE-2025-69720",
+              "CVE-2026-16742",
+              "CVE-2026-41992",
+              "CVE-2026-53613",
+              "CVE-2026-53615",
+              "CVE-2026-54369",
+              "CVE-2026-76844",
+              "CVE-2026-78410",
+              "CVE-2026-85091",
+              "CVE-2026-9538"
+            ],
+            "native_runtime_probe_rerun": false,
+            "retained_reviewed_package_findings_count": 36
+          }
+        },
+        "quality_scope": "One selected actual real-material regression through the exact released mTLS image. Fresh public bytes collected/projected by evaluator using owner code. This is not deployed Gateway/owner collection, current-active-policy queue processing, cascade E2E or physical-host acceptance.",
+        "historical_remaining_gates": [
+          "PERMANENT_NATIVE_IDENTITIES_AND_EGRESS",
+          "FUNCTIONAL_OWNER_ADMISSION_AND_CURRENT_SCOPE",
+          "PHYSICAL_MULTIHOST",
+          "PLATFORM_END_TO_END",
+          "DEPLOYMENT_SITE_ADMISSION"
+        ],
+        "new_registry_signature_verification_executed": false,
+        "release_descriptor_digest": "sha256:86f668d8bbf64a0eb88127e2740f1f94fbec0514f99d607494509661acbed982"
+      },
+      {
+        "id": "deep",
+        "repository_root": "/Users/ksap/AELEV-deep-screening-provider",
+        "git_head": "7ab9cb50d3204013412588d833b38bd5d2597fae",
+        "source_commit": "af4968b7cca397261a98d1b2c5d22cff6e3b1260",
+        "image": "ghcr.io/sapogov1978/aelev-deep-screening-provider@sha256:f9f732515f66855d4b3744b682276e1d99ff3f2f9fa1d327e0353109a22ab213",
+        "release_tag": "v0.2.4",
+        "release_report": "/Users/ksap/AELEV-deep-screening-provider/docs/audit/provider-release-v0.2.4-20261113.json",
+        "release_report_sha256": "117e217931a64010d6d442b6c7df44ba49f085a3163c511cb0048cb181571fdf",
+        "sigstore_identity": "https://github.com/sapogov1978/AELEV-deep-screening-provider/.github/workflows/release.yml@refs/tags/v0.2.4",
+        "oidc_issuer": "https://token.actions.githubusercontent.com",
+        "documentation_only_changes_since_artifact": [
+          "CHANGELOG.md",
+          "README.md",
+          "USER_MANUAL.md",
+          "docs/audit/provider-release-v0.2.4-20261113.json",
+          "docs/audit/provider-release-v0.2.4-20261113.md"
+        ],
+        "retained_evidence_root": "/Users/ksap/.local/share/aelev/evidence/provider-trust-rotation-20261113/deep-release",
+        "retained_evidence_verified": {
+          "real-material-live.json": {
+            "sha256": "753a60c6b961d6463bb69601a73fbc49062e1784b5599da9f5e3d52624163e20",
+            "bytes": 67375
+          },
+          "live-provider.log": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "owner-evidence-verification.json": {
+            "sha256": "c8a987718c9e2b5e95a6be980bfce383d45e33977794360014316245acf3cc8a",
+            "bytes": 272
+          },
+          "signature.json": {
+            "sha256": "06dd3ed12cd363971a998225f79572b4b67c266626c34579681b1300e49f71cc",
+            "bytes": 342
+          },
+          "manifest.json": {
+            "sha256": "f9f732515f66855d4b3744b682276e1d99ff3f2f9fa1d327e0353109a22ab213",
+            "bytes": 1611
+          },
+          "provenance.json": {
+            "sha256": "d6fc8cb89d608938aa79bb3439565f7d04d95c806d260b8f5397c65ef70eef97",
+            "bytes": 167414
+          },
+          "sbom.json": {
+            "sha256": "3440db97652c48e967ac3857fd95bac5a20312f20cab0a421c51a0f1cd219988",
+            "bytes": 6995054
+          },
+          "supply-chain-verification.json": {
+            "sha256": "7790a8dcadb733b2afa42dac33df12578f2b59df8f8700a8ad5649082f6a6143",
+            "bytes": 772
+          },
+          "security-amd64.json": {
+            "sha256": "def12dc56bd8f65cf07de970557dea9dc99ae1a9d5969fe2d0190a269b19e0da",
+            "bytes": 54112
+          },
+          "security-arm64.json": {
+            "sha256": "416d16a0474f071a0e9aac40a6d50fe9db5bb232c6b29caef7fcd1ef148cd7a9",
+            "bytes": 54176
+          },
+          "vulnerabilities-amd64.json": {
+            "sha256": "8566d31465e436dc62bfdb086dc7f73bfa5cb28ed0a7120dd9e094a56f41bccd",
+            "bytes": 1225446
+          },
+          "vulnerabilities-arm64.json": {
+            "sha256": "b43b4c30841f9630252e5c624ef6685df3c5264d8b850b9893cd03e54dececd2",
+            "bytes": 1267728
+          },
+          "inference-baseline.json": {
+            "sha256": "e14274544bf5a8e22e2ca04c00587f0dc6ce6d2a649ce7eb684972cb4a8aa657",
+            "bytes": 1112
+          }
+        },
+        "runtime_profile_sha256": "e6b1500fb1968d270e9a0388aa81ad3659593ac4cea413fc549884ef5eae2b9f",
+        "platforms": {
+          "amd64": {
+            "recorded_at": "2026-11-13T12:54:15.617504+00:00",
+            "native_image_id": "sha256:d756123f14cb32b8bbe2b9c1ddf2a754749cb7ad9ea11262589284f0f4ae2bb2",
+            "security_report_sha256": "def12dc56bd8f65cf07de970557dea9dc99ae1a9d5969fe2d0190a269b19e0da",
+            "raw_scan_sha256": "8566d31465e436dc62bfdb086dc7f73bfa5cb28ed0a7120dd9e094a56f41bccd",
+            "reviewed_profile_sha256": "e6b1500fb1968d270e9a0388aa81ad3659593ac4cea413fc549884ef5eae2b9f",
+            "existing_source_policy_reassessment": "EXACT_EQUAL",
+            "raw_severity_counts": {
+              "CRITICAL": 1,
+              "HIGH": 35,
+              "LOW": 88,
+              "MEDIUM": 106,
+              "UNKNOWN": 4
+            },
+            "scan_created_at": "2026-11-13T12:54:13.698141629Z",
+            "spdx_sha256": "31d92233e9f2c5624cb9df4f5866e3523e09c767de4aac014c454551e57ea702",
+            "spdx_packages": 114,
+            "purl_count": 113,
+            "old_cve_ids": [
+              "CVE-2023-45853",
+              "CVE-2025-69720",
+              "CVE-2026-16742",
+              "CVE-2026-41992",
+              "CVE-2026-53613",
+              "CVE-2026-53615",
+              "CVE-2026-54369",
+              "CVE-2026-76844",
+              "CVE-2026-78410",
+              "CVE-2026-85091",
+              "CVE-2026-9538"
+            ],
+            "native_runtime_probe_rerun": false,
+            "retained_reviewed_package_findings_count": 36
+          },
+          "arm64": {
+            "recorded_at": "2026-11-13T13:35:21.969322+00:00",
+            "native_image_id": "sha256:f9f732515f66855d4b3744b682276e1d99ff3f2f9fa1d327e0353109a22ab213",
+            "security_report_sha256": "416d16a0474f071a0e9aac40a6d50fe9db5bb232c6b29caef7fcd1ef148cd7a9",
+            "raw_scan_sha256": "b43b4c30841f9630252e5c624ef6685df3c5264d8b850b9893cd03e54dececd2",
+            "reviewed_profile_sha256": "e6b1500fb1968d270e9a0388aa81ad3659593ac4cea413fc549884ef5eae2b9f",
+            "existing_source_policy_reassessment": "EXACT_EQUAL",
+            "raw_severity_counts": {
+              "CRITICAL": 1,
+              "HIGH": 35,
+              "LOW": 88,
+              "MEDIUM": 106,
+              "UNKNOWN": 4
+            },
+            "scan_created_at": "2026-11-13T14:35:15.478246+01:00",
+            "spdx_sha256": "c3ee609824f22f1093637f05e5381ad18ee79917507d2b1b41aaf49b6eff25e0",
+            "spdx_packages": 114,
+            "purl_count": 113,
+            "old_cve_ids": [
+              "CVE-2023-45853",
+              "CVE-2025-69720",
+              "CVE-2026-16742",
+              "CVE-2026-41992",
+              "CVE-2026-53613",
+              "CVE-2026-53615",
+              "CVE-2026-54369",
+              "CVE-2026-76844",
+              "CVE-2026-78410",
+              "CVE-2026-85091",
+              "CVE-2026-9538"
+            ],
+            "native_runtime_probe_rerun": false,
+            "retained_reviewed_package_findings_count": 36
+          }
+        },
+        "quality_scope": "One selected actual real-material regression through the exact released mTLS image. Fresh public bytes collected/projected by evaluator using owner code. This is not deployed Gateway/owner collection, current-active-policy queue processing, cascade E2E or physical-host acceptance.",
+        "historical_remaining_gates": [
+          "PERMANENT_NATIVE_IDENTITIES_AND_EGRESS",
+          "FUNCTIONAL_OWNER_ADMISSION_AND_CURRENT_SCOPE",
+          "PHYSICAL_MULTIHOST",
+          "PLATFORM_END_TO_END",
+          "DEPLOYMENT_SITE_ADMISSION"
+        ],
+        "new_registry_signature_verification_executed": false,
+        "release_descriptor_digest": "sha256:f979b5590a85d75741c2382b4be299ab9cdcd6c0cf3c578394b1046fdc8437b7"
+      }
+    ],
+    "fresh_vulnerability_scan_executed": false,
+    "inference_requested": false,
+    "working_runtime_switched": false,
+    "queue_resume_issued": false
+  },
+  "evidence_files": [
+    {
+      "path": "/Users/ksap/.local/share/aelev/evidence/infrastructure-acceptance-20261118-ibjg5ysk/provider-admission-20261120/retained-bindings.json",
+      "sha256": "2292e6ea2155d0faf33cd0e39cf7cc8e5474f27eff7ebb2b59c760e895c36105"
+    },
+    {
+      "path": "/Users/ksap/.local/share/aelev/evidence/infrastructure-acceptance-20261118-ibjg5ysk/provider-admission-20261120/scanner-tool.json",
+      "sha256": "49241a884ca89b27d6e0d5bb50b1151daf065299dfb4a115ac42e85ff5f1abcb"
+    },
+    {
+      "path": "/Users/ksap/.local/share/aelev/evidence/infrastructure-acceptance-20261118-ibjg5ysk/provider-admission-20261120/fresh-scans.json",
+      "sha256": "755c4415596264109145fc215b47d751f6b5e184e7c8d97d2e2d202ed147a9a7"
+    },
+    {
+      "path": "/Users/ksap/.local/share/aelev/evidence/infrastructure-acceptance-20261118-ibjg5ysk/provider-admission-20261120/derived-rescans.json",
+      "sha256": "586286fc5d74017775c1eb238c9005b4cfb60ff13a54dbb0e9aa3e6cc9ac4486"
+    },
+    {
+      "path": "/Users/ksap/.local/share/aelev/evidence/infrastructure-acceptance-20261118-ibjg5ysk/provider-admission-20261120/official-advisories.json",
+      "sha256": "2027cf33866184d847fb0758151a0df9ccb8d55a0eb81d358f2749e4fc675958"
+    }
+  ],
+  "retained_file_count": 43,
+  "cryptographic_signature_verification": {
+    "retained_signed_release_verification_rehashed": true,
+    "fresh_registry_or_cosign_verification_executed": false,
+    "old_verification_not_relabelled_as_new": true
+  },
+  "scanner": {
+    "status": "EXISTING_PINNED_HOST_SCANNER_CHECKSUM_VERIFIED",
+    "recorded_at": "2026-11-20T20:43:59.180358+00:00",
+    "binary": "/Users/ksap/.local/share/aelev/evidence/translator-mtls-20261113-_ejt87iv/tools/trivy",
+    "binary_sha256": "5c03401caf9d3cc04d9e0c7f3abd102e97518e8237465cce702162b605535e8d",
+    "archive": "/Users/ksap/.local/share/aelev/evidence/translator-mtls-20261113-_ejt87iv/tools/trivy_0.76.1_macOS-ARM64.tar.gz",
+    "archive_sha256": "11a9b6cd2752011b54f01ea4bd0dbfa9f0c41dc6538d5a3f9d23955f471bf4e5",
+    "official_release_api_sha256": "6e80883f7dab3178601f50cfdd55834c8ec1bc7bb4b5f48948dd685b7f13dfa7",
+    "official_checksums_sha256": "885debc41b570179e81af560e5f393a66be29b9ff8c52915674f3eb2304c535d",
+    "official_asset_digest": "sha256:11a9b6cd2752011b54f01ea4bd0dbfa9f0c41dc6538d5a3f9d23955f471bf4e5",
+    "version": "0.76.1",
+    "system_install": false,
+    "product_runtime_changed": false,
+    "docker_used": false,
+    "free_gib": 41.91390609741211
+  },
+  "fresh_database": {
+    "metadata": {
+      "Version": 2,
+      "NextUpdate": "2026-11-21T18:59:53.336130255Z",
+      "UpdatedAt": "2026-11-20T18:59:53.336130625Z",
+      "DownloadedAt": "2026-11-20T20:45:24.79353Z"
+    },
+    "sha256": "1c7f2883070385e7540c75c0bb31bbb6840edc05c76785a3075ff49933028d56",
+    "metadata_sha256": "6d8b3168f3528366932643163ede73df55756eff08b8a670c655ba37cf0cbab2"
+  },
+  "direct_signed_spdx_attempts": {
+    "status": "COVERAGE_INCOMPLETE",
+    "platform_count": 6,
+    "signed_package_count": 114,
+    "recognized_python_package_count": 16,
+    "recognized_os_family": "none",
+    "zero_findings_not_a_security_pass": true,
+    "evidence_path": "/Users/ksap/.local/share/aelev/evidence/infrastructure-acceptance-20261118-ibjg5ysk/provider-admission-20261120/fresh-scans.json",
+    "evidence_sha256": "755c4415596264109145fc215b47d751f6b5e184e7c8d97d2e2d202ed147a9a7"
+  },
+  "derived_inventory_method": {
+    "signed_spdx_unchanged": true,
+    "derived_sbom_unsigned": true,
+    "documented_trivy_convert": true,
+    "native_source_image_and_platform_bindings_checked": true,
+    "signed_os_pypi_inventory_equal": true,
+    "os_packages": 96,
+    "python_packages": 16,
+    "additional_signed_components_outside_scanner_boundary": [
+      "compiled python 3.13.7",
+      "root sbom FILE"
+    ],
+    "fresh_native_image_gate_executed": false,
+    "all_findings_retained": true
+  },
+  "fresh_platforms": [
+    {
+      "provider": "translation",
+      "platform": "amd64",
+      "image": "ghcr.io/sapogov1978/aelev-translation-provider@sha256:9d1929bbf30c510f902b3ff2a80a905025ffe42ec915102d316385c02a9bcd9a",
+      "native_image_id": "sha256:ee72877b67b362babcf3c4f9f0dbfc6a186b96cbf6761876c450d662c1dc14cd",
+      "platform_manifest": "sha256:f418d7bc3566825d30047ad6b4f7ebd8900259fe889b8124a3f059825a6aede8",
+      "attestation_manifest": "sha256:26e9b49e44ea40b573bba37f8af88c6d5fd965e48428c9183b6e1f208658f506",
+      "index_manifest_sha256": "9d1929bbf30c510f902b3ff2a80a905025ffe42ec915102d316385c02a9bcd9a",
+      "signed_spdx_sha256": "07bede6516220ab7a777b99193ff0d9e17912776c70bde2cefe7b99656b9047d",
+      "native_source_scan_sha256": "785898929c5c5431790b07a2c9b1faa7ae83395768e3ff21bea782f54e4394cb",
+      "derived_unsigned_spdx_sha256": "8ead9f1a3851e2e48020b34fd66e89a784a5dc25bfa74c84692a84d70fb706f7",
+      "fresh_derived_scan_sha256": "43167670f27336bdb5ce4bc74a891217f2740b4f11d662abe2c74faf82d9f0b3",
+      "os": {
+        "Family": "debian",
+        "Name": "12.15"
+      },
+      "os_packages": 96,
+      "python_packages": 16,
+      "signed_inventory_additional_components": [
+        {
+          "name": "python",
+          "version": "3.13.7",
+          "purpose": null
+        },
+        {
+          "name": "sbom",
+          "version": null,
+          "purpose": "FILE"
+        }
+      ],
+      "os_and_pypi_signed_inventory_equal": true,
+      "compiled_python_separate_review_required": true,
+      "raw_severity_counts": {
+        "LOW": 90,
+        "HIGH": 38,
+        "MEDIUM": 109,
+        "UNKNOWN": 12,
+        "CRITICAL": 1
+      },
+      "security_admission": false,
+      "raw_scan_path": "/Users/ksap/.local/share/aelev/evidence/infrastructure-acceptance-20261118-ibjg5ysk/provider-admission-20261120/translation/amd64/derived-fresh-vulnerabilities.json",
+      "unchanged_existing_rule_matches": 35,
+      "unreviewed_high_critical_package_findings": [
+        {
+          "id": "CVE-2025-6020",
+          "package": "libpam-modules",
+          "installed_version": "1.5.2-6+deb12u2",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2025-6020",
+          "package": "libpam-modules-bin",
+          "installed_version": "1.5.2-6+deb12u2",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2025-6020",
+          "package": "libpam-runtime",
+          "installed_version": "1.5.2-6+deb12u2",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2025-6020",
+          "package": "libpam0g",
+          "installed_version": "1.5.2-6+deb12u2",
+          "severity": "HIGH"
+        }
+      ],
+      "fresh_native_image_gate_executed": false,
+      "new_exception_created": false
+    },
+    {
+      "provider": "translation",
+      "platform": "arm64",
+      "image": "ghcr.io/sapogov1978/aelev-translation-provider@sha256:9d1929bbf30c510f902b3ff2a80a905025ffe42ec915102d316385c02a9bcd9a",
+      "native_image_id": "sha256:9d1929bbf30c510f902b3ff2a80a905025ffe42ec915102d316385c02a9bcd9a",
+      "platform_manifest": "sha256:768a74b04ba58def34b3af1ede0acbc27dc020544b14a01738b3c62a63484f35",
+      "attestation_manifest": "sha256:2be1dd0ba54fe11489625cdc1482eb3092a0f16e0f08efc570d08f646a856081",
+      "index_manifest_sha256": "9d1929bbf30c510f902b3ff2a80a905025ffe42ec915102d316385c02a9bcd9a",
+      "signed_spdx_sha256": "fb31a64e0d1caed40deeb7ee3f3ccbf800951898954d9ca072c12936fdf936f9",
+      "native_source_scan_sha256": "fce6b13c76f227a6471d591f0221f127f95ae9d2c166d99e26bdd1d386020d7c",
+      "derived_unsigned_spdx_sha256": "abedb1de5249a80d5253d79b15b20e50a44d26751cd7b9fa2960bbcd534823c5",
+      "fresh_derived_scan_sha256": "dff620f936c1a8cb54513ce85fb5009fbc79b46654f829fff1c402bdf77002de",
+      "os": {
+        "Family": "debian",
+        "Name": "12.15"
+      },
+      "os_packages": 96,
+      "python_packages": 16,
+      "signed_inventory_additional_components": [
+        {
+          "name": "python",
+          "version": "3.13.7",
+          "purpose": null
+        },
+        {
+          "name": "sbom",
+          "version": null,
+          "purpose": "FILE"
+        }
+      ],
+      "os_and_pypi_signed_inventory_equal": true,
+      "compiled_python_separate_review_required": true,
+      "raw_severity_counts": {
+        "LOW": 90,
+        "HIGH": 38,
+        "MEDIUM": 109,
+        "UNKNOWN": 12,
+        "CRITICAL": 1
+      },
+      "security_admission": false,
+      "raw_scan_path": "/Users/ksap/.local/share/aelev/evidence/infrastructure-acceptance-20261118-ibjg5ysk/provider-admission-20261120/translation/arm64/derived-fresh-vulnerabilities.json",
+      "unchanged_existing_rule_matches": 35,
+      "unreviewed_high_critical_package_findings": [
+        {
+          "id": "CVE-2025-6020",
+          "package": "libpam-modules",
+          "installed_version": "1.5.2-6+deb12u2",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2025-6020",
+          "package": "libpam-modules-bin",
+          "installed_version": "1.5.2-6+deb12u2",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2025-6020",
+          "package": "libpam-runtime",
+          "installed_version": "1.5.2-6+deb12u2",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2025-6020",
+          "package": "libpam0g",
+          "installed_version": "1.5.2-6+deb12u2",
+          "severity": "HIGH"
+        }
+      ],
+      "fresh_native_image_gate_executed": false,
+      "new_exception_created": false
+    },
+    {
+      "provider": "advance",
+      "platform": "amd64",
+      "image": "ghcr.io/sapogov1978/aelev-advance-screening-provider@sha256:e39ff8422fd0dcdea3d947c28d2db41e9618713b1a43c3118554b361a4db8662",
+      "native_image_id": "sha256:4e4e4e6e7d4008db36e85e35e488c6652dffb43515c3dd85edb95f5dc70ddef3",
+      "platform_manifest": "sha256:2f8e9d931969dcfbd6f518696c79ca85adcb14e6c086470e6f3f7c8522387be3",
+      "attestation_manifest": "sha256:4c7c5edfc7711b881a8e9f1053b797bfbdf3ade6c7f30de4c33678d13b8c2372",
+      "index_manifest_sha256": "e39ff8422fd0dcdea3d947c28d2db41e9618713b1a43c3118554b361a4db8662",
+      "signed_spdx_sha256": "2189063cf952db557c915da3e697b5aef3c30bf5e0031640425ae6b17f5160ab",
+      "native_source_scan_sha256": "e95610c6fa800760e1286c6eb20cc532cf604ccc1b31caa0166f557b21a7674d",
+      "derived_unsigned_spdx_sha256": "5e47174d357d6a2ead64a148b7a35ccbf2e7dea34a01abb3044f3e9be6d9bcb6",
+      "fresh_derived_scan_sha256": "49cd5491859da94e5172a35f0363c7e940e9530ad296622fa465a17e4cf29d20",
+      "os": {
+        "Family": "debian",
+        "Name": "12.15"
+      },
+      "os_packages": 96,
+      "python_packages": 16,
+      "signed_inventory_additional_components": [
+        {
+          "name": "python",
+          "version": "3.13.7",
+          "purpose": null
+        },
+        {
+          "name": "sbom",
+          "version": null,
+          "purpose": "FILE"
+        }
+      ],
+      "os_and_pypi_signed_inventory_equal": true,
+      "compiled_python_separate_review_required": true,
+      "raw_severity_counts": {
+        "LOW": 90,
+        "HIGH": 38,
+        "MEDIUM": 109,
+        "UNKNOWN": 12,
+        "CRITICAL": 1
+      },
+      "security_admission": false,
+      "raw_scan_path": "/Users/ksap/.local/share/aelev/evidence/infrastructure-acceptance-20261118-ibjg5ysk/provider-admission-20261120/advance/amd64/derived-fresh-vulnerabilities.json",
+      "unchanged_existing_rule_matches": 35,
+      "unreviewed_high_critical_package_findings": [
+        {
+          "id": "CVE-2025-6020",
+          "package": "libpam-modules",
+          "installed_version": "1.5.2-6+deb12u2",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2025-6020",
+          "package": "libpam-modules-bin",
+          "installed_version": "1.5.2-6+deb12u2",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2025-6020",
+          "package": "libpam-runtime",
+          "installed_version": "1.5.2-6+deb12u2",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2025-6020",
+          "package": "libpam0g",
+          "installed_version": "1.5.2-6+deb12u2",
+          "severity": "HIGH"
+        }
+      ],
+      "fresh_native_image_gate_executed": false,
+      "new_exception_created": false
+    },
+    {
+      "provider": "advance",
+      "platform": "arm64",
+      "image": "ghcr.io/sapogov1978/aelev-advance-screening-provider@sha256:e39ff8422fd0dcdea3d947c28d2db41e9618713b1a43c3118554b361a4db8662",
+      "native_image_id": "sha256:e39ff8422fd0dcdea3d947c28d2db41e9618713b1a43c3118554b361a4db8662",
+      "platform_manifest": "sha256:84684581f9b090b4f32ae5bd65117563e69b281daf83d1e1079cfdb95eb15710",
+      "attestation_manifest": "sha256:07e8f7e42951cc8251432b5bcab66125e2452094d56cf8f9e0fea0a922c0546e",
+      "index_manifest_sha256": "e39ff8422fd0dcdea3d947c28d2db41e9618713b1a43c3118554b361a4db8662",
+      "signed_spdx_sha256": "f454aef398c781c4320fe3d550e0a918dfcdcad8a0ff515faf932cf2b3bfc7cd",
+      "native_source_scan_sha256": "7fa6c2dbb3596bea312b9d01000940a6076d6d0dece4f51bb8af49b3a5048c1b",
+      "derived_unsigned_spdx_sha256": "be83e78bbf3f41b2c5c486571bdf1c31948b802fa44957419592e5974df2fdbb",
+      "fresh_derived_scan_sha256": "9df119469f7ccf80e9976bde7d71899d9a5d5602441fb2ba6168ccdbd44c5f04",
+      "os": {
+        "Family": "debian",
+        "Name": "12.15"
+      },
+      "os_packages": 96,
+      "python_packages": 16,
+      "signed_inventory_additional_components": [
+        {
+          "name": "python",
+          "version": "3.13.7",
+          "purpose": null
+        },
+        {
+          "name": "sbom",
+          "version": null,
+          "purpose": "FILE"
+        }
+      ],
+      "os_and_pypi_signed_inventory_equal": true,
+      "compiled_python_separate_review_required": true,
+      "raw_severity_counts": {
+        "LOW": 90,
+        "HIGH": 38,
+        "MEDIUM": 109,
+        "UNKNOWN": 12,
+        "CRITICAL": 1
+      },
+      "security_admission": false,
+      "raw_scan_path": "/Users/ksap/.local/share/aelev/evidence/infrastructure-acceptance-20261118-ibjg5ysk/provider-admission-20261120/advance/arm64/derived-fresh-vulnerabilities.json",
+      "unchanged_existing_rule_matches": 35,
+      "unreviewed_high_critical_package_findings": [
+        {
+          "id": "CVE-2025-6020",
+          "package": "libpam-modules",
+          "installed_version": "1.5.2-6+deb12u2",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2025-6020",
+          "package": "libpam-modules-bin",
+          "installed_version": "1.5.2-6+deb12u2",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2025-6020",
+          "package": "libpam-runtime",
+          "installed_version": "1.5.2-6+deb12u2",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2025-6020",
+          "package": "libpam0g",
+          "installed_version": "1.5.2-6+deb12u2",
+          "severity": "HIGH"
+        }
+      ],
+      "fresh_native_image_gate_executed": false,
+      "new_exception_created": false
+    },
+    {
+      "provider": "deep",
+      "platform": "amd64",
+      "image": "ghcr.io/sapogov1978/aelev-deep-screening-provider@sha256:f9f732515f66855d4b3744b682276e1d99ff3f2f9fa1d327e0353109a22ab213",
+      "native_image_id": "sha256:d756123f14cb32b8bbe2b9c1ddf2a754749cb7ad9ea11262589284f0f4ae2bb2",
+      "platform_manifest": "sha256:faf80d5d36c287130e085ca053b8200773e3f46a10af3e5841f78cc5942a6e85",
+      "attestation_manifest": "sha256:4a446cb11e11b3fea6b045b4a3d63f5754b3845c2be907af6d03e7d96ce2cfa9",
+      "index_manifest_sha256": "f9f732515f66855d4b3744b682276e1d99ff3f2f9fa1d327e0353109a22ab213",
+      "signed_spdx_sha256": "31d92233e9f2c5624cb9df4f5866e3523e09c767de4aac014c454551e57ea702",
+      "native_source_scan_sha256": "8566d31465e436dc62bfdb086dc7f73bfa5cb28ed0a7120dd9e094a56f41bccd",
+      "derived_unsigned_spdx_sha256": "18d405b5437120ec0ede5f6a25cb66265462103333d40b9071f00f02ef4b4c74",
+      "fresh_derived_scan_sha256": "9624d586239326b119af090372add29739a0ed8947c8d66f0f2c5f5bc65ca68e",
+      "os": {
+        "Family": "debian",
+        "Name": "12.15"
+      },
+      "os_packages": 96,
+      "python_packages": 16,
+      "signed_inventory_additional_components": [
+        {
+          "name": "python",
+          "version": "3.13.7",
+          "purpose": null
+        },
+        {
+          "name": "sbom",
+          "version": null,
+          "purpose": "FILE"
+        }
+      ],
+      "os_and_pypi_signed_inventory_equal": true,
+      "compiled_python_separate_review_required": true,
+      "raw_severity_counts": {
+        "LOW": 90,
+        "HIGH": 38,
+        "MEDIUM": 109,
+        "UNKNOWN": 12,
+        "CRITICAL": 1
+      },
+      "security_admission": false,
+      "raw_scan_path": "/Users/ksap/.local/share/aelev/evidence/infrastructure-acceptance-20261118-ibjg5ysk/provider-admission-20261120/deep/amd64/derived-fresh-vulnerabilities.json",
+      "unchanged_existing_rule_matches": 35,
+      "unreviewed_high_critical_package_findings": [
+        {
+          "id": "CVE-2025-6020",
+          "package": "libpam-modules",
+          "installed_version": "1.5.2-6+deb12u2",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2025-6020",
+          "package": "libpam-modules-bin",
+          "installed_version": "1.5.2-6+deb12u2",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2025-6020",
+          "package": "libpam-runtime",
+          "installed_version": "1.5.2-6+deb12u2",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2025-6020",
+          "package": "libpam0g",
+          "installed_version": "1.5.2-6+deb12u2",
+          "severity": "HIGH"
+        }
+      ],
+      "fresh_native_image_gate_executed": false,
+      "new_exception_created": false
+    },
+    {
+      "provider": "deep",
+      "platform": "arm64",
+      "image": "ghcr.io/sapogov1978/aelev-deep-screening-provider@sha256:f9f732515f66855d4b3744b682276e1d99ff3f2f9fa1d327e0353109a22ab213",
+      "native_image_id": "sha256:f9f732515f66855d4b3744b682276e1d99ff3f2f9fa1d327e0353109a22ab213",
+      "platform_manifest": "sha256:1f2c20de51b7aab795c1cc59880a644ee401270f49b7e9dfd5da58e94513a7b3",
+      "attestation_manifest": "sha256:00c441782cc535a761c7f2dd17c052a0fc6706d64532413c886a4a29cee271bc",
+      "index_manifest_sha256": "f9f732515f66855d4b3744b682276e1d99ff3f2f9fa1d327e0353109a22ab213",
+      "signed_spdx_sha256": "c3ee609824f22f1093637f05e5381ad18ee79917507d2b1b41aaf49b6eff25e0",
+      "native_source_scan_sha256": "b43b4c30841f9630252e5c624ef6685df3c5264d8b850b9893cd03e54dececd2",
+      "derived_unsigned_spdx_sha256": "7149a03c4ff27de5871080b871381c9e25d9b9d2e04cb261e299ee78c59b414a",
+      "fresh_derived_scan_sha256": "3235983b11cbc2cf954edef8e995ce28d8477aa123bde3d993ba458d9baa24ed",
+      "os": {
+        "Family": "debian",
+        "Name": "12.15"
+      },
+      "os_packages": 96,
+      "python_packages": 16,
+      "signed_inventory_additional_components": [
+        {
+          "name": "python",
+          "version": "3.13.7",
+          "purpose": null
+        },
+        {
+          "name": "sbom",
+          "version": null,
+          "purpose": "FILE"
+        }
+      ],
+      "os_and_pypi_signed_inventory_equal": true,
+      "compiled_python_separate_review_required": true,
+      "raw_severity_counts": {
+        "LOW": 90,
+        "HIGH": 38,
+        "MEDIUM": 109,
+        "UNKNOWN": 12,
+        "CRITICAL": 1
+      },
+      "security_admission": false,
+      "raw_scan_path": "/Users/ksap/.local/share/aelev/evidence/infrastructure-acceptance-20261118-ibjg5ysk/provider-admission-20261120/deep/arm64/derived-fresh-vulnerabilities.json",
+      "unchanged_existing_rule_matches": 35,
+      "unreviewed_high_critical_package_findings": [
+        {
+          "id": "CVE-2025-6020",
+          "package": "libpam-modules",
+          "installed_version": "1.5.2-6+deb12u2",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2025-6020",
+          "package": "libpam-modules-bin",
+          "installed_version": "1.5.2-6+deb12u2",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2025-6020",
+          "package": "libpam-runtime",
+          "installed_version": "1.5.2-6+deb12u2",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2025-6020",
+          "package": "libpam0g",
+          "installed_version": "1.5.2-6+deb12u2",
+          "severity": "HIGH"
+        }
+      ],
+      "fresh_native_image_gate_executed": false,
+      "new_exception_created": false
+    }
+  ],
+  "new_findings_per_platform": [
+    {
+      "id": "CVE-2026-91094",
+      "package": "dpkg",
+      "installed_version": "1.21.23",
+      "severity": "UNKNOWN"
+    },
+    {
+      "id": "CVE-2026-125709",
+      "package": "gcc-12-base",
+      "installed_version": "12.2.0-14+deb12u1",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "CVE-2026-121757",
+      "package": "libc-bin",
+      "installed_version": "2.36-9+deb12u14",
+      "severity": "UNKNOWN"
+    },
+    {
+      "id": "CVE-2026-121758",
+      "package": "libc-bin",
+      "installed_version": "2.36-9+deb12u14",
+      "severity": "UNKNOWN"
+    },
+    {
+      "id": "CVE-2026-124024",
+      "package": "libc-bin",
+      "installed_version": "2.36-9+deb12u14",
+      "severity": "UNKNOWN"
+    },
+    {
+      "id": "CVE-2026-126765",
+      "package": "libc-bin",
+      "installed_version": "2.36-9+deb12u14",
+      "severity": "UNKNOWN"
+    },
+    {
+      "id": "CVE-2026-121757",
+      "package": "libc6",
+      "installed_version": "2.36-9+deb12u14",
+      "severity": "UNKNOWN"
+    },
+    {
+      "id": "CVE-2026-121758",
+      "package": "libc6",
+      "installed_version": "2.36-9+deb12u14",
+      "severity": "UNKNOWN"
+    },
+    {
+      "id": "CVE-2026-124024",
+      "package": "libc6",
+      "installed_version": "2.36-9+deb12u14",
+      "severity": "UNKNOWN"
+    },
+    {
+      "id": "CVE-2026-126765",
+      "package": "libc6",
+      "installed_version": "2.36-9+deb12u14",
+      "severity": "UNKNOWN"
+    },
+    {
+      "id": "CVE-2026-125709",
+      "package": "libgcc-s1",
+      "installed_version": "12.2.0-14+deb12u1",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "CVE-2026-127039",
+      "package": "libgnutls30",
+      "installed_version": "3.7.9-2+deb12u7",
+      "severity": "UNKNOWN"
+    },
+    {
+      "id": "CVE-2026-127040",
+      "package": "libgnutls30",
+      "installed_version": "3.7.9-2+deb12u7",
+      "severity": "UNKNOWN"
+    },
+    {
+      "id": "CVE-2026-127231",
+      "package": "libgnutls30",
+      "installed_version": "3.7.9-2+deb12u7",
+      "severity": "UNKNOWN"
+    },
+    {
+      "id": "CVE-2025-6020",
+      "package": "libpam-modules",
+      "installed_version": "1.5.2-6+deb12u2",
+      "severity": "HIGH"
+    },
+    {
+      "id": "CVE-2025-6020",
+      "package": "libpam-modules-bin",
+      "installed_version": "1.5.2-6+deb12u2",
+      "severity": "HIGH"
+    },
+    {
+      "id": "CVE-2025-6020",
+      "package": "libpam-runtime",
+      "installed_version": "1.5.2-6+deb12u2",
+      "severity": "HIGH"
+    },
+    {
+      "id": "CVE-2025-6020",
+      "package": "libpam0g",
+      "installed_version": "1.5.2-6+deb12u2",
+      "severity": "HIGH"
+    },
+    {
+      "id": "CVE-2026-107493",
+      "package": "libssl3",
+      "installed_version": "3.0.22-1~deb12u2",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "CVE-2026-84786",
+      "package": "libssl3",
+      "installed_version": "3.0.22-1~deb12u2",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "CVE-2026-95690",
+      "package": "libssl3",
+      "installed_version": "3.0.22-1~deb12u2",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "CVE-2026-125709",
+      "package": "libstdc++6",
+      "installed_version": "12.2.0-14+deb12u1",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "CVE-2026-107493",
+      "package": "openssl",
+      "installed_version": "3.0.22-1~deb12u2",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "CVE-2026-84786",
+      "package": "openssl",
+      "installed_version": "3.0.22-1~deb12u2",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "CVE-2026-95690",
+      "package": "openssl",
+      "installed_version": "3.0.22-1~deb12u2",
+      "severity": "MEDIUM"
+    }
+  ],
+  "pam_review": {
+    "status": "OPEN_NO_NEW_DISPOSITION",
+    "id": "CVE-2025-6020",
+    "installed_version": "1.5.2-6+deb12u2",
+    "official_prerequisites": "pam_namespace session processing of polyinstantiated paths with user-controlled target/instance directories; local attacker can race path handling across mount namespaces.",
+    "official_fixed_upstream_version": "1.7.1",
+    "official_fixed_bookworm_revision_available_in_captured_tracker": null,
+    "bookworm_tracker_note": "Incomplete fix in pam/1.5.2-6+deb12u2: Patch not applied correctly during build",
+    "official_fix_commits": [
+      "475bd60c552b98c7eddb3270b0b4196847c0072e",
+      "592d84e1265d04c3104acee815a503856db503a1",
+      "976c20079358d133514568fc7fd95c02df8b5773"
+    ],
+    "candidate_line_preserving_patch_option": "Review/backport the three official fixes to the accepted Bookworm PAM 1.5.2 package and verify that the build actually applies them. Not applied, built, tested or approved by this review.",
+    "candidate_exact_role_review": "Retained imports/native maps and source hashes show no PAM path during engine-definitions import, no process/dynamic-native APIs, UID10001, zero capabilities, read-only root and no-new-privileges. The probe did not explicitly prohibit pam_* symbols or run full request lifetime/PAM configuration inspection. These facts do not constitute an exhaustive PAM applicability disposition.",
+    "image_impact_if_fixed": "Any package backport/version change requires changed image bytes, native amd64/arm64 rebuild, new SBOM/provenance/signature/release digest and reviewed source/image security and quality gates; no current stack change is authorized here.",
+    "selected_remediation": null
+  },
+  "stale_policy_review": {
+    "status": "STALE_OR_MISMATCHED_POLICY",
+    "id": "CVE-2026-76844",
+    "existing_rule_claim": "zlib gz*write finding",
+    "current_official_record": "webpack-dev-middleware path traversal; Debian NOT-FOR-US",
+    "gate_source_sha256": "3aaa2da1a623de6b4024ae96a672e42cef2933be771b3c540a479fa858c2e010",
+    "affected_provider_gate_source_same": true,
+    "old_raw_scan_sources": [
+      {
+        "provider": "translation",
+        "path": "/Users/ksap/.local/share/aelev/evidence/translator-mtls-20261113-_ejt87iv/release-v021/vulnerabilities-arm64.json",
+        "sha256": "fce6b13c76f227a6471d591f0221f127f95ae9d2c166d99e26bdd1d386020d7c"
+      },
+      {
+        "provider": "advance",
+        "path": "/Users/ksap/.local/share/aelev/evidence/provider-trust-rotation-20261113/advance-release/vulnerabilities-arm64.json",
+        "sha256": "7fa6c2dbb3596bea312b9d01000940a6076d6d0dece4f51bb8af49b3a5048c1b"
+      },
+      {
+        "provider": "deep",
+        "path": "/Users/ksap/.local/share/aelev/evidence/provider-trust-rotation-20261113/deep-release/vulnerabilities-arm64.json",
+        "sha256": "b43b4c30841f9630252e5c624ef6685df3c5264d8b850b9893cd03e54dececd2"
+      }
+    ],
+    "current_derived_scan_contains_this_id": false,
+    "policy_changed": false,
+    "new_exception_created": false
+  },
+  "compiled_cpython_review": {
+    "status": "SEPARATE_REVIEW_OPEN_NOT_COVERED_BY_OS_PYPI_RESCAN",
+    "installed_python": "3.13.7",
+    "existing_scope": "Retained 20261113 exact-role review addresses TLS context lifetime, wrap_bio argument roles and four compromised CA root exclusions; no claim that Python security patches are installed.",
+    "current_ca_root_primary_list_count": 4,
+    "all_twelve_retained_probes_match_current_primary_roots": true,
+    "additional_review_boundary": "Compiled pyexpat is present in retained ELF inventory. Establish its exact bundled version and actual XML/import call paths before applying Expat-specific disposition; review additional Python3.13.18 tarfile/email/tempfile/http.cookiejar fixes beyond previously reviewed TLS cases.",
+    "official_same_minor_security_release_candidate": "3.13.18",
+    "candidate_selected_or_installed": false,
+    "deep_document_projection_scope": "Exact media.py validates supplied base64 bytes and passes opaque input_file/input_image parts; it imports neither XML parsers nor tarfile/zipfile and does not locally unpack XLSX/PDF. This bounded source observation is not a full dependency or hostile-document proof.",
+    "openssl_20261117": "New CVE-2026-107493 requires caller-supplied non-NULL X509_INFO stack; upstream TLS CA loaders pass NULL. Source fixes public; releases scheduled 2026-12-01, OpenSSL3.0.24 listed for premium support. Not installed. Debian3.0.22-1~deb12u2 remains reported; additional DANE/DTLS findings retained for exact-role review."
+  },
+  "retained_native_profile_facts": [
+    {
+      "provider": "translation",
+      "platform": "amd64",
+      "python": "/usr/local/bin/python",
+      "retained_probe_report_sha256": "fafae6e039fc036ab31899c26d312c9d98379334fadb5b54b10cd24ddc515042",
+      "uid": 10001,
+      "effective_capabilities": 0,
+      "read_only_root": true,
+      "no_new_privileges": true,
+      "empty_fstab": true,
+      "application_process_and_dynamic_native_apis_absent": true,
+      "pam_paths_in_recorded_native_inventory": [],
+      "compiled_expat_paths_present": [
+        "/usr/local/lib/python3.13/lib-dynload/pyexpat.cpython-313-x86_64-linux-gnu.so"
+      ],
+      "retained_ca_root_exclusion_matches_current_primary_root_list": true,
+      "retained_probe_reports_compromised_ca_roots_absent": true,
+      "engine_definitions_only_not_inference": true,
+      "fresh_probe_executed": false
+    },
+    {
+      "provider": "translation",
+      "platform": "amd64",
+      "python": "/opt/aelev/.venv/bin/python",
+      "retained_probe_report_sha256": "fafae6e039fc036ab31899c26d312c9d98379334fadb5b54b10cd24ddc515042",
+      "uid": 10001,
+      "effective_capabilities": 0,
+      "read_only_root": true,
+      "no_new_privileges": true,
+      "empty_fstab": true,
+      "application_process_and_dynamic_native_apis_absent": true,
+      "pam_paths_in_recorded_native_inventory": [],
+      "compiled_expat_paths_present": [
+        "/usr/local/lib/python3.13/lib-dynload/pyexpat.cpython-313-x86_64-linux-gnu.so"
+      ],
+      "retained_ca_root_exclusion_matches_current_primary_root_list": true,
+      "retained_probe_reports_compromised_ca_roots_absent": true,
+      "engine_definitions_only_not_inference": true,
+      "fresh_probe_executed": false
+    },
+    {
+      "provider": "translation",
+      "platform": "arm64",
+      "python": "/usr/local/bin/python",
+      "retained_probe_report_sha256": "f1d2c6eaf7533aa4b3571c66b0dd57f176290ba47c5e0a5b4f12d980e7d9f6b6",
+      "uid": 10001,
+      "effective_capabilities": 0,
+      "read_only_root": true,
+      "no_new_privileges": true,
+      "empty_fstab": true,
+      "application_process_and_dynamic_native_apis_absent": true,
+      "pam_paths_in_recorded_native_inventory": [],
+      "compiled_expat_paths_present": [
+        "/usr/local/lib/python3.13/lib-dynload/pyexpat.cpython-313-aarch64-linux-gnu.so"
+      ],
+      "retained_ca_root_exclusion_matches_current_primary_root_list": true,
+      "retained_probe_reports_compromised_ca_roots_absent": true,
+      "engine_definitions_only_not_inference": true,
+      "fresh_probe_executed": false
+    },
+    {
+      "provider": "translation",
+      "platform": "arm64",
+      "python": "/opt/aelev/.venv/bin/python",
+      "retained_probe_report_sha256": "f1d2c6eaf7533aa4b3571c66b0dd57f176290ba47c5e0a5b4f12d980e7d9f6b6",
+      "uid": 10001,
+      "effective_capabilities": 0,
+      "read_only_root": true,
+      "no_new_privileges": true,
+      "empty_fstab": true,
+      "application_process_and_dynamic_native_apis_absent": true,
+      "pam_paths_in_recorded_native_inventory": [],
+      "compiled_expat_paths_present": [
+        "/usr/local/lib/python3.13/lib-dynload/pyexpat.cpython-313-aarch64-linux-gnu.so"
+      ],
+      "retained_ca_root_exclusion_matches_current_primary_root_list": true,
+      "retained_probe_reports_compromised_ca_roots_absent": true,
+      "engine_definitions_only_not_inference": true,
+      "fresh_probe_executed": false
+    },
+    {
+      "provider": "advance",
+      "platform": "amd64",
+      "python": "/usr/local/bin/python",
+      "retained_probe_report_sha256": "6518ebe8734127e52f222abb265cbea1d9778bde85b62039648b76d04b492000",
+      "uid": 10001,
+      "effective_capabilities": 0,
+      "read_only_root": true,
+      "no_new_privileges": true,
+      "empty_fstab": true,
+      "application_process_and_dynamic_native_apis_absent": true,
+      "pam_paths_in_recorded_native_inventory": [],
+      "compiled_expat_paths_present": [
+        "/usr/local/lib/python3.13/lib-dynload/pyexpat.cpython-313-x86_64-linux-gnu.so"
+      ],
+      "retained_ca_root_exclusion_matches_current_primary_root_list": true,
+      "retained_probe_reports_compromised_ca_roots_absent": true,
+      "engine_definitions_only_not_inference": true,
+      "fresh_probe_executed": false
+    },
+    {
+      "provider": "advance",
+      "platform": "amd64",
+      "python": "/opt/aelev/.venv/bin/python",
+      "retained_probe_report_sha256": "6518ebe8734127e52f222abb265cbea1d9778bde85b62039648b76d04b492000",
+      "uid": 10001,
+      "effective_capabilities": 0,
+      "read_only_root": true,
+      "no_new_privileges": true,
+      "empty_fstab": true,
+      "application_process_and_dynamic_native_apis_absent": true,
+      "pam_paths_in_recorded_native_inventory": [],
+      "compiled_expat_paths_present": [
+        "/usr/local/lib/python3.13/lib-dynload/pyexpat.cpython-313-x86_64-linux-gnu.so"
+      ],
+      "retained_ca_root_exclusion_matches_current_primary_root_list": true,
+      "retained_probe_reports_compromised_ca_roots_absent": true,
+      "engine_definitions_only_not_inference": true,
+      "fresh_probe_executed": false
+    },
+    {
+      "provider": "advance",
+      "platform": "arm64",
+      "python": "/usr/local/bin/python",
+      "retained_probe_report_sha256": "6c0b488606194d1977a055a6a62a6062849dd0a80d4e650607ab936f523c0691",
+      "uid": 10001,
+      "effective_capabilities": 0,
+      "read_only_root": true,
+      "no_new_privileges": true,
+      "empty_fstab": true,
+      "application_process_and_dynamic_native_apis_absent": true,
+      "pam_paths_in_recorded_native_inventory": [],
+      "compiled_expat_paths_present": [
+        "/usr/local/lib/python3.13/lib-dynload/pyexpat.cpython-313-aarch64-linux-gnu.so"
+      ],
+      "retained_ca_root_exclusion_matches_current_primary_root_list": true,
+      "retained_probe_reports_compromised_ca_roots_absent": true,
+      "engine_definitions_only_not_inference": true,
+      "fresh_probe_executed": false
+    },
+    {
+      "provider": "advance",
+      "platform": "arm64",
+      "python": "/opt/aelev/.venv/bin/python",
+      "retained_probe_report_sha256": "6c0b488606194d1977a055a6a62a6062849dd0a80d4e650607ab936f523c0691",
+      "uid": 10001,
+      "effective_capabilities": 0,
+      "read_only_root": true,
+      "no_new_privileges": true,
+      "empty_fstab": true,
+      "application_process_and_dynamic_native_apis_absent": true,
+      "pam_paths_in_recorded_native_inventory": [],
+      "compiled_expat_paths_present": [
+        "/usr/local/lib/python3.13/lib-dynload/pyexpat.cpython-313-aarch64-linux-gnu.so"
+      ],
+      "retained_ca_root_exclusion_matches_current_primary_root_list": true,
+      "retained_probe_reports_compromised_ca_roots_absent": true,
+      "engine_definitions_only_not_inference": true,
+      "fresh_probe_executed": false
+    },
+    {
+      "provider": "deep",
+      "platform": "amd64",
+      "python": "/usr/local/bin/python",
+      "retained_probe_report_sha256": "def12dc56bd8f65cf07de970557dea9dc99ae1a9d5969fe2d0190a269b19e0da",
+      "uid": 10001,
+      "effective_capabilities": 0,
+      "read_only_root": true,
+      "no_new_privileges": true,
+      "empty_fstab": true,
+      "application_process_and_dynamic_native_apis_absent": true,
+      "pam_paths_in_recorded_native_inventory": [],
+      "compiled_expat_paths_present": [
+        "/usr/local/lib/python3.13/lib-dynload/pyexpat.cpython-313-x86_64-linux-gnu.so"
+      ],
+      "retained_ca_root_exclusion_matches_current_primary_root_list": true,
+      "retained_probe_reports_compromised_ca_roots_absent": true,
+      "engine_definitions_only_not_inference": true,
+      "fresh_probe_executed": false
+    },
+    {
+      "provider": "deep",
+      "platform": "amd64",
+      "python": "/opt/aelev/.venv/bin/python",
+      "retained_probe_report_sha256": "def12dc56bd8f65cf07de970557dea9dc99ae1a9d5969fe2d0190a269b19e0da",
+      "uid": 10001,
+      "effective_capabilities": 0,
+      "read_only_root": true,
+      "no_new_privileges": true,
+      "empty_fstab": true,
+      "application_process_and_dynamic_native_apis_absent": true,
+      "pam_paths_in_recorded_native_inventory": [],
+      "compiled_expat_paths_present": [
+        "/usr/local/lib/python3.13/lib-dynload/pyexpat.cpython-313-x86_64-linux-gnu.so"
+      ],
+      "retained_ca_root_exclusion_matches_current_primary_root_list": true,
+      "retained_probe_reports_compromised_ca_roots_absent": true,
+      "engine_definitions_only_not_inference": true,
+      "fresh_probe_executed": false
+    },
+    {
+      "provider": "deep",
+      "platform": "arm64",
+      "python": "/usr/local/bin/python",
+      "retained_probe_report_sha256": "416d16a0474f071a0e9aac40a6d50fe9db5bb232c6b29caef7fcd1ef148cd7a9",
+      "uid": 10001,
+      "effective_capabilities": 0,
+      "read_only_root": true,
+      "no_new_privileges": true,
+      "empty_fstab": true,
+      "application_process_and_dynamic_native_apis_absent": true,
+      "pam_paths_in_recorded_native_inventory": [],
+      "compiled_expat_paths_present": [
+        "/usr/local/lib/python3.13/lib-dynload/pyexpat.cpython-313-aarch64-linux-gnu.so"
+      ],
+      "retained_ca_root_exclusion_matches_current_primary_root_list": true,
+      "retained_probe_reports_compromised_ca_roots_absent": true,
+      "engine_definitions_only_not_inference": true,
+      "fresh_probe_executed": false
+    },
+    {
+      "provider": "deep",
+      "platform": "arm64",
+      "python": "/opt/aelev/.venv/bin/python",
+      "retained_probe_report_sha256": "416d16a0474f071a0e9aac40a6d50fe9db5bb232c6b29caef7fcd1ef148cd7a9",
+      "uid": 10001,
+      "effective_capabilities": 0,
+      "read_only_root": true,
+      "no_new_privileges": true,
+      "empty_fstab": true,
+      "application_process_and_dynamic_native_apis_absent": true,
+      "pam_paths_in_recorded_native_inventory": [],
+      "compiled_expat_paths_present": [
+        "/usr/local/lib/python3.13/lib-dynload/pyexpat.cpython-313-aarch64-linux-gnu.so"
+      ],
+      "retained_ca_root_exclusion_matches_current_primary_root_list": true,
+      "retained_probe_reports_compromised_ca_roots_absent": true,
+      "engine_definitions_only_not_inference": true,
+      "fresh_probe_executed": false
+    }
+  ],
+  "superseded_gates_already_proven": [
+    {
+      "owner": "drp",
+      "path": "/Users/ksap/.local/share/aelev/evidence/infrastructure-integration-20261116/installer-source/docs/audit/native-provider-identity-20261114.json",
+      "sha256": "ab53fff838378a6d95fd868cbb350a2899ff27fe3caf6daa809c495abfbef23a",
+      "scope": "All three exact releases: native SPIRE SVID renewal, withdrawal/recovery and anonymous/foreign rejection. Test deployment identities; not permanent current installation admission.",
+      "repeated_in_this_review": false
+    },
+    {
+      "owner": "infra",
+      "path": "/Users/ksap/.local/share/aelev/evidence/infrastructure-integration-20261116/owner-compose-source/docs/audit/translator-psycopg-main-20261114.json",
+      "sha256": "f9ee5d7628c04532094134408e0a744846f854095683e5d1b93b7aa5a82096ae",
+      "scope": "Final signed main-ref Translator worker already scoped admitted, digest 03191fa5d88e855e370f21cf4fc785f9f035d460449375566e480681ad01958d; supersedes earlier worker candidate report.",
+      "repeated_in_this_review": false
+    },
+    {
+      "owner": "infra",
+      "path": "/Users/ksap/.local/share/aelev/evidence/infrastructure-integration-20261116/owner-compose-source/docs/audit/translator-network-queue-20261117.json",
+      "sha256": "906cfcd306ba32bbcc78f659c2b16b755bce9755bbe71e60561c9bd9ac071fa3",
+      "scope": "Actual SQL/Kafka HTTPS worker-provider normal/priority route and crash-after-ACK replay component proofs already exist; not current-policy owner localization/cascade E2E.",
+      "repeated_in_this_review": false
+    }
+  ],
+  "owner_admission_inputs": [
+    {
+      "owner": "advance-screening",
+      "task": "SITE_RELEVANCE",
+      "validator_path": "/Users/ksap/.local/share/aelev/evidence/infrastructure-integration-20261116/installer-source/services/discovery-engine/advance-screening/src/advance_screening/compute_admission.py",
+      "validator_sha256": "8f114f60a8e51da96cf1d60d8a056d18baaec229132ac66ea427c794f973d911",
+      "schema_version": 1,
+      "required_status": "QUALITY_ADMITTED",
+      "scope_key": "policy_refs",
+      "required_fields": [
+        "schema_version",
+        "owner",
+        "task",
+        "status",
+        "admission_id",
+        "image_digest",
+        "release_digest",
+        "scope",
+        "evidence",
+        "approved_by",
+        "approved_at",
+        "expires_at"
+      ],
+      "evidence_digest_keys": [
+        "release",
+        "quality",
+        "deployment"
+      ],
+      "constraints": [
+        "exact owner/task/image/release and raw file digest",
+        "finite approved_at <= current time < expires_at",
+        "current exact policy/instruction in explicit scope without wildcard",
+        "owner approval only after actual quality and deployment evidence"
+      ],
+      "current_owner_admission_file_verified_by_this_review": false,
+      "current_policy_or_instruction_retrieved_by_this_review": false,
+      "admission_created": false,
+      "input_status": "EXPECTED_AFTER_RUNTIME_AND_QUALITY_GATES"
+    },
+    {
+      "owner": "deep-screening",
+      "task": "SENSOR_SURFACE",
+      "validator_path": "/Users/ksap/.local/share/aelev/evidence/infrastructure-integration-20261116/installer-source/services/discovery-engine/deep-screening/src/deep_screening/compute_admission.py",
+      "validator_sha256": "d79ca39ef78e13fe9bb221d8bee4bc93448a9604eb99e24ade998d486294b627",
+      "schema_version": 1,
+      "required_status": "QUALITY_ADMITTED",
+      "scope_key": "instruction_digests",
+      "required_fields": [
+        "schema_version",
+        "owner",
+        "task",
+        "status",
+        "admission_id",
+        "image_digest",
+        "release_digest",
+        "scope",
+        "evidence",
+        "approved_by",
+        "approved_at",
+        "expires_at"
+      ],
+      "evidence_digest_keys": [
+        "release",
+        "quality",
+        "deployment"
+      ],
+      "constraints": [
+        "exact owner/task/image/release and raw file digest",
+        "finite approved_at <= current time < expires_at",
+        "current exact policy/instruction in explicit scope without wildcard",
+        "owner approval only after actual quality and deployment evidence"
+      ],
+      "current_owner_admission_file_verified_by_this_review": false,
+      "current_policy_or_instruction_retrieved_by_this_review": false,
+      "admission_created": false,
+      "input_status": "EXPECTED_AFTER_RUNTIME_AND_QUALITY_GATES"
+    }
+  ],
+  "translation_input_boundary": {
+    "screening_release_schema_applicable": false,
+    "owner": "translator-service",
+    "expected_inputs": [
+      "immutable provider and signed worker image refs",
+      "fresh distinct native client/server identities and trust roots",
+      "approved caller policy and egress grant",
+      "provider-owned credential file reference only",
+      "bounded actual owner localization/current-policy queue and semantic evidence"
+    ],
+    "credential_values_read_or_printed": false,
+    "current_owner_installation_admitted_by_this_report": false
+  },
+  "assembly_boundary": {
+    "contract_path": "docs/api/platform-assembly.md",
+    "private_input_contract": "instances[ID].private_files[secrets/...]: source absolute path under new private input_root, sha256, mode 0600/0640; opaque owner-prepared file, validated by existing owner helper",
+    "new_generic_quality_schema": false,
+    "current_ready_input_pack_created": false
+  },
+  "remaining_gates": [
+    {
+      "id": "PROVIDER_CURRENT_SECURITY",
+      "status": "OPEN",
+      "required": "Review PAM applicability or qualified approved fix, repair stale CVE disposition through owner review, complete compiled CPython and lower/UNKNOWN finding review; fresh native image scan if required by release gate.",
+      "runtime_dependency": false
+    },
+    {
+      "id": "CURRENT_OWNER_QUALITY_AND_ADMISSION",
+      "status": "OPEN_EXPECTED",
+      "required": "Real current policy/instruction from deployed owner path, actual small-zone queue material and bounded result evidence, exact image/release and deployment digests, finite owner-approved quality admission.",
+      "runtime_dependency": true
+    },
+    {
+      "id": "NEW_INSTALLATION_NATIVE_IDENTITY_AND_GRANT",
+      "status": "OPEN_EXPECTED",
+      "required": "New deployment identities/authorized callers/egress grants and fresh delivery, checked by existing owner helpers. Historical native renewal proofs remain closed component evidence.",
+      "runtime_dependency": true
+    },
+    {
+      "id": "FULL_RUNTIME_CURRENT_POLICY_E2E",
+      "status": "OPEN_ROOT_INTEGRATION",
+      "required": "Full inventory start/readiness, actual owner policy localization, Base→Advance→Deep queue route on a small zone, truthful UI/metrics and preserved recovery evidence.",
+      "runtime_dependency": true
+    }
+  ],
+  "compatibility_check": {
+    "kafka_domain_transport_unchanged": true,
+    "provider_implementation_opaque_to_consumer_contract": true,
+    "distributed_and_single_machine_modes_preserved": true,
+    "independent_replica_placement_preserved": true,
+    "no_new_issuer_or_owner_authority": true,
+    "existing_closed_gates_not_reopened_as_implementation_tasks": true,
+    "physical_multihost_proof": "TODO-MVP_USER_WAIVER"
+  },
+  "official_sources": [
+    {
+      "id": "CVE-2023-45853",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2023-45853",
+      "retrieved_at": "2026-11-20T20:53:17.514983+00:00",
+      "http_status": 200,
+      "final_url": "https://security-tracker.debian.org/tracker/CVE-2023-45853",
+      "headers": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Date": "Fri, 20 Nov 2026 20:53:18 GMT"
+      },
+      "sha256": "24df6de445f2e58617ae2a19e0c92f029e0f41bd93774752f2a946e9cc3fa847",
+      "bytes": 6146
+    },
+    {
+      "id": "CVE-2025-6020",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2025-6020",
+      "retrieved_at": "2026-11-20T20:53:17.515297+00:00",
+      "http_status": 200,
+      "final_url": "https://security-tracker.debian.org/tracker/CVE-2025-6020",
+      "headers": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Date": "Fri, 20 Nov 2026 20:53:18 GMT"
+      },
+      "sha256": "4772ce36a77c1ca0c948641d4d9f8a4d0bf1a9be136d02547ca5f8930322e51e",
+      "bytes": 5224
+    },
+    {
+      "id": "CVE-2025-69720",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2025-69720",
+      "retrieved_at": "2026-11-20T20:53:17.515367+00:00",
+      "http_status": 200,
+      "final_url": "https://security-tracker.debian.org/tracker/CVE-2025-69720",
+      "headers": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Date": "Fri, 20 Nov 2026 20:53:18 GMT"
+      },
+      "sha256": "3542be519daaef8f60a0fd662f4a6129a238f59ef9b86155869d49cfd2b3af78",
+      "bytes": 4085
+    },
+    {
+      "id": "CVE-2026-107493",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-107493",
+      "retrieved_at": "2026-11-20T20:53:17.515411+00:00",
+      "http_status": 200,
+      "final_url": "https://security-tracker.debian.org/tracker/CVE-2026-107493",
+      "headers": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Date": "Fri, 20 Nov 2026 20:53:18 GMT"
+      },
+      "sha256": "2464adbeda4351500e0fe81ab6c9788c57b7967e959a7bf830143ac722ca2fae",
+      "bytes": 6239
+    },
+    {
+      "id": "CVE-2026-121757",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-121757",
+      "retrieved_at": "2026-11-20T20:53:18.109210+00:00",
+      "http_status": 200,
+      "final_url": "https://security-tracker.debian.org/tracker/CVE-2026-121757",
+      "headers": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Date": "Fri, 20 Nov 2026 20:53:18 GMT"
+      },
+      "sha256": "d34bb6c851d8a4cfaba7c13dda6f6e3adccd7c83566e60019de73e3d3aa2e958",
+      "bytes": 5151
+    },
+    {
+      "id": "CVE-2026-121758",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-121758",
+      "retrieved_at": "2026-11-20T20:53:18.163348+00:00",
+      "http_status": 200,
+      "final_url": "https://security-tracker.debian.org/tracker/CVE-2026-121758",
+      "headers": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Date": "Fri, 20 Nov 2026 20:53:18 GMT"
+      },
+      "sha256": "e1a0540e72de1261c68a85826e815bafa1ef1ca3acc80f70d81e40bd886316e6",
+      "bytes": 5214
+    },
+    {
+      "id": "CVE-2026-124024",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-124024",
+      "retrieved_at": "2026-11-20T20:53:18.182093+00:00",
+      "http_status": 200,
+      "final_url": "https://security-tracker.debian.org/tracker/CVE-2026-124024",
+      "headers": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Date": "Fri, 20 Nov 2026 20:53:18 GMT"
+      },
+      "sha256": "255ad0e8630c2551354a7e44fae77a3fe10fca0641ad358a1daf89e44786706c",
+      "bytes": 5106
+    },
+    {
+      "id": "CVE-2026-125709",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-125709",
+      "retrieved_at": "2026-11-20T20:53:18.209714+00:00",
+      "http_status": 200,
+      "final_url": "https://security-tracker.debian.org/tracker/CVE-2026-125709",
+      "headers": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Date": "Fri, 20 Nov 2026 20:53:18 GMT"
+      },
+      "sha256": "115c7e2ddba405131eed6ed389fcc47b30b704835cbc00264d1018ae52bcd04e",
+      "bytes": 6716
+    },
+    {
+      "id": "CVE-2026-126765",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-126765",
+      "retrieved_at": "2026-11-20T20:53:18.625538+00:00",
+      "http_status": 200,
+      "final_url": "https://security-tracker.debian.org/tracker/CVE-2026-126765",
+      "headers": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Date": "Fri, 20 Nov 2026 20:53:19 GMT"
+      },
+      "sha256": "4ae4a003a6e9cb3f9be8356e9ed96d7cc2c3b3a125659b4121a16d7d94110dde",
+      "bytes": 5275
+    },
+    {
+      "id": "CVE-2026-127039",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-127039",
+      "retrieved_at": "2026-11-20T20:53:18.625742+00:00",
+      "http_status": 200,
+      "final_url": "https://security-tracker.debian.org/tracker/CVE-2026-127039",
+      "headers": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Date": "Fri, 20 Nov 2026 20:53:18 GMT"
+      },
+      "sha256": "fdc6c03d7d9d07956e7d9ecb5f2ad3e60d8bd129136e92250e5a454dc884af57",
+      "bytes": 4399
+    },
+    {
+      "id": "CVE-2026-127040",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-127040",
+      "retrieved_at": "2026-11-20T20:53:18.671606+00:00",
+      "http_status": 200,
+      "final_url": "https://security-tracker.debian.org/tracker/CVE-2026-127040",
+      "headers": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Date": "Fri, 20 Nov 2026 20:53:18 GMT"
+      },
+      "sha256": "bdb0557f83dae98799b956920b3695ac3e8f7701f3cfd115c205c86a44ae574d",
+      "bytes": 4369
+    },
+    {
+      "id": "CVE-2026-127231",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-127231",
+      "retrieved_at": "2026-11-20T20:53:18.686368+00:00",
+      "http_status": 200,
+      "final_url": "https://security-tracker.debian.org/tracker/CVE-2026-127231",
+      "headers": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Date": "Fri, 20 Nov 2026 20:53:18 GMT"
+      },
+      "sha256": "eec06aff4ed63a532f7170d3f1597b38aed073d30d56c912a6691193a5b73b20",
+      "bytes": 4657
+    },
+    {
+      "id": "CVE-2026-16742",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-16742",
+      "retrieved_at": "2026-11-20T20:53:18.722361+00:00",
+      "http_status": 200,
+      "final_url": "https://security-tracker.debian.org/tracker/CVE-2026-16742",
+      "headers": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Date": "Fri, 20 Nov 2026 20:53:18 GMT"
+      },
+      "sha256": "73015d47ad0acf11dab57f4e0d1054e659e74baa45d0026a3988fb87466e2ecd",
+      "bytes": 4832
+    },
+    {
+      "id": "CVE-2026-41992",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-41992",
+      "retrieved_at": "2026-11-20T20:53:18.761927+00:00",
+      "http_status": 200,
+      "final_url": "https://security-tracker.debian.org/tracker/CVE-2026-41992",
+      "headers": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Date": "Fri, 20 Nov 2026 20:53:19 GMT"
+      },
+      "sha256": "23c64845212bf6eafcc398c596b4cbeed977de4ce5acfbb0afa6bbae07016132",
+      "bytes": 5061
+    },
+    {
+      "id": "CVE-2026-53613",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-53613",
+      "retrieved_at": "2026-11-20T20:53:18.784905+00:00",
+      "http_status": 200,
+      "final_url": "https://security-tracker.debian.org/tracker/CVE-2026-53613",
+      "headers": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Date": "Fri, 20 Nov 2026 20:53:19 GMT"
+      },
+      "sha256": "fb99059a6d0ea60bca86c49a817f4298a09bfeaa5893ae788221739307412320",
+      "bytes": 5503
+    },
+    {
+      "id": "CVE-2026-53615",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-53615",
+      "retrieved_at": "2026-11-20T20:53:18.921564+00:00",
+      "http_status": 200,
+      "final_url": "https://security-tracker.debian.org/tracker/CVE-2026-53615",
+      "headers": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Date": "Fri, 20 Nov 2026 20:53:19 GMT"
+      },
+      "sha256": "c2d7d74d4d1cd7f56939745b493e57b286477cf35862d8f74bc84b26a1c34354",
+      "bytes": 5244
+    },
+    {
+      "id": "CVE-2026-54369",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-54369",
+      "retrieved_at": "2026-11-20T20:53:19.084916+00:00",
+      "http_status": 200,
+      "final_url": "https://security-tracker.debian.org/tracker/CVE-2026-54369",
+      "headers": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Date": "Fri, 20 Nov 2026 20:53:19 GMT"
+      },
+      "sha256": "4677cdb2b848eca7bc76f57dd54e5d01e309f438bba58d892550db432fbde5ca",
+      "bytes": 5758
+    },
+    {
+      "id": "CVE-2026-76844",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-76844",
+      "retrieved_at": "2026-11-20T20:53:19.249392+00:00",
+      "http_status": 200,
+      "final_url": "https://security-tracker.debian.org/tracker/CVE-2026-76844",
+      "headers": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Date": "Fri, 20 Nov 2026 20:53:19 GMT"
+      },
+      "sha256": "089f82b8c9fcca107156a0bb86e050cd4a73a3e44cb5aa6b2dff873ca041a8e2",
+      "bytes": 3050
+    },
+    {
+      "id": "CVE-2026-78410",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-78410",
+      "retrieved_at": "2026-11-20T20:53:19.256956+00:00",
+      "http_status": 200,
+      "final_url": "https://security-tracker.debian.org/tracker/CVE-2026-78410",
+      "headers": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Date": "Fri, 20 Nov 2026 20:53:19 GMT"
+      },
+      "sha256": "370b52136365d440004d915421bd2b2529393511c802bdc04f3e3a873241621b",
+      "bytes": 4292
+    },
+    {
+      "id": "CVE-2026-84786",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-84786",
+      "retrieved_at": "2026-11-20T20:53:19.351574+00:00",
+      "http_status": 200,
+      "final_url": "https://security-tracker.debian.org/tracker/CVE-2026-84786",
+      "headers": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Date": "Fri, 20 Nov 2026 20:53:19 GMT"
+      },
+      "sha256": "41292ae7948c6f314718276e6bbe9690b941a06baf6f35b284d5144ab39afae6",
+      "bytes": 4049
+    },
+    {
+      "id": "CVE-2026-85091",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-85091",
+      "retrieved_at": "2026-11-20T20:53:19.400528+00:00",
+      "http_status": 200,
+      "final_url": "https://security-tracker.debian.org/tracker/CVE-2026-85091",
+      "headers": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Date": "Fri, 20 Nov 2026 20:53:19 GMT"
+      },
+      "sha256": "8befe16c18c63a7ba5e979b7d6b7f852b34b3083a329bba835cedcd15a6b7252",
+      "bytes": 5531
+    },
+    {
+      "id": "CVE-2026-91094",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-91094",
+      "retrieved_at": "2026-11-20T20:53:19.438555+00:00",
+      "http_status": 200,
+      "final_url": "https://security-tracker.debian.org/tracker/CVE-2026-91094",
+      "headers": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Date": "Fri, 20 Nov 2026 20:53:19 GMT"
+      },
+      "sha256": "9d97530c18994eb6f1a7cb575104df682a84e43ba521bc7c21ae6439ac672494",
+      "bytes": 4630
+    },
+    {
+      "id": "CVE-2026-9538",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-9538",
+      "retrieved_at": "2026-11-20T20:53:19.558147+00:00",
+      "http_status": 200,
+      "final_url": "https://security-tracker.debian.org/tracker/CVE-2026-9538",
+      "headers": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Date": "Fri, 20 Nov 2026 20:53:19 GMT"
+      },
+      "sha256": "f9466371b6a5bd0094c5a53028d43144ca3115918fb37ca7ae0d48eb9dc350b1",
+      "bytes": 4867
+    },
+    {
+      "id": "CVE-2026-95690",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-95690",
+      "retrieved_at": "2026-11-20T20:53:19.736446+00:00",
+      "http_status": 200,
+      "final_url": "https://security-tracker.debian.org/tracker/CVE-2026-95690",
+      "headers": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Date": "Fri, 20 Nov 2026 20:53:20 GMT"
+      },
+      "sha256": "11c5abe078ecafa318454691b3ce1d4431dd9f5fdf3480807a490d9595506ee7",
+      "bytes": 4280
+    },
+    {
+      "id": "python-31316",
+      "url": "https://www.python.org/downloads/release/python-31316/",
+      "retrieved_at": "2026-11-20T20:53:19.814972+00:00",
+      "http_status": 200,
+      "final_url": "https://www.python.org/downloads/release/python-31316/",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "Date": "Fri, 20 Nov 2026 20:53:20 GMT"
+      },
+      "sha256": "efd6090870dc4833a7e003f5e0423c2beb9787cbe74ebe2223e491b1ea7e11d7",
+      "bytes": 55655
+    },
+    {
+      "id": "python-31318",
+      "url": "https://www.python.org/downloads/release/python-31318/",
+      "retrieved_at": "2026-11-20T20:53:19.824951+00:00",
+      "http_status": 200,
+      "final_url": "https://www.python.org/downloads/release/python-31318/",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "Date": "Fri, 20 Nov 2026 20:53:20 GMT"
+      },
+      "sha256": "ccc8e0d2e1db2daada9231d27ac41ac87d7343d0bdf853068fda3c0f88681376",
+      "bytes": 38799
+    },
+    {
+      "id": "cpython-ssl-v3137",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.7/Modules/_ssl.c",
+      "retrieved_at": "2026-11-20T20:53:19.940819+00:00",
+      "http_status": 200,
+      "final_url": "https://raw.githubusercontent.com/python/cpython/v3.13.7/Modules/_ssl.c",
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8",
+        "ETag": "\"85b3d07215bf767e1aaea1fefec872b912efdf9e64f3b8ecb056acc0410cd4c7\"",
+        "Date": "Fri, 20 Nov 2026 20:53:20 GMT"
+      },
+      "sha256": "7a2972335bd89312e081d9ae7bac8b50bc5add52698b0a8d1f2fba821902ae7c",
+      "bytes": 203748
+    },
+    {
+      "id": "pam-official-advisory",
+      "url": "https://github.com/linux-pam/linux-pam/security/advisories/GHSA-f9p8-gjr4-j9gx",
+      "retrieved_at": "2026-11-20T20:53:20.036964+00:00",
+      "http_status": 200,
+      "final_url": "https://github.com/linux-pam/linux-pam/security/advisories/GHSA-f9p8-gjr4-j9gx",
+      "headers": {
+        "Date": "Fri, 20 Nov 2026 20:53:20 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "ETag": "W/\"1803ac57c20c208b92847b4d7c2c9e91\""
+      },
+      "sha256": "4ab4a43f00cea93104bbad93b54357ee37413900b6afccf0e6c061c36a406425",
+      "bytes": 143592
+    },
+    {
+      "id": "pam-fix-475bd60",
+      "url": "https://github.com/linux-pam/linux-pam/commit/475bd60c552b98c7eddb3270b0b4196847c0072e.patch",
+      "retrieved_at": "2026-11-20T20:53:20.172947+00:00",
+      "http_status": 200,
+      "final_url": "https://github.com/linux-pam/linux-pam/commit/475bd60c552b98c7eddb3270b0b4196847c0072e.patch",
+      "headers": {
+        "Date": "Fri, 20 Nov 2026 20:53:20 GMT",
+        "Content-Type": "text/plain; charset=utf-8",
+        "ETag": "W/\"743c137564b7e3f6155a333bb45ff7c1\""
+      },
+      "sha256": "743c137564b7e3f6155a333bb45ff7c11eef8d80d86b8d8637783cac19eb3b60",
+      "bytes": 37363
+    },
+    {
+      "id": "pam-fix-592d84e",
+      "url": "https://github.com/linux-pam/linux-pam/commit/592d84e1265d04c3104acee815a503856db503a1.patch",
+      "retrieved_at": "2026-11-20T20:53:20.204184+00:00",
+      "http_status": 200,
+      "final_url": "https://github.com/linux-pam/linux-pam/commit/592d84e1265d04c3104acee815a503856db503a1.patch",
+      "headers": {
+        "Date": "Fri, 20 Nov 2026 20:53:20 GMT",
+        "Content-Type": "text/plain; charset=utf-8",
+        "ETag": "W/\"f62d7cc751bfc87146524b5aa9e8da4d\""
+      },
+      "sha256": "f62d7cc751bfc87146524b5aa9e8da4d87cb6397d50ae0cbc29e125717f9b5cd",
+      "bytes": 6979
+    },
+    {
+      "id": "pam-fix-976c200",
+      "url": "https://github.com/linux-pam/linux-pam/commit/976c20079358d133514568fc7fd95c02df8b5773.patch",
+      "retrieved_at": "2026-11-20T20:53:20.357920+00:00",
+      "http_status": 200,
+      "final_url": "https://github.com/linux-pam/linux-pam/commit/976c20079358d133514568fc7fd95c02df8b5773.patch",
+      "headers": {
+        "Date": "Fri, 20 Nov 2026 20:53:20 GMT",
+        "Content-Type": "text/plain; charset=utf-8",
+        "ETag": "W/\"9c3d9831ef01b21362c005e40e4b98d2\""
+      },
+      "sha256": "9c3d9831ef01b21362c005e40e4b98d292d7d4d41aa0092d76f0ab70e7c4ce89",
+      "bytes": 1182
+    },
+    {
+      "id": "openssl-20261117",
+      "url": "https://openssl-library.org/news/secadv/20261117.txt",
+      "retrieved_at": "2026-11-20T20:53:20.565279+00:00",
+      "http_status": 200,
+      "final_url": "https://openssl-library.org/news/secadv/20261117.txt",
+      "headers": {
+        "date": "Fri, 20 Nov 2026 20:53:20 GMT",
+        "Last-Modified": "Tue, 17 Nov 2026 08:42:56 GMT",
+        "ETag": "\"a550b274e7c1bee05208b5aced716da1\"",
+        "Content-Type": "text/plain; charset=utf-8"
+      },
+      "sha256": "6f4219cd823c3472863cc592182ef571d7485ac2f8735845244dbc13e3e09f27",
+      "bytes": 8844
+    },
+    {
+      "id": "compromised-ca-roots",
+      "url": "https://emudhra.we-have-a-problem.com/roots.json",
+      "retrieved_at": "2026-11-20T20:53:20.625242+00:00",
+      "http_status": 200,
+      "final_url": "https://emudhra.we-have-a-problem.com/roots.json",
+      "headers": {
+        "Content-Type": "application/json; charset=utf-8",
+        "Last-Modified": "Tue, 10 Nov 2026 07:23:26 GMT",
+        "ETag": "\"6af2c66e-1edf\"",
+        "Date": "Fri, 20 Nov 2026 20:53:21 GMT"
+      },
+      "sha256": "119f32cd81a6b5a4e3c4c2df5fe07daa90dc43cafa123a62f0394f1895d92380",
+      "bytes": 7903
+    },
+    {
+      "id": "certifi-removal",
+      "url": "https://github.com/certifi/python-certifi/releases/tag/2026.10.19",
+      "retrieved_at": "2026-11-20T20:53:20.714862+00:00",
+      "http_status": 200,
+      "final_url": "https://github.com/certifi/python-certifi/releases/tag/2026.10.19",
+      "headers": {
+        "Date": "Fri, 20 Nov 2026 20:53:21 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "ETag": "W/\"1017e6d9e8e0400f638e2b052fc60eee\""
+      },
+      "sha256": "166b6c0996c697099bfae1200823cd9aec78c617e01fa59bb81a96d953b5eb66",
+      "bytes": 156075
+    }
+  ],
+  "method_documentation": [
+    "https://docs.sigstore.dev/cosign/verifying/verify/",
+    "https://slsa.dev/spec/v1.2/provenance",
+    "https://trivy.dev/docs/latest/target/sbom/",
+    "https://trivy.dev/docs/latest/configuration/reporting/#converting",
+    "https://trivy.dev/docs/latest/configuration/db/",
+    "https://packaging.python.org/en/latest/specifications/name-normalization/",
+    "https://spiffe.io/docs/latest/spiffe-specs/spiffe_workload_api/"
+  ],
+  "effects": {
+    "provider_releases_created": false,
+    "source_or_dependencies_changed": false,
+    "security_exceptions_added": false,
+    "runtime_switched": false,
+    "docker_used": false,
+    "credentials_used": false,
+    "inference_requested": false,
+    "queue_resume_issued": false,
+    "owner_quality_admission_created": false,
+    "production_readiness_claimed": false
+  }
+}

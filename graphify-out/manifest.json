@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795205079.923408,
-    "seen": 1795205090.8700092,
-    "ast_hash": "0b5fcdb2e247d555a6f6e6e5ca6bd052",
+    "mtime": 1795210232.6197853,
+    "seen": 1795210242.713312,
+    "ast_hash": "28dbd4ef6b13caf65a86586cfa2d56f9",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -4399,9 +4399,9 @@
     "semantic_hash": ""
   },
   "docs/api/index.md": {
-    "mtime": 1794920297.1315045,
-    "seen": 1794921166.224279,
-    "ast_hash": "a4f26966459dd8c1f279614258af726f",
+    "mtime": 1795210232.620668,
+    "seen": 1795210242.716131,
+    "ast_hash": "06b6485500ce76044030399d30bc0cba",
     "semantic_hash": ""
   },
   "docs/api/internal-events.md": {
@@ -7309,9 +7309,9 @@
     "semantic_hash": ""
   },
   "docs/audit/production-ready-goal-20261119.md": {
-    "mtime": 1795205079.9243023,
-    "seen": 1795205090.874233,
-    "ast_hash": "8ea133d5d1abb20cd34f66b5aced697a",
+    "mtime": 1795207215.5015845,
+    "seen": 1795210242.717243,
+    "ast_hash": "aa32f4675daf10f9ae1e43de7fb762a3",
     "semantic_hash": ""
   },
   "docs/audit/pms-operator-network-20261119.json": {
@@ -7921,9 +7921,45 @@
     "semantic_hash": ""
   },
   "docs/audit/goal-review-20261120.md": {
-    "mtime": 1795205079.9217498,
-    "seen": 1795205090.8738492,
-    "ast_hash": "e9b512f949fe33937a88117f181caf26",
+    "mtime": 1795207215.501167,
+    "seen": 1795210242.716887,
+    "ast_hash": "0525aac00e885e083addf39fd619ea2f",
+    "semantic_hash": ""
+  },
+  "docs/audit/provider-admission-review-20261120.json": {
+    "mtime": 1795208543.6380744,
+    "seen": 1795210242.699716,
+    "ast_hash": "e3d8896a4872139184f0e17ef026acac",
+    "semantic_hash": ""
+  },
+  "tools/platform_assembly.py": {
+    "mtime": 1795209671.7798073,
+    "seen": 1795210242.7127948,
+    "ast_hash": "e595abad1783d925e9789334c518ae5e",
+    "semantic_hash": ""
+  },
+  "tools/test_platform_assembly.py": {
+    "mtime": 1795209754.4759085,
+    "seen": 1795210242.713127,
+    "ast_hash": "09f14962d6a84ee53d571baa3382bb18",
+    "semantic_hash": ""
+  },
+  "docs/api/platform-assembly.md": {
+    "mtime": 1795209723.606569,
+    "seen": 1795210242.71618,
+    "ast_hash": "eba4706b54323e5f57db904379b710c0",
+    "semantic_hash": ""
+  },
+  "docs/audit/platform-assembly-plan-20261120.md": {
+    "mtime": 1795209804.4956315,
+    "seen": 1795210242.717074,
+    "ast_hash": "8cdbf6336968a73dd3210c784c2f20ab",
+    "semantic_hash": ""
+  },
+  "docs/audit/provider-admission-review-20261120.md": {
+    "mtime": 1795208663.140434,
+    "seen": 1795210242.717244,
+    "ast_hash": "8ed8c58f13481a60312c30be4474e4b5",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {

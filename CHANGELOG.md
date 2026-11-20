@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-11-20 — Explicit complete owner assembly
+
+- [Private assembly v1](docs/api/platform-assembly.md) renders the existing final inventory/workflow from complete hash-bound owner inputs, independent instance/replica workspaces, explicit operations, node bootstrap and readiness barriers. It reuses ordinary initial/final preflight, authoritative build/tool reconciliation, the pinned placement validator before target observation and the existing DAG compiler; no new issuer, SDK schema or runtime backend. New output is exclusive, bounded and ownership-checked; input/source/output drift refuses completion. [History, official/internal grounds, scope and forecast](docs/audit/platform-assembly-plan-20261120.md).
+- Reviewer verification repeats all 207 host platform tests (65 new), with strict typing/style and the pinned 490-file Bandit gate passing without baseline changes. External signature/preflight transport, placement subprocess and node observations are explicit unit doubles. The complete real owner pack, fixed-runtime CLI qualification, all-role startup, current admission and final releases remain open; test fixtures and metadata readiness are not platform readiness.
+
+## 2026-11-20 — Provider admission evidence refresh
+
+- [Current audit package](docs/audit/provider-admission-review-20261120.md) rebinds 43 retained evidence files and rescans all six provider/platform inventories against a fresh vulnerability database without changing provider source, stack, runtime or credentials. Complete Debian/PyPI coverage is distinguished from the retained incomplete signed-SPDX scan. Four newly reported PAM HIGH package findings per image, a stale CVE rule and the separate compiled-CPython review keep admission open; existing signed releases, native identity and Translator queue proofs are reused rather than repeated. No new security exception, release or quality admission is issued. Official advisory/fix references, exact hashes, boundaries and per-step forecasts are recorded in the report and JSON.
+
+## 2026-11-20 — Confirmed parallel execution with reviewer-manager
+
+- Owner explicitly confirmed three implementation agents and one coordinating reviewer at 20:38:17 UTC. [Daily review](docs/audit/goal-review-20261120.md) records disjoint file ownership, official/internal grounds, per-lane ETA, serialized Docker/native/metadata/git operations and next deadline 21 November 20:38:17 UTC. Infrastructure begins SQL identity preservation, DRP the complete assembly contract, Providers current admission evidence; all six final outcomes remain open.
+
 ## 2026-11-20 — Daily review and parallel execution proposal
 
 - [Read-only daily review](docs/audit/goal-review-20261120.md) records exact native/model results, the missing complete runtime configuration, unfinished Translator SQL profile and newly found staging cleanup defect. Three independent agents reviewed Infrastructure/DRP/Providers without changes or runtime/API effects. Concrete disjoint lanes, ETA, shared-engine ownership and unchanged six-outcome acceptance are proposed; owner confirmation is pending and the daily interval has not been reset.
