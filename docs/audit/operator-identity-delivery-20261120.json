@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "status": "NATIVE_OPERATOR_IDENTITY_DELIVERY_PASS",
+  "date": "2026-11-20",
+  "scope": "13 opt-in owner TLS identity tasks through existing prepare/task SDK on native Linux private storage",
+  "sources": {
+    "infrastructure": {
+      "admission_sha256": "e2c4a39763eb067c6aec45b053f8e1dfac2258e9f87815be6b3d1a6c95d7dfcb",
+      "archive_sha256": "912e8b5bd541985b1f507d43316a74ede232343cceefe02a9562f45e0416c2f4",
+      "every_member_hash_and_mode_verified": true,
+      "files": 1458,
+      "manifest_sha256": "b4b546e0387a37d611131e33dd6416bd7acb39c406322081769a69eeb42fa823",
+      "node_materialization_status": "ARTIFACT_MATERIALIZED",
+      "published": false,
+      "release_admitted": false,
+      "repeat_same_generation": true,
+      "source_commit": "234418fa96062122a8e28209125a7240a5932906",
+      "version": "1.1.8"
+    },
+    "research-platform": {
+      "admission_sha256": "84eb37dbac67ad8176b71ed476b4b9af248c74a6125d5b94d8e9aa5abde933e6",
+      "archive_sha256": "f2a55713840e7ec1110236676dbe5823b609f9e719de84dc5aeb2c65472493ad",
+      "every_member_hash_and_mode_verified": true,
+      "files": 1498,
+      "manifest_sha256": "f91c55bc74100582e2e82d41c87f245bbe11e8afde0e05ebef90a1244da6c1bd",
+      "node_materialization_status": "ARTIFACT_MATERIALIZED",
+      "published": false,
+      "release_admitted": false,
+      "repeat_same_generation": true,
+      "source_commit": "4644f87a64d319f20f7e6ffdb1045744a137eb21",
+      "version": "1.0.0-rc.2"
+    }
+  },
+  "host_tests": {
+    "tests": 108,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "report_sha256": "9ccc2d676e1075303d678bfb45554bd656d958ada8028acf63afae3ff5f8d408"
+  },
+  "native": {
+    "baseline_preserved": true,
+    "cleanup": {
+      "containers": 0,
+      "networks": 0,
+      "volumes": 13
+    },
+    "full_platform_e2e_verified": false,
+    "image_admission_verified": false,
+    "inference_requested": false,
+    "observations": [
+      {
+        "direct_helper_repeat_preserved": true,
+        "foreign_uid_denied": true,
+        "minimal_capabilities_passed": true,
+        "operator_source_denied_to_foreign_uid": true,
+        "owner": "policy-management",
+        "private_pair_load_passed": true,
+        "purpose": "api",
+        "runtime_uid": 10001
+      },
+      {
+        "direct_helper_repeat_preserved": true,
+        "foreign_uid_denied": true,
+        "minimal_capabilities_passed": true,
+        "operator_source_denied_to_foreign_uid": true,
+        "owner": "policy-management",
+        "private_pair_load_passed": true,
+        "purpose": "ui",
+        "runtime_uid": 101
+      },
+      {
+        "direct_helper_repeat_preserved": true,
+        "foreign_uid_denied": true,
+        "minimal_capabilities_passed": true,
+        "operator_source_denied_to_foreign_uid": true,
+        "owner": "discovery-scope",
+        "private_pair_load_passed": true,
+        "purpose": "api",
+        "runtime_uid": 10001
+      },
+      {
+        "direct_helper_repeat_preserved": true,
+        "foreign_uid_denied": true,
+        "minimal_capabilities_passed": true,
+        "operator_source_denied_to_foreign_uid": true,
+        "owner": "discovery-scope",
+        "private_pair_load_passed": true,
+        "purpose": "ui",
+        "runtime_uid": 101
+      },
+      {
+        "direct_helper_repeat_preserved": true,
+        "foreign_uid_denied": true,
+        "minimal_capabilities_passed": true,
+        "operator_source_denied_to_foreign_uid": true,
+        "owner": "zone-ingestion",
+        "private_pair_load_passed": true,
+        "purpose": "api",
+        "runtime_uid": 10001
+      },
+      {
+        "direct_helper_repeat_preserved": true,
+        "foreign_uid_denied": true,
+        "minimal_capabilities_passed": true,
+        "operator_source_denied_to_foreign_uid": true,
+        "owner": "zone-ingestion",
+        "private_pair_load_passed": true,
+        "purpose": "ui",
+        "runtime_uid": 101
+      },
+      {
+        "direct_helper_repeat_preserved": true,
+        "foreign_uid_denied": true,
+        "minimal_capabilities_passed": true,
+        "operator_source_denied_to_foreign_uid": true,
+        "owner": "zone-ingestion",
+        "private_pair_load_passed": true,
+        "purpose": "operator-ingress",
+        "runtime_uid": 0
+      },
+      {
+        "direct_helper_repeat_preserved": true,
+        "foreign_uid_denied": true,
+        "minimal_capabilities_passed": true,
+        "operator_source_denied_to_foreign_uid": true,
+        "owner": "base-screening",
+        "private_pair_load_passed": true,
+        "purpose": "api",
+        "runtime_uid": 10001
+      },
+      {
+        "direct_helper_repeat_preserved": true,
+        "foreign_uid_denied": true,
+        "minimal_capabilities_passed": true,
+        "operator_source_denied_to_foreign_uid": true,
+        "owner": "base-screening",
+        "private_pair_load_passed": true,
+        "purpose": "ui",
+        "runtime_uid": 101
+      },
+      {
+        "direct_helper_repeat_preserved": true,
+        "foreign_uid_denied": true,
+        "minimal_capabilities_passed": true,
+        "operator_source_denied_to_foreign_uid": true,
+        "owner": "advance-screening",
+        "private_pair_load_passed": true,
+        "purpose": "api",
+        "runtime_uid": 10001
+      },
+      {
+        "direct_helper_repeat_preserved": true,
+        "foreign_uid_denied": true,
+        "minimal_capabilities_passed": true,
+        "operator_source_denied_to_foreign_uid": true,
+        "owner": "advance-screening",
+        "private_pair_load_passed": true,
+        "purpose": "ui",
+        "runtime_uid": 101
+      },
+      {
+        "direct_helper_repeat_preserved": true,
+        "foreign_uid_denied": true,
+        "minimal_capabilities_passed": true,
+        "operator_source_denied_to_foreign_uid": true,
+        "owner": "deep-screening",
+        "private_pair_load_passed": true,
+        "purpose": "api",
+        "runtime_uid": 10001
+      },
+      {
+        "direct_helper_repeat_preserved": true,
+        "foreign_uid_denied": true,
+        "minimal_capabilities_passed": true,
+        "operator_source_denied_to_foreign_uid": true,
+        "owner": "deep-screening",
+        "private_pair_load_passed": true,
+        "purpose": "ui",
+        "runtime_uid": 101
+      }
+    ],
+    "operations": 13,
+    "queue_resume_issued": false,
+    "root_release_preflight_exercised": false,
+    "runtime_pair_mode": "0600",
+    "scope": "aelev_opid_881d82c1",
+    "source_files_unchanged": true,
+    "source_private_files_mode": "0600",
+    "status": "NATIVE_OPERATOR_IDENTITIES_PASS",
+    "task_replay_preserved_receipts": true
+  },
+  "native_probe": "Actual owner API image Python/OpenSSL under the intended role UID; UI/ingress Nginx listeners are not exercised by this DAC proof.",
+  "first_attempt": {
+    "status": "BLOCKED",
+    "error_type": "AssertionError",
+    "cause": "Docker Desktop shared bind source remapped UID metadata to the reading container. First own-volume positive and foreign-UID negative passed; bootstrap-source negative failed. All 13 first tasks completed; remaining role probes were not reached. Evidence retained unchanged.",
+    "corrected_fixture": "Same frozen source, SDK and operator payload; controller/private inputs on owned Engine Linux filesystem. All original positive and negative assertions retained."
+  },
+  "private_evidence": {
+    "files": 4743,
+    "archive_sha256": "e4603228482acc0e6bd1d6fa8b0e4b0430810d8e67451d1021d44dee9e744576",
+    "archive_bytes": 159863296,
+    "byte_verified": true,
+    "controller_volume_removed": true,
+    "evidence_hashes": {
+      "native-linux-result.json": "bdefd0ba80ea769020823973807a8408e866e137d6ee14a41e090d00d686e1d5",
+      "native-linux-archive.json": "c382aac6ed9854b7beefbd162324dbae1f24162d72c527b75c6fdcf26c8f9f20",
+      "outer-preservation.json": "a57e3efc000753f570b75ab286ee7f88c934b45354d63b74c21f98f30ebc1a3e",
+      "operator-image-transfer.json": "eb5494f4c1b4dd5c76b7ee884467961931d09e4fe16d8a24ad917d18da7ebf8a"
+    }
+  },
+  "operator_image_transfer": {
+    "source_image_id": "sha256:2a5245fe24f67e4241a0411702f519c10c616518a2fa52fd85381862a6c844fa",
+    "native_imported_image_id": "sha256:20257204a44c5a2a0bcbe8723abf9ab2e9ce88a4f29cf123be0674e21e4d0136",
+    "equal_payload_fields": {
+      "Architecture": true,
+      "Os": true,
+      "RootFS": true,
+      "Config": true
+    },
+    "source_created": "2026-11-17T03:59:41.525845375Z",
+    "imported_created": "2026-11-17T03:59:41.525845375Z",
+    "canonical_product_images_changed": false,
+    "config_sha256": "29b092b83ea8f5a9e751300fda832c53ca0d347be80d603efd47f966b3853e75"
+  },
+  "outer_preservation": {
+    "status": "PASS",
+    "other_containers_unchanged": 161,
+    "before_count": 162,
+    "after_count": 162,
+    "removed": [],
+    "added": [],
+    "changed": [],
+    "owned_engine_stopped": true,
+    "watch_stop_issued": true,
+    "private_registry_credential_copy_exists": false,
+    "minimum_free_gib": 37.95261001586914,
+    "disk_floor_gib": 15,
+    "foreign_resources_mutated_by_this_task": false
+  },
+  "limitations": [
+    "No full 105-role startup or root release/image admission.",
+    "No Nginx listener, browser SSO, renewal process, quality or real-zone E2E proof in this fixture.",
+    "No provider inference, canonical queue RESUME or tracked lock change.",
+    "Native renewal preservation is covered only by host cases, not this container run.",
+    "Physical multi-computer proof remains TODO-MVP."
+  ]
+}

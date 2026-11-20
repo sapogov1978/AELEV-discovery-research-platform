@@ -29,6 +29,8 @@
 
 ## Уже подтверждено
 
+- [Доставка operator TLS identities](operator-identity-delivery-20261120.md): 13 реальных owner tasks через прежний SDK, чтение пары нужным UID, отказ постороннему UID и неизменные helper/workflow repeats PASS на Linux private storage. 108 host tests; первый Desktop bind FAIL сохранён. Это prerequisite полного запуска 105 runtime-ролей, а не его приёмка; все шесть исходов остаются открытыми.
+
 - [Служебные образы на каждом назначенном узле](node-tool-images-20261119.md): общий build/receipt API теперь отдельно готовит operation tools без фиктивных runtime instances. Native root preflight полного inventory, 4 runtime/3 tool builds, неизменные replay/status и Server → Agent через tool references PASS; 142 host/native tests. Полный runtime-контур остаётся отдельным gate. [SAST review](bandit-review-20261119.md) закрывает три конкретных замечания исходников в двух репозиториях, сохраняя scanner scope/rules и открытый image/release admission.
 
 - Deep получил [native operator component PASS](deep-operator-network-20261119.md) после HTTP phase `229280c`: все 294 tests с disposable SQL без skips, 22 runtime checks, Pyright/Ruff PASS. Проверены canonical API/SQL/UI/sender на раздельных networks, TLS/JWT/actor/revision, SQL loss/restart, truthful model projection/scrape и pending journal durability. 88 catalogue IDs/13 base roles сохранены, private evidence закрыты, own stand очищен; 162 остальных контейнера неизменны. Следующий согласованный блок — общий owner startup через прежние prepared workflow/identity/lifecycle interfaces, затем прикладной E2E небольшой зоны. Полный SSO/Platform UI/Delivery/admission/release и все шесть исходов остаются открытыми.

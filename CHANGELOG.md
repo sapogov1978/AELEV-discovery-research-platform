@@ -2,6 +2,8 @@
 
 ## 2026-11-20 — Operator TLS delivery for the complete prepared workflow
 
+- [Native delivery PASS](docs/audit/operator-identity-delivery-20261120.md): all 13 actual prepared tasks, role-UID pair loads, foreign-UID output/bootstrap denials and direct helper repeats pass on Linux private storage; workflow replay preserves exact receipts. First Desktop bind failure retained without weakening SDK permissions. 4,743 private files byte-archived, 13 task volumes and own controller volume removed, Engine/watch stopped, 161 other containers unchanged. Full 105-role startup, UI/SSO, security and final releases remain open.
+
 - Green host phase: 108 owner tests, 142 platform regressions, strict module typing/style, pinned Bandit 489 files and 13 actual Compose merges pass. Catalogue retains 48 runtime roles and adds exactly 13 operations (101 roles / 53 operations total); no runtime image, user, capabilities, legacy profile or SDK changes. Native task delivery/UID/read-only replay remain required before this prerequisite is considered verified.
 
 - History/scope review found the integration mismatch between operator-owned SDK initial files and role-private API/UI keys. [Pre-edit plan](docs/audit/operator-identity-delivery-plan-20261120.md) selects existing owner-local offline identity-preparer pattern, 13 operations across six owners, separate replica volumes and unchanged runtime/legacy/SDK/stack contracts. Forecast 60–90 minutes implementation/checks and 45–60 minutes native qualification; full 105-role startup and overall admission remain open.
