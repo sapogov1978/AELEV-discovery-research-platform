@@ -1,5 +1,7 @@
 # Zone Ingestion
 
+Для полного prepared workflow доступен opt-in `deployment/compose.operator-identities.yml`: отдельные offline задачи доставляют API/UI TLS-пары из operator-owned inputs в volumes своей инкарнации с runtime UID и `0600`. [Контракт и предварительная проверка совместимости](../../../docs/audit/operator-identity-delivery-plan-20261120.md). Старые профили не переключаются; полный runtime/admission проверяется отдельно.
+
 Сервис получения и обработки доменных зон: каталог TLD из IANA, разрешённые файлы ICANN CZDS и временные zone files экспертной стадии.
 
 ## Основные возможности

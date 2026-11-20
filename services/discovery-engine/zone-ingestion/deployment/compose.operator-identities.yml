@@ -1,0 +1,115 @@
+# Opt-in initial delivery of role-private operator TLS pairs.
+services:
+  zone-ingestion-api-identity-preparer:
+    labels:
+      io.aelev.deployment.recipe-inputs: '["compose.yml"]'
+    image: ${AELEV_ZIS_IMAGE:?set exact owner application image}
+    profiles: [provision]
+    entrypoint: [python, /etc/aelev/prepare_operator_identity.py]
+    environment:
+      OPERATOR_IDENTITY_PURPOSE: api
+    network_mode: none
+    user: "0:0"
+    read_only: true
+    restart: "no"
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_READ_SEARCH]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - type: bind
+        source: ${AELEV_ZIS_API_TLS_DIRECTORY_SOURCE:?set only this incarnation's bootstrap leaf/key directory}
+        target: /run/secrets/operator-source
+        read_only: true
+        bind: {create_host_path: false}
+      - zone-ingestion-api-tls-identity:/run/secrets/operator-target
+    configs:
+      - source: zone-ingestion-operator-identity-preparer
+        target: /etc/aelev/prepare_operator_identity.py
+
+  zone-ingestion-api:
+    volumes:
+      - type: volume
+        source: zone-ingestion-api-tls-identity
+        target: /run/secrets/api
+        read_only: true
+
+  zone-ingestion-ui-identity-preparer:
+    labels:
+      io.aelev.deployment.recipe-inputs: '["compose.yml"]'
+    image: ${AELEV_ZIS_IMAGE:?set exact owner application image}
+    profiles: [provision]
+    entrypoint: [python, /etc/aelev/prepare_operator_identity.py]
+    environment:
+      OPERATOR_IDENTITY_PURPOSE: ui
+    network_mode: none
+    user: "0:0"
+    read_only: true
+    restart: "no"
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_READ_SEARCH]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - type: bind
+        source: ${AELEV_ZIS_UI_TLS_DIRECTORY_SOURCE:?set only this incarnation's bootstrap leaf/key directory}
+        target: /run/secrets/operator-source
+        read_only: true
+        bind: {create_host_path: false}
+      - zone-ingestion-ui-tls-identity:/run/secrets/operator-target
+    configs:
+      - source: zone-ingestion-operator-identity-preparer
+        target: /etc/aelev/prepare_operator_identity.py
+
+  zone-ingestion-ui:
+    volumes:
+      - type: volume
+        source: zone-ingestion-ui-tls-identity
+        target: /run/secrets/ui
+        read_only: true
+
+  zone-ingestion-operator-ingress-identity-preparer:
+    labels:
+      io.aelev.deployment.recipe-inputs: '["compose.yml"]'
+    image: ${AELEV_ZIS_IMAGE:?set exact owner application image}
+    profiles: [provision]
+    entrypoint: [python, /etc/aelev/prepare_operator_identity.py]
+    environment:
+      OPERATOR_IDENTITY_PURPOSE: operator-ingress
+    network_mode: none
+    user: "0:0"
+    read_only: true
+    restart: "no"
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_READ_SEARCH]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - type: bind
+        source: ${AELEV_ZIS_OPERATOR_TLS_DIRECTORY_SOURCE:?set only this incarnation's bootstrap leaf/key directory}
+        target: /run/secrets/operator-source
+        read_only: true
+        bind: {create_host_path: false}
+      - zone-ingestion-operator-ingress-tls-identity:/run/secrets/operator-target
+    configs:
+      - source: zone-ingestion-operator-identity-preparer
+        target: /etc/aelev/prepare_operator_identity.py
+
+  zone-ingestion-operator-ingress:
+    volumes:
+      - type: volume
+        source: zone-ingestion-operator-ingress-tls-identity
+        target: /run/secrets/operator-ingress
+        read_only: true
+
+configs:
+  zone-ingestion-operator-identity-preparer:
+    file: ./deployment/prepare_operator_identity.py
+
+volumes:
+  zone-ingestion-api-tls-identity:
+    name: ${AELEV_ZIS_API_TLS_IDENTITY_VOLUME:?set this role incarnation's own node-local identity volume}
+    external: ${AELEV_ZIS_API_TLS_IDENTITY_EXTERNAL:-false}
+  zone-ingestion-ui-tls-identity:
+    name: ${AELEV_ZIS_UI_TLS_IDENTITY_VOLUME:?set this role incarnation's own node-local identity volume}
+    external: ${AELEV_ZIS_UI_TLS_IDENTITY_EXTERNAL:-false}
+  zone-ingestion-operator-ingress-tls-identity:
+    name: ${AELEV_ZIS_OPERATOR_TLS_IDENTITY_VOLUME:?set this role incarnation's own node-local identity volume}
+    external: ${AELEV_ZIS_OPERATOR_TLS_IDENTITY_EXTERNAL:-false}

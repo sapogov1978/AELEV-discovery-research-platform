@@ -9,8 +9,10 @@
     "services/discovery-engine/advance-screening/deployment/compose.compute.spire.yml": "ff5302a3c2491b7dbea0e48b053fc9bf4672526d8a33f6097d147055824a7909",
     "services/discovery-engine/advance-screening/deployment/compose.compute.yml": "4b2e05c3773baa2d20892cda6f71912b9de6fbdda4250bdd0785d9d5b6db7ed5",
     "services/discovery-engine/advance-screening/deployment/compose.managed-lifecycle.yml": "bc037c71af2ffccfb64f4f1a7bb1709ad2d1242c401b75011cf0af56a02356a9",
+    "services/discovery-engine/advance-screening/deployment/compose.operator-identities.yml": "ea4448cab7071286d51636337c42d094ae02c5b3065105086822dc38cd8ed800",
     "services/discovery-engine/advance-screening/deployment/compose.operator-network.yml": "367584dac6091a8cf4db4d001156c62c8ef928f0a8d6a5b880d4ad4c7520beec",
     "services/discovery-engine/base-screening/compose.yml": "316d59e4ffe8485803a4e477757774fc8e0007d242f1ef589aac96f499ada404",
+    "services/discovery-engine/base-screening/deployment/compose.operator-identities.yml": "db8ef7af71b2a630a21cb6540c65c8cedfd6df0dd0523c1a9070e02298ebdfd5",
     "services/discovery-engine/base-screening/deployment/compose.operator-network.yml": "be93ffcc004d2b6b46d9ad382a825a202f22af7c335da4651d1ee3edb22daf9d",
     "services/discovery-engine/deep-screening/compose.compute.spire.yml": "00210ad7e2b97006de5bdde5a5e61b09df76acb8a2d15d346c489fa296f753a8",
     "services/discovery-engine/deep-screening/compose.compute.yml": "c13e5e244ac8f6c1f16d5dd26c10ad6de059e2e2c5a13c49ec9704f92989a13a",
@@ -18,17 +20,21 @@
     "services/discovery-engine/deep-screening/compose.yml": "c649bc94dd282023f178cd2548baf6b659adafcce996ec4b6848e5932c6ea18a",
     "services/discovery-engine/deep-screening/deployment/compose.compute-client.spire.yml": "4bc21ee75540d035711d8598befaa5f7f3fc4206a4bc3f36832a725a60329322",
     "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml": "dec40cc22b4a834b60d120d60d0304986df88d171617683812d72822e4e20c72",
+    "services/discovery-engine/deep-screening/deployment/compose.operator-identities.yml": "a765c7bce8efce95f517057d243d4eb6447d29eb731ff8562af208836b6f9de3",
     "services/discovery-engine/deep-screening/deployment/compose.operator-network.yml": "b1f8e90cdfd89ee81465b8b275a1408ed1ce44557a934568b0cad9cf3ac612d7",
     "services/discovery-engine/zone-ingestion/compose.yml": "8967275e609335309292eef41aa1e74ac5d745dd8a549646a65ef1b9d02a72c5",
+    "services/discovery-engine/zone-ingestion/deployment/compose.operator-identities.yml": "2ab9adfcf4db34add70325b59f961bf2e87f85932b7437c707385dc8c56dfe9e",
     "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml": "97271593ab188ea376439cfc344a67090755523fc1821b7d621f832c39111f35",
     "services/research-management/discovery-scope/compose.yml": "3cfe4125926cf434aeb297a58a969ab5fe8d6c3ec9a055f092e767f332825e80",
     "services/research-management/discovery-scope/deployment/compose.database-network.yml": "ae228de0d2b6ec3cac4973c313e37ab04cae2efe399c82d35ec55b8945649298",
     "services/research-management/discovery-scope/deployment/compose.instance-resources.yml": "030f43fe937c14b05a1b8f9fe16444d953f6a842eed9a3fa42fa5bb62f168a0d",
+    "services/research-management/discovery-scope/deployment/compose.operator-identities.yml": "a702c7292745c0b95a0a49e7b53761c8ec41413b5d1db405ef2fe53b64bbf821",
     "services/research-management/discovery-scope/deployment/compose.operator-network.yml": "6386d2fd8f8e17cb25716b6881b016e36420403d428849a50d100923860b94bb",
     "services/research-management/policy-management/compose.yml": "45aee75d268903732d6e39de195244e748d9219436c1cddec59072aec0aefcef",
     "services/research-management/policy-management/deployment/compose.database-network.yml": "3672c6545fd96eb087eebb3d5f2d77e92be25a2aa1c1be9b5f99dfe9d64c0425",
     "services/research-management/policy-management/deployment/compose.instance-resources.yml": "e5c8999893ee4b976dc9ad4d815ae4feffc37ad3a8820ec30b0355d3f903718b",
     "services/research-management/policy-management/deployment/compose.kafka-network.yml": "feaaf61c339d9de3852db8eb1a833d7b0ffdb3664f1487e0667e8a3aa6062914",
+    "services/research-management/policy-management/deployment/compose.operator-identities.yml": "a156e57c5c9ab4ea44d7d75c5a34e2106d0bb60e53f71c1bc4336e3d81c3bcb1",
     "services/research-management/policy-management/deployment/compose.operator-network.yml": "4eb3ceaf7b85fe1b47eebd2c18fe89e3907657ac724540546d4fbf1e35623f3b"
   },
   "roles": [
@@ -42,6 +48,7 @@
       "recipes": [
         "services/discovery-engine/advance-screening/compose.source.yml",
         "services/discovery-engine/advance-screening/deployment/compose.managed-lifecycle.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.operator-identities.yml",
         "services/discovery-engine/advance-screening/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
@@ -70,6 +77,25 @@
         "AELEV_ASC_TELEMETRY_SECRET_ROOT"
       ],
       "compose_profiles": []
+    },
+    {
+      "id": "advance-screening-api-identity-preparer",
+      "owner": "services/discovery-engine/advance-screening",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/advance-screening/compose.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.operator-identities.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ASC_API_TLS_DIRECTORY_SOURCE",
+        "AELEV_ASC_IMAGE"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
     },
     {
       "id": "advance-screening-compute-provider",
@@ -421,6 +447,7 @@
       "recipes": [
         "services/discovery-engine/advance-screening/compose.source.yml",
         "services/discovery-engine/advance-screening/deployment/compose.managed-lifecycle.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.operator-identities.yml",
         "services/discovery-engine/advance-screening/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
@@ -437,6 +464,25 @@
         "AELEV_ASC_UI_TLS_SECRET_GID"
       ],
       "compose_profiles": []
+    },
+    {
+      "id": "advance-screening-ui-identity-preparer",
+      "owner": "services/discovery-engine/advance-screening",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/advance-screening/compose.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.operator-identities.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ASC_IMAGE",
+        "AELEV_ASC_UI_TLS_DIRECTORY_SOURCE"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
     },
     {
       "id": "advance-screening-worker",
@@ -493,6 +539,7 @@
       "credentials_required": true,
       "recipes": [
         "services/discovery-engine/base-screening/compose.yml",
+        "services/discovery-engine/base-screening/deployment/compose.operator-identities.yml",
         "services/discovery-engine/base-screening/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
@@ -536,6 +583,25 @@
         "AELEV_BSS_WORKER_ID"
       ],
       "compose_profiles": []
+    },
+    {
+      "id": "base-screening-api-identity-preparer",
+      "owner": "services/discovery-engine/base-screening",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/base-screening/compose.yml",
+        "services/discovery-engine/base-screening/deployment/compose.operator-identities.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_BSS_API_TLS_DIRECTORY_SOURCE",
+        "AELEV_BSS_IMAGE"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
     },
     {
       "id": "base-screening-dashboard-publisher",
@@ -1107,6 +1173,7 @@
       "credentials_required": true,
       "recipes": [
         "services/discovery-engine/base-screening/compose.yml",
+        "services/discovery-engine/base-screening/deployment/compose.operator-identities.yml",
         "services/discovery-engine/base-screening/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
@@ -1126,6 +1193,25 @@
       "compose_profiles": []
     },
     {
+      "id": "base-screening-ui-identity-preparer",
+      "owner": "services/discovery-engine/base-screening",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/base-screening/compose.yml",
+        "services/discovery-engine/base-screening/deployment/compose.operator-identities.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_BSS_IMAGE",
+        "AELEV_BSS_UI_TLS_DIRECTORY_SOURCE"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
+    },
+    {
       "id": "deep-screening-api",
       "owner": "services/discovery-engine/deep-screening",
       "kind": "runtime",
@@ -1137,6 +1223,7 @@
         "services/discovery-engine/deep-screening/compose.yml",
         "services/discovery-engine/deep-screening/deployment/compose.compute-client.spire.yml",
         "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.operator-identities.yml",
         "services/discovery-engine/deep-screening/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
@@ -1168,6 +1255,25 @@
       ],
       "compose_profiles": [
         "ui"
+      ]
+    },
+    {
+      "id": "deep-screening-api-identity-preparer",
+      "owner": "services/discovery-engine/deep-screening",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/deep-screening/compose.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.operator-identities.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSS_API_TLS_DIRECTORY_SOURCE",
+        "AELEV_DSS_IMAGE"
+      ],
+      "compose_profiles": [
+        "provision"
       ]
     },
     {
@@ -1480,6 +1586,7 @@
       "recipes": [
         "services/discovery-engine/deep-screening/compose.yml",
         "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.operator-identities.yml",
         "services/discovery-engine/deep-screening/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
@@ -1497,6 +1604,25 @@
       ],
       "compose_profiles": [
         "ui"
+      ]
+    },
+    {
+      "id": "deep-screening-ui-identity-preparer",
+      "owner": "services/discovery-engine/deep-screening",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/deep-screening/compose.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.operator-identities.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSS_IMAGE",
+        "AELEV_DSS_UI_TLS_DIRECTORY_SOURCE"
+      ],
+      "compose_profiles": [
+        "provision"
       ]
     },
     {
@@ -1548,6 +1674,7 @@
         "services/research-management/discovery-scope/compose.yml",
         "services/research-management/discovery-scope/deployment/compose.database-network.yml",
         "services/research-management/discovery-scope/deployment/compose.instance-resources.yml",
+        "services/research-management/discovery-scope/deployment/compose.operator-identities.yml",
         "services/research-management/discovery-scope/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
@@ -1575,6 +1702,25 @@
       ],
       "compose_profiles": [
         "ui"
+      ]
+    },
+    {
+      "id": "discovery-scope-api-identity-preparer",
+      "owner": "services/research-management/discovery-scope",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/research-management/discovery-scope/compose.yml",
+        "services/research-management/discovery-scope/deployment/compose.operator-identities.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSC_API_TLS_DIRECTORY_SOURCE",
+        "AELEV_DSC_IMAGE"
+      ],
+      "compose_profiles": [
+        "provision"
       ]
     },
     {
@@ -1838,6 +1984,7 @@
       "recipes": [
         "services/research-management/discovery-scope/compose.yml",
         "services/research-management/discovery-scope/deployment/compose.instance-resources.yml",
+        "services/research-management/discovery-scope/deployment/compose.operator-identities.yml",
         "services/research-management/discovery-scope/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
@@ -1858,6 +2005,25 @@
       ]
     },
     {
+      "id": "discovery-scope-ui-identity-preparer",
+      "owner": "services/research-management/discovery-scope",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/research-management/discovery-scope/compose.yml",
+        "services/research-management/discovery-scope/deployment/compose.operator-identities.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_DSC_IMAGE",
+        "AELEV_DSC_UI_TLS_DIRECTORY_SOURCE"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
+    },
+    {
       "id": "policy-management-api",
       "owner": "services/research-management/policy-management",
       "kind": "runtime",
@@ -1868,6 +2034,7 @@
         "services/research-management/policy-management/compose.yml",
         "services/research-management/policy-management/deployment/compose.database-network.yml",
         "services/research-management/policy-management/deployment/compose.instance-resources.yml",
+        "services/research-management/policy-management/deployment/compose.operator-identities.yml",
         "services/research-management/policy-management/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
@@ -1911,6 +2078,25 @@
         "AELEV_PMS_UNSUPPORTED_LANGUAGE_RECHECK_SECONDS"
       ],
       "compose_profiles": []
+    },
+    {
+      "id": "policy-management-api-identity-preparer",
+      "owner": "services/research-management/policy-management",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/research-management/policy-management/compose.yml",
+        "services/research-management/policy-management/deployment/compose.operator-identities.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_PMS_API_TLS_DIRECTORY_SOURCE",
+        "AELEV_PMS_IMAGE"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
     },
     {
       "id": "policy-management-dashboard-publisher",
@@ -2462,6 +2648,7 @@
       "recipes": [
         "services/research-management/policy-management/compose.yml",
         "services/research-management/policy-management/deployment/compose.instance-resources.yml",
+        "services/research-management/policy-management/deployment/compose.operator-identities.yml",
         "services/research-management/policy-management/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
@@ -2482,6 +2669,25 @@
       "compose_profiles": []
     },
     {
+      "id": "policy-management-ui-identity-preparer",
+      "owner": "services/research-management/policy-management",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/research-management/policy-management/compose.yml",
+        "services/research-management/policy-management/deployment/compose.operator-identities.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_PMS_IMAGE",
+        "AELEV_PMS_UI_TLS_DIRECTORY_SOURCE"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
+    },
+    {
       "id": "zone-ingestion-api",
       "owner": "services/discovery-engine/zone-ingestion",
       "kind": "runtime",
@@ -2490,6 +2696,7 @@
       "credentials_required": true,
       "recipes": [
         "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.operator-identities.yml",
         "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
@@ -2515,6 +2722,25 @@
         "AELEV_ZIS_TELEMETRY_SECRET_ROOT"
       ],
       "compose_profiles": []
+    },
+    {
+      "id": "zone-ingestion-api-identity-preparer",
+      "owner": "services/discovery-engine/zone-ingestion",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.operator-identities.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ZIS_API_TLS_DIRECTORY_SOURCE",
+        "AELEV_ZIS_IMAGE"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
     },
     {
       "id": "zone-ingestion-dashboard-publisher",
@@ -2607,6 +2833,7 @@
       "credentials_required": true,
       "recipes": [
         "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.operator-identities.yml",
         "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
@@ -2619,6 +2846,25 @@
         "AELEV_ZIS_RESTART_POLICY"
       ],
       "compose_profiles": []
+    },
+    {
+      "id": "zone-ingestion-operator-ingress-identity-preparer",
+      "owner": "services/discovery-engine/zone-ingestion",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.operator-identities.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ZIS_IMAGE",
+        "AELEV_ZIS_OPERATOR_TLS_DIRECTORY_SOURCE"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
     },
     {
       "id": "zone-ingestion-publisher",
@@ -2828,6 +3074,7 @@
       "credentials_required": true,
       "recipes": [
         "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.operator-identities.yml",
         "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml"
       ],
       "configuration_variables": [
@@ -2845,6 +3092,25 @@
         "AELEV_ZIS_UI_TLS_SECRET_GID"
       ],
       "compose_profiles": []
+    },
+    {
+      "id": "zone-ingestion-ui-identity-preparer",
+      "owner": "services/discovery-engine/zone-ingestion",
+      "kind": "operation",
+      "opaque": false,
+      "local_state": true,
+      "credentials_required": true,
+      "recipes": [
+        "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.operator-identities.yml"
+      ],
+      "configuration_variables": [
+        "AELEV_ZIS_IMAGE",
+        "AELEV_ZIS_UI_TLS_DIRECTORY_SOURCE"
+      ],
+      "compose_profiles": [
+        "provision"
+      ]
     },
     {
       "id": "zone-ingestion-worker",

@@ -1,5 +1,13 @@
 # Спецификация реализации Zone Ingestion
 
+## Первоначальная доставка операторских TLS identities
+
+Опциональный `deployment/compose.operator-identities.yml` выбирается явно вместе с owner base/network recipes. Отдельные `zone-ingestion-api-identity-preparer` и `zone-ingestion-ui-identity-preparer` подготавливают только `server.crt/server.key` в собственных node-local volumes. Для API фиксирован UID/GID `10001:10001`, для UI — `101:101`. Отдельный `zone-ingestion-operator-ingress-identity-preparer` сохраняет прежний Nginx runtime UID/GID `0:0`. Каталог/файлы результата имеют `0700/0600`; исходные regular single-link files допускают только `0600/0640`. Проверяются размер до 64 KiB/file, совпадение ключа, serverAuth/non-CA, срок новой leaf и точная identity. Issuer keys и соседние credentials во вход не входят.
+
+`AELEV_ZIS_{API,UI,OPERATOR}_TLS_IDENTITY_VOLUME` задаёт уникальный volume своей роли/реплики. Preparer использует `*_TLS_IDENTITY_EXTERNAL=false`, runtime — `true` после завершённой подготовки на своём узле. Своя задача и runtime могут иметь разные workspaces/projects; разные узлы не разделяют filesystem или volumes. Источник выбирает прежний `*_TLS_DIRECTORY_SOURCE`, содержащий только пару своей роли. Runtime получает read-only volume вместо соответствующего bind mount; другие mounts не меняются. Полный DAG обязан дождаться точной задачи до start роли.
+
+Подготовка выполняется offline, без Docker socket, с read-only source/rootfs, `user=0:0`, `cap_drop=ALL`, только `CHOWN/DAC_READ_SEARCH`, no-new-privileges и restart no. Новый target обязан быть пустым и принадлежать preparer UID/GID. Fsync/completion marker фиксируют завершение; partial/foreign/unsafe target не исправляется. Повтор сохраняет исходный key/purpose/identity и проверяет существующие права/актуальную пару, не перезаписывая обновлённую leaf с тем же key/identity. Новый key/scope требует отдельного handoff. Это bootstrap, не issuer, renewal writer, runtime restart либо разрешение RESUME. [Scope, официальный контекст и оценки](../../../docs/audit/operator-identity-delivery-plan-20261120.md).
+
 ## Независимый операторский транспорт
 
 Полный local/distributed запуск выбирает `deployment/compose.operator-network.yml` вместе с базовым Compose. API, UI, operator-ingress, status publisher и telemetry sender сохраняют отдельные роли, credentials и размещение. API принимает HTTPS на прежнем container port 8080; UI/ingress публикуют HTTPS 8443, а HTTP 8080 у Nginx остаётся контейнерной локальной пробой. Вне явного `AELEV_ZIS_ENVIRONMENT=local` API требует полную загружаемую серверную пару; даже локально частичная или повреждённая пара не разрешает fallback. Базовый Compose, limited local HTTP, прежние CSP, SSE и таймауты сохраняются.

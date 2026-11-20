@@ -1,5 +1,7 @@
 # Advance Screening
 
+Для полного prepared workflow доступен opt-in `deployment/compose.operator-identities.yml`: отдельные offline задачи доставляют API/UI TLS-пары из operator-owned inputs в volumes своей инкарнации с runtime UID и `0600`. [Контракт и предварительная проверка совместимости](../../../docs/audit/operator-identity-delivery-plan-20261120.md). Старые профили не переключаются; полный runtime/admission проверяется отдельно.
+
 Самостоятельный этап Discovery, который получает кандидатов Base Screening через Kafka, собирает ограниченный публичный материал и принимает владельческое решение о передаче сайта в Deep Screening. Физическая группа Discovery Engine не является общим владельцем данных, модели или backend.
 
 ## Возможности

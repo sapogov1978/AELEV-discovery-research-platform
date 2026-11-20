@@ -1,0 +1,79 @@
+# Opt-in initial delivery of role-private operator TLS pairs.
+services:
+  advance-screening-api-identity-preparer:
+    labels:
+      io.aelev.deployment.recipe-inputs: '["compose.yml"]'
+    image: ${AELEV_ASC_IMAGE:?set exact owner application image}
+    profiles: [provision]
+    entrypoint: [python, /etc/aelev/prepare_operator_identity.py]
+    environment:
+      OPERATOR_IDENTITY_PURPOSE: api
+    network_mode: none
+    user: "0:0"
+    read_only: true
+    restart: "no"
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_READ_SEARCH]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - type: bind
+        source: ${AELEV_ASC_API_TLS_DIRECTORY_SOURCE:?set only this incarnation's bootstrap leaf/key directory}
+        target: /run/secrets/operator-source
+        read_only: true
+        bind: {create_host_path: false}
+      - advance-screening-api-tls-identity:/run/secrets/operator-target
+    configs:
+      - source: advance-screening-operator-identity-preparer
+        target: /etc/aelev/prepare_operator_identity.py
+
+  advance-screening-api:
+    volumes:
+      - type: volume
+        source: advance-screening-api-tls-identity
+        target: /run/secrets/api
+        read_only: true
+
+  advance-screening-ui-identity-preparer:
+    labels:
+      io.aelev.deployment.recipe-inputs: '["compose.yml"]'
+    image: ${AELEV_ASC_IMAGE:?set exact owner application image}
+    profiles: [provision]
+    entrypoint: [python, /etc/aelev/prepare_operator_identity.py]
+    environment:
+      OPERATOR_IDENTITY_PURPOSE: ui
+    network_mode: none
+    user: "0:0"
+    read_only: true
+    restart: "no"
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_READ_SEARCH]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - type: bind
+        source: ${AELEV_ASC_UI_TLS_DIRECTORY_SOURCE:?set only this incarnation's bootstrap leaf/key directory}
+        target: /run/secrets/operator-source
+        read_only: true
+        bind: {create_host_path: false}
+      - advance-screening-ui-tls-identity:/run/secrets/operator-target
+    configs:
+      - source: advance-screening-operator-identity-preparer
+        target: /etc/aelev/prepare_operator_identity.py
+
+  advance-screening-ui:
+    volumes:
+      - type: volume
+        source: advance-screening-ui-tls-identity
+        target: /run/secrets/ui
+        read_only: true
+
+configs:
+  advance-screening-operator-identity-preparer:
+    file: ./deployment/prepare_operator_identity.py
+
+volumes:
+  advance-screening-api-tls-identity:
+    name: ${AELEV_ASC_API_TLS_IDENTITY_VOLUME:?set this role incarnation's own node-local identity volume}
+    external: ${AELEV_ASC_API_TLS_IDENTITY_EXTERNAL:-false}
+  advance-screening-ui-tls-identity:
+    name: ${AELEV_ASC_UI_TLS_IDENTITY_VOLUME:?set this role incarnation's own node-local identity volume}
+    external: ${AELEV_ASC_UI_TLS_IDENTITY_EXTERNAL:-false}

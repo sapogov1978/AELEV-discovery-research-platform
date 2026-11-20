@@ -1,5 +1,13 @@
 # Нормативная спецификация Advance Screening
 
+## Первоначальная доставка операторских TLS identities
+
+Опциональный `deployment/compose.operator-identities.yml` выбирается явно вместе с owner base/network recipes. Отдельные `advance-screening-api-identity-preparer` и `advance-screening-ui-identity-preparer` подготавливают только `server.crt/server.key` в собственных node-local volumes. Для API фиксирован UID/GID `10001:10001`, для UI — `101:101`. Каталог/файлы результата имеют `0700/0600`; исходные regular single-link files допускают только `0600/0640`. Проверяются размер до 64 KiB/file, совпадение ключа, serverAuth/non-CA, срок новой leaf и точная identity. Issuer keys и соседние credentials во вход не входят.
+
+`AELEV_ASC_{API,UI}_TLS_IDENTITY_VOLUME` задаёт уникальный volume своей роли/реплики. Preparer использует `*_TLS_IDENTITY_EXTERNAL=false`, runtime — `true` после завершённой подготовки на своём узле. Своя задача и runtime могут иметь разные workspaces/projects; разные узлы не разделяют filesystem или volumes. Источник выбирает прежний `*_TLS_DIRECTORY_SOURCE`, содержащий только пару своей роли. Runtime получает read-only volume вместо соответствующего bind mount; другие mounts не меняются. Полный DAG обязан дождаться точной задачи до start роли.
+
+Подготовка выполняется offline, без Docker socket, с read-only source/rootfs, `user=0:0`, `cap_drop=ALL`, только `CHOWN/DAC_READ_SEARCH`, no-new-privileges и restart no. Новый target обязан быть пустым и принадлежать preparer UID/GID. Fsync/completion marker фиксируют завершение; partial/foreign/unsafe target не исправляется. Повтор сохраняет исходный key/purpose/identity и проверяет существующие права/актуальную пару, не перезаписывая обновлённую leaf с тем же key/identity. Новый key/scope требует отдельного handoff. Это bootstrap, не issuer, renewal writer, runtime restart либо разрешение RESUME. [Scope, официальный контекст и оценки](../../../docs/audit/operator-identity-delivery-plan-20261120.md).
+
 ## Граница владельца
 
 Advance Screening самостоятельно владеет Kafka contracts, PostgreSQL, inbox, карантином, очередью, операторскими решениями, Process Control, outbox, API, UI, telemetry и авторизацией. Он не читает каноническое хранилище другого сервиса. Межсервисные предметные данные передаются только через Kafka.

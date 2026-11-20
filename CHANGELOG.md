@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-20 — Operator TLS delivery for the complete prepared workflow
+
+- Green host phase: 108 owner tests, 142 platform regressions, strict module typing/style, pinned Bandit 489 files and 13 actual Compose merges pass. Catalogue retains 48 runtime roles and adds exactly 13 operations (101 roles / 53 operations total); no runtime image, user, capabilities, legacy profile or SDK changes. Native task delivery/UID/read-only replay remain required before this prerequisite is considered verified.
+
+- History/scope review found the integration mismatch between operator-owned SDK initial files and role-private API/UI keys. [Pre-edit plan](docs/audit/operator-identity-delivery-plan-20261120.md) selects existing owner-local offline identity-preparer pattern, 13 operations across six owners, separate replica volumes and unchanged runtime/legacy/SDK/stack contracts. Forecast 60–90 minutes implementation/checks and 45–60 minutes native qualification; full 105-role startup and overall admission remain open.
+
 ## 2026-11-19 — Per-node owner tool-image preparation
 
 - [Native qualification PASS](docs/audit/node-tool-images-20261119.md): real full-inventory root preflight, four runtime/three tool builds, unchanged replay/status/target journals and receipt-referenced Server → Agent with real SVID. 142 host/native tests, strict types/style and SAST PASS. Owned fixtures cleaned, Engine/watch stopped, all 161 other containers unchanged, temporary registry copy deleted. Exact bindings, setup refusals and component/full-runtime distinction retained; full startup/security/release remains open.
