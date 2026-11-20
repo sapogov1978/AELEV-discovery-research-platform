@@ -1,7 +1,6 @@
 # One stable project per independently placed incarnation. Existing base is unchanged.
 services:
   discovery-scope-api: {}
-  discovery-scope-database-client-identity-preparer: {}
   discovery-scope-migrator: {}
   discovery-scope-oidc-provision: {}
   discovery-scope-outbox: {}

@@ -1,0 +1,1741 @@
+{
+  "schema_version": 1,
+  "status": "PLANNING_COMPOSE_COMPATIBILITY_PASS",
+  "date": "2026-11-20",
+  "runtime_roles": 105,
+  "valid_models": 105,
+  "image_mismatches": [],
+  "source_parents": {
+    "owner-compose-source": "234418fa96062122a8e28209125a7240a5932906",
+    "installer-source": "ba125cf31dafd07134feaf5c627f4412ce6265e8"
+  },
+  "prior_observation": {
+    "rendered_models": 100,
+    "literal_minio_image_mismatches": [
+      "platform-infrastructure/minio-site-a-1",
+      "platform-infrastructure/minio-site-a-2",
+      "platform-infrastructure/minio-site-a-3",
+      "platform-infrastructure/minio-site-a-4",
+      "platform-infrastructure/minio-site-b-1",
+      "platform-infrastructure/minio-site-b-2",
+      "platform-infrastructure/minio-site-b-3",
+      "platform-infrastructure/minio-site-b-4"
+    ],
+    "scope_undefined_preparer_models": 3,
+    "compute_fixture_integer_errors": 2
+  },
+  "changed_models": {
+    "status": "COMPOSE_COMPATIBILITY_PASS",
+    "minio_changed_fields": [
+      "image"
+    ],
+    "minio_image_bound_roles": [
+      "bucket-provisioner",
+      "minio-site-a-1",
+      "minio-site-a-2",
+      "minio-site-a-3",
+      "minio-site-a-4",
+      "minio-site-b-1",
+      "minio-site-b-2",
+      "minio-site-b-3",
+      "minio-site-b-4",
+      "site-replication-applier"
+    ],
+    "minio_base_byte_unchanged": true,
+    "minio_missing_image_refused": true,
+    "all_other_model_fields_unchanged": true,
+    "scope_preparer_authorized_recipes_preserved": true,
+    "scope_preparer_model_valid": true,
+    "all_runtime_models_valid": 105,
+    "runtime_credentials_prepared": false,
+    "runtime_started": false
+  },
+  "evidence_sha256": {
+    "model-audit.json": "d60de548be4d317796e4c6adc5ee24aa75b80ce4d15b09eee69b5dc61ac74dff",
+    "model-audit.json-before-fixes": "6d9271cd242e459625379664722954d58bc069178a08026220cc46dba9d8692e",
+    "changed-models-result.json": "47ed88bc08ef8f69115cee6818ed8207d25b74788d4f40f902034883bf2df17a",
+    "sdk-compatibility-findings.json": "a67d4d0b4aaa4dd35628290442bd4d1fb57664f189597fafd531af9e302fe1aa"
+  },
+  "models": [
+    {
+      "instance": "instance-001",
+      "role": "platform-infrastructure/blackbox-exporter",
+      "recipes": [
+        "observability/blackbox-exporter/compose.yml"
+      ],
+      "selected_image": "sha256:8cd5d66bd01f12ef6193826a610bcdfdd0fbdb0a737be9eb708e8ba2f332ef32",
+      "source_sha256": {
+        "observability/blackbox-exporter/compose.yml": "06b2d4f3afc1ff3c59bb61370f7a7650b6b3d26ff4bcf94fe64d7884a42d81d3"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "dfb53ab7a95d7a95c1f2dcd6683495e9363a8118c12d295ff476df5c9fdf4a2a"
+    },
+    {
+      "instance": "instance-002",
+      "role": "platform-infrastructure/blackbox-exporter-operator",
+      "recipes": [
+        "observability/blackbox-exporter/compose.yml"
+      ],
+      "selected_image": "sha256:785256ecaad01eb5a9f319ec03927fadd733e4d9a69877749c84795083ab509e",
+      "source_sha256": {
+        "observability/blackbox-exporter/compose.yml": "06b2d4f3afc1ff3c59bb61370f7a7650b6b3d26ff4bcf94fe64d7884a42d81d3"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "6aa9e35a4c1fdf91ef829ffa8959d144a5b7d14806c224db66c94d736a1c4997"
+    },
+    {
+      "instance": "instance-003",
+      "role": "platform-infrastructure/blackbox-exporter-status-publisher",
+      "recipes": [
+        "observability/blackbox-exporter/compose.yml"
+      ],
+      "selected_image": "sha256:785256ecaad01eb5a9f319ec03927fadd733e4d9a69877749c84795083ab509e",
+      "source_sha256": {
+        "observability/blackbox-exporter/compose.yml": "06b2d4f3afc1ff3c59bb61370f7a7650b6b3d26ff4bcf94fe64d7884a42d81d3"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "666b96716298f08cb41e31ae37ad869381255182876497e50e58ecf864b5579d"
+    },
+    {
+      "instance": "instance-004",
+      "role": "platform-infrastructure/delivery",
+      "recipes": [
+        "observability/delivery/compose.yml"
+      ],
+      "selected_image": "sha256:ca7f05705a00794e867fc89c867f53f229466766c0e7ce0a878eb7a9088fac94",
+      "source_sha256": {
+        "observability/delivery/compose.yml": "8c2f1abb7e22828070e3a6a172ebe0cdad56ae603b01594921ec6dc35883291f"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "b404d26bd5a637ca75632dc7ebb4340b7a2dec3ee3e260038bba8320ec90388f"
+    },
+    {
+      "instance": "instance-005",
+      "role": "platform-infrastructure/delivery-status-publisher",
+      "recipes": [
+        "observability/delivery/compose.yml"
+      ],
+      "selected_image": "sha256:60bbe0bd443f1590f3929566f92fe57c25a208e2d3c4b10586a89edb2f0f8c4a",
+      "source_sha256": {
+        "observability/delivery/compose.yml": "8c2f1abb7e22828070e3a6a172ebe0cdad56ae603b01594921ec6dc35883291f"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "68a68e26bb1f69b7c6a1e555c3018581cd597973300ee0024da6336db82457ec"
+    },
+    {
+      "instance": "instance-006",
+      "role": "platform-infrastructure/etcd-1",
+      "recipes": [
+        "postgresql/compose.runtime.yml"
+      ],
+      "selected_image": "gcr.io/etcd-development/etcd:v3.6.10@sha256:f65c61039e7b7fd6e651f7ec2459b880589892cb13cf79c2f71c92aa08fc5144",
+      "source_sha256": {
+        "postgresql/compose.runtime.yml": "c13e7538f2fdb6983da78c81a9f8342cd74f8d5367a66b6bb15b43f1bfe9b5e0"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "59fa2903714b70f6f08e1b41a61f1499a9a5250b76b9848fff7029b879da696c"
+    },
+    {
+      "instance": "instance-007",
+      "role": "platform-infrastructure/etcd-2",
+      "recipes": [
+        "postgresql/compose.runtime.yml"
+      ],
+      "selected_image": "gcr.io/etcd-development/etcd:v3.6.10@sha256:f65c61039e7b7fd6e651f7ec2459b880589892cb13cf79c2f71c92aa08fc5144",
+      "source_sha256": {
+        "postgresql/compose.runtime.yml": "c13e7538f2fdb6983da78c81a9f8342cd74f8d5367a66b6bb15b43f1bfe9b5e0"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "3c9a97b033833ec17b12641d06d462c25e292719efdc82379ea72b775671806a"
+    },
+    {
+      "instance": "instance-008",
+      "role": "platform-infrastructure/etcd-3",
+      "recipes": [
+        "postgresql/compose.runtime.yml"
+      ],
+      "selected_image": "gcr.io/etcd-development/etcd:v3.6.10@sha256:f65c61039e7b7fd6e651f7ec2459b880589892cb13cf79c2f71c92aa08fc5144",
+      "source_sha256": {
+        "postgresql/compose.runtime.yml": "c13e7538f2fdb6983da78c81a9f8342cd74f8d5367a66b6bb15b43f1bfe9b5e0"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "edfd397e09b06e0d3142f900eea670bde06675875f8ce60e99791f829569ecf3"
+    },
+    {
+      "instance": "instance-009",
+      "role": "platform-infrastructure/grafana",
+      "recipes": [
+        "observability/grafana/compose.yml"
+      ],
+      "selected_image": "grafana/grafana:12.1.0@sha256:6ac590e7cabc2fbe8d7b8fc1ce9c9f0582177b334e0df9c927ebd9670469440f",
+      "source_sha256": {
+        "observability/grafana/compose.yml": "11d465704ef8b8d7fd1a2b4e5f6b2468866682d4998c73837353d4d85aa0fa47"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "1ef810c6bb4bd27449aba3b2ca82badbb53e4bf2676ea87c38da36438483ce36"
+    },
+    {
+      "instance": "instance-010",
+      "role": "platform-infrastructure/grafana-status-publisher",
+      "recipes": [
+        "observability/grafana/compose.yml"
+      ],
+      "selected_image": "sha256:474da8fb24eb1383f382416594d7f174d2f9290912d5bfae36872f99070ad18f",
+      "source_sha256": {
+        "observability/grafana/compose.yml": "11d465704ef8b8d7fd1a2b4e5f6b2468866682d4998c73837353d4d85aa0fa47"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "b7e1ce9f047f5a9cf80e1059d7e6fb2406754ac1c07feaf7bc00062c4e4e7811"
+    },
+    {
+      "instance": "instance-011",
+      "role": "platform-infrastructure/kafka",
+      "recipes": [
+        "kafka/compose.yml",
+        "kafka/compose.network.yml"
+      ],
+      "selected_image": "sha256:6e8ecd3131351d11c00fc0ae1579dc68b7b9bc987a9d398d69ff4acdb3505364",
+      "source_sha256": {
+        "kafka/compose.yml": "8548022add6e9ffb9c59576152612025a5578a66da17330b242e01b7fd397d22",
+        "kafka/compose.network.yml": "2231043cede91757d40cb1717509b77d167a40178e34bf4bb46965808a2bf639"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "3ea1048b30ac48359ce5ddf95cdd54a59b06920916e5f1cdfb1931bae84ace5d"
+    },
+    {
+      "instance": "instance-012",
+      "role": "platform-infrastructure/kafka-status-publisher",
+      "recipes": [
+        "kafka/compose.yml",
+        "kafka/compose.network.yml"
+      ],
+      "selected_image": "sha256:53d245b463e958ec6cd5bf847a2163dd67e7d88721c9d8126d67d58e9fe21897",
+      "source_sha256": {
+        "kafka/compose.yml": "8548022add6e9ffb9c59576152612025a5578a66da17330b242e01b7fd397d22",
+        "kafka/compose.network.yml": "2231043cede91757d40cb1717509b77d167a40178e34bf4bb46965808a2bf639"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "b97c6eece3627b305cedd699a4402297c99ecfe1fde9609a996c0dd0c2eff97b"
+    },
+    {
+      "instance": "instance-013",
+      "role": "platform-infrastructure/keycloak",
+      "recipes": [
+        "keycloak/compose.yml",
+        "keycloak/compose.network.yml"
+      ],
+      "selected_image": "sha256:e39a45144a2a4a02b58fe22d510a795960c3dd9a14b8580d29bd2ae4df124611",
+      "source_sha256": {
+        "keycloak/compose.yml": "472903dcae0e7374f6946219029c749dd7c60730d54d75a87fc3270ca28ad015",
+        "keycloak/compose.network.yml": "28c709c84ed1af3c0b7117e6130b7c206f7c9bc58fe55501a35da80350cbb5bd"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "c08ab753ef0884101117be1b2a3ac4f929fd5f30dbe76b69a0ced39cc3f1701e"
+    },
+    {
+      "instance": "instance-014",
+      "role": "platform-infrastructure/keycloak-database",
+      "recipes": [
+        "keycloak/compose.yml",
+        "keycloak/compose.network.yml"
+      ],
+      "selected_image": "postgres@sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee94",
+      "source_sha256": {
+        "keycloak/compose.yml": "472903dcae0e7374f6946219029c749dd7c60730d54d75a87fc3270ca28ad015",
+        "keycloak/compose.network.yml": "28c709c84ed1af3c0b7117e6130b7c206f7c9bc58fe55501a35da80350cbb5bd"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "9799f8b5de24ef449e6b081b3a46e39e3ef8865ed5669ebe697f1408188309d6"
+    },
+    {
+      "instance": "instance-015",
+      "role": "platform-infrastructure/keycloak-status-publisher",
+      "recipes": [
+        "keycloak/compose.yml"
+      ],
+      "selected_image": "sha256:154a46c68a0f9deef7f898ce0fb0afd91314c6832cedc4908cf5e284e77cd57f",
+      "source_sha256": {
+        "keycloak/compose.yml": "472903dcae0e7374f6946219029c749dd7c60730d54d75a87fc3270ca28ad015"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "0345425aa2889f78c6c11e924bc7ed80302c596996032b30373edbe586e8a58e"
+    },
+    {
+      "instance": "instance-016",
+      "role": "platform-infrastructure/loki",
+      "recipes": [
+        "observability/loki/compose.yml"
+      ],
+      "selected_image": "sha256:e09c93021b654739f0405b415387cd47f9fded8be31a874b5fa4966fe1c3b94d",
+      "source_sha256": {
+        "observability/loki/compose.yml": "4b539103fb60fafe43f658e9e566844517828ce1b71586068770ed6c3948fd30"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "5bbd4d2e1f689ccf3a2ac73656640ecb6a858b5c027a27c6cbc85c572e4c7ff6"
+    },
+    {
+      "instance": "instance-017",
+      "role": "platform-infrastructure/loki-status-publisher",
+      "recipes": [
+        "observability/loki/compose.yml"
+      ],
+      "selected_image": "sha256:974daa422b7df96700e46c295b52ae9409729f3c785cfd2084daa60becb203c1",
+      "source_sha256": {
+        "observability/loki/compose.yml": "4b539103fb60fafe43f658e9e566844517828ce1b71586068770ed6c3948fd30"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "78995c57576276f5109ab3f28ee7471e81709f8cdb514ebff010243d250a7b3d"
+    },
+    {
+      "instance": "instance-018",
+      "role": "platform-infrastructure/minio-site-a-1",
+      "recipes": [
+        "minio/compose.yml",
+        "minio/compose.owner-image.yml"
+      ],
+      "selected_image": "sha256:22a301efbe53bf4fe6a962118ac7eeb1770a9ca1e588eb268251b18a2d887e75",
+      "source_sha256": {
+        "minio/compose.yml": "0808ec3235dfa9e64aab6d18e787368c161217420cd2afa410dc0f52b6eea269",
+        "minio/compose.owner-image.yml": "13c89112f29e65ec4ddd942df4bfa29a4ae4f3b0b31d7afceac9b1d0228c92d1"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "0eff0374ed79e9e10acc097c71d0580cb16fbd12d3af6c8dcb5a0333efd77a1e"
+    },
+    {
+      "instance": "instance-019",
+      "role": "platform-infrastructure/minio-site-a-2",
+      "recipes": [
+        "minio/compose.yml",
+        "minio/compose.owner-image.yml"
+      ],
+      "selected_image": "sha256:22a301efbe53bf4fe6a962118ac7eeb1770a9ca1e588eb268251b18a2d887e75",
+      "source_sha256": {
+        "minio/compose.yml": "0808ec3235dfa9e64aab6d18e787368c161217420cd2afa410dc0f52b6eea269",
+        "minio/compose.owner-image.yml": "13c89112f29e65ec4ddd942df4bfa29a4ae4f3b0b31d7afceac9b1d0228c92d1"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "8a5637e977a86583baf90860d40fa95741d06c2237f1f8db6e02bbe37efd89c0"
+    },
+    {
+      "instance": "instance-020",
+      "role": "platform-infrastructure/minio-site-a-3",
+      "recipes": [
+        "minio/compose.yml",
+        "minio/compose.owner-image.yml"
+      ],
+      "selected_image": "sha256:22a301efbe53bf4fe6a962118ac7eeb1770a9ca1e588eb268251b18a2d887e75",
+      "source_sha256": {
+        "minio/compose.yml": "0808ec3235dfa9e64aab6d18e787368c161217420cd2afa410dc0f52b6eea269",
+        "minio/compose.owner-image.yml": "13c89112f29e65ec4ddd942df4bfa29a4ae4f3b0b31d7afceac9b1d0228c92d1"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "682a9a53a74b80b2c2096220fb752e370b7289fc177fef79ef31ff2f1b3b10a5"
+    },
+    {
+      "instance": "instance-021",
+      "role": "platform-infrastructure/minio-site-a-4",
+      "recipes": [
+        "minio/compose.yml",
+        "minio/compose.owner-image.yml"
+      ],
+      "selected_image": "sha256:22a301efbe53bf4fe6a962118ac7eeb1770a9ca1e588eb268251b18a2d887e75",
+      "source_sha256": {
+        "minio/compose.yml": "0808ec3235dfa9e64aab6d18e787368c161217420cd2afa410dc0f52b6eea269",
+        "minio/compose.owner-image.yml": "13c89112f29e65ec4ddd942df4bfa29a4ae4f3b0b31d7afceac9b1d0228c92d1"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "84bd8d26a7b7048808e11ca7c001c08f1d54f3925e667e79c7335140f4d2ce02"
+    },
+    {
+      "instance": "instance-022",
+      "role": "platform-infrastructure/minio-site-b-1",
+      "recipes": [
+        "minio/compose.yml",
+        "minio/compose.owner-image.yml"
+      ],
+      "selected_image": "sha256:22a301efbe53bf4fe6a962118ac7eeb1770a9ca1e588eb268251b18a2d887e75",
+      "source_sha256": {
+        "minio/compose.yml": "0808ec3235dfa9e64aab6d18e787368c161217420cd2afa410dc0f52b6eea269",
+        "minio/compose.owner-image.yml": "13c89112f29e65ec4ddd942df4bfa29a4ae4f3b0b31d7afceac9b1d0228c92d1"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "1bbce26a0d439990f8acefb1041a87f4444262fbaa631c56c376bda47de0b97f"
+    },
+    {
+      "instance": "instance-023",
+      "role": "platform-infrastructure/minio-site-b-2",
+      "recipes": [
+        "minio/compose.yml",
+        "minio/compose.owner-image.yml"
+      ],
+      "selected_image": "sha256:22a301efbe53bf4fe6a962118ac7eeb1770a9ca1e588eb268251b18a2d887e75",
+      "source_sha256": {
+        "minio/compose.yml": "0808ec3235dfa9e64aab6d18e787368c161217420cd2afa410dc0f52b6eea269",
+        "minio/compose.owner-image.yml": "13c89112f29e65ec4ddd942df4bfa29a4ae4f3b0b31d7afceac9b1d0228c92d1"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "697a2be77d19103d2e000f852aa149b48d0b1bb1c527fe04d279dca35135d397"
+    },
+    {
+      "instance": "instance-024",
+      "role": "platform-infrastructure/minio-site-b-3",
+      "recipes": [
+        "minio/compose.yml",
+        "minio/compose.owner-image.yml"
+      ],
+      "selected_image": "sha256:22a301efbe53bf4fe6a962118ac7eeb1770a9ca1e588eb268251b18a2d887e75",
+      "source_sha256": {
+        "minio/compose.yml": "0808ec3235dfa9e64aab6d18e787368c161217420cd2afa410dc0f52b6eea269",
+        "minio/compose.owner-image.yml": "13c89112f29e65ec4ddd942df4bfa29a4ae4f3b0b31d7afceac9b1d0228c92d1"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "39bbe95c616f548130642f031626e3b918112d97204870544951a6d2655c9a0e"
+    },
+    {
+      "instance": "instance-025",
+      "role": "platform-infrastructure/minio-site-b-4",
+      "recipes": [
+        "minio/compose.yml",
+        "minio/compose.owner-image.yml"
+      ],
+      "selected_image": "sha256:22a301efbe53bf4fe6a962118ac7eeb1770a9ca1e588eb268251b18a2d887e75",
+      "source_sha256": {
+        "minio/compose.yml": "0808ec3235dfa9e64aab6d18e787368c161217420cd2afa410dc0f52b6eea269",
+        "minio/compose.owner-image.yml": "13c89112f29e65ec4ddd942df4bfa29a4ae4f3b0b31d7afceac9b1d0228c92d1"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "f0983d98ee34656f7d0c3e0cb23f2a5e5d4e521d826c3f6a2c29849595248053"
+    },
+    {
+      "instance": "instance-026",
+      "role": "platform-infrastructure/minio-status-publisher",
+      "recipes": [
+        "minio/compose.yml"
+      ],
+      "selected_image": "sha256:9c2c4fd8eca6cd86ec106763ced1e6ea6c469b8489b2e69cfe2290b1a64eb2e2",
+      "source_sha256": {
+        "minio/compose.yml": "0808ec3235dfa9e64aab6d18e787368c161217420cd2afa410dc0f52b6eea269"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "8823df3ebe321b6fd39b42a4feedbea928c9f72c0e51edcdeae1d5d83a905571"
+    },
+    {
+      "instance": "instance-027",
+      "role": "platform-infrastructure/otel-collector",
+      "recipes": [
+        "observability/otel-collector/compose.yml"
+      ],
+      "selected_image": "sha256:6a019fea5977325d82b60041febcbe56e6007968c72ac2e48668d2aef6995eba",
+      "source_sha256": {
+        "observability/otel-collector/compose.yml": "38cbd3813f96c3ca96056cfaf5843ab9baedf18e78e1a68aa3bb4e8aa1584a6b"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "d4780bf118876cd1250c633d64485f1bfafd803da0bcd5e35dc2b35f4886c770"
+    },
+    {
+      "instance": "instance-028",
+      "role": "platform-infrastructure/otel-collector-status-publisher",
+      "recipes": [
+        "observability/otel-collector/compose.yml"
+      ],
+      "selected_image": "sha256:a01c8fe92a2b98592bf6adf610a341f4f41991513987d06483602c53f5a9238d",
+      "source_sha256": {
+        "observability/otel-collector/compose.yml": "38cbd3813f96c3ca96056cfaf5843ab9baedf18e78e1a68aa3bb4e8aa1584a6b"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "9c2386a892c6db0e588997a2e4792d2a8f45dd011bc9d5171aa364b8978699c3"
+    },
+    {
+      "instance": "instance-029",
+      "role": "platform-infrastructure/platform-ui",
+      "recipes": [
+        "platform-ui/compose.yml",
+        "platform-ui/compose.network.yml"
+      ],
+      "selected_image": "sha256:49a3ee9d2e76af761a87ed19e6ec1fd40bc99778d8c77229db930d061d52c264",
+      "source_sha256": {
+        "platform-ui/compose.yml": "9c0604bb99403f486ab051b8a855319bac52e7c8b6b5ec4c1ba2e5359f7f0711",
+        "platform-ui/compose.network.yml": "9fe0400d36ea3cfafbf4243adc99c2300c80bf21d50d88df4d042a878fb3cd93"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "67f148eb50f0a00f26f487f3560042c1cb07c4f0675f0f780d9eb0cc7867f82f"
+    },
+    {
+      "instance": "instance-030",
+      "role": "platform-infrastructure/platform-ui-api",
+      "recipes": [
+        "platform-ui/compose.yml",
+        "platform-ui/compose.network.yml"
+      ],
+      "selected_image": "sha256:5e4b6cfe00389ec38e853d8a708208a728ce0cba731acf3a52925b25d0e3af83",
+      "source_sha256": {
+        "platform-ui/compose.yml": "9c0604bb99403f486ab051b8a855319bac52e7c8b6b5ec4c1ba2e5359f7f0711",
+        "platform-ui/compose.network.yml": "9fe0400d36ea3cfafbf4243adc99c2300c80bf21d50d88df4d042a878fb3cd93"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "4083939fd37d381df865f765b3b9b9eaf52cdd4abc3cc96051cad8e0ecaf9a75"
+    },
+    {
+      "instance": "instance-031",
+      "role": "platform-infrastructure/platform-ui-status-publisher",
+      "recipes": [
+        "platform-ui/compose.yml",
+        "platform-ui/compose.network.yml"
+      ],
+      "selected_image": "sha256:217a92d400715a4227dc2254e8f073f4c9f533f4ac1ca4d00e63bc18f924cf8c",
+      "source_sha256": {
+        "platform-ui/compose.yml": "9c0604bb99403f486ab051b8a855319bac52e7c8b6b5ec4c1ba2e5359f7f0711",
+        "platform-ui/compose.network.yml": "9fe0400d36ea3cfafbf4243adc99c2300c80bf21d50d88df4d042a878fb3cd93"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "a30de5ce043ff28a6099525ccf57a0b3d4aaff645e59248ff15b354b0811a15d"
+    },
+    {
+      "instance": "instance-032",
+      "role": "platform-infrastructure/postgresql-1",
+      "recipes": [
+        "postgresql/compose.runtime.yml"
+      ],
+      "selected_image": "sha256:a561336549d1891c73064205312040da4a65bd8ee70767ac93946b62e9d35125",
+      "source_sha256": {
+        "postgresql/compose.runtime.yml": "c13e7538f2fdb6983da78c81a9f8342cd74f8d5367a66b6bb15b43f1bfe9b5e0"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "5b72a4db30ace666b4c2bcf38f181719a9712b5c55de9838a685396ff06ee080"
+    },
+    {
+      "instance": "instance-033",
+      "role": "platform-infrastructure/postgresql-2",
+      "recipes": [
+        "postgresql/compose.runtime.yml"
+      ],
+      "selected_image": "sha256:a561336549d1891c73064205312040da4a65bd8ee70767ac93946b62e9d35125",
+      "source_sha256": {
+        "postgresql/compose.runtime.yml": "c13e7538f2fdb6983da78c81a9f8342cd74f8d5367a66b6bb15b43f1bfe9b5e0"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "07a0089504cd813c581daa47558077a99a4c3e807b62641e65c5e7b8bf6b08e6"
+    },
+    {
+      "instance": "instance-034",
+      "role": "platform-infrastructure/postgresql-3",
+      "recipes": [
+        "postgresql/compose.runtime.yml"
+      ],
+      "selected_image": "sha256:a561336549d1891c73064205312040da4a65bd8ee70767ac93946b62e9d35125",
+      "source_sha256": {
+        "postgresql/compose.runtime.yml": "c13e7538f2fdb6983da78c81a9f8342cd74f8d5367a66b6bb15b43f1bfe9b5e0"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "0af67fc0c2164b9abe1a284522968f05c55e98a4eed4ef8b41e2b2440196f969"
+    },
+    {
+      "instance": "instance-035",
+      "role": "platform-infrastructure/postgresql-fencer",
+      "recipes": [
+        "postgresql/compose.fencing-ssh.yml"
+      ],
+      "selected_image": "ghcr.io/sapogov1978/aelev-platform-infrastructure-postgresql-fencing@sha256:cef0751b964641f9563c9b7b4ca61bf1cae616deea5b85f857a3b5d39a573995",
+      "source_sha256": {
+        "postgresql/compose.fencing-ssh.yml": "7cc92cf2a11cbfe58615a05e0ba606965495c708f32eed30a17a4035c98714de"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "54316eb9eea0b127de98e19ea8b9fc579ad53a373465fbbdd2491caca4d845aa"
+    },
+    {
+      "instance": "instance-036",
+      "role": "platform-infrastructure/postgresql-status-publisher",
+      "recipes": [
+        "postgresql/compose.runtime.yml"
+      ],
+      "selected_image": "sha256:a561336549d1891c73064205312040da4a65bd8ee70767ac93946b62e9d35125",
+      "source_sha256": {
+        "postgresql/compose.runtime.yml": "c13e7538f2fdb6983da78c81a9f8342cd74f8d5367a66b6bb15b43f1bfe9b5e0"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "d1f0b9cb645af21d3ad8f725959261c4f11f885b190cdaed721e8a460452d2b8"
+    },
+    {
+      "instance": "instance-037",
+      "role": "platform-infrastructure/prometheus",
+      "recipes": [
+        "observability/prometheus/compose.yml"
+      ],
+      "selected_image": "prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996",
+      "source_sha256": {
+        "observability/prometheus/compose.yml": "a56034d5ca9c59a3feff3116e9c457ff87ee18939efccd02f45db7e07429db01"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "3625d3f01cdaaca1f5dd05ee7ca4d0a3ab574d5e310fed6a8cb658bffab69c99"
+    },
+    {
+      "instance": "instance-038",
+      "role": "platform-infrastructure/prometheus-operator",
+      "recipes": [
+        "observability/prometheus/compose.yml"
+      ],
+      "selected_image": "sha256:793554eeebfd67a7c27a40be3d511a5bd29cb7ffc1b09de2900e20d44d9abbb3",
+      "source_sha256": {
+        "observability/prometheus/compose.yml": "a56034d5ca9c59a3feff3116e9c457ff87ee18939efccd02f45db7e07429db01"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "f15f13b778e8ba8afdfddc760e7a1e93dbaf033f83d75f405a8d9d00ea405c11"
+    },
+    {
+      "instance": "instance-039",
+      "role": "platform-infrastructure/prometheus-status-publisher",
+      "recipes": [
+        "observability/prometheus/compose.yml"
+      ],
+      "selected_image": "sha256:793554eeebfd67a7c27a40be3d511a5bd29cb7ffc1b09de2900e20d44d9abbb3",
+      "source_sha256": {
+        "observability/prometheus/compose.yml": "a56034d5ca9c59a3feff3116e9c457ff87ee18939efccd02f45db7e07429db01"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "80149d389b4f3be4f71c55fa2631cc027c315e4e9c1fb3bb9b7292d67b8bb76c"
+    },
+    {
+      "instance": "instance-040",
+      "role": "platform-infrastructure/public-egress-gateway",
+      "recipes": [
+        "public-egress-gateway/compose.yml"
+      ],
+      "selected_image": "sha256:5a24b90a5fb18eb08875e7ed7e5e34a68b17ddb07daf27c55ae7b88c38bbc8af",
+      "source_sha256": {
+        "public-egress-gateway/compose.yml": "190744fc9e750edd858d2cb80190319248d07b1f2290702d648f7299f163b85e"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "a3eb8e35bf6cc0f0f77dca3e2118ed139242d3b80a9220bdffbab199b76e90f7"
+    },
+    {
+      "instance": "instance-041",
+      "role": "platform-infrastructure/public-egress-gateway-status-publisher",
+      "recipes": [
+        "public-egress-gateway/compose.yml"
+      ],
+      "selected_image": "sha256:ae344250f041f4ea8fd59dbe2ddc3c10aa565f93d9497a468de802e95566e492",
+      "source_sha256": {
+        "public-egress-gateway/compose.yml": "190744fc9e750edd858d2cb80190319248d07b1f2290702d648f7299f163b85e"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "3fbfbf9929cd25bb3b3ddd98cac0d5f7e150d13dac1e3f364734776d2610ec30"
+    },
+    {
+      "instance": "instance-042",
+      "role": "platform-infrastructure/public-egress-gateway-telemetry-sender",
+      "recipes": [
+        "public-egress-gateway/compose.yml"
+      ],
+      "selected_image": "ghcr.io/sapogov1978/aelev-platform-infrastructure-observability-sender@sha256:7729a8f72ad4f536cdaf38eba599c6ebe5f1d3ba293777e567a3656004441f82",
+      "source_sha256": {
+        "public-egress-gateway/compose.yml": "190744fc9e750edd858d2cb80190319248d07b1f2290702d648f7299f163b85e"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "8cf7889e0183c5d44f20fc7c4b0eff337e744fe2a3ed16c603c7110e49a5ff9e"
+    },
+    {
+      "instance": "instance-043",
+      "role": "platform-infrastructure/spire-observer",
+      "recipes": [
+        "spire/compose.observation.yml"
+      ],
+      "selected_image": "sha256:bcb0f13e299e563395a0c76307fbb86487037c984a8a1fe29c644892dba4d09a",
+      "source_sha256": {
+        "spire/compose.observation.yml": "47b6606b8412e3c7dc3e186bfaf1e8f31df53e9876b88fa153f4e3e2982794d5"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "b1e2c2ff26e1782e123ebe537eb0c25b4dc1e8cebc657ea3525307c5b11f17e8"
+    },
+    {
+      "instance": "instance-044",
+      "role": "platform-infrastructure/spire-server",
+      "recipes": [
+        "spire/compose.yml"
+      ],
+      "selected_image": "sha256:bcb0f13e299e563395a0c76307fbb86487037c984a8a1fe29c644892dba4d09a",
+      "source_sha256": {
+        "spire/compose.yml": "dd2933b2ad45d68d377c8b45fcc74008643511c0908559e3c1b0cf0a8ab502a5"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "87c6aac4075122301490dd9be56c03affd8b3589a94d4480b07c9e62d6e33ecb"
+    },
+    {
+      "instance": "instance-045",
+      "role": "platform-infrastructure/spire-status-publisher",
+      "recipes": [
+        "spire/compose.observation.yml"
+      ],
+      "selected_image": "sha256:bcb0f13e299e563395a0c76307fbb86487037c984a8a1fe29c644892dba4d09a",
+      "source_sha256": {
+        "spire/compose.observation.yml": "47b6606b8412e3c7dc3e186bfaf1e8f31df53e9876b88fa153f4e3e2982794d5"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "4c8384e337ce4ac135b5808278a76032687663ae8f368ebdca711a632815de01"
+    },
+    {
+      "instance": "instance-046",
+      "role": "platform-infrastructure/spire-telemetry-sender",
+      "recipes": [
+        "spire/compose.observation.yml"
+      ],
+      "selected_image": "sha256:6233bc7e8328a3f5700f70ec0697ff7f30e27a1986b7b65bb07effc1367f6058",
+      "source_sha256": {
+        "spire/compose.observation.yml": "47b6606b8412e3c7dc3e186bfaf1e8f31df53e9876b88fa153f4e3e2982794d5"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "6cd6c42e6b17ac0f1e412f9531ef99414c9ead80dee06a678dd7f3571057a69d"
+    },
+    {
+      "instance": "instance-047",
+      "role": "platform-infrastructure/tempo",
+      "recipes": [
+        "observability/tempo/compose.yml"
+      ],
+      "selected_image": "sha256:574620c1cc8f84eff8a8896e20d225d33ef568dd5b205301a6c2d081dd622738",
+      "source_sha256": {
+        "observability/tempo/compose.yml": "6d4b50f6d063138cd8c8259b45cac1d90c46e630da2ca31a918bee482ac92f93"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "c099fe77865158221acb16cb08cac430b5d6f6773eccbb5797df01034248736a"
+    },
+    {
+      "instance": "instance-048",
+      "role": "platform-infrastructure/tempo-status-publisher",
+      "recipes": [
+        "observability/tempo/compose.yml"
+      ],
+      "selected_image": "sha256:e47eaba396d67a3e4fce8dbbc73b91c14177d72810c429f959a4e273ed74a240",
+      "source_sha256": {
+        "observability/tempo/compose.yml": "6d4b50f6d063138cd8c8259b45cac1d90c46e630da2ca31a918bee482ac92f93"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "4fe9c9786dcace3bcbe78e837c97cec4eafdd04b41518e1ec7f4a9893012940c"
+    },
+    {
+      "instance": "instance-049",
+      "role": "platform-infrastructure/translation-provider",
+      "recipes": [
+        "translator-service/compose.compute-provider.mtls.yml"
+      ],
+      "selected_image": "ghcr.io/sapogov1978/aelev-translation-provider@sha256:9d1929bbf30c510f902b3ff2a80a905025ffe42ec915102d316385c02a9bcd9a",
+      "source_sha256": {
+        "translator-service/compose.compute-provider.mtls.yml": "0523764d87a2d145091bcfb4549a8d9fbff48bb287f394c0ca37c4f0dd125d0d"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "7acc061b90e137a23e87c18665ddd731fb3cc8eb5296b043aa093eff304507f1"
+    },
+    {
+      "instance": "instance-050",
+      "role": "platform-infrastructure/translator-api",
+      "recipes": [
+        "translator-service/compose.remote.yml"
+      ],
+      "selected_image": "sha256:b4dc07c18f3f4103e94578263d28e8238bd1f452f6c91e1ae306dc11781fee7f",
+      "source_sha256": {
+        "translator-service/compose.remote.yml": "f6d0be4fa7a970ef0da73084328e039e55062d8b393a4c2d1b8de1672df5d06d"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "e654e478768cd1314da23110bec5cab550ebd61f5b36f3b39ea6824e9de4c084"
+    },
+    {
+      "instance": "instance-051",
+      "role": "platform-infrastructure/translator-database",
+      "recipes": [
+        "translator-service/compose.remote.yml"
+      ],
+      "selected_image": "postgres@sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee94",
+      "source_sha256": {
+        "translator-service/compose.remote.yml": "f6d0be4fa7a970ef0da73084328e039e55062d8b393a4c2d1b8de1672df5d06d"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "6c207d7cacc54c2fcc6c83e6a67c22175e515d948636b661335ddad48704ab40"
+    },
+    {
+      "instance": "instance-052",
+      "role": "platform-infrastructure/translator-normal-consumer",
+      "recipes": [
+        "translator-service/compose.remote.yml"
+      ],
+      "selected_image": "sha256:b4dc07c18f3f4103e94578263d28e8238bd1f452f6c91e1ae306dc11781fee7f",
+      "source_sha256": {
+        "translator-service/compose.remote.yml": "f6d0be4fa7a970ef0da73084328e039e55062d8b393a4c2d1b8de1672df5d06d"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "1b47fe8b429833676f21333eaedb1ebbee25d82ad01746feb3b7152f784760a3"
+    },
+    {
+      "instance": "instance-053",
+      "role": "platform-infrastructure/translator-outbox",
+      "recipes": [
+        "translator-service/compose.remote.yml"
+      ],
+      "selected_image": "sha256:b4dc07c18f3f4103e94578263d28e8238bd1f452f6c91e1ae306dc11781fee7f",
+      "source_sha256": {
+        "translator-service/compose.remote.yml": "f6d0be4fa7a970ef0da73084328e039e55062d8b393a4c2d1b8de1672df5d06d"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "cfa3439c6c5c369619a7180a9260c68f420fae71c89cd67dab784d0e57d4846c"
+    },
+    {
+      "instance": "instance-054",
+      "role": "platform-infrastructure/translator-priority-consumer",
+      "recipes": [
+        "translator-service/compose.remote.yml"
+      ],
+      "selected_image": "sha256:b4dc07c18f3f4103e94578263d28e8238bd1f452f6c91e1ae306dc11781fee7f",
+      "source_sha256": {
+        "translator-service/compose.remote.yml": "f6d0be4fa7a970ef0da73084328e039e55062d8b393a4c2d1b8de1672df5d06d"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "dd0ea91a0ad04138fc57ad97df91d8898f1c73331cb886155b9719f83ed5ab07"
+    },
+    {
+      "instance": "instance-055",
+      "role": "platform-infrastructure/translator-service-status-publisher",
+      "recipes": [
+        "translator-service/compose.remote.yml"
+      ],
+      "selected_image": "sha256:e7de275bb1c712a32c821017770a7a02c254b36a66697965632946a96682d9c2",
+      "source_sha256": {
+        "translator-service/compose.remote.yml": "f6d0be4fa7a970ef0da73084328e039e55062d8b393a4c2d1b8de1672df5d06d"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "0c9188b79eedd45e76d4927b7638c10afcd57a093a752860e6e2235771a31975"
+    },
+    {
+      "instance": "instance-056",
+      "role": "platform-infrastructure/translator-telemetry-sender",
+      "recipes": [
+        "translator-service/compose.remote.yml"
+      ],
+      "selected_image": "ghcr.io/sapogov1978/aelev-platform-infrastructure-observability-sender@sha256:7729a8f72ad4f536cdaf38eba599c6ebe5f1d3ba293777e567a3656004441f82",
+      "source_sha256": {
+        "translator-service/compose.remote.yml": "f6d0be4fa7a970ef0da73084328e039e55062d8b393a4c2d1b8de1672df5d06d"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "412a78fdcad883eac825e9b14154cdf7e299ce46b5f81b6ca428f2546b055f49"
+    },
+    {
+      "instance": "instance-057",
+      "role": "platform-infrastructure/translator-worker",
+      "recipes": [
+        "translator-service/compose.compute-worker.mtls.yml"
+      ],
+      "selected_image": "sha256:301ad680b60b49d7e34037f0e5417065e4d3d029cd684435ae1d344675d8e039",
+      "source_sha256": {
+        "translator-service/compose.compute-worker.mtls.yml": "ddaf932617f899cc0ab8a7822f7d28319de2018a14d22b590a370e448ed1e8da"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "3ca713189765da9f0a45cbe8ae01127714f2967e7bc6ba3f668499431351c93a"
+    },
+    {
+      "instance": "instance-058",
+      "role": "discovery-research-platform/advance-screening-api",
+      "recipes": [
+        "services/discovery-engine/advance-screening/compose.source.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.managed-lifecycle.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.operator-network.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.operator-identities.yml"
+      ],
+      "selected_image": "sha256:d4187f6453fc2b3389725c888dc0bc32d969772705b150ca83b5e1ec5f90cbef",
+      "source_sha256": {
+        "services/discovery-engine/advance-screening/compose.source.yml": "da265453a1c440af7ed1811d89bd070ebefbc1c8aaa71956ae76e1d12a67bb3c",
+        "services/discovery-engine/advance-screening/deployment/compose.managed-lifecycle.yml": "bc037c71af2ffccfb64f4f1a7bb1709ad2d1242c401b75011cf0af56a02356a9",
+        "services/discovery-engine/advance-screening/deployment/compose.operator-network.yml": "367584dac6091a8cf4db4d001156c62c8ef928f0a8d6a5b880d4ad4c7520beec",
+        "services/discovery-engine/advance-screening/deployment/compose.operator-identities.yml": "ea4448cab7071286d51636337c42d094ae02c5b3065105086822dc38cd8ed800"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "f028c1e8d57fdda1c82c223cc8d31297f25609b28ff8707497279cd8f787f066"
+    },
+    {
+      "instance": "instance-059",
+      "role": "discovery-research-platform/advance-screening-compute-provider",
+      "recipes": [
+        "services/discovery-engine/advance-screening/deployment/compose.compute.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.compute.spire.yml"
+      ],
+      "selected_image": "ghcr.io/sapogov1978/aelev-advance-screening-provider@sha256:e39ff8422fd0dcdea3d947c28d2db41e9618713b1a43c3118554b361a4db8662",
+      "source_sha256": {
+        "services/discovery-engine/advance-screening/deployment/compose.compute.yml": "4b2e05c3773baa2d20892cda6f71912b9de6fbdda4250bdd0785d9d5b6db7ed5",
+        "services/discovery-engine/advance-screening/deployment/compose.compute.spire.yml": "ff5302a3c2491b7dbea0e48b053fc9bf4672526d8a33f6097d147055824a7909"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "aad6a1092a6472d75eb90e8efffd3cb571201a41af64dc6d6787f912d497b39e"
+    },
+    {
+      "instance": "instance-060",
+      "role": "discovery-research-platform/advance-screening-consumer",
+      "recipes": [
+        "services/discovery-engine/advance-screening/compose.source.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.managed-lifecycle.yml"
+      ],
+      "selected_image": "sha256:d4187f6453fc2b3389725c888dc0bc32d969772705b150ca83b5e1ec5f90cbef",
+      "source_sha256": {
+        "services/discovery-engine/advance-screening/compose.source.yml": "da265453a1c440af7ed1811d89bd070ebefbc1c8aaa71956ae76e1d12a67bb3c",
+        "services/discovery-engine/advance-screening/deployment/compose.managed-lifecycle.yml": "bc037c71af2ffccfb64f4f1a7bb1709ad2d1242c401b75011cf0af56a02356a9"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "63d1de9b0aca6b9be1ed54ce2c3c97ce81dab377889dd0f5f399103490c63cdb"
+    },
+    {
+      "instance": "instance-061",
+      "role": "discovery-research-platform/advance-screening-durable-delivery",
+      "recipes": [
+        "services/discovery-engine/advance-screening/compose.source.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.managed-lifecycle.yml"
+      ],
+      "selected_image": "sha256:d4187f6453fc2b3389725c888dc0bc32d969772705b150ca83b5e1ec5f90cbef",
+      "source_sha256": {
+        "services/discovery-engine/advance-screening/compose.source.yml": "da265453a1c440af7ed1811d89bd070ebefbc1c8aaa71956ae76e1d12a67bb3c",
+        "services/discovery-engine/advance-screening/deployment/compose.managed-lifecycle.yml": "bc037c71af2ffccfb64f4f1a7bb1709ad2d1242c401b75011cf0af56a02356a9"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "28464abe0a32a8fb63991b230cfe3bb50b066ac062ce2007be2532acaf0a0ef5"
+    },
+    {
+      "instance": "instance-062",
+      "role": "discovery-research-platform/advance-screening-outbox",
+      "recipes": [
+        "services/discovery-engine/advance-screening/compose.source.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.managed-lifecycle.yml"
+      ],
+      "selected_image": "sha256:d4187f6453fc2b3389725c888dc0bc32d969772705b150ca83b5e1ec5f90cbef",
+      "source_sha256": {
+        "services/discovery-engine/advance-screening/compose.source.yml": "da265453a1c440af7ed1811d89bd070ebefbc1c8aaa71956ae76e1d12a67bb3c",
+        "services/discovery-engine/advance-screening/deployment/compose.managed-lifecycle.yml": "bc037c71af2ffccfb64f4f1a7bb1709ad2d1242c401b75011cf0af56a02356a9"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "34a8c1c37ee1a60a2a7640b531d39c18d8520efc48cd2bb4ee88619e32b950cc"
+    },
+    {
+      "instance": "instance-063",
+      "role": "discovery-research-platform/advance-screening-status-publisher",
+      "recipes": [
+        "services/discovery-engine/advance-screening/compose.source.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.managed-lifecycle.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.operator-network.yml"
+      ],
+      "selected_image": "sha256:d4187f6453fc2b3389725c888dc0bc32d969772705b150ca83b5e1ec5f90cbef",
+      "source_sha256": {
+        "services/discovery-engine/advance-screening/compose.source.yml": "da265453a1c440af7ed1811d89bd070ebefbc1c8aaa71956ae76e1d12a67bb3c",
+        "services/discovery-engine/advance-screening/deployment/compose.managed-lifecycle.yml": "bc037c71af2ffccfb64f4f1a7bb1709ad2d1242c401b75011cf0af56a02356a9",
+        "services/discovery-engine/advance-screening/deployment/compose.operator-network.yml": "367584dac6091a8cf4db4d001156c62c8ef928f0a8d6a5b880d4ad4c7520beec"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "0f70de74924acb049438d8d54efee23ce1eb10e7b51b9c848898560a0590b75b"
+    },
+    {
+      "instance": "instance-064",
+      "role": "discovery-research-platform/advance-screening-telemetry-sender",
+      "recipes": [
+        "services/discovery-engine/advance-screening/compose.source.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.managed-lifecycle.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.operator-network.yml"
+      ],
+      "selected_image": "ghcr.io/sapogov1978/aelev-platform-infrastructure-observability-sender@sha256:7729a8f72ad4f536cdaf38eba599c6ebe5f1d3ba293777e567a3656004441f82",
+      "source_sha256": {
+        "services/discovery-engine/advance-screening/compose.source.yml": "da265453a1c440af7ed1811d89bd070ebefbc1c8aaa71956ae76e1d12a67bb3c",
+        "services/discovery-engine/advance-screening/deployment/compose.managed-lifecycle.yml": "bc037c71af2ffccfb64f4f1a7bb1709ad2d1242c401b75011cf0af56a02356a9",
+        "services/discovery-engine/advance-screening/deployment/compose.operator-network.yml": "367584dac6091a8cf4db4d001156c62c8ef928f0a8d6a5b880d4ad4c7520beec"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "2bbed7ed7a37f4a3cd4c22ecacc1c76e1e9297900bf95272d9d667461acecc13"
+    },
+    {
+      "instance": "instance-065",
+      "role": "discovery-research-platform/advance-screening-ui",
+      "recipes": [
+        "services/discovery-engine/advance-screening/compose.source.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.managed-lifecycle.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.operator-network.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.operator-identities.yml"
+      ],
+      "selected_image": "sha256:388464e485200ed941f0929346b3211de7d13f681057c7bc7f4a3050cc075d05",
+      "source_sha256": {
+        "services/discovery-engine/advance-screening/compose.source.yml": "da265453a1c440af7ed1811d89bd070ebefbc1c8aaa71956ae76e1d12a67bb3c",
+        "services/discovery-engine/advance-screening/deployment/compose.managed-lifecycle.yml": "bc037c71af2ffccfb64f4f1a7bb1709ad2d1242c401b75011cf0af56a02356a9",
+        "services/discovery-engine/advance-screening/deployment/compose.operator-network.yml": "367584dac6091a8cf4db4d001156c62c8ef928f0a8d6a5b880d4ad4c7520beec",
+        "services/discovery-engine/advance-screening/deployment/compose.operator-identities.yml": "ea4448cab7071286d51636337c42d094ae02c5b3065105086822dc38cd8ed800"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "8f38fdbc5dd563e42cb6f1a31bfe65bfb8c3720c4e64eed987f06e396082da1e"
+    },
+    {
+      "instance": "instance-066",
+      "role": "discovery-research-platform/advance-screening-worker",
+      "recipes": [
+        "services/discovery-engine/advance-screening/compose.source.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.managed-lifecycle.yml",
+        "services/discovery-engine/advance-screening/deployment/compose.compute-client.spire.yml"
+      ],
+      "selected_image": "sha256:d4187f6453fc2b3389725c888dc0bc32d969772705b150ca83b5e1ec5f90cbef",
+      "source_sha256": {
+        "services/discovery-engine/advance-screening/compose.source.yml": "da265453a1c440af7ed1811d89bd070ebefbc1c8aaa71956ae76e1d12a67bb3c",
+        "services/discovery-engine/advance-screening/deployment/compose.managed-lifecycle.yml": "bc037c71af2ffccfb64f4f1a7bb1709ad2d1242c401b75011cf0af56a02356a9",
+        "services/discovery-engine/advance-screening/deployment/compose.compute-client.spire.yml": "1734e40b6ad7923c29f2682e624d9852c47395d917c312b8240e412e7659738d"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "46d85cbfa751436fe9e2bdee6374c3b6fa3799c7dcc4dac031853493fff778c3"
+    },
+    {
+      "instance": "instance-067",
+      "role": "discovery-research-platform/base-screening-api",
+      "recipes": [
+        "services/discovery-engine/base-screening/compose.yml",
+        "services/discovery-engine/base-screening/deployment/compose.operator-network.yml",
+        "services/discovery-engine/base-screening/deployment/compose.operator-identities.yml"
+      ],
+      "selected_image": "sha256:b4ceb17baee3b2af48f278f48a2f6fc7dcd15054cc8eb44b192ca7132172d594",
+      "source_sha256": {
+        "services/discovery-engine/base-screening/compose.yml": "316d59e4ffe8485803a4e477757774fc8e0007d242f1ef589aac96f499ada404",
+        "services/discovery-engine/base-screening/deployment/compose.operator-network.yml": "be93ffcc004d2b6b46d9ad382a825a202f22af7c335da4651d1ee3edb22daf9d",
+        "services/discovery-engine/base-screening/deployment/compose.operator-identities.yml": "db8ef7af71b2a630a21cb6540c65c8cedfd6df0dd0523c1a9070e02298ebdfd5"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "12ff79735310937b34c92c17c60233302792c82765863d569b76f209797d2137"
+    },
+    {
+      "instance": "instance-068",
+      "role": "discovery-research-platform/base-screening-delivery-worker",
+      "recipes": [
+        "services/discovery-engine/base-screening/compose.yml"
+      ],
+      "selected_image": "sha256:b4ceb17baee3b2af48f278f48a2f6fc7dcd15054cc8eb44b192ca7132172d594",
+      "source_sha256": {
+        "services/discovery-engine/base-screening/compose.yml": "316d59e4ffe8485803a4e477757774fc8e0007d242f1ef589aac96f499ada404"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "21cca43b2eba85953be6699ffa60469802eaf3ef9b9136c6a48112b4e7a5c2c6"
+    },
+    {
+      "instance": "instance-069",
+      "role": "discovery-research-platform/base-screening-delta-consumer",
+      "recipes": [
+        "services/discovery-engine/base-screening/compose.yml"
+      ],
+      "selected_image": "sha256:b4ceb17baee3b2af48f278f48a2f6fc7dcd15054cc8eb44b192ca7132172d594",
+      "source_sha256": {
+        "services/discovery-engine/base-screening/compose.yml": "316d59e4ffe8485803a4e477757774fc8e0007d242f1ef589aac96f499ada404"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "56abc3aee476417716afa0f59783ebc5ec4b6cf8a99be1fdd3da942ed34286dc"
+    },
+    {
+      "instance": "instance-070",
+      "role": "discovery-research-platform/base-screening-outbox-publisher",
+      "recipes": [
+        "services/discovery-engine/base-screening/compose.yml"
+      ],
+      "selected_image": "sha256:b4ceb17baee3b2af48f278f48a2f6fc7dcd15054cc8eb44b192ca7132172d594",
+      "source_sha256": {
+        "services/discovery-engine/base-screening/compose.yml": "316d59e4ffe8485803a4e477757774fc8e0007d242f1ef589aac96f499ada404"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "f3aeadab9236875da2a443f749d3ee0f26e43f4669eea54a800c8bad435e4fea"
+    },
+    {
+      "instance": "instance-071",
+      "role": "discovery-research-platform/base-screening-policy-projection-consumer",
+      "recipes": [
+        "services/discovery-engine/base-screening/compose.yml"
+      ],
+      "selected_image": "sha256:b4ceb17baee3b2af48f278f48a2f6fc7dcd15054cc8eb44b192ca7132172d594",
+      "source_sha256": {
+        "services/discovery-engine/base-screening/compose.yml": "316d59e4ffe8485803a4e477757774fc8e0007d242f1ef589aac96f499ada404"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "c6d5cba84f1e97c4731bbb5015ff0547da4b4089282f766ad7c6b7df9100ef18"
+    },
+    {
+      "instance": "instance-072",
+      "role": "discovery-research-platform/base-screening-snapshot-recovery-worker",
+      "recipes": [
+        "services/discovery-engine/base-screening/compose.yml"
+      ],
+      "selected_image": "sha256:b4ceb17baee3b2af48f278f48a2f6fc7dcd15054cc8eb44b192ca7132172d594",
+      "source_sha256": {
+        "services/discovery-engine/base-screening/compose.yml": "316d59e4ffe8485803a4e477757774fc8e0007d242f1ef589aac96f499ada404"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "70d5df88e4a6c80068b9b41aff4edbea93d58d872cbc5af08d817fd7530e97a5"
+    },
+    {
+      "instance": "instance-073",
+      "role": "discovery-research-platform/base-screening-status-publisher",
+      "recipes": [
+        "services/discovery-engine/base-screening/compose.yml",
+        "services/discovery-engine/base-screening/deployment/compose.operator-network.yml"
+      ],
+      "selected_image": "sha256:b4ceb17baee3b2af48f278f48a2f6fc7dcd15054cc8eb44b192ca7132172d594",
+      "source_sha256": {
+        "services/discovery-engine/base-screening/compose.yml": "316d59e4ffe8485803a4e477757774fc8e0007d242f1ef589aac96f499ada404",
+        "services/discovery-engine/base-screening/deployment/compose.operator-network.yml": "be93ffcc004d2b6b46d9ad382a825a202f22af7c335da4651d1ee3edb22daf9d"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "8ac2c1317aa196cda72d0b736690eb4bdbe37cc0c5bd3caee24b5d94fb1afb28"
+    },
+    {
+      "instance": "instance-074",
+      "role": "discovery-research-platform/base-screening-telemetry-sender",
+      "recipes": [
+        "services/discovery-engine/base-screening/compose.yml",
+        "services/discovery-engine/base-screening/deployment/compose.operator-network.yml"
+      ],
+      "selected_image": "ghcr.io/sapogov1978/aelev-platform-infrastructure-observability-sender@sha256:7729a8f72ad4f536cdaf38eba599c6ebe5f1d3ba293777e567a3656004441f82",
+      "source_sha256": {
+        "services/discovery-engine/base-screening/compose.yml": "316d59e4ffe8485803a4e477757774fc8e0007d242f1ef589aac96f499ada404",
+        "services/discovery-engine/base-screening/deployment/compose.operator-network.yml": "be93ffcc004d2b6b46d9ad382a825a202f22af7c335da4651d1ee3edb22daf9d"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "6b14d18b8f7e8b800cb458932b67bfd3ca0a7084701ecd89f20e4f2d6a22c5a6"
+    },
+    {
+      "instance": "instance-075",
+      "role": "discovery-research-platform/base-screening-triage-worker",
+      "recipes": [
+        "services/discovery-engine/base-screening/compose.yml"
+      ],
+      "selected_image": "sha256:b4ceb17baee3b2af48f278f48a2f6fc7dcd15054cc8eb44b192ca7132172d594",
+      "source_sha256": {
+        "services/discovery-engine/base-screening/compose.yml": "316d59e4ffe8485803a4e477757774fc8e0007d242f1ef589aac96f499ada404"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "3eae56bdbb3b2cb262d64df0029ccd586a2415ba857d968792855d70256ba980"
+    },
+    {
+      "instance": "instance-076",
+      "role": "discovery-research-platform/base-screening-ui",
+      "recipes": [
+        "services/discovery-engine/base-screening/compose.yml",
+        "services/discovery-engine/base-screening/deployment/compose.operator-network.yml",
+        "services/discovery-engine/base-screening/deployment/compose.operator-identities.yml"
+      ],
+      "selected_image": "sha256:368559cefb5b248ae3bed935f85c18a3c2af07661992c13ed25522b575122a76",
+      "source_sha256": {
+        "services/discovery-engine/base-screening/compose.yml": "316d59e4ffe8485803a4e477757774fc8e0007d242f1ef589aac96f499ada404",
+        "services/discovery-engine/base-screening/deployment/compose.operator-network.yml": "be93ffcc004d2b6b46d9ad382a825a202f22af7c335da4651d1ee3edb22daf9d",
+        "services/discovery-engine/base-screening/deployment/compose.operator-identities.yml": "db8ef7af71b2a630a21cb6540c65c8cedfd6df0dd0523c1a9070e02298ebdfd5"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "dfb8b19660f5c0686a4578f093a6f2d3800d00e8dac19dfcc56061f1863577be"
+    },
+    {
+      "instance": "instance-077",
+      "role": "discovery-research-platform/deep-screening-api",
+      "recipes": [
+        "services/discovery-engine/deep-screening/compose.yml",
+        "services/discovery-engine/deep-screening/compose.model-connector.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.operator-network.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.operator-identities.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.compute-client.spire.yml"
+      ],
+      "selected_image": "sha256:cd75b7f235f6e5cb79cbc816f71c9a450eb147fb69435c1d3482ab00f9fc7183",
+      "source_sha256": {
+        "services/discovery-engine/deep-screening/compose.yml": "c649bc94dd282023f178cd2548baf6b659adafcce996ec4b6848e5932c6ea18a",
+        "services/discovery-engine/deep-screening/compose.model-connector.yml": "39d6e129cd344b9b94ff7311e17c727c07ac3c87c230b64c32e3f64441a1719a",
+        "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml": "dec40cc22b4a834b60d120d60d0304986df88d171617683812d72822e4e20c72",
+        "services/discovery-engine/deep-screening/deployment/compose.operator-network.yml": "b1f8e90cdfd89ee81465b8b275a1408ed1ce44557a934568b0cad9cf3ac612d7",
+        "services/discovery-engine/deep-screening/deployment/compose.operator-identities.yml": "a765c7bce8efce95f517057d243d4eb6447d29eb731ff8562af208836b6f9de3",
+        "services/discovery-engine/deep-screening/deployment/compose.compute-client.spire.yml": "4bc21ee75540d035711d8598befaa5f7f3fc4206a4bc3f36832a725a60329322"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "9b5cb44d7cac1e764f8c9ce2efee26dc019ac67cb55fb7886deb07c1efe2f41d"
+    },
+    {
+      "instance": "instance-078",
+      "role": "discovery-research-platform/deep-screening-consumer",
+      "recipes": [
+        "services/discovery-engine/deep-screening/compose.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml"
+      ],
+      "selected_image": "sha256:cd75b7f235f6e5cb79cbc816f71c9a450eb147fb69435c1d3482ab00f9fc7183",
+      "source_sha256": {
+        "services/discovery-engine/deep-screening/compose.yml": "c649bc94dd282023f178cd2548baf6b659adafcce996ec4b6848e5932c6ea18a",
+        "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml": "dec40cc22b4a834b60d120d60d0304986df88d171617683812d72822e4e20c72"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "0afcd4488b0c781c0980bb7667ecb44b38bd09e8b9295baaff31554b37e41967"
+    },
+    {
+      "instance": "instance-079",
+      "role": "discovery-research-platform/deep-screening-model-module",
+      "recipes": [
+        "services/discovery-engine/deep-screening/compose.compute.yml",
+        "services/discovery-engine/deep-screening/compose.compute.spire.yml"
+      ],
+      "selected_image": "ghcr.io/sapogov1978/aelev-deep-screening-provider@sha256:f9f732515f66855d4b3744b682276e1d99ff3f2f9fa1d327e0353109a22ab213",
+      "source_sha256": {
+        "services/discovery-engine/deep-screening/compose.compute.yml": "c13e5e244ac8f6c1f16d5dd26c10ad6de059e2e2c5a13c49ec9704f92989a13a",
+        "services/discovery-engine/deep-screening/compose.compute.spire.yml": "00210ad7e2b97006de5bdde5a5e61b09df76acb8a2d15d346c489fa296f753a8"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "0e85cd49fa50a820a468637d119201fe5910f514b66b50a101a2d7297754207e"
+    },
+    {
+      "instance": "instance-080",
+      "role": "discovery-research-platform/deep-screening-outbox",
+      "recipes": [
+        "services/discovery-engine/deep-screening/compose.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml"
+      ],
+      "selected_image": "sha256:cd75b7f235f6e5cb79cbc816f71c9a450eb147fb69435c1d3482ab00f9fc7183",
+      "source_sha256": {
+        "services/discovery-engine/deep-screening/compose.yml": "c649bc94dd282023f178cd2548baf6b659adafcce996ec4b6848e5932c6ea18a",
+        "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml": "dec40cc22b4a834b60d120d60d0304986df88d171617683812d72822e4e20c72"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "bfb77f4135a32efe66f631e2656b9f5d44d124114c6ef18c620decf655034ba9"
+    },
+    {
+      "instance": "instance-081",
+      "role": "discovery-research-platform/deep-screening-status-publisher",
+      "recipes": [
+        "services/discovery-engine/deep-screening/compose.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.operator-network.yml"
+      ],
+      "selected_image": "sha256:cd75b7f235f6e5cb79cbc816f71c9a450eb147fb69435c1d3482ab00f9fc7183",
+      "source_sha256": {
+        "services/discovery-engine/deep-screening/compose.yml": "c649bc94dd282023f178cd2548baf6b659adafcce996ec4b6848e5932c6ea18a",
+        "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml": "dec40cc22b4a834b60d120d60d0304986df88d171617683812d72822e4e20c72",
+        "services/discovery-engine/deep-screening/deployment/compose.operator-network.yml": "b1f8e90cdfd89ee81465b8b275a1408ed1ce44557a934568b0cad9cf3ac612d7"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "a7dfc5cb0e2c84be690305754513461214595e203f54d364ef1e4545d75de327"
+    },
+    {
+      "instance": "instance-082",
+      "role": "discovery-research-platform/deep-screening-telemetry-sender",
+      "recipes": [
+        "services/discovery-engine/deep-screening/compose.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.operator-network.yml"
+      ],
+      "selected_image": "ghcr.io/sapogov1978/aelev-platform-infrastructure-observability-sender@sha256:7729a8f72ad4f536cdaf38eba599c6ebe5f1d3ba293777e567a3656004441f82",
+      "source_sha256": {
+        "services/discovery-engine/deep-screening/compose.yml": "c649bc94dd282023f178cd2548baf6b659adafcce996ec4b6848e5932c6ea18a",
+        "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml": "dec40cc22b4a834b60d120d60d0304986df88d171617683812d72822e4e20c72",
+        "services/discovery-engine/deep-screening/deployment/compose.operator-network.yml": "b1f8e90cdfd89ee81465b8b275a1408ed1ce44557a934568b0cad9cf3ac612d7"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "e1e718d8df5fcbd521aa1dc6ff31fd96b911be5f5cd4cb468c761985c791dd1e"
+    },
+    {
+      "instance": "instance-083",
+      "role": "discovery-research-platform/deep-screening-ui",
+      "recipes": [
+        "services/discovery-engine/deep-screening/compose.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.operator-network.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.operator-identities.yml"
+      ],
+      "selected_image": "sha256:5283f9e7a378620fb4523bf9ae34f3d3898257de7af87dc71d404247b7da2c29",
+      "source_sha256": {
+        "services/discovery-engine/deep-screening/compose.yml": "c649bc94dd282023f178cd2548baf6b659adafcce996ec4b6848e5932c6ea18a",
+        "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml": "dec40cc22b4a834b60d120d60d0304986df88d171617683812d72822e4e20c72",
+        "services/discovery-engine/deep-screening/deployment/compose.operator-network.yml": "b1f8e90cdfd89ee81465b8b275a1408ed1ce44557a934568b0cad9cf3ac612d7",
+        "services/discovery-engine/deep-screening/deployment/compose.operator-identities.yml": "a765c7bce8efce95f517057d243d4eb6447d29eb731ff8562af208836b6f9de3"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "660c92601498a74b659a27b115453d45fa06aefa6144a05ad7f588db1d2f6bfe"
+    },
+    {
+      "instance": "instance-084",
+      "role": "discovery-research-platform/deep-screening-worker",
+      "recipes": [
+        "services/discovery-engine/deep-screening/compose.yml",
+        "services/discovery-engine/deep-screening/compose.model-connector.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml",
+        "services/discovery-engine/deep-screening/deployment/compose.compute-client.spire.yml"
+      ],
+      "selected_image": "sha256:cd75b7f235f6e5cb79cbc816f71c9a450eb147fb69435c1d3482ab00f9fc7183",
+      "source_sha256": {
+        "services/discovery-engine/deep-screening/compose.yml": "c649bc94dd282023f178cd2548baf6b659adafcce996ec4b6848e5932c6ea18a",
+        "services/discovery-engine/deep-screening/compose.model-connector.yml": "39d6e129cd344b9b94ff7311e17c727c07ac3c87c230b64c32e3f64441a1719a",
+        "services/discovery-engine/deep-screening/deployment/compose.instance-resources.yml": "dec40cc22b4a834b60d120d60d0304986df88d171617683812d72822e4e20c72",
+        "services/discovery-engine/deep-screening/deployment/compose.compute-client.spire.yml": "4bc21ee75540d035711d8598befaa5f7f3fc4206a4bc3f36832a725a60329322"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "c3c51dedc79e5b9021b157abd998fc01e6128cb2e3296a5896c92589243e0cd1"
+    },
+    {
+      "instance": "instance-085",
+      "role": "discovery-research-platform/discovery-scope-api",
+      "recipes": [
+        "services/research-management/discovery-scope/compose.yml",
+        "services/research-management/discovery-scope/deployment/compose.database-network.yml",
+        "services/research-management/discovery-scope/deployment/compose.instance-resources.yml",
+        "services/research-management/discovery-scope/deployment/compose.operator-network.yml",
+        "services/research-management/discovery-scope/deployment/compose.operator-identities.yml"
+      ],
+      "selected_image": "sha256:d1430461c5df8f790d913032df05cd32b08be1ed29a933255fc0b55347db8b8d",
+      "source_sha256": {
+        "services/research-management/discovery-scope/compose.yml": "3cfe4125926cf434aeb297a58a969ab5fe8d6c3ec9a055f092e767f332825e80",
+        "services/research-management/discovery-scope/deployment/compose.database-network.yml": "2cc4fad797727cb91441555de4536d39280f8f081219efb323bd7c7519fd2af8",
+        "services/research-management/discovery-scope/deployment/compose.instance-resources.yml": "a9cf7f7b0f7a6bbbd2672d07323ff994af4c1ba0bda0abc65932b0f4f77c89e9",
+        "services/research-management/discovery-scope/deployment/compose.operator-network.yml": "6386d2fd8f8e17cb25716b6881b016e36420403d428849a50d100923860b94bb",
+        "services/research-management/discovery-scope/deployment/compose.operator-identities.yml": "a702c7292745c0b95a0a49e7b53761c8ec41413b5d1db405ef2fe53b64bbf821"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "c4568cc4052c89218c4f2da914eb589c46f2383820e6cba642db2b216db05935"
+    },
+    {
+      "instance": "instance-087",
+      "role": "discovery-research-platform/discovery-scope-outbox",
+      "recipes": [
+        "services/research-management/discovery-scope/compose.yml",
+        "services/research-management/discovery-scope/deployment/compose.database-network.yml",
+        "services/research-management/discovery-scope/deployment/compose.instance-resources.yml"
+      ],
+      "selected_image": "sha256:d1430461c5df8f790d913032df05cd32b08be1ed29a933255fc0b55347db8b8d",
+      "source_sha256": {
+        "services/research-management/discovery-scope/compose.yml": "3cfe4125926cf434aeb297a58a969ab5fe8d6c3ec9a055f092e767f332825e80",
+        "services/research-management/discovery-scope/deployment/compose.database-network.yml": "2cc4fad797727cb91441555de4536d39280f8f081219efb323bd7c7519fd2af8",
+        "services/research-management/discovery-scope/deployment/compose.instance-resources.yml": "a9cf7f7b0f7a6bbbd2672d07323ff994af4c1ba0bda0abc65932b0f4f77c89e9"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "68a8ac8f1c38252c98815abba21dae404b44d735435289c082d24e38032c20f5"
+    },
+    {
+      "instance": "instance-088",
+      "role": "discovery-research-platform/discovery-scope-status-publisher",
+      "recipes": [
+        "services/research-management/discovery-scope/compose.yml",
+        "services/research-management/discovery-scope/deployment/compose.instance-resources.yml",
+        "services/research-management/discovery-scope/deployment/compose.operator-network.yml"
+      ],
+      "selected_image": "sha256:d1430461c5df8f790d913032df05cd32b08be1ed29a933255fc0b55347db8b8d",
+      "source_sha256": {
+        "services/research-management/discovery-scope/compose.yml": "3cfe4125926cf434aeb297a58a969ab5fe8d6c3ec9a055f092e767f332825e80",
+        "services/research-management/discovery-scope/deployment/compose.instance-resources.yml": "a9cf7f7b0f7a6bbbd2672d07323ff994af4c1ba0bda0abc65932b0f4f77c89e9",
+        "services/research-management/discovery-scope/deployment/compose.operator-network.yml": "6386d2fd8f8e17cb25716b6881b016e36420403d428849a50d100923860b94bb"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "6f58aa14ae479aac8c4ad71de1e6725f081edfdc6646adf9148ae4dd5a66aac9"
+    },
+    {
+      "instance": "instance-089",
+      "role": "discovery-research-platform/discovery-scope-telemetry-sender",
+      "recipes": [
+        "services/research-management/discovery-scope/compose.yml",
+        "services/research-management/discovery-scope/deployment/compose.instance-resources.yml",
+        "services/research-management/discovery-scope/deployment/compose.operator-network.yml"
+      ],
+      "selected_image": "ghcr.io/sapogov1978/aelev-platform-infrastructure-observability-sender@sha256:7729a8f72ad4f536cdaf38eba599c6ebe5f1d3ba293777e567a3656004441f82",
+      "source_sha256": {
+        "services/research-management/discovery-scope/compose.yml": "3cfe4125926cf434aeb297a58a969ab5fe8d6c3ec9a055f092e767f332825e80",
+        "services/research-management/discovery-scope/deployment/compose.instance-resources.yml": "a9cf7f7b0f7a6bbbd2672d07323ff994af4c1ba0bda0abc65932b0f4f77c89e9",
+        "services/research-management/discovery-scope/deployment/compose.operator-network.yml": "6386d2fd8f8e17cb25716b6881b016e36420403d428849a50d100923860b94bb"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "a43981285ef3f41665cf8a29b4f26d37ec139289928c035b1259cb5d39899e4a"
+    },
+    {
+      "instance": "instance-090",
+      "role": "discovery-research-platform/discovery-scope-ui",
+      "recipes": [
+        "services/research-management/discovery-scope/compose.yml",
+        "services/research-management/discovery-scope/deployment/compose.instance-resources.yml",
+        "services/research-management/discovery-scope/deployment/compose.operator-network.yml",
+        "services/research-management/discovery-scope/deployment/compose.operator-identities.yml"
+      ],
+      "selected_image": "sha256:9d2e472a2845b13f6083b4a3aae36aead5625297306f5a1bdc5fb88e465489bf",
+      "source_sha256": {
+        "services/research-management/discovery-scope/compose.yml": "3cfe4125926cf434aeb297a58a969ab5fe8d6c3ec9a055f092e767f332825e80",
+        "services/research-management/discovery-scope/deployment/compose.instance-resources.yml": "a9cf7f7b0f7a6bbbd2672d07323ff994af4c1ba0bda0abc65932b0f4f77c89e9",
+        "services/research-management/discovery-scope/deployment/compose.operator-network.yml": "6386d2fd8f8e17cb25716b6881b016e36420403d428849a50d100923860b94bb",
+        "services/research-management/discovery-scope/deployment/compose.operator-identities.yml": "a702c7292745c0b95a0a49e7b53761c8ec41413b5d1db405ef2fe53b64bbf821"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "fe5bf9723d398b1942ac43ec9d367cb265bf12b640fcba9d0b746709a68ac547"
+    },
+    {
+      "instance": "instance-091",
+      "role": "discovery-research-platform/policy-management-api",
+      "recipes": [
+        "services/research-management/policy-management/compose.yml",
+        "services/research-management/policy-management/deployment/compose.database-network.yml",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml",
+        "services/research-management/policy-management/deployment/compose.operator-network.yml",
+        "services/research-management/policy-management/deployment/compose.operator-identities.yml"
+      ],
+      "selected_image": "sha256:d44bcdc31965e5281cdf6f40b9ce770a97a3875e7dd746b4240acfb12c09a6d1",
+      "source_sha256": {
+        "services/research-management/policy-management/compose.yml": "45aee75d268903732d6e39de195244e748d9219436c1cddec59072aec0aefcef",
+        "services/research-management/policy-management/deployment/compose.database-network.yml": "3672c6545fd96eb087eebb3d5f2d77e92be25a2aa1c1be9b5f99dfe9d64c0425",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml": "e5c8999893ee4b976dc9ad4d815ae4feffc37ad3a8820ec30b0355d3f903718b",
+        "services/research-management/policy-management/deployment/compose.operator-network.yml": "4eb3ceaf7b85fe1b47eebd2c18fe89e3907657ac724540546d4fbf1e35623f3b",
+        "services/research-management/policy-management/deployment/compose.operator-identities.yml": "a156e57c5c9ab4ea44d7d75c5a34e2106d0bb60e53f71c1bc4336e3d81c3bcb1"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "4c8384f0175d563432c7ddd3171d2ef63b0c2ea25eba0db7ff852418d9fd3d43"
+    },
+    {
+      "instance": "instance-093",
+      "role": "discovery-research-platform/policy-management-localization-consumer",
+      "recipes": [
+        "services/research-management/policy-management/compose.yml",
+        "services/research-management/policy-management/deployment/compose.database-network.yml",
+        "services/research-management/policy-management/deployment/compose.kafka-network.yml",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml"
+      ],
+      "selected_image": "sha256:d44bcdc31965e5281cdf6f40b9ce770a97a3875e7dd746b4240acfb12c09a6d1",
+      "source_sha256": {
+        "services/research-management/policy-management/compose.yml": "45aee75d268903732d6e39de195244e748d9219436c1cddec59072aec0aefcef",
+        "services/research-management/policy-management/deployment/compose.database-network.yml": "3672c6545fd96eb087eebb3d5f2d77e92be25a2aa1c1be9b5f99dfe9d64c0425",
+        "services/research-management/policy-management/deployment/compose.kafka-network.yml": "feaaf61c339d9de3852db8eb1a833d7b0ffdb3664f1487e0667e8a3aa6062914",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml": "e5c8999893ee4b976dc9ad4d815ae4feffc37ad3a8820ec30b0355d3f903718b"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "156a8b0936b8345ab3a17533b21590eecef51939a3618888ad5aea96374f9cf4"
+    },
+    {
+      "instance": "instance-094",
+      "role": "discovery-research-platform/policy-management-localization-retry",
+      "recipes": [
+        "services/research-management/policy-management/compose.yml",
+        "services/research-management/policy-management/deployment/compose.database-network.yml",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml"
+      ],
+      "selected_image": "sha256:d44bcdc31965e5281cdf6f40b9ce770a97a3875e7dd746b4240acfb12c09a6d1",
+      "source_sha256": {
+        "services/research-management/policy-management/compose.yml": "45aee75d268903732d6e39de195244e748d9219436c1cddec59072aec0aefcef",
+        "services/research-management/policy-management/deployment/compose.database-network.yml": "3672c6545fd96eb087eebb3d5f2d77e92be25a2aa1c1be9b5f99dfe9d64c0425",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml": "e5c8999893ee4b976dc9ad4d815ae4feffc37ad3a8820ec30b0355d3f903718b"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "f62898b57d55f7b76c123cc387c9949e1f89dc4a7b847ba228652e44dd07a2a6"
+    },
+    {
+      "instance": "instance-095",
+      "role": "discovery-research-platform/policy-management-outbox",
+      "recipes": [
+        "services/research-management/policy-management/compose.yml",
+        "services/research-management/policy-management/deployment/compose.database-network.yml",
+        "services/research-management/policy-management/deployment/compose.kafka-network.yml",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml"
+      ],
+      "selected_image": "sha256:d44bcdc31965e5281cdf6f40b9ce770a97a3875e7dd746b4240acfb12c09a6d1",
+      "source_sha256": {
+        "services/research-management/policy-management/compose.yml": "45aee75d268903732d6e39de195244e748d9219436c1cddec59072aec0aefcef",
+        "services/research-management/policy-management/deployment/compose.database-network.yml": "3672c6545fd96eb087eebb3d5f2d77e92be25a2aa1c1be9b5f99dfe9d64c0425",
+        "services/research-management/policy-management/deployment/compose.kafka-network.yml": "feaaf61c339d9de3852db8eb1a833d7b0ffdb3664f1487e0667e8a3aa6062914",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml": "e5c8999893ee4b976dc9ad4d815ae4feffc37ad3a8820ec30b0355d3f903718b"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "8e8c12e027afd9cdbf20a0e2876475a58618f344316a2d4de3c2288e5aa208b2"
+    },
+    {
+      "instance": "instance-096",
+      "role": "discovery-research-platform/policy-management-status-publisher",
+      "recipes": [
+        "services/research-management/policy-management/compose.yml",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml",
+        "services/research-management/policy-management/deployment/compose.operator-network.yml"
+      ],
+      "selected_image": "sha256:d44bcdc31965e5281cdf6f40b9ce770a97a3875e7dd746b4240acfb12c09a6d1",
+      "source_sha256": {
+        "services/research-management/policy-management/compose.yml": "45aee75d268903732d6e39de195244e748d9219436c1cddec59072aec0aefcef",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml": "e5c8999893ee4b976dc9ad4d815ae4feffc37ad3a8820ec30b0355d3f903718b",
+        "services/research-management/policy-management/deployment/compose.operator-network.yml": "4eb3ceaf7b85fe1b47eebd2c18fe89e3907657ac724540546d4fbf1e35623f3b"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "8294c16994f1c8ac1d8c2e2fcdea617030eed5e4e06f36fed2119b59c23f5902"
+    },
+    {
+      "instance": "instance-097",
+      "role": "discovery-research-platform/policy-management-telemetry-sender",
+      "recipes": [
+        "services/research-management/policy-management/compose.yml",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml",
+        "services/research-management/policy-management/deployment/compose.operator-network.yml"
+      ],
+      "selected_image": "ghcr.io/sapogov1978/aelev-platform-infrastructure-observability-sender@sha256:7729a8f72ad4f536cdaf38eba599c6ebe5f1d3ba293777e567a3656004441f82",
+      "source_sha256": {
+        "services/research-management/policy-management/compose.yml": "45aee75d268903732d6e39de195244e748d9219436c1cddec59072aec0aefcef",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml": "e5c8999893ee4b976dc9ad4d815ae4feffc37ad3a8820ec30b0355d3f903718b",
+        "services/research-management/policy-management/deployment/compose.operator-network.yml": "4eb3ceaf7b85fe1b47eebd2c18fe89e3907657ac724540546d4fbf1e35623f3b"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "57bb9236fa6feab892d1fd7b2a4599fea1a0193ded2eefb668b7f5f118a3f76e"
+    },
+    {
+      "instance": "instance-098",
+      "role": "discovery-research-platform/policy-management-translation-consumer",
+      "recipes": [
+        "services/research-management/policy-management/compose.yml",
+        "services/research-management/policy-management/deployment/compose.database-network.yml",
+        "services/research-management/policy-management/deployment/compose.kafka-network.yml",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml"
+      ],
+      "selected_image": "sha256:d44bcdc31965e5281cdf6f40b9ce770a97a3875e7dd746b4240acfb12c09a6d1",
+      "source_sha256": {
+        "services/research-management/policy-management/compose.yml": "45aee75d268903732d6e39de195244e748d9219436c1cddec59072aec0aefcef",
+        "services/research-management/policy-management/deployment/compose.database-network.yml": "3672c6545fd96eb087eebb3d5f2d77e92be25a2aa1c1be9b5f99dfe9d64c0425",
+        "services/research-management/policy-management/deployment/compose.kafka-network.yml": "feaaf61c339d9de3852db8eb1a833d7b0ffdb3664f1487e0667e8a3aa6062914",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml": "e5c8999893ee4b976dc9ad4d815ae4feffc37ad3a8820ec30b0355d3f903718b"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "db9a0b53a6b3f1b5ec994117f4dd2d9bdfd09ed064c778b8c58464e6d786bbe5"
+    },
+    {
+      "instance": "instance-099",
+      "role": "discovery-research-platform/policy-management-ui",
+      "recipes": [
+        "services/research-management/policy-management/compose.yml",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml",
+        "services/research-management/policy-management/deployment/compose.operator-network.yml",
+        "services/research-management/policy-management/deployment/compose.operator-identities.yml"
+      ],
+      "selected_image": "sha256:ae4bd86d4b43fcdc95413def491a19136b90dcbadde7de3e2f0edbf9e8f22ffd",
+      "source_sha256": {
+        "services/research-management/policy-management/compose.yml": "45aee75d268903732d6e39de195244e748d9219436c1cddec59072aec0aefcef",
+        "services/research-management/policy-management/deployment/compose.instance-resources.yml": "e5c8999893ee4b976dc9ad4d815ae4feffc37ad3a8820ec30b0355d3f903718b",
+        "services/research-management/policy-management/deployment/compose.operator-network.yml": "4eb3ceaf7b85fe1b47eebd2c18fe89e3907657ac724540546d4fbf1e35623f3b",
+        "services/research-management/policy-management/deployment/compose.operator-identities.yml": "a156e57c5c9ab4ea44d7d75c5a34e2106d0bb60e53f71c1bc4336e3d81c3bcb1"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "e31ac7b9626f3a046c375b50e9edb4026a76d3ddc36831f63c4cd2b83ee75ab9"
+    },
+    {
+      "instance": "instance-100",
+      "role": "discovery-research-platform/zone-ingestion-api",
+      "recipes": [
+        "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.operator-identities.yml"
+      ],
+      "selected_image": "sha256:5d2386f64377cc3c6fa27eda8956d467aff7042f9c766e70ac6ecaede845e638",
+      "source_sha256": {
+        "services/discovery-engine/zone-ingestion/compose.yml": "8967275e609335309292eef41aa1e74ac5d745dd8a549646a65ef1b9d02a72c5",
+        "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml": "97271593ab188ea376439cfc344a67090755523fc1821b7d621f832c39111f35",
+        "services/discovery-engine/zone-ingestion/deployment/compose.operator-identities.yml": "2ab9adfcf4db34add70325b59f961bf2e87f85932b7437c707385dc8c56dfe9e"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "d3fbbc7604f85893c85377e4a698621c10608c2ad584759cf672aa86c0e4bf98"
+    },
+    {
+      "instance": "instance-101",
+      "role": "discovery-research-platform/zone-ingestion-operator-ingress",
+      "recipes": [
+        "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.operator-identities.yml"
+      ],
+      "selected_image": "nginx@sha256:42a516af16b852e33b7682d5ef8acbd5d13fe08fecadc7ed98605ba5e3b26ab8",
+      "source_sha256": {
+        "services/discovery-engine/zone-ingestion/compose.yml": "8967275e609335309292eef41aa1e74ac5d745dd8a549646a65ef1b9d02a72c5",
+        "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml": "97271593ab188ea376439cfc344a67090755523fc1821b7d621f832c39111f35",
+        "services/discovery-engine/zone-ingestion/deployment/compose.operator-identities.yml": "2ab9adfcf4db34add70325b59f961bf2e87f85932b7437c707385dc8c56dfe9e"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "a16171c4602d84d14e9562ba30311b8d060fbf10300e56d9fbcdea8116003cbd"
+    },
+    {
+      "instance": "instance-102",
+      "role": "discovery-research-platform/zone-ingestion-publisher",
+      "recipes": [
+        "services/discovery-engine/zone-ingestion/compose.yml"
+      ],
+      "selected_image": "sha256:5d2386f64377cc3c6fa27eda8956d467aff7042f9c766e70ac6ecaede845e638",
+      "source_sha256": {
+        "services/discovery-engine/zone-ingestion/compose.yml": "8967275e609335309292eef41aa1e74ac5d745dd8a549646a65ef1b9d02a72c5"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "3898a4a2ad7eb4918f7f2f9db9ac4331485c5e5471be90d733a81be2fbc24fb1"
+    },
+    {
+      "instance": "instance-103",
+      "role": "discovery-research-platform/zone-ingestion-status-publisher",
+      "recipes": [
+        "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml"
+      ],
+      "selected_image": "sha256:5d2386f64377cc3c6fa27eda8956d467aff7042f9c766e70ac6ecaede845e638",
+      "source_sha256": {
+        "services/discovery-engine/zone-ingestion/compose.yml": "8967275e609335309292eef41aa1e74ac5d745dd8a549646a65ef1b9d02a72c5",
+        "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml": "97271593ab188ea376439cfc344a67090755523fc1821b7d621f832c39111f35"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "30be2a1f6d00c7264602868866e064c8ce3d6b000d60c1eb2044c9d09e7838b1"
+    },
+    {
+      "instance": "instance-104",
+      "role": "discovery-research-platform/zone-ingestion-telemetry-sender",
+      "recipes": [
+        "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml"
+      ],
+      "selected_image": "ghcr.io/sapogov1978/aelev-platform-infrastructure-observability-sender@sha256:7729a8f72ad4f536cdaf38eba599c6ebe5f1d3ba293777e567a3656004441f82",
+      "source_sha256": {
+        "services/discovery-engine/zone-ingestion/compose.yml": "8967275e609335309292eef41aa1e74ac5d745dd8a549646a65ef1b9d02a72c5",
+        "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml": "97271593ab188ea376439cfc344a67090755523fc1821b7d621f832c39111f35"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "c984e90efdc1605f5d93c379dd9505dad541b9dcf1dc1ee8c63abb2ebf7d81d8"
+    },
+    {
+      "instance": "instance-105",
+      "role": "discovery-research-platform/zone-ingestion-temporary-zone-consumer",
+      "recipes": [
+        "services/discovery-engine/zone-ingestion/compose.yml"
+      ],
+      "selected_image": "sha256:5d2386f64377cc3c6fa27eda8956d467aff7042f9c766e70ac6ecaede845e638",
+      "source_sha256": {
+        "services/discovery-engine/zone-ingestion/compose.yml": "8967275e609335309292eef41aa1e74ac5d745dd8a549646a65ef1b9d02a72c5"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "b24737e2f33686212bbce59f090a8a14892157b1e755e2c2240c135506e00813"
+    },
+    {
+      "instance": "instance-106",
+      "role": "discovery-research-platform/zone-ingestion-ui",
+      "recipes": [
+        "services/discovery-engine/zone-ingestion/compose.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml",
+        "services/discovery-engine/zone-ingestion/deployment/compose.operator-identities.yml"
+      ],
+      "selected_image": "sha256:ed5150d513b8699befbbc55803b273d57e6f4429580fc0d4699e5eaeef44fc91",
+      "source_sha256": {
+        "services/discovery-engine/zone-ingestion/compose.yml": "8967275e609335309292eef41aa1e74ac5d745dd8a549646a65ef1b9d02a72c5",
+        "services/discovery-engine/zone-ingestion/deployment/compose.operator-network.yml": "97271593ab188ea376439cfc344a67090755523fc1821b7d621f832c39111f35",
+        "services/discovery-engine/zone-ingestion/deployment/compose.operator-identities.yml": "2ab9adfcf4db34add70325b59f961bf2e87f85932b7437c707385dc8c56dfe9e"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "6c656019791330ca09b48002a210d0c928af3ed1181d3f641f411b50de049baf"
+    },
+    {
+      "instance": "instance-107",
+      "role": "discovery-research-platform/zone-ingestion-worker",
+      "recipes": [
+        "services/discovery-engine/zone-ingestion/compose.yml"
+      ],
+      "selected_image": "sha256:5d2386f64377cc3c6fa27eda8956d467aff7042f9c766e70ac6ecaede845e638",
+      "source_sha256": {
+        "services/discovery-engine/zone-ingestion/compose.yml": "8967275e609335309292eef41aa1e74ac5d745dd8a549646a65ef1b9d02a72c5"
+      },
+      "compose_exit": 0,
+      "image_matches": true,
+      "planning_model_sha256": "c2080f4558d1cddbcff81419a432a1d5430acf3d8f16937b1475aa3ee502d912"
+    }
+  ],
+  "runtime_inputs_prepared": false,
+  "image_receipts_refreshed_for_current_sources": false,
+  "root_release_preflight_exercised": false,
+  "runtime_started": false,
+  "inference_requested": false,
+  "queue_resume_issued": false,
+  "physical_distribution_verified": false,
+  "remaining_configuration_gates": [
+    "Replace planning substitutions with real owner-provided private inputs.",
+    "Bind every external client network and endpoint to assigned node without provider co-location.",
+    "Bind existing configurable restart policies and SPIRE native lifecycle.",
+    "Verify Translator bundled database published/TLS variant or full-runtime selection against prior history.",
+    "Compile full readiness DAG and exact current source/build handoff."
+  ]
+}

@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-11-20: history-first полный audit выявил undefined SQL-preparer в UI/status/sender resource models. Пустое объявление убрано; database recipe явно сохраняет resource file как catalog companion самого preparer. IDs/разрешённые recipes, legacy, endpoints, credentials и SQL поведение сохранены. Прогноз совместной проверки с MinIO — 25–35 минут; основания в SPEC и общем configuration plan.
+
 - 2026-11-20: opt-in operator identity preparers устраняют разрыв operator/runtime UID при первоначальной TLS-доставке полного workflow. Role-private volumes, `0600`, closed purpose, guarded no-overwrite/renewed-leaf preservation; SDK, runtime UID/caps, legacy profiles и issuer/stack не меняются. Общие 108 host cases и 13 actual Compose merges PASS; native delivery и полный startup остаются отдельными gates. [План с историей, совместным scope, официальными основаниями и прогнозом](../../../docs/audit/operator-identity-delivery-plan-20261120.md).
 
 - 2026-11-19: operator-network/instance recipes, stdlib TLS UI/sender render, explicit HTTPS probes и API loopback TLS health прошли [component PASS](../../../docs/audit/scope-operator-network-20261119.md): 121 host/native tests, Pyright/Ruff и 21 native check с actual SQL/UI/scrape, TLS faults, replay и pending durability. 88 catalogue IDs сохранены. Прогноз 60–90 минут; реализация/native около 90 минут плюс evidence/cleanup около 20. Полный startup/SSO/release открыт; SQL/Kafka/domain и canonical queues сохранены.

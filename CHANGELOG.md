@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-11-20 — Complete runtime configuration pre-edit scope
+
+- [105/105 planning models PASS](docs/audit/full-runtime-models-20261120.md) after image-only MinIO binding and Scope recipe-membership fixes. All intended image fields match; MinIO has exactly ten image-only deltas with byte-identical base, Scope preserves exact preparer recipe authorization. Seven MinIO and 25 Scope checks pass; catalogs retain every role/kind. Real inputs, node networks, current source/image receipts, root preflight and runtime startup remain open.
+
+- Complete model audit found eight literal MinIO image bindings and three undefined Scope preparer models before effects. Scope removes only the empty resource mapping and keeps that file explicitly authorized by the SQL operation's existing companion label. Per-role lifecycle/native SPIRE and node-local network inputs remain separate requirements; credentials/runtime are not declared ready. Joint fix forecast 25–35 minutes in the plan.
+
+- [History-first configuration plan](docs/audit/full-runtime-configuration-plan-20261120.md) reuses verified owner SQL/Kafka/SPIRE/TLS/image mechanisms for all 105 runtime roles. Per-role recipe selection avoids mixing alternative UDS/HTTPS and Docker/SSH profiles; full mounts/endpoints/credentials/resources/readiness scope is checked before effects. Forecast 90–120 minutes, initial inventory 20–30; no ready runtime or complete startup claim.
+
 ## 2026-11-20 — Operator TLS delivery for the complete prepared workflow
 
 - [Native delivery PASS](docs/audit/operator-identity-delivery-20261120.md): all 13 actual prepared tasks, role-UID pair loads, foreign-UID output/bootstrap denials and direct helper repeats pass on Linux private storage; workflow replay preserves exact receipts. First Desktop bind failure retained without weakening SDK permissions. 4,743 private files byte-archived, 13 task volumes and own controller volume removed, Engine/watch stopped, 161 other containers unchanged. Full 105-role startup, UI/SSO, security and final releases remain open.

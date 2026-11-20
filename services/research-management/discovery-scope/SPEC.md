@@ -1,5 +1,7 @@
 # Спецификация сервиса «Область исследования»
 
+`deployment/compose.instance-resources.yml` не объявляет отсутствующий в base SQL-preparer. Поэтому UI/status/sender могут выбрать свои resource/network recipes без SQL/admin dependency. Сам preparer объявляет этот resource file точным catalog companion в database-network recipe; его разрешённый набор recipes и все IDs сохраняются. Это исправление Compose membership, без изменения network endpoints, credentials, tasks или storage. Прогноз до правки — 25–35 минут вместе с MinIO image handoff/105 моделями. [Официальный merge](https://docs.docker.com/reference/compose-file/merge/) и [совместный scope](../../../docs/audit/full-runtime-configuration-plan-20261120.md).
+
 ## Первоначальная доставка операторских TLS identities
 
 Опциональный `deployment/compose.operator-identities.yml` выбирается явно вместе с owner base/network recipes. Отдельные `discovery-scope-api-identity-preparer` и `discovery-scope-ui-identity-preparer` подготавливают только `server.crt/server.key` в собственных node-local volumes. Для API фиксирован UID/GID `10001:10001`, для UI — `101:101`. Каталог/файлы результата имеют `0700/0600`; исходные regular single-link files допускают только `0600/0640`. Проверяются размер до 64 KiB/file, совпадение ключа, serverAuth/non-CA, срок новой leaf и точная identity. Issuer keys и соседние credentials во вход не входят.

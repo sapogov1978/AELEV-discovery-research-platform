@@ -16,7 +16,7 @@ services:
 
   discovery-scope-database-client-identity-preparer:
     labels:
-      io.aelev.deployment.recipe-inputs: '["compose.yml"]'
+      io.aelev.deployment.recipe-inputs: '["compose.yml", "deployment/compose.instance-resources.yml"]'
     image: ${AELEV_DSC_IMAGE:?set exact owner application image}
     profiles: [provision]
     entrypoint: [python, /etc/aelev/prepare_database_client_identity.py]
