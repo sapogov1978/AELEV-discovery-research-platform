@@ -29,6 +29,8 @@
 
 ## Уже подтверждено
 
+Срок review 20 ноября, 12:54:53 UTC истёк во время перерыва; [обзор 20 ноября и конкретный параллельный план](goal-review-20261120.md) подготовлены после проверки текущего состояния. Подтверждение владельца ожидается, новый интервал не начат. Три agent reviews выполнены только read-only; implementation остаётся у границы суточного согласования, сама цель активна.
+
 - [Доставка operator TLS identities](operator-identity-delivery-20261120.md): 13 реальных owner tasks через прежний SDK, чтение пары нужным UID, отказ постороннему UID и неизменные helper/workflow repeats PASS на Linux private storage. 108 host tests; первый Desktop bind FAIL сохранён. Это prerequisite полного запуска 105 runtime-ролей, а не его приёмка; все шесть исходов остаются открытыми.
 
 - [Служебные образы на каждом назначенном узле](node-tool-images-20261119.md): общий build/receipt API теперь отдельно готовит operation tools без фиктивных runtime instances. Native root preflight полного inventory, 4 runtime/3 tool builds, неизменные replay/status и Server → Agent через tool references PASS; 142 host/native tests. Полный runtime-контур остаётся отдельным gate. [SAST review](bandit-review-20261119.md) закрывает три конкретных замечания исходников в двух репозиториях, сохраняя scanner scope/rules и открытый image/release admission.
