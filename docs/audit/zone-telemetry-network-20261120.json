@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "status": "ZONE_TELEMETRY_NETWORK_HOST_PASS_NATIVE_PENDING",
+  "tests": 51,
+  "owner_result": {
+    "status": "HOST_GREEN",
+    "owner": "services/discovery-engine/zone-ingestion",
+    "tests": 51,
+    "commands": [
+      {
+        "check": "pytest",
+        "command": [
+          "/Users/ksap/Library/Caches/pypoetry/virtualenvs/aelev-platform-ui-api-CItjLNug-py3.13/bin/python",
+          "-B",
+          "-m",
+          "pytest",
+          "-o",
+          "addopts=",
+          "-q",
+          "test/test_telemetry_network.py"
+        ],
+        "exit_code": 0
+      },
+      {
+        "check": "ruff",
+        "command": [
+          "/Users/ksap/.local/share/aelev/evidence/infrastructure-acceptance-20261118-ibjg5ysk/deep-asgi-20261119/host-venv/bin/ruff",
+          "check",
+          "deployment/prepare_telemetry_network.py",
+          "test/test_telemetry_network.py"
+        ],
+        "exit_code": 0
+      },
+      {
+        "check": "mypy",
+        "command": [
+          "/Users/ksap/Library/Caches/pypoetry/virtualenvs/aelev-platform-ui-api-CItjLNug-py3.13/bin/mypy",
+          "--strict",
+          "deployment/prepare_telemetry_network.py"
+        ],
+        "exit_code": 0
+      },
+      {
+        "check": "black",
+        "command": [
+          "/Users/ksap/Library/Caches/pypoetry/virtualenvs/aelev-platform-ui-api-CItjLNug-py3.13/bin/black",
+          "--check",
+          "deployment/prepare_telemetry_network.py",
+          "test/test_telemetry_network.py"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "file_sha256": {
+      "deployment/compose.telemetry-network.yml": "ab947a59cb9b44ba61534cb1278f1ade7e5433d1b9cec9b4e65415655a536895",
+      "deployment/prepare_telemetry_network.py": "3b4437bd847dfcd87fd6ba67b3081f742f895c8d3a211bc459e629ff97d9be71",
+      "deployment/telemetry-network.env.example": "34f25f30adbd062044476ec73a65f171844de04b783215442b4895fc38cd90da",
+      "test/test_telemetry_network.py": "5cc05d8e6c5204006e2dda5938f5f23233da84e64212426392f5deebf32f119b",
+      "README.md": "7f11df609f988d9da61fe111cfae45de6249c252b603ca612a1ccb68fe8a1413",
+      "SPEC.md": "d8dadf51a183ada3706610d0daf13e4b5e65746eee54c7f0ca0298ef901eb492",
+      "CHANGELOG.md": "1f0b8e60657e518be52821b53b03922551305fd25a1b26650ce70011a48f7c05",
+      "deployment/README.md": "39a463c71adaf6db6e12c3b1fecdc97ab9eddfe7b020688dc3d4ae98b54dae4c",
+      "deployment/USER_MANUAL.md": "034623d0358ce90af9a840509d1fd6eda86a67ce73d496d5389a88e1f640207f"
+    },
+    "source_unchanged_during_checks": true,
+    "old_model_bytes_preserved": {
+      "base": "96fd7705861558aa15ceeb893951d017610c6a182e033f46228916510afc3e33",
+      "operator": "98d8fea629a99ad6e9ed2802860f1abd1b60e20b06f81f4e1d2498b9d4a5891b"
+    },
+    "native_verified": false,
+    "containers_started": false
+  },
+  "catalog_compatibility": {
+    "product": "discovery-research-platform",
+    "roles_preserved": 101,
+    "before_sha256": "fc68d6d2f0f4a86f3c2d4c5cf5606bab5b1836c265fae06ccc775d077768b493",
+    "after_sha256": "fd9f75429735dd96004d024c936f91a1d185802c355b97e49a11d91103d2d91b",
+    "changed_roles": {
+      "zone-ingestion-telemetry-sender": {
+        "added_recipes": [
+          "services/discovery-engine/zone-ingestion/deployment/compose.telemetry-network.yml"
+        ],
+        "added_variables": [
+          "AELEV_ZIS_TELEMETRY_BIND_ADDRESS",
+          "AELEV_ZIS_TELEMETRY_HTTP_PORT"
+        ]
+      }
+    },
+    "counts": {
+      "runtime": 48,
+      "node": 0,
+      "operation": 53
+    }
+  },
+  "existing_operator_scrape_unchanged": true,
+  "native_runtime_verified": false,
+  "full_platform_e2e_verified": false,
+  "queue_resume_issued": false,
+  "evidence": [
+    {
+      "path": "/Users/ksap/.local/share/aelev/evidence/infrastructure-acceptance-20261118-ibjg5ysk/telemetry-network-20261120/zone-host-green.json",
+      "sha256": "8a08196d00c1ef8d3f369f00a9d43f3effe6776819f468f7ebb8f563db00ea3b"
+    },
+    {
+      "path": "/Users/ksap/.local/share/aelev/evidence/infrastructure-acceptance-20261118-ibjg5ysk/telemetry-network-20261120/catalog-integration.json",
+      "sha256": "96d35ef3e9a874ddbbd68be34c293c01a54b3a6739cb11f0487c768cbdc971f2"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Existing operator-network recipe remains the authority for HTTPS metrics scrape.
+services:
+  zone-ingestion-telemetry-sender:
+    ports:
+      - "${AELEV_ZIS_TELEMETRY_BIND_ADDRESS:?set this sender instance's bind address}:${AELEV_ZIS_TELEMETRY_HTTP_PORT:?set this sender instance's published HTTP port}:4318"
+    configs:
+      - source: zone-ingestion-network-sender
+        target: /etc/aelev/sender.local.json
+configs:
+  zone-ingestion-network-sender:
+    file: ${AELEV_ZIS_TELEMETRY_CONFIGURATION_ROOT:?set this instance's prepared private configuration}/sender.local.json

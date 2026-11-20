@@ -1,5 +1,27 @@
 # Руководство: Развёртывание Zone Ingestion
 
+## Независимый telemetry sender
+
+Выберите прежние `compose.yml`, `deployment/compose.operator-network.yml` и дополнительный `deployment/compose.telemetry-network.yml` для нужного sender instance. Существующий operator renderer готовит HTTPS Prometheus scrape, API/UI/ingress transport не изменяется. Новый [env example](telemetry-network.env.example) добавляет только `AELEV_ZIS_TELEMETRY_BIND_ADDRESS`, `AELEV_ZIS_TELEMETRY_HTTP_PORT`, `AELEV_ZIS_TELEMETRY_CONFIGURATION_ROOT`, `AELEV_ZIS_TELEMETRY_DELIVERY_ORIGIN`. Bind — явный IP назначенного узла; published port1–65535 уникален в inventory. Delivery origin содержит HTTPS authority без credentials/path/query/fragment; его DNS/SAN, маршрут и CA настраиваются явно. Имена Docker services не являются fallback.
+
+Из каталога Zone Ingestion выполните offline подготовку:
+
+```sh
+python deployment/prepare_telemetry_network.py --environment-file /absolute/private/zone.env --output-directory /absolute/private/generated-telemetry
+```
+
+Рабочий env и output parent принадлежат оператору. Output directory0700 содержит только `sender.local.json`0600: меняются ровно четыре прежних Delivery destinations, не scrape/rules/credentials/journal/limits/retry/embedded loopback. Точный repeat сохраняет bytes/mtime; partial/foreign/drift/symlink закрыто отклоняются без перезаписи или удаления. Код не читает ключи и не обращается к сети, provider API, issuer или Docker.
+
+В prepared workflow файл передаётся прежним `preparations.private_files` как `secrets/telemetry-configuration/sender.local.json` с mode0640; `TELEMETRY_CONFIGURATION_ROOT` указывает на absolute `workspace/secrets/telemetry-configuration` своей инкарнации. Существующий SDK сохраняет executor GID, который должен совпадать с `AELEV_ZIS_TELEMETRY_SECRET_GID` sender. Runtime UID10001, private key purposes и старые mounts сохраняются. GID mismatch требует существующего owner identity-delivery handoff; SDK permissions и file access не расширяются. Прежние operator-generated Prometheus file/public CA доставляются по их существующему контракту.
+
+После собственной telemetry-data-init канонический SDK запускает одну роль с `--no-deps`; workflow DAG не стартует скрыто API или соседнюю копию. Проверка подготовленного env из собственного каталога:
+
+```sh
+docker compose --env-file .env --file compose.yml --file deployment/compose.operator-network.yml --file deployment/compose.telemetry-network.yml config --quiet
+```
+
+Это проверка модели, не текущей доставки. Sender/API/Delivery network edges и достоверная телеметрия проверяются общим manager-owned workflow. Profile не меняет backend routes Delivery и не возобновляет предметные процессы/очереди.
+
 `zone-ingestion` разворачивается из одного неизменяемого подписанного образа по digest: одноразовые `migrator`, `topic-provisioner` и `dashboard-publisher`, постоянные `api`, `worker`, `publisher` и принадлежащая сервису техническая ячейка Prometheus/устойчивой доставки. Backend и UI собираются только из собственного каталога; общая техническая Python-библиотека, набор UI-компонентов и сгенерированный контрактный каталог поступают как версионированные service-local артефакты с SHA-256. Локальный Docker Compose не является production-оркестратором.
 
 Сервис имеет статус продукта `PRODUCTION_READY`: поддерживаемое локальное развёртывание и функциональные ворота завершены. Требования этого документа становятся обязательными воротами включения после выбора конкретной внешней production-платформы и не утверждают, что такая платформа уже существует.

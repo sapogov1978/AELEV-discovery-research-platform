@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "status": "NATIVE_PLATFORM_UNIT_PASS",
+  "exit_code": 0,
+  "tests": 207,
+  "assembler_tests": 65,
+  "runtime": "Python 3.13.7 Linux arm64",
+  "operator_image": "sha256:20257204a44c5a2a0bcbe8723abf9ab2e9ce88a4f29cf123be0674e21e4d0136",
+  "source_files_unchanged": true,
+  "runtime_containers_remaining": [],
+  "volumes_remaining": [],
+  "network_access": false,
+  "node_socket_mounted": false,
+  "private_test_storage": "Linux container tmpfs",
+  "external_preflight_and_node_transport_mocked": true,
+  "full_platform_e2e_verified": false,
+  "image_admission_verified": false,
+  "inference_requested": false,
+  "queue_resume_issued": false,
+  "source_bindings": {
+    "infrastructure": {
+      "root": "/Users/ksap/.local/share/aelev/evidence/infrastructure-acceptance-20261118-ibjg5ysk/assembly-native-20261120/generations/integrated-infrastructure-f212235cd68970e5f7b118e002cf729341c2a34eb2f75fbc0390aa15c6eef998/payload",
+      "manifest_sha256": "3d7b452ac4cb37f2f13351260e3a63b297b48dddc29dab1ea2911b34cac159ef"
+    },
+    "research-platform": {
+      "root": "/Users/ksap/.local/share/aelev/evidence/infrastructure-acceptance-20261118-ibjg5ysk/assembly-native-20261120/generations/integrated-research-platform-4eac4fb4ceec54c41022885ad93196147ae2adcb59d621008aa163eb6bdd1432/payload",
+      "manifest_sha256": "1119667d89574001dbdb12d8ed45f67a6e127ea9fc805b1006430468119d653c"
+    }
+  },
+  "logs": {
+    "native-units.stdout": "e164e7a959781d2061ac49d4de90ebece4e081894c69c150a8575ba833c9b639",
+    "native-units.stderr": "4240b2eca094bdf40d9cc29daec952b2cd857d7d95ac7ffa6634ea7f5a764425"
+  },
+  "tested_source_commit": "add5b7c3f2a04562caccfdb6766cafeb016cc437",
+  "outer_preservation": {
+    "status": "DISCLOSED_INDEPENDENT_CHANGES",
+    "other_containers_unchanged": 160,
+    "before_count": 162,
+    "after_count": 162,
+    "removed": [],
+    "added": [],
+    "changed": [
+      "5049a67e26b6ba7e6553623a45190fb0a84576d170cbd381e005ca9c92b74ae5"
+    ],
+    "owned_engine_stopped": true,
+    "watch_stop_issued": true,
+    "private_registry_credential_copy_exists": false,
+    "minimum_free_gib": 38.353084564208984,
+    "disk_floor_gib": 15,
+    "foreign_resources_mutated_by_this_task": false
+  },
+  "outer_independent_change_note": "One preexisting unrelated container independently restarted during this interval; no task command targeted it. 160 other outer containers remained exact. No outer baseline PASS is claimed.",
+  "related_provider_diagnostics_used_same_owned_engine_interval": true,
+  "provider_images_pulled_by_immutable_digest": true,
+  "cached_images_retained": true,
+  "evidence": [
+    {
+      "path": "/Users/ksap/.local/share/aelev/evidence/infrastructure-acceptance-20261118-ibjg5ysk/assembly-native-20261120/native-units-result.json",
+      "sha256": "fa3b04280762cc9690d1c005a6db8d39e6eac92af048688a02fed98c7caec4ee"
+    },
+    {
+      "path": "/Users/ksap/.local/share/aelev/evidence/infrastructure-acceptance-20261118-ibjg5ysk/assembly-native-20261120/source-verification.json",
+      "sha256": "2966bbf3840fc9f938ae279ae13e1d3a53602f88621add74cd0fa6b555f8abd4"
+    },
+    {
+      "path": "/Users/ksap/.local/share/aelev/evidence/infrastructure-acceptance-20261118-ibjg5ysk/assembly-native-20261120/outer-preservation.json",
+      "sha256": "b3ec598364ab925cebc9f14027be87e49f5b4f78219a4cadf33bc91e4cee25bf"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Assembly fixed-runtime tests, 20 November 2026
+
+Result: `NATIVE_PLATFORM_UNIT_PASS`, [exact source/image/log bindings](platform-assembly-native-20261120.json). All207 platform tests, including65 assembler cases, pass on **Python3.13.7/Linux arm64** against sealed source commit`add5b7c3f2a04562caccfdb6766cafeb016cc437`. Existing bundle builders and node-artifact materialization verify every source member and repeat the same generation. Forecast before this step was15–25 minutes including preparation and evidence.
+
+The approved operator image runs with readonly source/rootfs, no network, no Docker socket, zero capabilities and no-new-privileges. Private unit fixtures use Linux tmpfs. External signature/preflight transport, pure placement process and node observations remain explicit unit doubles, as in the host suite; these tests verify supported interpreter compatibility and existing metadata/compiler behavior, not a real105-role deployment.
+
+Source bytes remain exact; the test container and temporary storage are removed. The related provider diagnostics used the same owned Engine interval and retained only immutable image cache. Engine/watch are stopped, registry credential copy deleted, minimum free space38.35GiB.160 other outer containers remain exact; one preexisting unrelated container independently restarted. Its ID/state transition is retained privately, and this interval does not claim an unchanged entire outer baseline.
+
+The real complete owner pack, actual root CLI/placement/signature/receipt observation, all-role startup, current provider quality/security, UI/telemetry, fault/restore/soak and releases remain separate gates. See the [pre-edit plan and official/internal grounds](platform-assembly-plan-20261120.md); no canonical runtime, queue RESUME or OpenAI call was used.

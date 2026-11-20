@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-20 — Native assembly evidence and explicit telemetry inputs
+
+- [207 fixed-runtime platform tests PASS](docs/audit/platform-assembly-native-20261120.md) on Linux/ARM64 Python3.13.7, including65 assembler tests against sealed `add5b7c`. Network/socket access are disabled; external transport/placement remains mocked. Source exact, owned fixtures/Engine/watch stopped and registry copy removed.160 unrelated containers remain exact; one independent restart is disclosed without claiming complete outer-baseline preservation.
+- [Zone telemetry host phase](docs/audit/zone-telemetry-network-20261120.md) adds only an opt-in published sender4318/private Delivery file, reusing its existing operator HTTPS scrape.51 owner tests and types/style pass;15 old runtime/operator models are byte-identical. Catalog preserves101 roles/48runtime/53operations; only the sender gains recipe/variables. Joint four-owner scope/forecast and real native gates are explicit; no SDK/stack/runtime/queue change.
+- [Provider native observations](docs/audit/provider-security-native-20261120.md) bind six OCI platform/config descriptors and three actual ARM64 images, then record six offline surface/request-lifetime diagnostics without keys/network. Expat2.7.1, process controls and bounded PAM/HTTPX observations are evidence, not security/quality admission. Scanner metadata identity is clarified separately from OCI config ID; retained scan/report bytes remain unchanged. Current source/image policies and releases are untouched.
+
 ## 2026-11-20 — Explicit complete owner assembly
 
 - [Private assembly v1](docs/api/platform-assembly.md) renders the existing final inventory/workflow from complete hash-bound owner inputs, independent instance/replica workspaces, explicit operations, node bootstrap and readiness barriers. It reuses ordinary initial/final preflight, authoritative build/tool reconciliation, the pinned placement validator before target observation and the existing DAG compiler; no new issuer, SDK schema or runtime backend. New output is exclusive, bounded and ownership-checked; input/source/output drift refuses completion. [History, official/internal grounds, scope and forecast](docs/audit/platform-assembly-plan-20261120.md).

@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-11-20: после history/default+operator baseline проверки добавлен opt-in published telemetry sender и private per-instance Delivery configuration. Существующий operator HTTPS scrape повторно не реализуется; default/operator recipes, source configs, UID/image/journal/credentials/queues и loopback сохраняются. Предварительный совместный scope, официальные/internal основания и прогноз25–40мин — в SPEC; host preservation и общий native workflow учитываются отдельно.
+
 - 2026-11-20: явный instance-resource profile переносит создание client bridges из test fixture в каноническую owner composition. Per-project names/external=false, прежние service fields, endpoints, TLS, volumes, restart и legacy сохранены. Предварительный scope/официальные основания в SPEC; прогноз 20–30 минут на совместную проверку трёх владельцев и всех runtime models.
 
 - 2026-11-20: opt-in operator identity preparers устраняют разрыв operator/runtime UID при первоначальной TLS-доставке полного workflow. Role-private volumes, `0600`, closed purpose, guarded no-overwrite/renewed-leaf preservation; SDK, runtime UID/caps, legacy profiles и issuer/stack не меняются. Общие 108 host cases и 13 actual Compose merges PASS; native delivery и полный startup остаются отдельными gates. [План с историей, совместным scope, официальными основаниями и прогнозом](../../../docs/audit/operator-identity-delivery-plan-20261120.md).

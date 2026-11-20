@@ -2,6 +2,8 @@
 
 Результат — `AUDIT_PACKAGE_COMPLETE_ADMISSION_OPEN`. Точные source/image/evidence bindings прежних выпусков повторно сверены; новый security review выявил четыре HIGH package findings на каждой из шести платформенных ветвей и несоответствие одного прежнего CVE disposition официальной записи. Новый выпуск, security exception, `QUALITY_ADMITTED` или production readiness этим документом не объявляются. Проверяемые hashes, все findings, platform manifests, source paths и границы проверки находятся в [машиночитаемом отчёте](provider-admission-review-20261120.json).
 
+Уточнение координатора: сохранённый Trivy `Metadata.ImageID` местами содержит digest release index, поэтому в новых строках он назван `retained_scanner_image_id`; скопированные исторические таблицы и исходные bytes сохранены. [Дополнительная OCI-привязка и шесть ARM64-диагностик](provider-security-native-20261120.md) отдельно подтверждают config digests и фактический Expat2.7.1. Эти наблюдения не закрывают security admission и не подменяют полную установку/current-policy quality.
+
 Область согласована 2026-11-20 в 20:38:17 UTC: независимый audit/freshness package без OpenAI-вызовов, Docker, изменений provider source/dependencies, выпуска удостоверений, переключения runtime или `RESUME`. Исходный прогноз — 60–90 минут; дополнительный host-only rescan — 20–30 минут. Дополнительный шаг сверки applicability и оформления отчёта — 15–20 минут. Следующий суточный review назначен на 2026-11-21 в 20:38:17 UTC. Следующая реализация исправлений требует отдельного выбора подхода root reviewer.
 
 ## История проверена до реализации

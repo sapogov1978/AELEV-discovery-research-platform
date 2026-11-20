@@ -3373,9 +3373,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795210232.6197853,
-    "seen": 1795210242.713312,
-    "ast_hash": "28dbd4ef6b13caf65a86586cfa2d56f9",
+    "mtime": 1795213345.6283493,
+    "seen": 1795213357.4222112,
+    "ast_hash": "a746ca8b0e6471e975b3e789c4d3f227",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -5635,9 +5635,9 @@
     "semantic_hash": ""
   },
   "services/discovery-engine/zone-ingestion/CHANGELOG.md": {
-    "mtime": 1795166343.965007,
-    "seen": 1795166466.314003,
-    "ast_hash": "6df8d63069358b540efe0b649b3f62e6",
+    "mtime": 1795210996.0787406,
+    "seen": 1795213357.4305348,
+    "ast_hash": "a2fb309f3f5ffd53533a446a5da916aa",
     "semantic_hash": ""
   },
   "services/discovery-engine/zone-ingestion/ENDPOINTS.md": {
@@ -5647,15 +5647,15 @@
     "semantic_hash": ""
   },
   "services/discovery-engine/zone-ingestion/README.md": {
-    "mtime": 1795166343.964569,
-    "seen": 1795166466.314023,
-    "ast_hash": "d1269866d9c4633e433ee56d39754214",
+    "mtime": 1795211161.146667,
+    "seen": 1795213357.4305542,
+    "ast_hash": "69f3884a3c1d2b8b34d5635e8e7d7d95",
     "semantic_hash": ""
   },
   "services/discovery-engine/zone-ingestion/SPEC.md": {
-    "mtime": 1795166343.9641821,
-    "seen": 1795166466.314024,
-    "ast_hash": "b56170223e763181f646504a8805d50f",
+    "mtime": 1795210996.0780673,
+    "seen": 1795213357.4305549,
+    "ast_hash": "76f8a42d6c783a1e0bf190413f85b600",
     "semantic_hash": ""
   },
   "services/discovery-engine/zone-ingestion/TASKS.md": {
@@ -5671,15 +5671,15 @@
     "semantic_hash": ""
   },
   "services/discovery-engine/zone-ingestion/deployment/README.md": {
-    "mtime": 1794828289.5262065,
-    "seen": 1794832009.0618129,
-    "ast_hash": "03268ae3809cc221db321050f80f221c",
+    "mtime": 1795211161.1474762,
+    "seen": 1795213357.430592,
+    "ast_hash": "f27254a82e9251de1eeee995f180c83a",
     "semantic_hash": ""
   },
   "services/discovery-engine/zone-ingestion/deployment/USER_MANUAL.md": {
-    "mtime": 1794828289.52651,
-    "seen": 1794832009.061814,
-    "ast_hash": "ca2f71ca3848a03706f37a5873154269",
+    "mtime": 1795211161.148284,
+    "seen": 1795213357.430593,
+    "ast_hash": "a3dac819e6d4dcb5a9ce41c4ddf034a5",
     "semantic_hash": ""
   },
   "services/discovery-engine/zone-ingestion/deployment/environment.md": {
@@ -6823,9 +6823,9 @@
     "semantic_hash": ""
   },
   "deployment-catalog.json": {
-    "mtime": 1795166385.7188342,
-    "seen": 1795166466.290506,
-    "ast_hash": "b27b218eeb15853cd53331edba7626a4",
+    "mtime": 1795212080.6084862,
+    "seen": 1795213357.406911,
+    "ast_hash": "787eaeaa574d6999400fdd2f83e56763",
     "semantic_hash": ""
   },
   "deployment-owners.json": {
@@ -7927,9 +7927,9 @@
     "semantic_hash": ""
   },
   "docs/audit/provider-admission-review-20261120.json": {
-    "mtime": 1795208543.6380744,
-    "seen": 1795210242.699716,
-    "ast_hash": "e3d8896a4872139184f0e17ef026acac",
+    "mtime": 1795212428.7780952,
+    "seen": 1795213357.4075918,
+    "ast_hash": "f4d12d25f0a5db82252897248b859441",
     "semantic_hash": ""
   },
   "tools/platform_assembly.py": {
@@ -7957,9 +7957,63 @@
     "semantic_hash": ""
   },
   "docs/audit/provider-admission-review-20261120.md": {
-    "mtime": 1795208663.140434,
-    "seen": 1795210242.717244,
-    "ast_hash": "8ed8c58f13481a60312c30be4474e4b5",
+    "mtime": 1795213294.5976067,
+    "seen": 1795213357.4266508,
+    "ast_hash": "93b9efd50071014dd1ac239b9c6e8d1c",
+    "semantic_hash": ""
+  },
+  "docs/audit/platform-assembly-native-20261120.json": {
+    "mtime": 1795213196.1050968,
+    "seen": 1795213357.407308,
+    "ast_hash": "eea96e31fd078ed9771e8dd02231cd8b",
+    "semantic_hash": ""
+  },
+  "docs/audit/provider-security-native-20261120.json": {
+    "mtime": 1795213196.1085389,
+    "seen": 1795213357.407593,
+    "ast_hash": "8982d71258c1450ed3278ebfb0cbe143",
+    "semantic_hash": ""
+  },
+  "docs/audit/zone-telemetry-network-20261120.json": {
+    "mtime": 1795213196.1039696,
+    "seen": 1795213357.407784,
+    "ast_hash": "2fd27d91c63dba30b4ce4790d63fb41f",
+    "semantic_hash": ""
+  },
+  "services/discovery-engine/zone-ingestion/deployment/compose.telemetry-network.yml": {
+    "mtime": 1795211027.5166824,
+    "seen": 1795213357.417375,
+    "ast_hash": "e21299afaa11de5e9e098d7ebb56f3ee",
+    "semantic_hash": ""
+  },
+  "services/discovery-engine/zone-ingestion/deployment/prepare_telemetry_network.py": {
+    "mtime": 1795211027.6973033,
+    "seen": 1795213357.417397,
+    "ast_hash": "7ef9942d1998c12a6dc645c74e37417c",
+    "semantic_hash": ""
+  },
+  "services/discovery-engine/zone-ingestion/test/test_telemetry_network.py": {
+    "mtime": 1795211161.1459308,
+    "seen": 1795213357.418515,
+    "ast_hash": "957463816d75255640476b83c35cb164",
+    "semantic_hash": ""
+  },
+  "docs/audit/platform-assembly-native-20261120.md": {
+    "mtime": 1795213294.5965414,
+    "seen": 1795213357.426433,
+    "ast_hash": "e858836c67dc448465a4e0c0b4902b1b",
+    "semantic_hash": ""
+  },
+  "docs/audit/provider-security-native-20261120.md": {
+    "mtime": 1795213294.596944,
+    "seen": 1795213357.426652,
+    "ast_hash": "c164c99010d776364e723429da454d42",
+    "semantic_hash": ""
+  },
+  "docs/audit/zone-telemetry-network-20261120.md": {
+    "mtime": 1795213294.5962515,
+    "seen": 1795213357.4268212,
+    "ast_hash": "8c996198a7550d37463cb05342ee0a08",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {
