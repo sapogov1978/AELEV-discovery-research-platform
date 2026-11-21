@@ -6,6 +6,8 @@ Core-сервис и вычислитель запускаются раздел�
 
 ## Подготовка core
 
+Для явной привязки HTTPS hostname к назначенному IP provider добавьте `deployment/compose.compute-client.hosts.yml` последним после всех остальных overlays и заполните `AELEV_ASC_COMPUTE_DNS_NAME` / `AELEV_ASC_COMPUTE_NODE_ADDRESS` в ignored env своей инкарнации. URL, опубликованный порт, mapping и `dns_names` запроса provider SVID должны соответствовать одному placement; [порядок и проверки](deployment/README.md#явный-ip-маршрут-провайдера). TLS, policy, admission и пауза очереди сохраняются. Без выбора файла новые inputs не нужны.
+
 1. Скопируйте `.env.example` в локальный `.env` и заполните owner-local PostgreSQL, Kafka, OIDC, telemetry, status и Public Egress Gateway параметры.
 2. Положите `provider-release.json` в закрытый владельческий каталог `AELEV_ASC_MODEL_ROOT` (например, `runtime/provider-releases`) и укажите точный `AELEV_ASC_MODEL_DIGEST`.
 3. Положите рядом отдельный read-only `owner-admission.json` по [контракту допуска](../../../docs/api/model-compute.md#владельческий-допуск): точные image/release digests, проверенные release/quality/deployment reports и список разрешённых `policy_refs`. Закрепите его SHA-256 в `AELEV_ASC_COMPUTE_ADMISSION_DIGEST` и image digest в `AELEV_ASC_COMPUTE_IMAGE_DIGEST`; штатный recipe монтирует каталог read-only в `/run/model`. Готовность `/v1/status` сама не выдаёт допуск.

@@ -1,5 +1,13 @@
 # Подключение непрозрачного провайдера Deep Screening
 
+## Явный IP-маршрут провайдера
+
+При отсутствии подходящего операторского DNS задайте в отдельном ignored env инкарнации `AELEV_DSS_MODEL_DNS_NAME` и `AELEV_DSS_MODEL_NODE_ADDRESS`, затем выберите [compose.compute-client.hosts.yml](compose.compute-client.hosts.yml) последним. Первый input точно равен hostname существующего HTTPS endpoint, второй — назначенному IPv4/IPv6 адресу узла provider; порт URL равен опубликованному порту endpoint. Запрос provider SVID обязан включать этот hostname в `dns_names`. Владелец установки проверяет все четыре привязки до подготовки; Compose требует непустые inputs, но сам не сверяет URL/placement/SVID. Credentials и issuer keys в этот файл не входят.
+
+Порядок для полной композиции: `compose.yml`, `deployment/compose.compute-client.spire.yml`, `deployment/compose.operator-network.yml`, `deployment/compose.instance-resources.yml`, затем `deployment/compose.compute-client.hosts.yml`; остальные нужные overlays также ставятся перед последним файлом. Operator-network очищает API `extra_hosts` через `!reset`; более ранний hosts overlay потеряет API mapping. API и worker получают только эту hostname/IP запись, прочие роли не меняются. При отдельном размещении API/worker их inputs и проекты подготавливаются независимо.
+
+Без hosts profile новые inputs не требуются и старый DNS-маршрут сохраняется. Добавленный mapping не отключает проверку hostname/CA/SPIFFE и не предоставляет admission или `RESUME`. Правила и официальные основания приведены в [SPEC](../SPEC.md#явный-маршрут-к-compute-provider); предварительная оценка DRP scope — 35–50 минут с daemon-free full-model проверкой.
+
 Поставка запускает один точный black-box image Deep Screening. По [ADR-0012](../../../../docs/adr/20261109-0012-opaque-compute-providers.md) image обязан непосредственно реализовать владельческий контракт `/v1/status` и `/v1/infer`, серверную mTLS identity и собственную проверку готовности. Реализация модели, model lock, загрузчики, provider SDK, prompts, веса и обучение не находятся в DRP и не задаются его Compose.
 
 Возможности не задаются доверенной переменной окружения. Выпуск публикует их сам, а основной соединитель принимает статус только при точном совпадении owner `deep-screening`, task `SENSOR_SURFACE`, digest, свежести и capability `INFERENCE`. Пока точного image и решения о его испытании нет, рецепт не является работающей моделью и не должен запускаться с образом основного сервиса.

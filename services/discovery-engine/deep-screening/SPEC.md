@@ -1,5 +1,13 @@
 # Нормативная спецификация Deep Screening
 
+## Явный маршрут к compute provider
+
+Опциональный `deployment/compose.compute-client.hosts.yml` выбирается последним после остальных overlays. Он добавляет только `extra_hosts` для API и worker: `AELEV_DSS_MODEL_DNS_NAME` — hostname существующего `AELEV_DSS_MODEL_ENDPOINT`, `AELEV_DSS_MODEL_NODE_ADDRESS` — выделенный IP узла provider, а порт остаётся опубликованным портом URL. Оба значения обязательны только при выборе файла; отсутствие или пустое значение закрыто отклоняется при Compose interpolation. IPv4/IPv6 задаются буквально; `host-gateway` и скрытые defaults не используются. Без файла прежняя composition сохраняется.
+
+До materialization владелец установки сверяет hostname URL с mapping и `dns_names` планируемого provider SVID, а IP и порт — с явным placement. Сам Compose mapping не доказывает эту согласованность, выпуск SVID или доступность. Роль, реплика и provider могут находиться на разных узлах. Последний порядок обязателен: operator-network очищает прежний API `extra_hosts` через `!reset`, поэтому более раннее подключение файла удалит API mapping. HTTPS URL, проверка hostname/CA/SPIFFE, identity-policy, SVID mounts, admission, limits, networks и Process Control сохраняются. Профиль не выполняет запуск или `RESUME`.
+
+До изменения сверены история owner profiles, [ADR-0015](../../../docs/adr/20261113-0015-independent-component-placement.md) и [compute identity contract](../../../docs/api/model-compute.md#состояние). Основания: [Compose extra_hosts](https://docs.docker.com/reference/compose-file/container-spec/#extra_hosts), [required interpolation](https://docs.docker.com/reference/compose-file/interpolation/) и [merge/reset](https://docs.docker.com/reference/compose-file/merge/). Предварительная оценка совместного DRP scope — 35–50 минут, включая full-model config-only проверки прежней composition и точного mapping-only изменения; runtime и admission проверяются отдельно.
+
 ## Первоначальная доставка операторских TLS identities
 
 Опциональный `deployment/compose.operator-identities.yml` выбирается явно вместе с owner base/network recipes. Отдельные `deep-screening-api-identity-preparer` и `deep-screening-ui-identity-preparer` подготавливают только `server.crt/server.key` в собственных node-local volumes. Для API фиксирован UID/GID `10001:10001`, для UI — `101:101`. Каталог/файлы результата имеют `0700/0600`; исходные regular single-link files допускают только `0600/0640`. Проверяются размер до 64 KiB/file, совпадение ключа, serverAuth/non-CA, срок новой leaf и точная identity. Issuer keys и соседние credentials во вход не входят.

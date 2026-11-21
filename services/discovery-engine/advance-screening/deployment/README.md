@@ -1,5 +1,13 @@
 # Поставка Advance Screening
 
+## Явный IP-маршрут провайдера
+
+При отсутствии подходящего операторского DNS задайте в отдельном ignored env инкарнации `AELEV_ASC_COMPUTE_DNS_NAME` и `AELEV_ASC_COMPUTE_NODE_ADDRESS`, затем выберите [compose.compute-client.hosts.yml](compose.compute-client.hosts.yml) последним. Первый input точно равен hostname существующего HTTPS endpoint, второй — назначенному IPv4/IPv6 адресу узла provider; порт URL равен опубликованному порту endpoint. Запрос provider SVID обязан включать этот hostname в `dns_names`. Владелец установки проверяет все четыре привязки до подготовки; Compose требует непустые inputs, но сам не сверяет URL/placement/SVID. Credentials и issuer keys в этот файл не входят.
+
+Порядок для полной композиции: `compose.source.yml`, `deployment/compose.compute-client.spire.yml`, `deployment/compose.operator-network.yml`, `deployment/compose.instance-resources.yml`, затем `deployment/compose.compute-client.hosts.yml`; остальные нужные overlays также ставятся перед последним файлом. Worker получает только эту hostname/IP запись, прочие роли не меняются. При отдельном размещении API/worker их inputs и проекты подготавливаются независимо.
+
+Без hosts profile новые inputs не требуются и старый DNS-маршрут сохраняется. Добавленный mapping не отключает проверку hostname/CA/SPIFFE и не предоставляет admission или `RESUME`. Правила и официальные основания приведены в [SPEC](../SPEC.md#явный-маршрут-к-compute-provider); предварительная оценка DRP scope — 35–50 минут с daemon-free full-model проверкой.
+
 Независимые HTTPS/mTLS endpoints API/UI/status/sender настраиваются отдельным [operator-network profile](operator-network.md). Он сохраняет limited local recipe и compute/SPIRE overlays; входами SDK остаются canonical source и явный overlay.
 
 Core запускается обычным `compose.yml`; непрозрачный provider — отдельным [compose.compute.yml](compose.compute.yml). Provider recipe содержит ровно один exact image и не задаёт ему `environment`, `command` или `entrypoint`.

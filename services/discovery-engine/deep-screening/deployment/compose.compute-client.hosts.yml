@@ -1,0 +1,9 @@
+# Explicit provider hostname routing; select LAST after all other overlays.
+services:
+  deep-screening-api:
+    extra_hosts:
+      - "${AELEV_DSS_MODEL_DNS_NAME:?set provider URL hostname}=${AELEV_DSS_MODEL_NODE_ADDRESS:?set allocated provider node IP}"
+
+  deep-screening-worker:
+    extra_hosts:
+      - "${AELEV_DSS_MODEL_DNS_NAME:?set provider URL hostname}=${AELEV_DSS_MODEL_NODE_ADDRESS:?set allocated provider node IP}"

@@ -1,5 +1,7 @@
 # Deep Screening
 
+Для явного маршрута к независимо размещённому compute provider доступен opt-in [compute-client hosts profile](deployment/compose.compute-client.hosts.yml). Он связывает hostname HTTPS URL с выделенным IP узла только в API и worker; TLS/SVID/admission сохраняются. Выбирайте файл последним после operator-network; [входы и порядок](deployment/README.md#явный-ip-маршрут-провайдера).
+
 Для полного prepared workflow доступен opt-in `deployment/compose.operator-identities.yml`: отдельные offline задачи доставляют API/UI TLS-пары из operator-owned inputs в volumes своей инкарнации с runtime UID и `0600`. [Контракт и предварительная проверка совместимости](../../../docs/audit/operator-identity-delivery-plan-20261120.md). Старые профили не переключаются; полный runtime/admission проверяется отдельно.
 
 Экспертный этап Discovery: из принятия Advance Screening либо приоритетной точной цели пользовательского списка он формирует доказанные гипотезы логических источников перед подготовкой коннектора. Origin задаёт безопасную сетевую границу, target — точную область с возможным путём, а окончательная идентичность источника принадлежит Connector Builder.

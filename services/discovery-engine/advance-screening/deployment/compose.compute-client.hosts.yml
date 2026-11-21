@@ -1,0 +1,5 @@
+# Explicit provider hostname routing; select LAST after all other overlays.
+services:
+  advance-screening-worker:
+    extra_hosts:
+      - "${AELEV_ASC_COMPUTE_DNS_NAME:?set provider URL hostname}=${AELEV_ASC_COMPUTE_NODE_ADDRESS:?set allocated provider node IP}"

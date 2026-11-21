@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-21 — Optional compute-client hostname mapping
+
+- Owner approved explicit hostname-to-provider-node-IP overlays for Advance worker and Deep API/worker. Six public inputs across the three participating owners bind each HTTPS hostname to its allocated peer; native IPv4/IPv6 and independent placement use the same TLS contract. Deep's hosts file is selected after its operator-network reset. [Official Compose extra_hosts contract](https://docs.docker.com/reference/compose-file/container-spec/#extra_hosts), [Advance owner scope](services/discovery-engine/advance-screening/SPEC.md) and [Deep owner scope](services/discovery-engine/deep-screening/SPEC.md); forecast 45–60 minutes for three-owner implementation plus 20–35 minutes shared integration.
+- Twenty-five daemon-free Compose cases pass, including exact default models, mapping-only opt-in changes, different peer IPs, IPv6, missing-input refusal and the Deep wrong-order regression. Only three existing DRP catalog roles gain profiles/variables; 101 roles, 48 runtime roles and the combined 105-instance runtime inventory remain unchanged. Root source sealing and actual mapping/SVID/TLS/startup admission remain pending; profile tests issue no identities or inference requests.
+
 ## 2026-11-21 — Typed PostgreSQL node bootstrap
 
 - The prepared assembly/workflow gains one fixed Infrastructure native-operation task. Exact source delivery, separate administrative/runtime keys, declared SQL placement, three ordered DCS members and fencer readiness dependencies are validated before effects. Replay requires the original target task receipt and a fresh observation; missing/unknown installation blocks descendants. Existing Compose/SPIRE task contracts remain intact. [History, official/internal grounds, scope and 60–90 minute consumer forecast](docs/api/postgresql-node-bootstrap.md); manager native qualification remains a separate 40–60 minute gate.

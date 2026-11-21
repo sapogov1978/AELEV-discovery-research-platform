@@ -1,5 +1,7 @@
 # Advance Screening
 
+Для явного маршрута к независимо размещённому compute provider доступен opt-in [compute-client hosts profile](deployment/compose.compute-client.hosts.yml). Он связывает hostname HTTPS URL с выделенным IP узла только в worker; TLS/SVID/admission сохраняются. Выбирайте файл последним после operator-network; [входы и порядок](deployment/README.md#явный-ip-маршрут-провайдера).
+
 Для независимо размещаемой инкарнации доступен opt-in `deployment/compose.instance-resources.yml`: собственные client bridges создаются на назначенном узле, внешние peer endpoints сохраняются. [Границы и правила](SPEC.md).
 
 Для полного prepared workflow доступен opt-in `deployment/compose.operator-identities.yml`: отдельные offline задачи доставляют API/UI TLS-пары из operator-owned inputs в volumes своей инкарнации с runtime UID и `0600`. [Контракт и предварительная проверка совместимости](../../../docs/audit/operator-identity-delivery-plan-20261120.md). Старые профили не переключаются; полный runtime/admission проверяется отдельно.
