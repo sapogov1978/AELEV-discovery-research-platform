@@ -22,6 +22,7 @@ import uuid
 import platform_preflight as preflight
 import platform_readiness as readiness
 import platform_bootstrap as bootstrap
+import platform_fencing as fencing
 
 SOURCE_PRODUCTS = {
     "platform-infrastructure": "infrastructure",
@@ -47,8 +48,8 @@ value=json.load(sys.stdin)
 try:
  if value['action']=='pack':
   result={'manifest':artifact.pack_inputs(Path(value['root']),value['files'],value['scope'],Path(value['output']))}
- elif value['action']=='deliver':
-  request=artifact.prepare_request('owner-input',value['scope'],value['target'],value['manifest'],Path(value['archive']))
+ elif value['action'] in ('deliver','deliver-source'):
+  request=artifact.prepare_request('source' if value['action']=='deliver-source' else 'owner-input',value['scope'],value['target'],value['manifest'],Path(value['archive']))
   result=artifact.deliver(value['binding'],request,Path(value['archive']))
  elif value['action'] in ('execute','status'):
   result=execution.invoke(value['binding'],value['request'],value['action'])
@@ -381,6 +382,12 @@ def compile_plan(context: Context, workflow_path: Path) -> Plan:
         templates[reference] = preflight.read(path)
         template_hashes[reference] = "sha256:" + preflight.sha(path)
         value = templates[reference]
+        if "native_operation" in value:
+            require(
+                set(value) == fencing.TEMPLATE_FIELDS,
+                "PLATFORM_WORKFLOW_FENCING_TEMPLATE_INVALID",
+            )
+            continue
         require(
             set(value) - {"native_lifecycle"} == TEMPLATE_FIELDS
             and isinstance(value["recipes"], list)
@@ -532,6 +539,17 @@ def compile_plan(context: Context, workflow_path: Path) -> Plan:
             ),
             "PLATFORM_WORKFLOW_RECIPE_INVALID",
         )
+        if "native_operation" in templates[reference]:
+            require(
+                source == "infrastructure" and role["owner"] == "postgresql",
+                "PLATFORM_WORKFLOW_FENCING_ROLE_INVALID",
+            )
+            fencing.contract(context, step, templates[reference])
+        else:
+            require(
+                step["role"] != fencing.ROLE,
+                "PLATFORM_WORKFLOW_FENCING_NATIVE_TASK_REQUIRED",
+            )
         native = templates[reference].get("native_lifecycle")
         if "native_lifecycle" in templates[reference]:
             require(
@@ -619,6 +637,13 @@ def compile_plan(context: Context, workflow_path: Path) -> Plan:
         for name, row in instances.items()
         if roles[row["role"]][1]["kind"] in {"runtime", "node"}
     }
+    for reference, template in templates.items():
+        if "native_operation" in template:
+            require(
+                sum(row.get("configuration_ref") == reference for row in by_id.values())
+                == 1,
+                "PLATFORM_WORKFLOW_FENCING_TEMPLATE_USAGE_INVALID",
+            )
     require(covered == runtime, "PLATFORM_WORKFLOW_RUNTIME_COVERAGE_INCOMPLETE")
     require(
         bootstrap_nodes == set(bootstrap_definitions),
@@ -628,7 +653,10 @@ def compile_plan(context: Context, workflow_path: Path) -> Plan:
     require(isinstance(preparations, dict), "PLATFORM_WORKFLOW_PREPARATIONS_INVALID")
     if "preparations" in workflow:
         require(
-            set(preparations) == set(templates),
+            set(preparations)
+            == {
+                name for name, row in templates.items() if "native_operation" not in row
+            },
             "PLATFORM_WORKFLOW_PREPARATION_COVERAGE_INCOMPLETE",
         )
         require(
@@ -814,6 +842,7 @@ def compile_plan(context: Context, workflow_path: Path) -> Plan:
             )
             awaited.update(members)
         require(awaited == runtime, "PLATFORM_WORKFLOW_AWAIT_COVERAGE_INCOMPLETE")
+    fencing.groups(context, [by_id[name] for name in order], templates)
     return Plan(
         context,
         workflow,
@@ -919,6 +948,9 @@ def owner_call(
     *,
     deadline: float | None = None,
 ) -> dict[str, Any]:
+    if "native_operation" in plan.templates[step["configuration_ref"]]:
+        require(deadline is None, "PLATFORM_WORKFLOW_FENCING_GATE_DEADLINE_REFUSED")
+        return fencing.call(plan, step, action, configuration, evidence, sdk)
     native = "native_lifecycle" in plan.templates[step["configuration_ref"]]
 
     def remaining(default: int = 1020) -> int:
@@ -1460,7 +1492,8 @@ def plan_owner_step(plan: Plan, step: dict[str, Any], evidence: Path) -> str:
         planned.get("status")
         == (
             "OWNER_NATIVE_PLANNED"
-            if "native_lifecycle" in plan.templates[step["configuration_ref"]]
+            if {"native_lifecycle", "native_operation"}
+            & plan.templates[step["configuration_ref"]].keys()
             else "OWNER_COMPOSE_PLANNED"
         ),
         "PLATFORM_WORKFLOW_OWNER_PLAN_FAILED",
@@ -1515,6 +1548,13 @@ def run_plan(
     preparations = plan.workflow.get("preparations", {})
     for identity in plan.workflow.get("gates", {}):
         gate_configuration(plan, identity)
+    for step in plan.steps:
+        if "native_operation" in plan.templates.get(
+            step.get("configuration_ref", ""), {}
+        ):
+            fencing.contract(
+                plan.context, step, plan.templates[step["configuration_ref"]]
+            )
     require(
         not prepare_only or bool(preparations),
         "PLATFORM_WORKFLOW_PREPARATIONS_REQUIRED",
@@ -1581,7 +1621,11 @@ def run_plan(
                     {"plan_sha256": plan.sha256, "preparations": prepared},
                 )
         for step in (() if prepare_only else plan.steps):
-            if observe_only and step["action"] == "task":
+            if (
+                observe_only
+                and step["action"] == "task"
+                and "native_operation" not in plan.templates[step["configuration_ref"]]
+            ):
                 continue
             if step["action"] == "bootstrap":
                 try:
@@ -1771,7 +1815,7 @@ def main() -> int:
                 observe_only=args.action == "status",
                 prepare_only=args.action == "prepare",
             )
-    except (WorkflowError, preflight.PreflightError) as error:
+    except (WorkflowError, preflight.PreflightError, fencing.FencingError) as error:
         print(json.dumps({"status": "BLOCKED", "code": str(error)}))
         return 2
     except (OSError, ValueError, KeyError, TypeError, IndexError):

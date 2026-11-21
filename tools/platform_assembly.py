@@ -25,6 +25,7 @@ import platform_build as build
 import platform_preflight as preflight
 import platform_readiness as readiness
 import platform_workflow as workflow
+import platform_fencing as fencing
 
 MIB = 1024**2
 IDENTIFIER = re.compile(r"[a-z][a-z0-9_.-]{0,95}\Z")
@@ -70,6 +71,7 @@ CONFIG_FIELDS = {
 }
 INSTANCE_FIELDS = CONFIG_FIELDS | {"credentials", "state", "endpoints", "gate"}
 TASK_FIELDS = CONFIG_FIELDS | {"node", "role", "image"}
+NATIVE_TASK_FIELDS = {"node", "role", "image", "recipes", "native_operation", "needs"}
 
 
 class AssemblyError(ValueError):
@@ -744,6 +746,56 @@ def configuration(
     planned_tools: dict[str, Any] | None = None,
 ) -> Configuration:
     row = mapping(value, "CONFIGURATION_INVALID")
+    if "native_operation" in row:
+        require(
+            task and set(row) == NATIVE_TASK_FIELDS and role_name == fencing.ROLE,
+            "NATIVE_TASK_INVALID",
+        )
+        roles = role_index(context)
+        require(
+            node in nodes
+            and role_name in roles
+            and roles[role_name][0] == "infrastructure"
+            and roles[role_name][1]["owner"] == "postgresql"
+            and roles[role_name][1]["kind"] == "operation",
+            "ROLE_OR_NODE_UNKNOWN",
+        )
+        native_image = immutable(row["image"])
+        template = {
+            "recipes": copy.deepcopy(row["recipes"]),
+            "native_operation": copy.deepcopy(row["native_operation"]),
+            "configuration_sha256": None,
+        }
+        result = fencing.contract(
+            context,
+            {"action": "task", "role": role_name, "node": node, "image": native_image},
+            template,
+        )
+        native = result["native"]
+        for reference in [native["binding"], *result["private_inputs"].values()]:
+            inputs.pinned(reference, root=input_root)
+        binding_envelope = fencing.object_file(native["binding"])
+        for name, checksum in binding_envelope["inputs"].items():
+            inputs.pinned({"path": name, "sha256": checksum}, root=input_root)
+        source_archive = native["source_archive"]
+        inputs.read(
+            absolute(source_archive["path"]),
+            private=False,
+            limit=256 * MIB,
+            expected=source_archive["sha256"],
+        )
+        return Configuration(
+            key,
+            node,
+            role_name,
+            "infrastructure",
+            "postgresql",
+            "config:assembly.task." + key,
+            template,
+            b"",
+            {},
+            native_image,
+        )
     expected = TASK_FIELDS if task else INSTANCE_FIELDS
     require(
         set(row) - (set() if task else {"native_lifecycle"}) == expected,
@@ -753,6 +805,7 @@ def configuration(
     require(node in nodes and role_name in roles, "ROLE_OR_NODE_UNKNOWN")
     source, role = roles[role_name]
     require(role["kind"] == ("operation" if task else "runtime"), "ROLE_KIND_INVALID")
+    require(role_name != fencing.ROLE, "NATIVE_TASK_REQUIRED")
     project = row["project"]
     require(
         isinstance(project, str)
@@ -1003,6 +1056,8 @@ def precheck_inputs(
         graph[name] = dependencies(row["needs"])
     slots: list[tuple[str, Path]] = []
     for config in configurations:
+        if "native_operation" in config.template:
+            continue
         workspace = absolute(config.template["project_directory"])
         require(
             not any(
@@ -1081,6 +1136,42 @@ def precheck_inputs(
         ancestors[name] = set(graph[name])
         for predecessor in graph[name]:
             ancestors[name].update(ancestors[predecessor])
+    if any("native_operation" in c.template for c in configurations):
+        by_key = {c.key: c for c in configurations if c.key in tasks}
+        definitions: dict[str, Any] = {}
+        projected_steps: dict[str, dict[str, Any]] = {}
+        for name, needs in graph.items():
+            if name in by_key:
+                config = by_key[name]
+                definitions[config.reference] = config.template
+                projected_steps[name] = {
+                    "id": name,
+                    "action": "task",
+                    "node": config.node,
+                    "role": config.role,
+                    "image": config.task_image,
+                    "configuration_ref": config.reference,
+                    "needs": needs,
+                }
+            elif name in barriers:
+                projected_steps[name] = {
+                    "id": name,
+                    "action": "await",
+                    "instances": barriers[name]["instances"],
+                    "needs": needs,
+                }
+            else:
+                instance = next(
+                    (r for r in instances.values() if start_step_id(r["id"]) == name),
+                    None,
+                )
+                projected_steps[name] = {
+                    "id": name,
+                    "action": "start" if instance else "bootstrap",
+                    **({"instance": instance["id"]} if instance else {}),
+                    "needs": needs,
+                }
+        fencing.groups(context, [projected_steps[n] for n in order], definitions)
     for node_id, node in inventory_nodes.items():
         server = node["identity"]["server_endpoint"].partition(":")[0]
         server_barriers = {
@@ -1245,6 +1336,8 @@ def prepare(arguments: Arguments, inputs: Inputs) -> Prepared:
             }
         )
     for config in configurations:
+        if "native_operation" in config.template:
+            continue
         workspace = absolute(config.template["project_directory"])
         require(
             not any(
@@ -1371,15 +1464,18 @@ def rendered(
         env_name, template_name = base + ".env", base + ".json"
         template_body = preflight.canonical(config.template) + b"\n"
         checksum = "sha256:" + hashlib.sha256(template_body).hexdigest()
-        files[env_name] = config.environment
+        native = "native_operation" in config.template
+        if not native:
+            files[env_name] = config.environment
         files[template_name] = template_body
         configurations[config.reference] = str(output / template_name)
-        preparations[config.reference] = {
-            "node": config.node,
-            "role": config.role,
-            "environment_file": str(output / env_name),
-            "private_files": copy.deepcopy(config.private_files),
-        }
+        if not native:
+            preparations[config.reference] = {
+                "node": config.node,
+                "role": config.role,
+                "environment_file": str(output / env_name),
+                "private_files": copy.deepcopy(config.private_files),
+            }
         if config.task_image is None:
             by_instance[config.key]["configuration_ref"] = config.reference
             by_instance[config.key]["configuration_sha256"] = checksum
@@ -1403,7 +1499,13 @@ def rendered(
     files["inventory.json"] = preflight.canonical(inventory) + b"\n"
     files["workflow.json"] = preflight.canonical(document) + b"\n"
     require(
-        len(files) == 2 + 2 * len(prepared.configurations), "OUTPUT_FILENAME_COLLISION"
+        len(files)
+        == 2
+        + sum(
+            1 if "native_operation" in c.template else 2
+            for c in prepared.configurations
+        ),
+        "OUTPUT_FILENAME_COLLISION",
     )
     return files, inventory, document
 

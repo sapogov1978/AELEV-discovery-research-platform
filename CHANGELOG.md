@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-21 — Typed PostgreSQL node bootstrap
+
+- The prepared assembly/workflow gains one fixed Infrastructure native-operation task. Exact source delivery, separate administrative/runtime keys, declared SQL placement, three ordered DCS members and fencer readiness dependencies are validated before effects. Replay requires the original target task receipt and a fresh observation; missing/unknown installation blocks descendants. Existing Compose/SPIRE task contracts remain intact. [History, official/internal grounds, scope and 60–90 minute consumer forecast](docs/api/postgresql-node-bootstrap.md); manager native qualification remains a separate 40–60 minute gate.
+- Host qualification passes 137 tests and 31 subcases with strict types/style; legacy three/four-replica and 105-runtime renders remain byte-identical (10/12/214 output files). Header parsing preserves exact OpenSSH bytes without a secret-scan exception. No key issuance, runtime/queue action, new image or admission is performed; real SSH installation/full-platform startup remain open.
+
 ## 2026-11-20 — Native assembly evidence and explicit telemetry inputs
 
 - [207 fixed-runtime platform tests PASS](docs/audit/platform-assembly-native-20261120.md) on Linux/ARM64 Python3.13.7, including65 assembler tests against sealed `add5b7c`. Network/socket access are disabled; external transport/placement remains mocked. Source exact, owned fixtures/Engine/watch stopped and registry copy removed.160 unrelated containers remain exact; one independent restart is disclosed without claiming complete outer-baseline preservation.
