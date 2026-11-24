@@ -2,6 +2,8 @@
 
 ## 2026-11-24
 
+- После реальной fresh Kafka mTLS пробы закреплён successor инфраструктуры `706a097`: подготовка Translator сохраняет отдельные server-trust и own-client issuer направления; положительный тест использует два разных CA, отрицательные проверяют ключ, clientAuth, CA/time/permissions. 17 тестов прошли. Точный предыдущий lock `8b783ec` сохранён; штатный переход сохраняет сертификаты, историю и очереди. Прогноз упаковки и повтора full init — 10–15 минут.
+
 - Локальная зависимость инфраструктуры закреплена по настоящему пакету source `8b783ec` (1263 файла); сохранены точные transition locks `fafa824` и `dcbd910`. Пакет включает проверенную новую пару Translator, исправления cold TLS init и восстановления владельческого продления при перестановке X.509 extension blocks OpenSSL. История, ключи и approval не редактируются; переход выполняет обычный `deps --upgrade-from`. Основания и точный SHA приведены в `docs/operations/multiple-repositories.md`; прогноз упаковки и штатного перехода — 15–20 минут, runtime/E2E проверяется отдельно.
 
 - В полном startup Kafka запускается первой отдельной фазой того же infrastructure root project; все точные owner ACL применяются до общего PI runtime и его Translator. PMS повторно использует собственную create-only подготовку Kafka runtime/admin identity в два read-only TLS volume с непрерывной прежней renewal delivery; SQL/password и telemetry остаются прежними, несовместимый старый SQL URL API не переносится. Проверки filesystem/crypto, binding labels и порядка фаз выполняются offline; live приёмка остаётся отдельной.

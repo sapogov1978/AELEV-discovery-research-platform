@@ -1,5 +1,5 @@
 {
-  "archive_sha256": "97d421030ff422717d2f9dbe3794fc86d13b2a6bb27ba93fa884c36bd06d1810",
+  "archive_sha256": "a5f3247418eb636f8963b72acf8fcee0105542c3257066268888f9858d7bdc10",
   "archive_url": null,
   "excluded_roots": [
     ".codex",
@@ -63,7 +63,7 @@
       "text": true
     },
     "CHANGELOG.md": {
-      "sha256": "0e0d4d6abaa2f50a2c0f4e57388e50dc9751ab101f75efb65cbde77b6a000324",
+      "sha256": "1f3a9981964e6541c62fca3ac3600b4b4678be6bb9432b42ea11884f28d43ace",
       "text": true
     },
     "CONVENTIONS.md": {
@@ -4403,7 +4403,7 @@
       "text": true
     },
     "translator-service/CHANGELOG.md": {
-      "sha256": "3c816fbd9a09f3078a746f8a4c7077e6cb3764ba845886e669430e070a1ba1a7",
+      "sha256": "9d7cd7de46026400fdb891ef2d53fa8adb8f99bb402edae227550bdf4f554844",
       "text": true
     },
     "translator-service/Dockerfile": {
@@ -4419,11 +4419,11 @@
       "text": true
     },
     "translator-service/README.md": {
-      "sha256": "35d98c8dc9ca556462620d25fb16b5ee545aa4da04e550196ec5f1a207c73aed",
+      "sha256": "9d2c60b6549e9eeb5d3e9da03e9b703cbe46c26aa9e76db190dab674fc8ad8fa",
       "text": true
     },
     "translator-service/SPEC.md": {
-      "sha256": "3f405f062654c385e42f9914925a3c113f10994730dad5db5d72c0483770cf40",
+      "sha256": "6d6e72fcfc0a8ba96ff3e4e1fc6a90b02cdde0ae6e294b195393995980480178",
       "text": true
     },
     "translator-service/TASKS.md": {
@@ -4431,7 +4431,7 @@
       "text": true
     },
     "translator-service/USER_MANUAL.md": {
-      "sha256": "2834de5883e18e3649484907e4d20638e31fed35bade6c2cdd46f64cc943f25e",
+      "sha256": "c5bd634d427cbcab561c577dce46b5638e8e0712c0b08be62f902985c5ffb3a9",
       "text": true
     },
     "translator-service/alembic.ini": {
@@ -4559,7 +4559,7 @@
       "text": true
     },
     "translator-service/prepare-local.py": {
-      "sha256": "aca08df1a0cd9156f46095da73460c14f9c9e1af500ccb3e6e7ec6d621d2b217",
+      "sha256": "c4c24227ade99695eb84ac9570f4fee4249ac383a7182bea1154c0e753ea23ac",
       "text": true
     },
     "translator-service/pyproject.toml": {
@@ -5015,7 +5015,7 @@
       "text": true
     },
     "translator-service/test/test_prepare_local.py": {
-      "sha256": "cbfba9df668d70ccef27cccdca13354b3003f7baea5c864a1ae3eb97b72eade4",
+      "sha256": "f82107adc94534354227ddb54dfbaff7a1e4909edc4a2fa4198b58d51f3e4c3e",
       "text": true
     },
     "translator-service/test/test_presence.py": {
@@ -5061,6 +5061,6 @@
   },
   "repository": "sapogov1978/AELEV-platform-infrastructure",
   "schema_version": 2,
-  "source_commit": "8b783ecc4caf056d6659075b793dbd9151902af5",
+  "source_commit": "706a097add6201648b18388e0ab6a2188efc87b8",
   "version": "2.0.0-dev.20261124"
 }
