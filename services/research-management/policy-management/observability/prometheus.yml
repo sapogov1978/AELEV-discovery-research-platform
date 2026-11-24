@@ -11,7 +11,7 @@ scrape_configs:
     metrics_path: /metrics
     scheme: http
     static_configs:
-      - targets: [api:8080]
+      - targets: [policy-management-api:8080]
 remote_write:
   - url: https://localhost:4318/api/v1/write
     protobuf_message: prometheus.WriteRequest

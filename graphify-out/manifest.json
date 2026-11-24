@@ -3029,10 +3029,10 @@
     "ast_empty": true
   },
   "services/research-management/policy-management/observability/prometheus.yml": {
-    "mtime": 1793268374.0,
-    "seen": 1793569141.2197492,
-    "ast_hash": "38ac64eefb725bc4440971b3782f212f",
-    "semantic_hash": "38ac64eefb725bc4440971b3782f212f"
+    "mtime": 1795530134.3089318,
+    "seen": 1795530449.4073641,
+    "ast_hash": "d53e6a43681f2fc1923d076f0f4a9dcb",
+    "semantic_hash": ""
   },
   "services/research-management/policy-management/observability/rules.yml": {
     "mtime": 1793268374.0,
@@ -3306,10 +3306,10 @@
     "semantic_hash": "bfdb1be23b6f7f8ac9714199033fd7c3"
   },
   "services/research-management/test/test_composition.py": {
-    "mtime": 1793282598.0,
-    "seen": 1793569141.2205079,
-    "ast_hash": "f52afb8f9a0015302e06c8e10f11bd44",
-    "semantic_hash": "f52afb8f9a0015302e06c8e10f11bd44"
+    "mtime": 1795529174.0735598,
+    "seen": 1795530449.408,
+    "ast_hash": "80c55dbf7828951e299543ad7716b496",
+    "semantic_hash": ""
   },
   "tools/audit_boundary.py": {
     "mtime": 1793839679.6487353,
@@ -3366,9 +3366,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795528523.7956088,
-    "seen": 1795528643.0590699,
-    "ast_hash": "d3bb83401a96eca188402d059c7e7e13",
+    "mtime": 1795530134.3096952,
+    "seen": 1795530449.408319,
+    "ast_hash": "c897b689fff07f089464f5210aa0de2e",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -5970,9 +5970,9 @@
     "semantic_hash": ""
   },
   "services/research-management/test/README.md": {
-    "mtime": 1793490372.9565885,
-    "seen": 1793569680.4026759,
-    "ast_hash": "869bf8baacfbe90da6f10cfa4756e1a5",
+    "mtime": 1795529119.435917,
+    "seen": 1795530449.413642,
+    "ast_hash": "78a77bd3b9cd685fb1ad7dd6d832b433",
     "semantic_hash": ""
   },
   "services/research-management/test/live-cutover-20261029.md": {
@@ -7074,9 +7074,9 @@
     "semantic_hash": ""
   },
   "docs/operations/full-runtime.md": {
-    "mtime": 1795528567.8173203,
-    "seen": 1795528643.061579,
-    "ast_hash": "b883011e24c0c4fcd02dfc989b7dff33",
+    "mtime": 1795529381.9629283,
+    "seen": 1795530449.410621,
+    "ast_hash": "a401a1254762de36f0b229d56cca387f",
     "semantic_hash": ""
   },
   "dependencies/infrastructure/1.1.7.lock.json": {

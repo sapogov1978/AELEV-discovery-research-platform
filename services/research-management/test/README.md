@@ -1,6 +1,6 @@
 # Проверки композиции «Управление исследованием»
 
-Проверки используют `docker compose config` без Docker API и рабочих `.env`/secrets. Во временный каталог копируются только корневой Compose, публичные `.env.example` и канонические Compose двух владельцев.
+Проверки используют `docker compose config` без Docker API и рабочих `.env`/secrets. Во временный каталог копируются только корневой Compose, публичные `.env.example`, канонические Compose двух владельцев и явно выбранные публичные selector/overlay/preparer-зависимости PMS. Проверяются обычный directory-профиль и network-selector; полная скомпилированная модель каждой роли должна совпадать с самостоятельным owner entry. Python module/role команды дополнительно сопоставляются с текущими Dockerfile и пакетным CLI Source. Это не проверка содержимого уже собранного image или его фактических прав доступа — такую native-квалификацию выполняют отдельно.
 
 ```sh
 python3.13 -m unittest discover -s test
