@@ -1,5 +1,5 @@
 {
-  "archive_sha256": "a5f3247418eb636f8963b72acf8fcee0105542c3257066268888f9858d7bdc10",
+  "archive_sha256": "412cd2e42e732ff52a1b20eb5ee7678249c20e5b80ded684eec0bb1ce24aecf1",
   "archive_url": null,
   "excluded_roots": [
     ".codex",
@@ -63,7 +63,7 @@
       "text": true
     },
     "CHANGELOG.md": {
-      "sha256": "1f3a9981964e6541c62fca3ac3600b4b4678be6bb9432b42ea11884f28d43ace",
+      "sha256": "c986ecda5096d0827f6202a09d98d2bbae385365f4df1dc50ef6382af4d79a98",
       "text": true
     },
     "CONVENTIONS.md": {
@@ -1991,7 +1991,7 @@
       "text": true
     },
     "observability/grafana/USER_MANUAL.md": {
-      "sha256": "acc2850e6e878a36a1b6b031b9877f3fa02dbaaf5a186f406fb80e17e05e7ebe",
+      "sha256": "2d4bc6f54923abd17a229f58e298526d46cca2319e36507c8b01a40fda8e30e9",
       "text": true
     },
     "observability/grafana/architecture.mmd": {
@@ -5061,6 +5061,6 @@
   },
   "repository": "sapogov1978/AELEV-platform-infrastructure",
   "schema_version": 2,
-  "source_commit": "706a097add6201648b18388e0ab6a2188efc87b8",
+  "source_commit": "e4e8a02b60e6aa8f8e54cbb8d9e5dcc6e8c9eb60",
   "version": "2.0.0-dev.20261124"
 }

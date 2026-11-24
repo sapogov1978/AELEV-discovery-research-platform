@@ -4,10 +4,10 @@ DRP содержит прикладной код Research Management и Discover
 
 ## Первый запуск
 
-Текущая локальная приёмка отказа от SPIRE закрепляет кандидат `2.0.0-dev.20261124`, source `706a097add6201648b18388e0ab6a2188efc87b8`, ZIP SHA-256 `a5f3247418eb636f8963b72acf8fcee0105542c3257066268888f9858d7bdc10` и 1263 публичных файла. Он собран штатным `tools/build_bundle.py` из committed tree инфраструктуры и проверен обычным валидатором DRP. Это локальный пакет: `archive_url=null`, стабильный GitHub release не опубликован. Перед командами первого запуска задайте `DRP_INFRASTRUCTURE_ARCHIVE` абсолютным путём к проверенному ZIP. Прежний опубликованный lock сохранён в [истории 1.1.7](../../dependencies/infrastructure/1.1.7.lock.json); сведения о выпуске 1.1.7 ниже относятся к истории, а не к новому допуску без SPIRE.
+Текущая локальная приёмка отказа от SPIRE закрепляет кандидат `2.0.0-dev.20261124`, source `e4e8a02b60e6aa8f8e54cbb8d9e5dcc6e8c9eb60`, ZIP SHA-256 `412cd2e42e732ff52a1b20eb5ee7678249c20e5b80ded684eec0bb1ce24aecf1` и 1263 публичных файла. Он собран штатным `tools/build_bundle.py` из committed tree инфраструктуры и проверен обычным валидатором DRP. От [прежнего локального пакета `706a097`](../../dependencies/infrastructure/2.0.0-dev.20261124-706a097.lock.json) отличаются только `CHANGELOG.md` и руководство Grafana с удалённой инструкцией SPIRE; runtime-код и образы не меняются. Это локальный пакет: `archive_url=null`, стабильный GitHub release не опубликован. Перед командами первого запуска задайте `DRP_INFRASTRUCTURE_ARCHIVE` абсолютным путём к проверенному ZIP. Прежний опубликованный lock сохранён в [истории 1.1.7](../../dependencies/infrastructure/1.1.7.lock.json); сведения о выпуске 1.1.7 ниже относятся к истории, а не к новому допуску без SPIRE.
 
 ```sh
-export DRP_INFRASTRUCTURE_ARCHIVE=/absolute/owner/path/AELEV-platform-infrastructure-2.0.0-dev.20261124-r4.zip
+export DRP_INFRASTRUCTURE_ARCHIVE=/absolute/owner/path/AELEV-platform-infrastructure-2.0.0-dev.20261124-r5.zip
 ./drp plan --full-runtime
 ```
 
