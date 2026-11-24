@@ -2,6 +2,8 @@
 
 ## 2026-11-24
 
+- Реальный ограниченный Deep step остановился до claim/infer: активный TLS-volume overlay через `volumes: !override` заменял корректный egress bind устаревшим `AELEV_DSS_EGRESS_SECRET_ROOT`, указывавшим на пустой каталог. Overlay теперь предпочитает канонический `AELEV_DSS_EGRESS_CLIENT_SECRET_ROOT`, сохраняя прежний ключ и путь как fallback; основания — официальные [правила замены Compose](https://docs.docker.com/reference/compose-file/merge/#replace-value) и [вложенная интерполяция](https://docs.docker.com/reference/compose-file/interpolation/). По принятому ADR-0016 из Mermaid checker удалено требование отсутствующей SPIRE-диаграммы. Прогноз узкой правки и проверки до начала — 5 минут; фактический Compose/runtime проверяется отдельно.
+
 - Шесть владельческих примеров telemetry sender закрепляют опубликованный `ghcr.io/...observability-sender@sha256:7729a8f...`, уже допущенный `build_inputs.observability-sender-image` инфраструктуры, вместо трёх недоставляемых/устаревших локальных refs. Реальный pull/native ARM64 подтвердил Python3.13.7, SQLite3.53.4, Prometheus3.13.5 и UID10001; все шесть реальных Prometheus configs прошли его Promtool. Это локальная проверка профилей, исторические 131 проверки выпуска ей не приписываются. Переход на LTS ранее согласован владельцем; модельные артефакты и TLS не меняются. Прогноз проверки и смены refs до начала — 5–10 минут.
 
 - В существующем Prometheus config PMS target согласован с реальным именем `policy-management-api:8080`: alias `api` отсутствует в его канонической Compose-сети. Endpoint/порт, TLS remote-write, образы и набор метрик не меняются. Прогноз правки и проверки фактического scrape до начала — 2 минуты.

@@ -20,7 +20,7 @@ services:
       - *database
       - *client-volume
       - *admission
-      - {type: bind, source: "${AELEV_DSS_EGRESS_SECRET_ROOT:-./secrets/egress}", target: /run/secrets/egress, read_only: true, bind: {create_host_path: false}}
+      - {type: bind, source: "${AELEV_DSS_EGRESS_CLIENT_SECRET_ROOT:-${AELEV_DSS_EGRESS_SECRET_ROOT:-./secrets/egress}}", target: /run/secrets/egress, read_only: true, bind: {create_host_path: false}}
   deep-screening-api:
     volumes: !override
       - *database

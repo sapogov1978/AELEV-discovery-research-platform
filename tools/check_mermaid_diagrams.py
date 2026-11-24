@@ -10,7 +10,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 SERVICE_DIAGRAMS = (
-    "services/infrastructure/spire/architecture.mmd",
     "services/infrastructure/public-egress-gateway/architecture.mmd",
     "services/infrastructure/kafka/architecture.mmd",
     "services/infrastructure/translator-service/architecture.mmd",
