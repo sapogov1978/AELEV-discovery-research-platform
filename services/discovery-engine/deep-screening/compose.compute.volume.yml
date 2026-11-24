@@ -1,0 +1,17 @@
+# Existing owner delivery updates public leaves/reports; private key is preplaced.
+services:
+  deep-screening-model-module:
+    volumes: !override
+      - type: volume
+        source: deep-screening-model-tls
+        target: /run/secrets/model-module
+        read_only: true
+      - type: bind
+        source: ${AELEV_DSS_MODEL_MODULE_PROVIDER_SECRET_FILE:?set provider API secret file}
+        target: /run/secrets/provider/credential.env
+        read_only: true
+        bind: {create_host_path: false}
+volumes:
+  deep-screening-model-tls:
+    name: ${AELEV_DSS_MODEL_MODULE_TLS_VOLUME:?set own delivered TLS volume}
+    external: true

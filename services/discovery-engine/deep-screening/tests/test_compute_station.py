@@ -6,7 +6,6 @@ import importlib.util
 import json
 from pathlib import Path
 from types import ModuleType
-from typing import Any
 from unittest.mock import Mock
 
 import pytest
@@ -27,6 +26,11 @@ def station() -> ModuleType:
 def configuration(image: str, **changes: object) -> dict[str, object]:
     service: dict[str, object] = {
         "image": image,
+        "environment": {
+            "AELEV_PROVIDER_CERTIFICATE_LIFECYCLE_CONFIG": (
+                "/run/secrets/model-module/declared-settings.json"
+            )
+        },
         "volumes": [
             {
                 "target": "/run/secrets/provider/credential.env",
@@ -47,7 +51,7 @@ def test_compute_bundle_is_not_declared_by_control_compose() -> None:
     compute = (ROOT / "compose.compute.yml").read_text()
     assert "extends:" not in compute
     assert "deep-screening-model-module:" in compute
-    assert "environment:" not in compute
+    assert "AELEV_PROVIDER_CERTIFICATE_LIFECYCLE_CONFIG:" in compute
     assert "command:" not in compute
     assert "entrypoint:" not in compute
     assert "/run/secrets/provider/credential.env" in compute
@@ -168,6 +172,41 @@ def test_environment_file_must_be_regular_and_bounded(tmp_path: Path) -> None:
         module._compose("/usr/bin/docker", "unix:///run/docker.sock", missing)
 
 
+def test_named_tls_volume_is_explicit_and_read_only(tmp_path: Path) -> None:
+    module = station()
+    env = tmp_path / "station.env"
+    env.write_text("AELEV_DSS_MODEL_MODULE_TLS_VOLUME=owner_fixture_tls\n")
+    command = module._compose("/usr/bin/docker", "unix:///run/docker.sock", env)
+    assert command[-2:] == ["-f", str(ROOT / "compose.compute.volume.yml")]
+    model = configuration("registry.example/provider@sha256:" + "a" * 64)
+    model["volumes"] = {"tls": {"name": "owner_fixture_tls", "external": True}}
+    service = model["services"]["deep-screening-model-module"]
+    service["volumes"].append(
+        {
+            "type": "volume",
+            "source": "tls",
+            "target": "/run/secrets/model-module",
+            "read_only": True,
+        }
+    )
+    module._directory_inputs(model)
+    service["volumes"][-1]["read_only"] = False
+    with pytest.raises(RuntimeError, match="TLS_DIRECTORY_REQUIRED"):
+        module._directory_inputs(model)
+
+
+@pytest.mark.parametrize(
+    "value",
+    ["../foreign", "tls,other", "name\nAELEV_DSS_MODEL_MODULE_TLS_VOLUME=second"],
+)
+def test_invalid_or_ambiguous_tls_volume_is_refused(tmp_path: Path, value: str) -> None:
+    module = station()
+    env = tmp_path / "station.env"
+    env.write_text("AELEV_DSS_MODEL_MODULE_TLS_VOLUME=" + value + "\n")
+    with pytest.raises(RuntimeError, match="TLS_VOLUME_INVALID"):
+        module._compose("/usr/bin/docker", "unix:///run/docker.sock", env)
+
+
 def test_unix_and_windows_entries_expose_same_lifecycle() -> None:
     unix = (ROOT / "compute-runtime" / "bootstrap.sh").read_text()
     windows = (ROOT / "compute-runtime" / "bootstrap.ps1").read_text()
@@ -178,131 +217,94 @@ def test_unix_and_windows_entries_expose_same_lifecycle() -> None:
     assert "station.py" in windows
 
 
-def native_model(policy: str = "/operator/identity.json") -> dict[str, Any]:
-    value: dict[str, Any] = configuration(
-        "registry.example/provider@sha256:" + "a" * 64
-    )
-    service = value["services"]["deep-screening-model-module"]
-    service["volumes"] = [
-        {
-            "type": "volume",
-            "source": "compute-provider-svid",
-            "target": "/run/secrets/model-module",
-            "read_only": True,
-            "volume": {"nocopy": True},
-        },
-        {
-            "type": "bind",
-            "source": policy,
-            "target": "/run/secrets/model-module/identity.json",
-            "read_only": True,
-            "bind": {"create_host_path": False},
-        },
-        {
-            "type": "bind",
-            "source": "/operator/credential.env",
-            "target": "/run/secrets/provider/credential.env",
-            "read_only": True,
-            "bind": {"create_host_path": False},
-        },
-    ]
-    value["volumes"] = {
-        "compute-provider-svid": {"name": "fixture-svid", "external": True}
-    }
-    return value
-
-
 @pytest.mark.parametrize(
-    "damage",
+    "value",
     [
-        None,
-        "write-svid",
-        "write-policy",
-        "write-secret",
-        "create-volume",
-        "copy-volume",
-        "missing-policy",
-        "extra-mount",
+        "relative.json",
+        "/foreign/settings.json",
+        "/run/secrets/model-module/../settings.json",
     ],
 )
-def test_native_source_requires_existing_readonly_scoped_mounts(
-    monkeypatch: pytest.MonkeyPatch, damage: str | None
+def test_lifecycle_setting_is_scoped_to_the_own_tls_directory(
+    monkeypatch: pytest.MonkeyPatch, value: str
 ) -> None:
     module = station()
-    value = native_model()
-    mounts = value["services"]["deep-screening-model-module"]["volumes"]
-    if damage in {"write-svid", "write-policy", "write-secret"}:
-        mounts[{"write-svid": 0, "write-policy": 1, "write-secret": 2}[damage]][
-            "read_only"
-        ] = False
-    elif damage == "create-volume":
-        value["volumes"]["compute-provider-svid"]["external"] = False
-    elif damage == "copy-volume":
-        mounts[0]["volume"]["nocopy"] = False
-    elif damage == "missing-policy":
-        mounts.pop(1)
-    elif damage == "extra-mount":
-        mounts.append(
-            {"type": "bind", "source": "/", "target": "/host", "read_only": True}
-        )
-    monkeypatch.setattr(module, "_execute", Mock(return_value=json.dumps(value)))
-    if damage is None:
-        assert module._configuration(["docker"], True)["volumes"][
-            "compute-provider-svid"
-        ]["external"]
-    else:
-        with pytest.raises(
-            RuntimeError, match="(NATIVE_IDENTITY_MOUNTS|PROVIDER_RUNTIME)_INVALID"
-        ):
-            module._configuration(["docker"], True)
-
-
-def test_native_preflight_never_adopts_a_foreign_volume(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    module = station()
-    policy = tmp_path / "identity.json"
-    policy.write_text('{"delivery":"spire-file-v1"}')
-    value = native_model(str(policy))
-    monkeypatch.setattr(
-        module,
-        "_execute",
-        Mock(
-            return_value=json.dumps(
-                [
-                    {
-                        "Labels": {
-                            "io.aelev.owner": "unrelated-owner",
-                            "io.aelev.role": "svid",
-                        }
-                    }
-                ]
-            )
-        ),
+    model = configuration(
+        "registry.example/provider@sha256:" + "a" * 64,
+        environment={"AELEV_PROVIDER_CERTIFICATE_LIFECYCLE_CONFIG": value},
     )
-    with pytest.raises(RuntimeError, match="NATIVE_SVID_VOLUME_INVALID"):
-        module._native_inputs("/usr/bin/docker", "unix:///run/docker.sock", value)
+    monkeypatch.setattr(module, "_execute", Mock(return_value=json.dumps(model)))
+    with pytest.raises(RuntimeError, match="PROVIDER_OVERRIDE_FORBIDDEN"):
+        module._configuration(["docker"])
 
 
-def test_native_stop_does_not_require_the_lost_policy_file(
+def test_stop_does_not_require_lost_tls_inputs(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     module = station()
     env = tmp_path / "compute.env"
     env.write_text("FIXTURE=1\n")
-    value = native_model(str(tmp_path / "missing-policy.json"))
+    model = configuration("registry.example/provider@sha256:" + "a" * 64)
     calls: list[list[str]] = []
 
     def execute(arguments: list[str], *, capture: bool = False) -> str:
         calls.append(arguments)
-        return json.dumps(value) if "config" in arguments else ""
+        return json.dumps(model) if "config" in arguments else ""
 
     monkeypatch.setattr(module, "_docker", Mock(return_value="/usr/bin/docker"))
     monkeypatch.setattr(
         module, "_local_engine", Mock(return_value=({}, "unix:///run/docker.sock"))
     )
     monkeypatch.setattr(module, "_execute", execute)
-    module.run("stop", env, 10, True)
+    module.run("stop", env, 10)
     assert calls[-1][-3:] == ["stop", "--timeout", "10"]
     assert all("up" not in call and "inspect" not in call for call in calls)
-    assert all(str(module.NATIVE_COMPOSE) in call for call in calls)
+
+
+@pytest.mark.parametrize("action", ["doctor", "prepare", "start"])
+def test_local_image_id_requires_explicit_opt_in_and_never_pulls(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, action: str
+) -> None:
+    module = station()
+    image = "sha256:" + "b" * 64
+    model = configuration(image)
+    calls: list[list[str]] = []
+    inspected = {
+        "Id": image,
+        "Os": "linux",
+        "Architecture": "arm64",
+        "Config": {
+            "Labels": {
+                "io.aelev.owner": "deep-screening",
+                "io.aelev.deep-screening.compute-contract": "opaque-provider-v1",
+            }
+        },
+    }
+
+    def execute(arguments: list[str], *, capture: bool = False) -> str:
+        calls.append(arguments)
+        if "config" in arguments:
+            return json.dumps(model)
+        if "inspect" in arguments:
+            return json.dumps([inspected])
+        return ""
+
+    env = tmp_path / "compute.env"
+    env.write_text("FIXTURE=1\n")
+    monkeypatch.setattr(module, "_execute", execute)
+    monkeypatch.setattr(module, "_docker", Mock(return_value="/usr/bin/docker"))
+    monkeypatch.setattr(
+        module,
+        "_local_engine",
+        Mock(return_value=({"Architecture": "aarch64"}, "unix:///run/docker.sock")),
+    )
+    monkeypatch.setattr(module, "_directory_inputs", Mock())
+    with pytest.raises(RuntimeError, match="PINNED_IMAGE_REQUIRED"):
+        module._configuration(["docker"])
+    module.run(action, env, 10, allow_local_image_ids=True)
+    assert all("pull" not in call for call in calls)
+    if action == "start":
+        assert calls[-1][calls[-1].index("up") + 1 :][:2] == ["--pull", "never"]
+    inspected["Id"] = "sha256:" + "c" * 64
+    with pytest.raises(RuntimeError, match="LOCAL_IMAGE_INVALID"):
+        module.run(action, env, 10, allow_local_image_ids=True)

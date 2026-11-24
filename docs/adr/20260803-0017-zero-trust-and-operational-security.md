@@ -2,7 +2,7 @@
 
 > **Происхождение standalone-редакции.** Источник: `docs/adr/20260803-0017-zero-trust-and-operational-security.md`; SHA-256: `7ce22f60ffa788dcb1fb9538609e2141d90fa51bc16aeb8d175acfbddff99359`; основание включения: прямая ссылка из поставки. Сохранены номер, статус, история замены и применимые решения; область решения адаптирована к самостоятельному продукту.
 
-- **Статус:** Частично заменён [ADR-0091](20261008-0091-service-owned-kafka-topics.md) только в части владения созданием Kafka topic: издатель владеет декларацией и отдельной задачей развёртывания, а запрет `Create`/`Alter`/`Delete` для рабочего процесса и остальные требования этого ADR действуют
+- **Статус:** Частично заменён [ADR-0091](20261008-0091-service-owned-kafka-topics.md) только в части владения созданием Kafka topic: издатель владеет декларацией и отдельной задачей развёртывания, а запрет `Create`/`Alter`/`Delete` для рабочего процесса и остальные требования этого ADR действуют; частично заменён [DRP-ADR-0016](20261124-0016-owner-managed-mtls-without-spire.md) в обязательности SPIRE/SVID/Workload API; mTLS и владельческое сопровождение сертификатов сохраняются
 - **Дата:** 2026-08-03
 - **Основание:** A5, A7, A8, A10, A12–A16
 - **Заменяет:** —
@@ -118,4 +118,4 @@ Security-relevant действие создаёт bounded structured record с a
 - [ADR-0005](20260727-0005-event-contract-governance.md)
 - [ADR-0091](20261008-0091-service-owned-kafka-topics.md)
 - [ADR-0114](20261012-0114-infrastructure-public-egress-gateway.md)
-- [ADR-0154](20261020-0154-spire-workload-identity-provider.md)
+- [ADR-0154](obsolete/20261020-0154-spire-workload-identity-provider.md)

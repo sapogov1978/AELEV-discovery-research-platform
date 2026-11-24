@@ -29,6 +29,13 @@ _REPAIRS: dict[str, tuple[tuple[str, str, str], ...]] = {
 
 
 def reset_unfinished(connection: Connection, role: str) -> bool:
+    if (
+        role == "triage"
+        and connection.execute(
+            text("SELECT EXISTS(SELECT 1 FROM frontier_batch WHERE state='RUNNING')")
+        ).scalar_one()
+    ):
+        return False
     if role == "durable-delivery":
         from aelev_delivery.processes import reset_unfinished as reset_delivery
 

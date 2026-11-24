@@ -3,6 +3,8 @@ name: ${AELEV_ASC_COMPUTE_PROJECT:?set compute provider project}
 services:
   advance-screening-compute-provider:
     image: ${AELEV_ASC_COMPUTE_IMAGE:?set exact admitted provider image by digest}
+    environment:
+      AELEV_PROVIDER_CERTIFICATE_LIFECYCLE_CONFIG: ${AELEV_ASC_COMPUTE_CERTIFICATE_LIFECYCLE_CONFIG:?set explicit absolute container lifecycle settings path}
     ports:
       - "${AELEV_ASC_COMPUTE_BIND_ADDRESS:-0.0.0.0}:${AELEV_ASC_COMPUTE_PUBLIC_PORT:-18485}:18485"
     volumes:

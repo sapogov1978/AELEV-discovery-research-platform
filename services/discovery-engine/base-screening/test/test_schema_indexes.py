@@ -46,6 +46,7 @@ def test_active_migration_history_contains_only_current_service_schema() -> None
         "20261017_0076_outbox_request_headers.py",
         "20261018_0077_skip_recheck_index_order.py",
         "20261112_0078_delivery_cancellation_audit.py",
+        "20261124_0079_audited_frontier_batch.py",
     ]
     assert not any(
         token in name

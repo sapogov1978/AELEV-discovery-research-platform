@@ -1,5 +1,7 @@
 # Base Screening
 
+Чистая декларация `python -m base_screening.kafka_permissions --principal 'User:EXACT_SUBJECT_DN' --topic-admin-principal 'User:EXACT_ADMIN_SUBJECT_DN' [--consumer-group EXACT_GROUP]` печатает только native `kafka-acls.sh` arguments. Группа использует `AELEV_BSS_KAFKA_GROUP_ID` с обычным fallback; исполняет декларацию отдельно оператор Kafka, без выдачи cluster-admin приложению.
+
 Базовый отсев получает домены Zone Ingestion, ограниченно читает публичную страницу и отсеивает доказанно неподходящие сайты. Остальной материал передаётся дальше через Kafka.
 
 Общий собственный outbox содержит также запросы локализации политики. Resolver Base проверяет контракт, версию и происхождение `PolicyLocalizationRequestedV3/V4` и оставляет их обычной публикации Kafka без адресного Discovery-архива. Import ledger учитывает эти записи, поэтому они не блокируют импорт команд для Advance. Неизвестные маршруты блокируют весь пакет без изменения исходных событий; API и delivery worker используют один resolver.
@@ -28,6 +30,18 @@ docker compose up -d
 Новая standalone-установка по умолчанию использует `AELEV_BSS_COMPOSE_PROJECT=drp-base-screening` и `AELEV_BSS_EXISTING_VOLUMES_EXTERNAL=false`; прежние тома не подключаются без отдельной подтверждённой миграции.
 
 Обработка сайтов первоначально выключена и включается оператором отдельно. Приём входов, профили и обновление — в [руководстве](USER_MANUAL.md). Общий запуск — в [Discovery Engine](../README.md#запуск).
+
+Для ограниченного исследования начальной очереди оставьте `triage` в `PAUSED` без действующих аренд. Из каталога сервиса выполните один владельческий batch:
+
+Читающая проверка без сетевых клиентов и обработки: `docker compose run --rm --no-deps --entrypoint python base-screening-triage-worker -m base_screening.batch --check-only`. Она не меняет прежний `RUNNING`: небезопасное состояние возвращает ненулевой код.
+
+```sh
+docker compose run --rm --no-deps --entrypoint python base-screening-triage-worker \
+  -m base_screening.batch --request-id UUID --seed UUID --limit 10 \
+  --actor OPERATOR --rationale 'Bounded initial cohort'
+```
+
+Оба UUID задаются явно и сохраняются до первого сетевого чтения. Выбирается не более десяти случайно упорядоченных допустимых `DISCOVERED` записей; seed, размер доступной очереди и точные IDs записываются в собственный аудит. Повтор того же request ID возвращает сохранённое состояние без обработки; иной payload с тем же ID отвергается. Выбранная запись повторно проходит обычную проверку происхождения, делегации, снимка, политики, локализации, robots и сетевых ограничений. Утратившая допустимость запись пропускается без замены. Повторные проверки и чужие записи не обрабатываются; результат batch не утверждает положительное решение или успешность следующей стадии. Дальнейший Kafka-каскад и решение Advance остаются штатными.
 
 Собственный topic provisioner проверяет topic команд следующей стадии и три общих topics устойчивой доставки. Отсутствующие создаются с закреплёнными параметрами; несовместимые существующие настройки блокируют запуск без автоматической переделки.
 

@@ -9,7 +9,6 @@ gRPC не используется для межсервисных доменн�
 Допустимы только:
 
 - доступ сервиса к собственному хранилищу;
-- стандартные технические SPIRE Server/Agent и SPIFFE Workload API по [ADR-0154](../adr/20261020-0154-spire-workload-identity-provider.md) и [контракту удостоверений](workload-identity.md), без доменных команд, каталога приложений и доступа потребителя к административному API;
 - ограниченный HTTPS/mTLS-вызов технического `/v1/fetch` независимого [Public Egress Gateway](https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/54a941c4821889ac67e499d5497e5dbde819878e/public-egress-gateway/SPEC.md) по [ADR-0114](../adr/20261012-0114-infrastructure-public-egress-gateway.md): публичное внешнее назначение, индивидуальное разрешение и поток байтов, без доменного решения, чужого канонического хранилища или замены Kafka RPC;
 - техническая HTTPS-инъекция описаний UI и состояния по [ADR-0101](../adr/20261009-0101-provider-injected-platform-ui.md), ограниченные браузерные сообщения оформления и индикатора по [ADR-0102](../adr/20261009-0102-owner-controlled-shared-refresh-indicator.md) и [контракту оболочки](platform-ui-injection.md), без доменных данных и команд;
 - взаимодействие Execution Brain с внешней внешний площадкой;

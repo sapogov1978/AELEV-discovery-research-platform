@@ -13,9 +13,9 @@ from typing import Any, cast
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPOSE = ROOT / "deployment" / "compose.compute.yml"
-NATIVE_COMPOSE = ROOT / "deployment" / "compose.compute.spire.yml"
 SERVICE = "advance-screening-compute-provider"
 PINNED_IMAGE = re.compile(r"^[^\s@]+@sha256:[0-9a-f]{64}$")
+LOCAL_IMAGE_ID = re.compile(r"^sha256:[0-9a-f]{64}$")
 
 
 def object_value(value: object, code: str) -> dict[str, Any]:
@@ -82,9 +82,7 @@ def local_engine(executable: str) -> tuple[dict[str, Any], str]:
     return info, cast(str, endpoint)
 
 
-def command(
-    executable: str, endpoint: str, env_file: Path, native_svid_volume: bool = False
-) -> list[str]:
+def command(executable: str, endpoint: str, env_file: Path) -> list[str]:
     if (
         not env_file.is_file()
         or env_file.is_symlink()
@@ -101,13 +99,22 @@ def command(
         "-f",
         str(COMPOSE),
     ]
-    if native_svid_volume:
-        result += ["-f", str(NATIVE_COMPOSE)]
+    declared = [
+        line.partition("=")[2].strip().strip("\"'")
+        for line in env_file.read_text().splitlines()
+        if line.startswith("AELEV_ASC_COMPUTE_TLS_VOLUME=")
+    ]
+    if len(declared) > 1:
+        raise RuntimeError("ASC_COMPUTE_TLS_VOLUME_INVALID")
+    if declared and declared[0]:
+        if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", declared[0]) is None:
+            raise RuntimeError("ASC_COMPUTE_TLS_VOLUME_INVALID")
+        result.extend(("-f", str(COMPOSE.with_name("compose.compute.volume.yml"))))
     return result
 
 
 def configuration(
-    compose: list[str], native_svid_volume: bool = False
+    compose: list[str], *, allow_local_image_ids: bool = False
 ) -> dict[str, Any]:
     raw = object_value(
         json.loads(execute(compose + ["config", "--format", "json"], capture=True)),
@@ -117,11 +124,27 @@ def configuration(
     if set(services) != {SERVICE}:
         raise RuntimeError("ASC_COMPUTE_CONFIGURATION_INVALID")
     service = object_value(services[SERVICE], "ASC_COMPUTE_CONFIGURATION_INVALID")
-    if not PINNED_IMAGE.fullmatch(str(service.get("image", ""))):
+    image = str(service.get("image", ""))
+    if not PINNED_IMAGE.fullmatch(image) and not (
+        allow_local_image_ids and LOCAL_IMAGE_ID.fullmatch(image)
+    ):
         raise RuntimeError("ASC_COMPUTE_PINNED_IMAGE_REQUIRED")
     if any(
-        service.get(field) not in (None, [], {})
-        for field in ("environment", "command", "entrypoint")
+        service.get(field) not in (None, [], {}) for field in ("command", "entrypoint")
+    ):
+        raise RuntimeError("ASC_COMPUTE_PROVIDER_OVERRIDE_FORBIDDEN")
+    environment = object_value(
+        service.get("environment"), "ASC_COMPUTE_PROVIDER_OVERRIDE_FORBIDDEN"
+    )
+    if set(environment) != {"AELEV_PROVIDER_CERTIFICATE_LIFECYCLE_CONFIG"}:
+        raise RuntimeError("ASC_COMPUTE_PROVIDER_OVERRIDE_FORBIDDEN")
+    declared = environment["AELEV_PROVIDER_CERTIFICATE_LIFECYCLE_CONFIG"]
+    if (
+        not isinstance(declared, str)
+        or not Path(declared).is_absolute()
+        or ".." in Path(declared).parts
+        or not Path(declared).is_relative_to("/run/secrets/compute-provider")
+        or Path(declared) == Path("/run/secrets/compute-provider")
     ):
         raise RuntimeError("ASC_COMPUTE_PROVIDER_OVERRIDE_FORBIDDEN")
     labels = object_value(service.get("labels"), "ASC_COMPUTE_CONFIGURATION_INVALID")
@@ -146,86 +169,7 @@ def configuration(
         for item in volumes
     ) or set(networks) != {"provider-egress"}:
         raise RuntimeError("ASC_COMPUTE_PROVIDER_RUNTIME_INVALID")
-    if native_svid_volume:
-        native_configuration(raw, service, "/run/secrets/compute-provider")
     return raw
-
-
-def native_configuration(
-    model: dict[str, Any], service: dict[str, Any], target: str
-) -> None:
-    mounts = [
-        object_value(item, "ASC_COMPUTE_NATIVE_IDENTITY_MOUNTS_INVALID")
-        for item in list_value(
-            service["volumes"], "ASC_COMPUTE_NATIVE_IDENTITY_MOUNTS_INVALID"
-        )
-    ]
-    mapped = {item.get("target"): item for item in mounts}
-    root = mapped.get(target, {})
-    policy = mapped.get(target + "/identity.json", {})
-    secret = mapped.get("/run/secrets/provider/credential.env", {})
-    volume = model.get("volumes", {}).get("compute-provider-svid", {})
-    if (
-        len(mounts) != 3
-        or set(mapped)
-        != {target, target + "/identity.json", "/run/secrets/provider/credential.env"}
-        or any(item.get("read_only") is not True for item in mapped.values())
-        or root.get("type") != "volume"
-        or root.get("source") != "compute-provider-svid"
-        or root.get("volume", {}).get("nocopy") is not True
-        or root.get("bind")
-        or volume.get("external") is not True
-        or not re.fullmatch(
-            r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", str(volume.get("name", ""))
-        )
-        or any(
-            item.get("type") != "bind"
-            or item.get("bind", {}).get("create_host_path") is not False
-            or not item.get("source")
-            for item in (policy, secret)
-        )
-    ):
-        raise RuntimeError("ASC_COMPUTE_NATIVE_IDENTITY_MOUNTS_INVALID")
-
-
-def native_inputs(executable: str, endpoint: str, model: dict[str, Any]) -> None:
-    service = model["services"][SERVICE]
-    policy = next(
-        item for item in service["volumes"] if item["target"].endswith("/identity.json")
-    )
-    path = Path(policy["source"])
-    if not path.is_file() or any(p.is_symlink() for p in (path, *path.parents)):
-        raise RuntimeError("ASC_COMPUTE_NATIVE_IDENTITY_POLICY_INVALID")
-    with path.open("rb") as stream:
-        raw = stream.read(16385)
-    if not 0 < len(raw) <= 16384:
-        raise RuntimeError("ASC_COMPUTE_NATIVE_IDENTITY_POLICY_INVALID")
-    value = object_value(json.loads(raw), "ASC_COMPUTE_NATIVE_IDENTITY_POLICY_INVALID")
-    if value.get("delivery") != "spire-file-v1":
-        raise RuntimeError("ASC_COMPUTE_NATIVE_IDENTITY_POLICY_INVALID")
-    name = model["volumes"]["compute-provider-svid"]["name"]
-    rows = [
-        object_value(item, "ASC_COMPUTE_NATIVE_SVID_VOLUME_INVALID")
-        for item in list_value(
-            json.loads(
-                execute(
-                    [executable, "--host", endpoint, "volume", "inspect", name],
-                    capture=True,
-                )
-            ),
-            "ASC_COMPUTE_NATIVE_SVID_VOLUME_INVALID",
-        )
-    ]
-    if len(rows) != 1:
-        raise RuntimeError("ASC_COMPUTE_NATIVE_SVID_VOLUME_INVALID")
-    labels = object_value(
-        rows[0].get("Labels") or {}, "ASC_COMPUTE_NATIVE_SVID_VOLUME_INVALID"
-    )
-    if (
-        labels.get("io.aelev.owner") != "infrastructure-spire"
-        or labels.get("io.aelev.role") != "svid"
-    ):
-        raise RuntimeError("ASC_COMPUTE_NATIVE_SVID_VOLUME_INVALID")
 
 
 def directory_inputs(model: dict[str, Any]) -> None:
@@ -244,26 +188,79 @@ def directory_inputs(model: dict[str, Any]) -> None:
         dict[str, Any](),
     )
     path = Path(root.get("source", ""))
+    if root.get("type") == "volume" and root.get("read_only") is True:
+        volumes = object_value(model.get("volumes"), "ASC_COMPUTE_TLS_VOLUME_INVALID")
+        declaration = object_value(
+            volumes.get(str(root.get("source"))), "ASC_COMPUTE_TLS_VOLUME_INVALID"
+        )
+        if declaration.get("external") is True and re.fullmatch(
+            r"[A-Za-z0-9][A-Za-z0-9_.-]*", str(declaration.get("name", ""))
+        ):
+            return
+        raise RuntimeError("ASC_COMPUTE_TLS_VOLUME_INVALID")
     if root.get("type") != "bind" or not path.is_dir() or path.is_symlink():
         raise RuntimeError("ASC_COMPUTE_TLS_DIRECTORY_REQUIRED")
 
 
+def local_image(executable: str, endpoint: str, image: str, architecture: str) -> None:
+    rows = list_value(
+        json.loads(
+            execute(
+                [executable, "--host", endpoint, "image", "inspect", image],
+                capture=True,
+            )
+        ),
+        "ASC_COMPUTE_LOCAL_IMAGE_INVALID",
+    )
+    if len(rows) != 1:
+        raise RuntimeError("ASC_COMPUTE_LOCAL_IMAGE_INVALID")
+    row = object_value(rows[0], "ASC_COMPUTE_LOCAL_IMAGE_INVALID")
+    config = object_value(row.get("Config"), "ASC_COMPUTE_LOCAL_IMAGE_INVALID")
+    labels = object_value(config.get("Labels"), "ASC_COMPUTE_LOCAL_IMAGE_INVALID")
+    expected_arch = {"aarch64": "arm64", "x86_64": "amd64"}.get(
+        architecture, architecture
+    )
+    if (
+        row.get("Id") != image
+        or row.get("Os") != "linux"
+        or row.get("Architecture") != expected_arch
+        or labels.get("io.aelev.owner") != "advance-screening"
+        or labels.get("io.aelev.advance-screening.compute-contract")
+        != "opaque-provider-v1"
+    ):
+        raise RuntimeError("ASC_COMPUTE_LOCAL_IMAGE_INVALID")
+
+
 def run(
-    action: str, env_file: Path, timeout: int, native_svid_volume: bool = False
+    action: str, env_file: Path, timeout: int, *, allow_local_image_ids: bool = False
 ) -> None:
     executable = docker()
     info, endpoint = local_engine(executable)
-    compose = command(executable, endpoint, env_file, native_svid_volume)
+    compose = command(executable, endpoint, env_file)
     execute(compose + ["version"], capture=True)
-    value = configuration(compose, native_svid_volume)
-    if native_svid_volume and action in {"doctor", "prepare", "start"}:
-        native_inputs(executable, endpoint, value)
-    elif action in {"doctor", "prepare", "start"}:
+    value = configuration(compose, allow_local_image_ids=allow_local_image_ids)
+    image = str(value["services"][SERVICE]["image"])
+    is_local = LOCAL_IMAGE_ID.fullmatch(image) is not None
+    if action in {"doctor", "prepare", "start"}:
         directory_inputs(value)
-    if action == "prepare":
+        if is_local:
+            local_image(executable, endpoint, image, str(info.get("Architecture", "")))
+    if action == "prepare" and not is_local:
         execute(compose + ["pull"])
+    elif action == "prepare":
+        pass  # Existing exact local image verified above; never pull an alias.
     elif action == "start":
-        execute(compose + ["up", "--detach", "--wait", "--wait-timeout", str(timeout)])
+        execute(
+            compose
+            + [
+                "up",
+                *(["--pull", "never"] if is_local else []),
+                "--detach",
+                "--wait",
+                "--wait-timeout",
+                str(timeout),
+            ]
+        )
     elif action == "status":
         execute(compose + ["ps"])
     elif action == "stop":
@@ -278,7 +275,10 @@ def run(
                 "architecture": info.get("Architecture"),
                 "services": sorted(value["services"]),
                 "started": action == "start",
-                "native_svid_volume": native_svid_volume,
+                "image_reference": image,
+                "image_reference_kind": "LOCAL_DOCKER_IMAGE_ID"
+                if is_local
+                else "REGISTRY_MANIFEST_DIGEST",
             },
             sort_keys=True,
         )
@@ -292,7 +292,7 @@ def main() -> None:
     )
     parser.add_argument("--env-file", type=Path, required=True)
     parser.add_argument("--timeout", type=int, default=900)
-    parser.add_argument("--native-svid-volume", action="store_true")
+    parser.add_argument("--allow-local-image-ids", action="store_true")
     arguments = parser.parse_args()
     if not 1 <= arguments.timeout <= 1800:
         raise SystemExit("ASC_COMPUTE_TIMEOUT_INVALID")
@@ -301,7 +301,7 @@ def main() -> None:
             arguments.action,
             arguments.env_file,
             arguments.timeout,
-            arguments.native_svid_volume,
+            allow_local_image_ids=arguments.allow_local_image_ids,
         )
     except (
         json.JSONDecodeError,

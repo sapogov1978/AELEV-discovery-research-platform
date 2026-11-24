@@ -1,5 +1,15 @@
 # Нормативная спецификация Deep Screening
 
+`deep_screening.kafka_permissions` объявляет literal Read/Describe восьми реальных входов intake (Advance и обе версии Scope) и Read действующей consumer group. Write/Describe ограничен шестью выходными v2/v3/v4 package/revocation topics; только отдельный topic-admin получает их Create/Describe/DescribeConfigs. Cluster IdempotentWrite соответствует существующему producer. Wildcard, Alter/Delete, cluster-admin и создание чужих входов отсутствуют; декларация не исполняет Kafka-команды.
+
+Опциональные external TLS volumes сохраняют прежние container paths, key `0600`, immutable пятичленную identity-policy и явные lifecycle settings; opaque provider и собственные API/worker получают только read-only mount. Client overlay заменяет лишь model-client TLS mount, оставляет database, admission, identity CA и egress прежними. Первичное private preplacement не является renewal: последующие public leaf/CA/report доставляются существующей generic delivery из отдельного operator approval. Partial/mismatched inputs не дают готовности и не исправляются chmod private материала в world-readable.
+
+## Точный автоматический single step
+
+`deep_screening.single_step` требует явные request UUID, target job ID, actor и rationale; общий worker остаётся `PAUSED`. В собственном `deep_single_step` сохраняется привязка запроса до model status, чтения источников и infer. Допускается только активный вход `ADVANCE_SCREENING` без `override_previous_stages` и без operator guidance; все обычные ограничения eligible queue и неизвестной compute submission сохраняются. Фильтр точного job применяется до FIFO/LIMIT. Наличие активного шага блокирует обычный worker и `RESUME`. Штатные research, admission, evidence verification и commit результата не меняются.
+
+Повтор request UUID возвращает ранее сохранённое состояние и не повторяет внешнюю отправку; иной payload с тем же UUID отвергается. `COMPLETED` подтверждает обычное автоматическое завершение, в том числе `UNSUITABLE`; `genuine_positive_candidate` допустим только при `COMPLETED`, решении `SUITABLE`, selection/enrichment `MODEL` и завершённом enrichment. Это ещё не пользовательское подтверждение. Для цели из нескольких результатов считаются уникальные автоматические job IDs после индивидуального подтверждения пользователем их фактических документов, digest и выводов. Ручной `OPERATOR` verdict и количество кандидатов никогда не увеличивают этот счётчик.
+
 Физическое размещение в группе Discovery Engine не создаёт общего владельца данных или модели. Исполняемая композиция содержит самостоятельный устойчивый конвейер `deep-screening`; его данные, схема, лимиты и экспертные решения не наследуются ни от прежнего эксперимента, ни от соседей. Предметную границу определяют ADR-0158, ADR-0168, ADR-0172 и [ADR-0177](../../../docs/adr/20261029-0177-exact-research-target-and-logical-source-candidate.md).
 
 ## Предмет и поток
@@ -62,7 +72,7 @@ API предоставляет согласованные снимки `/overvie
 
 ## Эксплуатационный механизм и UI
 
-Station принимает явный `--native-svid-volume` для существующего публичного compute SVID volume и отдельной read-only identity-policy. Provider overlay не меняет образ, команду или окружение; core overlay подключает control identity только API и worker с сохранением остальных mounts. Consumer/outbox не получают эти keys. Подготовка не запускает runtime, `stop`/`status` доступны без сохранившегося policy-файла, а все действия сохраняют Process Control и внешние тома.
+Station использует существующий минимальный read-only каталог PEM своего владельца; параметры, image, ресурсы и самостоятельный egress остаются явными. Разрешена только переменная `AELEV_PROVIDER_CERTIFICATE_LIFECYCLE_CONFIG` с абсолютным путём внутри этого каталога; другие environment overrides, command и entrypoint запрещены. Подготовка не запускает runtime, а stop/status не требуют сохранившихся конечных файлов и не меняют Process Control.
 
 Поставка владеет PostgreSQL и миграциями, Kafka consumer/outbox, worker, API, UI, status publisher, telemetry sender и отдельным вычислительным Compose. Совпадение механизма с Advance Screening не разрешает общий backend, таблицы, тома, credentials, модельный адаптер или человеческий корпус. Status publisher знает только свой module UUID, Platform UI endpoints и приватные API/UI-пробы; по ADR-0161 он публикует максимальный `navigation_order`, поэтому кнопка «Глубокий скрининг» идёт последней без списка соседних сервисов.
 
@@ -72,7 +82,7 @@ UI показывает шесть карточек текущей очеред�
 
 ## Ворота предметной обработки
 
-HTTPS-соединитель следует [общему контракту identity](../../../docs/api/model-compute.md#состояние), как Advance: отдельные control/compute identities, неизменяемая владельческая политика и проверка свежей `spire-file-v1` доставки перед каждым запросом. Точный URI SAN сервера проверяется до отправки HTTP; ротация leaf/CA обновляет SSL-контекст без рестарта. Отсутствующий, отозванный или повреждённый SVID закрыто блокирует вызов; missing secret root видна как `DSS_MODEL_CREDENTIALS_UNAVAILABLE`, а не исключение инициализации API. Явный PEM ограничен local/test и не включается автоматически. Client root не содержит API-ключа black-box провайдера.
+HTTPS к непрозрачному провайдеру использует существующий `pem-files-v1` по [ADR-0016](../../../docs/adr/20261124-0016-owner-managed-mtls-without-spire.md): неизменяемую пятичленную identity-policy, отдельные клиентскую и серверную identities, проверку CA, hostname, назначения, пары ключ/leaf и точного URI SAN до HTTP. Перед каждым соединением проверяются действующие PEM и явно объявленная квитанция автоматического сопровождения; обновление leaf/CA перечитывается без рестарта. Отсутствующая, отрицательная, чужая или устаревшая квитанция закрыто блокирует вызов, включая production. Client root не содержит API-ключа провайдера.
 
 Owner-local `compute_admission` проверяет отдельную read-only запись по `AELEV_DSS_COMPUTE_ADMISSION_DIGEST`, точным `AELEV_DSS_COMPUTE_IMAGE_DIGEST` и descriptor/release digest соединителя. Запись содержит решение владельца, срок действия, digests отчётов release/quality/deployment и `scope.instruction_digests`. Текущий digest исследовательской инструкции обязан входить в эту область. Технический `READY` без подходящей записи преобразуется в функциональный `BLOCKED` с точным admission-кодом; это проверяется до `Repository.claim`. Inference повторно проверяет digest переданной инструкции до POST. Сам provider не выдаёт admission, а поля identity/digest допуска доступны в owner-local model status. API и worker получают каталог записи read-only, независимо от секретов black-box реализации.
 

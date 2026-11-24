@@ -5,7 +5,6 @@ from __future__ import annotations
 import hashlib
 import ipaddress
 import json
-import re
 import ssl
 import threading
 from collections.abc import Iterator
@@ -26,6 +25,7 @@ from advance_screening.compute_provider import ProviderClient, ProviderFailure
 
 CLIENT = "spiffe://local.aelev/advance-screening/control/fixture"
 SERVER = "spiffe://local.aelev/advance-screening/compute/fixture"
+OWNER = "advance-screening"
 
 
 @dataclass(frozen=True)
@@ -47,7 +47,7 @@ def authority() -> Authority:
         .public_key(key.public_key())
         .serial_number(x509.random_serial_number())
         .not_valid_before(now - timedelta(minutes=1))
-        .not_valid_after(now + timedelta(hours=1))
+        .not_valid_after(now + timedelta(days=365))
         .add_extension(x509.BasicConstraints(ca=True, path_length=0), critical=True)
         .add_extension(
             x509.SubjectKeyIdentifier.from_public_key(key.public_key()), critical=False
@@ -97,7 +97,7 @@ def leaf(
         .public_key(key.public_key())
         .serial_number(x509.random_serial_number())
         .not_valid_before(now - timedelta(seconds=30))
-        .not_valid_after(now + timedelta(minutes=5))
+        .not_valid_after(now + timedelta(days=90))
         .add_extension(x509.BasicConstraints(ca=False, path_length=None), critical=True)
         .add_extension(
             x509.SubjectKeyIdentifier.from_public_key(key.public_key()), critical=False
@@ -143,28 +143,46 @@ def leaf(
 
 def delivery(root: Path, ca: Authority, *, server_only: bool = False) -> None:
     certificate, private, leaf_value = leaf(ca, [CLIENT], server=server_only)
-    trust = ca.certificate.public_bytes(serialization.Encoding.PEM)
-    tls = private + certificate
-    generation = hashlib.sha256(tls + trust).hexdigest()
-    directory = root / "generations" / generation
-    directory.mkdir(parents=True, mode=0o700)
-    (directory / "tls.pem").write_bytes(tls)
-    (directory / "tls.pem").chmod(0o600)
-    (directory / "bundle.pem").write_bytes(trust)
-    current = {
-        "owner": "spire-svid-delivery",
-        "schema_version": 1,
-        "state": "READY",
-        "environment": "local",
-        "spiffe_id": CLIENT,
-        "generation": generation,
-        "updated_at": datetime.now(UTC).isoformat(),
-        "expires_at": leaf_value.not_valid_after_utc.isoformat(),
-        "serial": str(leaf_value.serial_number),
-        "tls_sha256": hashlib.sha256(tls).hexdigest(),
-        "bundle_sha256": hashlib.sha256(trust).hexdigest(),
-    }
-    (root / "current.json").write_text(json.dumps(current))
+    root.mkdir(parents=True, exist_ok=True, mode=0o700)
+    (root / "client.crt").write_bytes(certificate)
+    (root / "client.key").write_bytes(private)
+    (root / "client.key").chmod(0o600)
+    (root / "ca.crt").write_bytes(
+        ca.certificate.public_bytes(serialization.Encoding.PEM)
+    )
+    (root / "settings.json").write_text(
+        json.dumps(
+            {
+                "consumer_owner": OWNER,
+                "report": str(root / "report.json"),
+                "certificates": {"client": str(root / "client.crt")},
+            }
+        )
+    )
+    (root / "report.json").write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "owner": "telemetry-certificate-renewal",
+                "consumer_owner": OWNER,
+                "renewal_healthy": True,
+                "ready": True,
+                "checked_at": datetime.now(UTC).timestamp(),
+                "last_success_at": datetime.now(UTC).timestamp(),
+                "certificates": [
+                    {
+                        "id": "client",
+                        "healthy": True,
+                        "certificate_sha256": hashlib.sha256(certificate).hexdigest(),
+                        "certificate_expires_at": (
+                            leaf_value.not_valid_after_utc.timestamp()
+                        ),
+                        "ca_expires_at": ca.certificate.not_valid_after_utc.timestamp(),
+                    }
+                ],
+            }
+        )
+    )
 
 
 def server_context(root: Path, ca: Authority, uris: list[str]) -> ssl.SSLContext:
@@ -240,7 +258,7 @@ def tls_runtime(
             {
                 "schema_version": 1,
                 "environment": "local",
-                "delivery": "spire-file-v1",
+                "delivery": "pem-files-v1",
                 "client_spiffe_id": CLIENT,
                 "server_spiffe_id": SERVER,
             }
@@ -255,6 +273,10 @@ def tls_runtime(
     )
     monkeypatch.setenv("AELEV_ASC_COMPUTE_CLIENT_SECRET_ROOT", str(root))
     monkeypatch.setenv("AELEV_ASC_ENVIRONMENT", "local")
+    monkeypatch.setenv(
+        "AELEV_ASC_COMPUTE_CLIENT_CERTIFICATE_LIFECYCLE_CONFIG",
+        str(root / "settings.json"),
+    )
     client = TransportClient("sha256:" + "a" * 64)
     try:
         yield client, server, root, ca
@@ -287,15 +309,14 @@ def test_ca_trusted_wrong_peer_receives_zero_http_bytes(
 @pytest.mark.parametrize(
     "changed",
     [
-        {"state": "UNAVAILABLE"},
+        {"ready": False},
+        {"renewal_healthy": False},
         {"schema_version": True},
-        {"environment": "test"},
-        {"spiffe_id": CLIENT + "-other"},
-        {"generation": "../other"},
-        {"serial": "0"},
-        {"tls_sha256": "0" * 64},
-        {"updated_at": (datetime.now(UTC) - timedelta(minutes=1)).isoformat()},
-        {"updated_at": (datetime.now(UTC) + timedelta(minutes=5)).isoformat()},
+        {"consumer_owner": "foreign-owner"},
+        {"certificates": []},
+        {"checked_at": datetime.now(UTC).timestamp() - 181},
+        {"checked_at": datetime.now(UTC).timestamp() + 300},
+        {"last_success_at": None},
     ],
 )
 def test_invalid_delivery_blocks_even_a_cached_context(
@@ -304,7 +325,7 @@ def test_invalid_delivery_blocks_even_a_cached_context(
 ) -> None:
     client, server, root, _ = tls_runtime
     assert client.exchange() == {"ok": True}
-    path = root / "current.json"
+    path = root / "report.json"
     current = json.loads(path.read_text())
     current.update(changed)
     path.write_text(json.dumps(current))
@@ -365,27 +386,16 @@ def test_invalid_private_material_never_uses_the_cached_key(
 ) -> None:
     client, server, root, ca = tls_runtime
     client.exchange()
-    pointer = root / "current.json"
-    metadata = json.loads(pointer.read_text())
-    path = root / "generations" / metadata["generation"] / "tls.pem"
+    path = root / "client.key"
     if damage == "private-mode":
         path.chmod(0o640)
     elif damage == "symlink":
-        original = root / "original-tls.pem"
+        original = root / "original-key.pem"
         path.rename(original)
         path.symlink_to(original)
     else:
         _, different_key, _ = leaf(ca, [CLIENT])
-        chain = b"\n".join(
-            re.findall(
-                rb"-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----",
-                path.read_bytes(),
-                re.S,
-            )
-        )
-        path.write_bytes(different_key + chain)
-        metadata["tls_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
-        pointer.write_text(json.dumps(metadata))
+        path.write_bytes(different_key)
     with pytest.raises(ProviderFailure, match="CREDENTIALS_UNAVAILABLE"):
         client.exchange()
     assert server.messages == [b"{}"]
@@ -403,39 +413,16 @@ def test_owned_leaf_requires_client_purpose(
 
 
 @pytest.mark.parametrize("environment", ["local", "production"])
-def test_explicit_pem_is_a_local_fixture_not_a_production_fallback(
+def test_explicit_owner_pki_requires_fresh_lifecycle_in_all_environments(
     tls_runtime: tuple[TransportClient, TLSServer, Path, Authority],
     monkeypatch: pytest.MonkeyPatch,
     environment: str,
 ) -> None:
     _, server, root, _ = tls_runtime
-    metadata = json.loads((root / "current.json").read_text())
-    directory = root / "generations" / metadata["generation"]
-    raw = (directory / "tls.pem").read_bytes()
-    key = serialization.load_pem_private_key(raw, password=None)
-    certificate = re.search(
-        rb"-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----", raw, re.S
-    )
-    assert certificate is not None
-    (root / "client.key").write_bytes(
-        key.private_bytes(
-            serialization.Encoding.PEM,
-            serialization.PrivateFormat.PKCS8,
-            serialization.NoEncryption(),
-        )
-    )
-    (root / "client.key").chmod(0o600)
-    (root / "client.crt").write_bytes(certificate.group(0) + b"\n")
-    (root / "ca.crt").write_bytes((directory / "bundle.pem").read_bytes())
     policy = json.loads((root / "identity.json").read_text())
-    policy.update(delivery="pem-files-v1", environment=environment)
+    policy["environment"] = environment
     (root / "identity.json").write_text(json.dumps(policy))
     monkeypatch.setenv("AELEV_ASC_ENVIRONMENT", environment)
     client = TransportClient("sha256:" + "a" * 64)
-    if environment == "production":
-        with pytest.raises(ProviderFailure, match="CREDENTIALS_UNAVAILABLE"):
-            client.exchange()
-        assert server.messages == []
-    else:
-        assert client.exchange() == {"ok": True}
-        assert server.messages == [b"{}"]
+    assert client.exchange() == {"ok": True}
+    assert server.messages == [b"{}"]

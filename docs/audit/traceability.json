@@ -182,7 +182,7 @@
       "owner": "public-egress-gateway",
       "adrs": [
         "docs/adr/20261012-0114-infrastructure-public-egress-gateway.md",
-        "docs/adr/20261020-0154-spire-workload-identity-provider.md"
+        "docs/adr/20261124-0016-owner-managed-mtls-without-spire.md"
       ],
       "contracts": [
         "docs/api/workload-identity.md",

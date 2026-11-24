@@ -1,5 +1,9 @@
 # Область исследования
 
+Собственная deployment-задача объявляет текущие три v2 topics и три точных прежних имени: `discovery.scope-mode.v1`, `discovery.user-domain-list-admissions.v1`, `discovery.user-domain-list-revocations.v1`. Они используют тот же закреплённый профиль владельца и проверяются до запуска совместимых потребителей; это не переименование контрактов. Существующие topics не переделываются.
+
+`python -m discovery_scope.kafka_permissions --principal 'User:EXACT_SUBJECT_DN' --topic-admin-principal 'User:EXACT_ADMIN_SUBJECT_DN'` только печатает JSON-массив аргументов стандартного `kafka-acls.sh`; сетевых вызовов и изменений нет. Оператор Kafka отдельно связывает точные certificate principals и исполняет декларацию. Topic-admin ограничен Create/Describe/DescribeConfigs на шести собственных именах; outbox — Write/Describe на них и IdempotentWrite для обычного producer. Wildcard, Alter/Delete и cluster-admin не выдаются.
+
 Самостоятельный сервис владеет режимом исследования и версионированным пользовательским списком точных целей. Цель может быть корнем сайта или адресом пространства внутри общей платформы; путь сохраняется, а origin хранится отдельно как техническая граница. Команды и история находятся в собственной PostgreSQL, изменения передаются Deep Screening исключительно через Kafka.
 
 Сервис остаётся самостоятельно запускаемой поставкой и одновременно включается без изменения runtime в физическую группу [«Управление исследованием»](../README.md) рядом с `policy-management`; Discovery Engine его больше не запускает.

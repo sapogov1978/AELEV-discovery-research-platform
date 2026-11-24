@@ -1,13 +1,13 @@
 # Модель угроз Discovery Research Platform
 
-Документ описывает самостоятельный DRP и не является доказательством production-допуска конкретной площадки. Источниками обязательных ограничений остаются [ADR-0017](../adr/20260803-0017-zero-trust-and-operational-security.md), [ADR-0154](../adr/20261020-0154-spire-workload-identity-provider.md), [контракт удостоверений](../api/workload-identity.md) и владельческие спецификации; эта модель связывает их с проверяемыми угрозами и остаточными рисками.
+Документ описывает самостоятельный DRP и не является доказательством production-допуска конкретной площадки. Источниками обязательных ограничений остаются [ADR-0017](../adr/20260803-0017-zero-trust-and-operational-security.md), [DRP-ADR-0016](../adr/20261124-0016-owner-managed-mtls-without-spire.md), [контракт удостоверений](../api/workload-identity.md) и владельческие спецификации; эта модель связывает их с проверяемыми угрозами и остаточными рисками.
 
 ## Защищаемые активы
 
 - версии политики и области исследования, их история и ссылки происхождения;
 - авторитетные zone-файлы, снимки публичных документов, результаты стадий и Research Package;
 - Kafka events, inbox/outbox, leases, checkpoints и журналы восстановления;
-- ключи OIDC, TLS и SPIFFE, provider credentials и точные grants исходящего доступа;
+- ключи OIDC и TLS, provider credentials и точные grants исходящего доступа;
 - PostgreSQL, MinIO и owner-local SQLite состояния, резервные копии и ключи их шифрования;
 - release digests, lock-файлы, SBOM, подписи и журналы admission.
 
@@ -24,8 +24,7 @@ flowchart LR
     Egress -->|validated DNS/IP + HTTPS| Public["Public Web"]
     Workers -->|owner credentials| Stores["PostgreSQL / MinIO / owner SQLite"]
     Workers -->|bounded task protocol| Compute["Opaque compute provider"]
-    Workload["Service workload"] -->|Workload API| SPIRE["SPIRE"]
-    SPIRE -->|short-lived X.509-SVID| Workload
+    Issuer["Owner PKI / automatic renewal"] -->|own PEM + lifecycle report| Workload["Service workload"]
     Secrets["Owner secret mechanism"] -->|read-only files| Workload
 ```
 
@@ -42,7 +41,7 @@ flowchart LR
 
 | Угроза | Сценарий | Мера | Проверяемое доказательство |
 |---|---|---|---|
-| Подмена identity | чужой workload использует допустимый CA | exact SPIFFE URI, trust domain, audience, scope, expiry и owner prefix | тесты authorization и workload identity |
+| Подмена identity | чужой workload использует допустимый CA | exact URI SAN, среда, audience, scope, expiry и owner prefix | тесты authorization и workload identity |
 | Изменение данных | повтор или подмена event/snapshot | SHA-256, immutable generation, inbox/outbox idempotency, Kafka transaction | contract tests, restore verification |
 | Отказ от действия | потерянный ответ внешнего воздействия | intent и request hash до воздействия, stable operation ID, reconciliation | recovery и operator tests |
 | Раскрытие | secret попадает в Git, image layer, browser или telemetry | read-only secret files, secret scan, redaction, запрет credentials в URL/labels | `tools/check_secrets.py`, image/history review |

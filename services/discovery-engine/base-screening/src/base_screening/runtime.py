@@ -472,6 +472,8 @@ def _triage_worker(
     *,
     domain_name_scope: str | None = None,
     worker_id: str | None = None,
+    frontier_id_scope: str | None = None,
+    batch_request_id: str | None = None,
 ) -> TriageWorker:
     timeout = float(getenv("AELEV_BSS_TIMEOUT_SECONDS", "7"))
     gateway = GatewayConnection.from_env(timeout_seconds=timeout)
@@ -508,6 +510,8 @@ def _triage_worker(
         retry_seconds=int(getenv("AELEV_BSS_RETRY_SECONDS", "300")),
         recheck_seconds=int(getenv("AELEV_BSS_FRONTIER_RECHECK_SECONDS", "604800")),
         domain_name_scope=domain_name_scope,
+        frontier_id_scope=frontier_id_scope,
+        batch_request_id=batch_request_id,
         technical_recheck_seconds=int(
             getenv("AELEV_BSS_TECHNICAL_RECHECK_SECONDS", "31536000")
         ),

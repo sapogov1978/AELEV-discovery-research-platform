@@ -31,7 +31,7 @@ Consumer-agnostic оператор Telemetry Delivery сопровождает �
 
 ## Связанные документы
 
-- [ADR-0154](../20261020-0154-spire-workload-identity-provider.md)
+- [ADR-0154](20261020-0154-spire-workload-identity-provider.md)
 - [Развёртывание](../../architecture/21-deployment.md)
 - [SPIRE](https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/09ebda2e8e2b6a27718cec36da9c9e35694eb1ff/spire/SPEC.md)
 - [Telemetry Delivery](https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/09ebda2e8e2b6a27718cec36da9c9e35694eb1ff/observability/delivery/SPEC.md)

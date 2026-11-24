@@ -44,7 +44,7 @@ from .database import database_url as _database_url
 if TYPE_CHECKING:
     from .research import Document
 
-HEAD = "20261111_0009"
+HEAD = "20261124_0010"
 ROLES = ("consumer", "worker", "outbox")
 
 
@@ -118,7 +118,7 @@ class Repository:
             roles = connection.execute(
                 text("SELECT role FROM deep_process_control ORDER BY role")
             ).scalars()
-            if identity != ("deep-screening", 9) or head != HEAD:
+            if identity != ("deep-screening", 10) or head != HEAD:
                 raise RuntimeError("DSS_SCHEMA_NOT_READY")
             if set(roles) != set(ROLES):
                 raise RuntimeError("DSS_PROCESS_CONTROL_INVALID")
@@ -159,6 +159,16 @@ class Repository:
             ).one()
             if row.revision != expected_revision:
                 raise ValueError("DSS_PROCESS_REVISION_CONFLICT")
+            if (
+                action == "RESUME"
+                and connection.execute(
+                    text(
+                        "SELECT EXISTS(SELECT 1 FROM deep_single_step WHERE "
+                        "state='RUNNING')"
+                    )
+                ).scalar_one()
+            ):
+                raise ValueError("DSS_SINGLE_STEP_ALREADY_RUNNING")
             desired = "RUNNING" if action == "RESUME" else "PAUSED"
             revision = expected_revision + 1
             connection.execute(
@@ -771,8 +781,15 @@ class Repository:
                 {"id": event_id, "package": package["package_id"]},
             )
 
-    def claim(self, worker_id: str) -> Lease | None:
-        compute_journal.hold_expired(self.engine)
+    def claim(
+        self,
+        worker_id: str,
+        *,
+        target_job_id: str | None = None,
+        step_id: str | None = None,
+    ) -> Lease | None:
+        if step_id is None:
+            compute_journal.hold_expired(self.engine)
         with self.engine.begin() as connection:
             state = connection.execute(
                 text(
@@ -780,7 +797,27 @@ class Repository:
                     "WHERE role='worker' FOR UPDATE"
                 )
             ).scalar_one()
-            if state != "RUNNING":
+            if step_id is None:
+                if target_job_id is not None or state != "RUNNING":
+                    return None
+                if connection.execute(
+                    text(
+                        "SELECT EXISTS(SELECT 1 FROM deep_single_step WHERE "
+                        "state='RUNNING')"
+                    )
+                ).scalar_one():
+                    return None
+            elif (
+                state != "PAUSED"
+                or target_job_id is None
+                or not connection.execute(
+                    text(
+                        "SELECT EXISTS(SELECT 1 FROM deep_single_step WHERE "
+                        "request_id=:step AND job_id=:job AND state='RUNNING')"
+                    ),
+                    {"step": step_id, "job": target_job_id},
+                ).scalar_one()
+            ):
                 return None
             row = (
                 connection.execute(
@@ -795,16 +832,23 @@ class Repository:
                         "LEFT JOIN LATERAL (SELECT og.decision_id,og.payload FROM "
                         "deep_operator_guidance og WHERE og.job_id=j.job_id ORDER BY "
                         "og.guidance_version DESC LIMIT 1) guidance ON true "
-                        "WHERE a.active AND NOT EXISTS(SELECT 1 FROM "
+                        "WHERE a.active "
+                        "AND (CAST(:target AS text) IS NULL OR j.job_id=:target) "
+                        "AND (CAST(:step AS text) IS NULL OR "
+                        "(a.admission_source='ADVANCE_SCREENING' "
+                        "AND NOT a.override_previous_stages "
+                        "AND guidance.decision_id IS NULL)) "
+                        "AND NOT EXISTS(SELECT 1 FROM "
                         "deep_compute_submission s WHERE s.job_id=j.job_id "
                         "AND s.state IN ('SENDING','RECEIVED','UNKNOWN')) "
                         "AND (j.state IN "
                         "('PENDING','ENRICHMENT_PENDING','RETRY') OR "
-                        "(j.state='RUNNING' AND "
+                        "(CAST(:step AS text) IS NULL AND j.state='RUNNING' AND "
                         "j.lease_until<now())) "
                         "ORDER BY j.created_at,j.job_id FOR UPDATE OF j "
                         "SKIP LOCKED LIMIT 1"
-                    )
+                    ),
+                    {"target": target_job_id, "step": step_id},
                 )
                 .mappings()
                 .one_or_none()

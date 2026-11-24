@@ -27,11 +27,18 @@ def run_once(
     connector: ModelConnector,
     gateway: GatewayClient,
     worker_id: str,
+    *,
+    target_job_id: str | None = None,
+    step_id: str | None = None,
 ) -> bool:
     status = connector.status()
     if status["state"] != "READY":
         return False
-    lease = repository.claim(worker_id)
+    lease = (
+        repository.claim(worker_id)
+        if step_id is None and target_job_id is None
+        else repository.claim(worker_id, target_job_id=target_job_id, step_id=step_id)
+    )
     if lease is None:
         return False
     try:

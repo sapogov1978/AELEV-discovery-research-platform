@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-11-24
+
+- В полном startup Kafka запускается первой отдельной фазой того же infrastructure root project; все точные owner ACL применяются до общего PI runtime и его Translator. PMS повторно использует собственную create-only подготовку Kafka runtime/admin identity в два read-only TLS volume с непрерывной прежней renewal delivery; SQL/password и telemetry остаются прежними, несовместимый старый SQL URL API не переносится. Проверки filesystem/crypto, binding labels и порядка фаз выполняются offline; live приёмка остаётся отдельной.
+
+- Добавлен явный обычный `./drp --full-runtime`: public infrastructure profile, владельческие queue/delivery/telemetry roles и opaque stations, начальная PKI через существующий закреплённый creator и нефорсированный lifecycle, read-only проверки модельных controls до старта и сохранная остановка без RESUME. Advance/Deep поддерживают собственные read-only TLS volumes для одноразового private preplacement и прежней непрерывной public certificate delivery; identity-policy, report schema, images и model contracts не заменяются. Management-профиль по умолчанию сохранён; Source/unit проверки не объявлены runtime/E2E приёмкой.
+
+- По явному решению владельца принят DRP-ADR-0016: SPIRE исключается из действующей архитектуры, mTLS и существующее автоматическое владельческое сопровождение сертификатов сохраняются. Зафиксированы совместимость PEM, точные границы lifecycle, чистая локальная миграция и критерии настоящего каскадного E2E. Оценка миграции и узких тестов — 2–4 часа, очистки — 20–40 минут, чистой сборки и запуска — 1–2 часа; принятие решения не объявлено завершением реализации или E2E.
+
 ## 2026-11-16
 
 - SAST consumer baseline согласован с уже проверенным инфраструктурным 1.1.7: заменён один superseded B104 fingerprint и добавлены три новых точных отпечатка. Отдельно документированы два mTLS listeners и две wildcard-rejection comparisons со ссылками на upstream review и Bandit 1.8.6. Scanner scope, запрет новых medium/любых high, published endpoints и runtime не меняются.
@@ -278,3 +286,13 @@
 - Added dependency-free boundary, JSON, Markdown-link, and Python syntax checks with a standalone audit workflow.
 - Rebranded visible UI, API, dashboard, container, and identity labels as DRP while retaining compatibility-critical technical identifiers.
 - Validated 83 Python tests, 340 UI tests, seven UI production builds, contract manifests, JSON, links, and the standalone boundary.
+
+## 2026-11-24 — Owner compute identity and bounded automatic processing
+
+- Replaced active Advance/Deep SPIRE receivers and overlays with the existing owner-managed `pem-files-v1` contract, immutable identity/settings and declared automatic certificate-lifecycle receipt; mTLS chain, hostname, exact URI, key, EKU and freshness checks remain required in every environment.
+- Kept opaque provider stations limited to one immutable image and one declared lifecycle-settings path. Explicit LOCAL image-ID qualification verifies the existing native image and contract labels, records Docker image-ID provenance separately from registry manifest digests, and never pulls a mutable local alias.
+- Added an audited random Base cohort of at most ten initially eligible frontier entries and one exact automatic Deep job while general processing stays PAUSED. Chosen IDs/seed or exact job bindings are committed before network work; repeat request IDs never replay dispatch, and manual positive overrides do not count as automatic results.
+- Added read-only owner pause/lease checks for ordinary startup, retained Advance's existing exact single step, and documented individual user confirmation of distinct genuine Deep positives separately from model candidate counts.
+- Declared the existing PMS v3 and Scope v1 compatibility topics in their ordinary owner bootstrap alongside current versions, using the same pinned owner profiles without altering existing topics or renaming consumer contracts.
+- Added pure PMS/Scope declarations of exact native Kafka ACL arguments with deployment-supplied certificate principals and groups; PMS explicitly reads both supported Translation result versions. These declarations do not execute Kafka commands or grant cluster administration.
+- Added the same owner-local native-argv export to Base, Advance, Deep and Zone Ingestion, including actual configured groups, durable-delivery scopes where used, separate ZIS reader and exact topic-provisioner permissions; existing idempotent producers receive only cluster IdempotentWrite, without wildcard or cluster administration.

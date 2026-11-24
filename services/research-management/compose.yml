@@ -3,7 +3,7 @@ name: ${AELEV_RESEARCH_MANAGEMENT_COMPOSE_PROJECT:?set the Research Management C
 # Runtime, configuration, resources and profiles belong to each included owner.
 # Каждый включённый сервис остаётся самостоятельным владельцем runtime и состояния.
 include:
-  - path: ./policy-management/compose.yml
+  - path: ./policy-management/compose.selected.yml
     project_directory: ./policy-management
     env_file: ./policy-management/.env
   - path: ./discovery-scope/compose.yml

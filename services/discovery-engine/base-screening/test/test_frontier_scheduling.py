@@ -26,6 +26,13 @@ def test_claim_lanes_keep_due_times_provenance_and_skip_locked() -> None:
     ]
     with engine.begin() as connection:
         connection.execute(
+            text(
+                "INSERT INTO process_control(role,desired_state) "
+                "VALUES('triage','RUNNING') "
+                "ON CONFLICT(role) DO NOTHING"
+            )
+        )
+        connection.execute(
             text("""
                 INSERT INTO domain_delegation (
                     domain_name, zone_name, active, nameservers,

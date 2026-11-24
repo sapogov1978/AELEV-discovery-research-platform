@@ -1,0 +1,5 @@
+include:
+  - path:
+      - ./compose.yml
+      - ${AELEV_PMS_KAFKA_COMPOSE_FILE:-./deployment/compose.kafka-directory.yml}
+    project_directory: .

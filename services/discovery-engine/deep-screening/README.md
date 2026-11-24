@@ -1,5 +1,21 @@
 # Deep Screening
 
+Чистая декларация `python -m deep_screening.kafka_permissions --principal 'User:EXACT_SUBJECT_DN' --topic-admin-principal 'User:EXACT_ADMIN_SUBJECT_DN' [--consumer-group EXACT_GROUP]` печатает только native `kafka-acls.sh` arguments. Группа использует `AELEV_DSS_KAFKA_CONSUMER_GROUP` с обычным fallback. Исполняет декларацию отдельно оператор Kafka.
+
+Автоматическая владельческая доставка поддерживает явный `AELEV_DSS_MODEL_MODULE_TLS_VOLUME` в station env. Для клиента задаются `AELEV_DSS_MODEL_CLIENT_TLS_VOLUME` и `AELEV_DSS_MODEL_CLIENT_COMPOSE_FILE=./deployment/compose.compute-client.volume.yml`, а owner entry `compose.selected.yml` сохраняет относительные пути. Volume монтируется read-only; private key, identity-policy и lifecycle settings подготавливаются один раз, существующий renewal delivery обновляет public leaf/CA/report без issuer key в runtime. Имена/IDs остаются явными bindings. [Полный startup](../../../docs/operations/full-runtime.md) использует эти обычные owner entries и не выполняет RESUME.
+
+Один точный автоматический job можно обработать при сохранённом `worker=PAUSED`, без действующих аренд, через владельческий CLI:
+
+Перед обработкой доступна читающая проверка `docker compose run --rm --no-deps --entrypoint python deep-screening-worker -m deep_screening.single_step --check-only`. Она не конструирует provider или gateway client и не меняет очередь; при `RUNNING`, активной аренде или незавершённом шаге возвращает ненулевой код.
+
+```sh
+docker compose run --rm --no-deps --entrypoint python deep-screening-worker \
+  -m deep_screening.single_step --request-id UUID --job-id EXACT_JOB_ID \
+  --actor OPERATOR --rationale 'One automatic cascade job'
+```
+
+Команда сохраняет аудит до status/research/infer и берёт только указанный допустимый job, пришедший от Advance Screening без override или operator guidance. Она использует штатные admission, сбор документов, модельный контракт, проверку evidence, compute journal и завершение задания. `REVIEW`, `UNSUITABLE`, сбой или неизвестная отправка не превращаются в положительный результат. Повтор request ID только читает прежний аудит; общая очередь не включается. Положительный кандидат помечается отдельно и требует индивидуального пользовательского подтверждения по уникальному job ID и фактическим evidence; количество candidates/access points не является числом подтверждённых заданий. Операторскую команду принудительного `SUITABLE` для этого использовать нельзя.
+
 Экспертный этап Discovery: из принятия Advance Screening либо приоритетной точной цели пользовательского списка он формирует доказанные гипотезы логических источников перед подготовкой коннектора. Origin задаёт безопасную сетевую границу, target — точную область с возможным путём, а окончательная идентичность источника принадлежит Connector Builder.
 
 ## Возможности
@@ -18,7 +34,7 @@
 
 ## Исполнение
 
-HTTPS к отдельному провайдеру использует тот же каркас, что и Advance: собственную immutable identity-policy, свежий SPIRE SVID перед каждым запросом и точную identity сервера до HTTP. Ротация leaf/CA не требует рестарта; отсутствующие credentials возвращают диагностическое состояние. Настройка и ограниченный local/test PEM описаны в [общем контракте](../../../docs/api/model-compute.md#состояние).
+HTTPS к непрозрачному провайдеру использует существующий `pem-files-v1` по [ADR-0016](../../../docs/adr/20261124-0016-owner-managed-mtls-without-spire.md): неизменяемую пятичленную identity-policy, отдельные клиентскую и серверную identities, проверку CA, hostname, назначения, пары ключ/leaf и точного URI SAN до HTTP. Перед каждым соединением проверяются действующие PEM и явно объявленная квитанция автоматического сопровождения; обновление leaf/CA перечитывается без рестарта. Отсутствующая, отрицательная, чужая или устаревшая квитанция закрыто блокирует вызов, включая production. Client root не содержит API-ключа провайдера.
 
 Технический `READY` вычислителя дополняется отдельным владельческим `owner-admission.json`: SHA-256 записи, точные image/descriptor, срок действия, проверенные отчёты и область текущей исследовательской инструкции. Без такого допуска соединитель возвращает `BLOCKED`, worker не выдаёт аренду, а API/UI показывают причину. Порядок описан в [контракте admission](../../../docs/api/model-compute.md#владельческий-допуск).
 
@@ -58,3 +74,5 @@ API проверяет пользовательские токены через 
 - [tests/](tests/) — проверки контрактов, устойчивости, Process Control и безопасного отказа.
 - [SPEC.md](SPEC.md), [USER_MANUAL.md](USER_MANUAL.md) — границы и эксплуатация.
 - [index.md](index.md), [TASKS.md](TASKS.md), [CHANGELOG.md](CHANGELOG.md) — карта, незавершённые работы и история.
+
+Настройки сопровождения передаются явно: `AELEV_DSS_MODEL_CLIENT_CERTIFICATE_LIFECYCLE_CONFIG` содержит абсолютный путь внутри read-only client root. JSON имеет ровно `{consumer_owner, report, certificates}`, где `report` — объявленный абсолютный путь к публичной квитанции, а `certificates` — полный набор владельческих идентификаторов и абсолютных leaf-путей. Общего имени файла или certificate id нет. Требуются `ready`, `renewal_healthy`, совпадение consumer_owner, checked_at не старше 180 секунд, не будущий конечный last_success_at, фактические SHA-256/expiry и запас leaf/CA более 30 дней. Прежний формат отчёта сохраняется; настройки и identity-policy неизменяемы, а отчёт и leaf обновляются оператором владельца. Подробности — [ADR-0016](../../../docs/adr/20261124-0016-owner-managed-mtls-without-spire.md).

@@ -90,7 +90,14 @@ class ModelConnector:
         identity: ClientIdentity | None = None
         if parsed.scheme == "https":
             root = os.environ.get("AELEV_DSS_MODEL_CLIENT_SECRET_ROOT", "").strip()
-            identity = ClientIdentity(Path(root) if root else None, environment)
+            lifecycle = os.environ.get(
+                "AELEV_DSS_MODEL_CLIENT_CERTIFICATE_LIFECYCLE_CONFIG", ""
+            ).strip()
+            identity = ClientIdentity(
+                Path(root) if root else None,
+                environment,
+                Path(lifecycle) if lifecycle else None,
+            )
         return cls(
             endpoint=endpoint.rstrip("/"),
             release_digest=release,

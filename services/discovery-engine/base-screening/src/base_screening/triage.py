@@ -1208,6 +1208,8 @@ class TriageWorker:
         recheck_seconds: int,
         technical_recheck_seconds: int = 31_536_000,
         domain_name_scope: str | None = None,
+        frontier_id_scope: str | None = None,
+        batch_request_id: str | None = None,
     ) -> None:
         if technical_recheck_seconds <= 0:
             raise ValueError("technical recheck interval must be positive")
@@ -1219,8 +1221,10 @@ class TriageWorker:
         self._retry_seconds = retry_seconds
         self._recheck_seconds = recheck_seconds
         self._technical_recheck_seconds = technical_recheck_seconds
-        self._repair_exhausted_reads = True
+        self._repair_exhausted_reads = batch_request_id is None
         self._domain_name_scope = domain_name_scope
+        self._frontier_id_scope = frontier_id_scope
+        self._batch_request_id = batch_request_id
         self._prefer_discovered = True
 
     def close(self) -> None:
@@ -1264,6 +1268,14 @@ class TriageWorker:
             lease_seconds=self._lease_seconds,
             domain_name_scope=self._domain_name_scope,
             prefer_discovered=self._prefer_discovered,
+            **(
+                {
+                    "frontier_id_scope": self._frontier_id_scope,
+                    "batch_request_id": self._batch_request_id,
+                }
+                if self._batch_request_id is not None
+                else {}
+            ),
         )
         if lease is None:
             return False

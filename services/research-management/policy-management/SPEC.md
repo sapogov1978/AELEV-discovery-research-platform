@@ -1,5 +1,9 @@
 # Нормативная спецификация policy-management
 
+Владельческий optional Kafka volume recipe заменяет лишь три отдельные runtime/admin credential mounts и соответствующие FILE paths. Исходные CA/key закрепляются собственным трёхфайловым preparer без перевыпуска; private target10001:10001/0700/0600, полная пара проверяется до старта. External volume и его точные labels выводятся из существующего renewal binding; лишние Compose labels, чужой daemon, частичное содержимое и смена ключа закрыто отклоняются. Повтор допускает прежний marker, public leaf и только явно объявленные report/lock; renewal атомарно заменяет leaf в целом read-only directory/volume. Текущие SQL/password API, остальные секреты, telemetry и права Kafka не расширяются этим recipe.
+
+Собственный provisioner создаёт и проверяет `policy.published.v4`, `policy.localization-requests.v4`, `policy.localization-results.v4` и их прежние v3 с тем же явным `AELEV_PMS_TOPIC_*` профилем. Это декларация совместимости существующих подписок, без переименования контрактов, replay сообщений, изменения offsets или переделки существующих topics. Его удостоверение получает только точные права на эти шесть PMS topics, без кластерного wildcard. `translation.results.v1/v2` объявляет Translator; PMS translation-consumer имеет только Read/Describe на обе версии и собственный consumer group.
+
 ## Локальный прогресс и допуск выпуска
 
 `api`, `localization-consumer`, `translation-consumer`, `localization-retry` и `outbox` начинают работу только после проверки согласованности собственной цепочки Alembic и точного head БД. Канонический ожидаемый head находится в `schema_release.py`; отдельная читающая команда `python -m policy_management.schema_release` возвращает head и SHA-256 файлов миграций без подключения к БД. Рабочие роли не выполняют DDL и не обходят отсутствующую или несовместимую схему. Эта проверка не заменяет согласованную установку мигратора и всех SQL-ролей одним закреплённым образом.

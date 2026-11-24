@@ -2,7 +2,7 @@
 
 > **Происхождение standalone-редакции.** Источник: `docs/adr/20261020-0154-spire-workload-identity-provider.md`; SHA-256: `26ba25f8115aa188d14bcd685eb525cadfda96c9d67b5ed4deb735ec2f5e9986`; основание включения: прямая ссылка из поставки. Сохранены номер, статус, история замены и применимые решения; упоминания исключённых bounded contexts нейтрализованы без переноса их контрактов.
 
-- **Статус:** Принят по явному согласованию пользователя от 2026-10-20
+- **Статус:** Заменён [DRP-ADR-0016](../20261124-0016-owner-managed-mtls-without-spire.md)
 - **Дата:** 2026-10-20
 - **Основание:** A5, A10, A12, ADR-0017, ADR-0082, ADR-0103, ADR-0113, ADR-0153
 - **Заменяет (Supersedes):** ADR-0113 только явно согласованным включением самостоятельной поставки SPIRE в фактический инфраструктурный состав; строгий порядок согласования и остальные ограничения сохраняются.
@@ -58,7 +58,7 @@ Production не создаёт новый корень автоматическ�
 
 ## Связанные документы
 
-- [Нулевое доверие](20260803-0017-zero-trust-and-operational-security.md)
-- [Согласованная установка](20261020-0153-distributed-advance-installation.md)
-- [Развёртывание](../architecture/21-deployment.md)
+- [Нулевое доверие](../20260803-0017-zero-trust-and-operational-security.md)
+- [Согласованная установка](../20261020-0153-distributed-advance-installation.md)
+- [Развёртывание](../../architecture/21-deployment.md)
 - [Поставка SPIRE](https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/09ebda2e8e2b6a27718cec36da9c9e35694eb1ff/spire/README.md)

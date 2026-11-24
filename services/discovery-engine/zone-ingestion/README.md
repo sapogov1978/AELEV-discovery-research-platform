@@ -1,5 +1,7 @@
 # Zone Ingestion
 
+`python -m zone_ingestion.kafka_permissions --principal 'User:EXACT_SUBJECT_DN' --topic-admin-principal 'User:EXACT_ADMIN_SUBJECT_DN' --reader-principal 'User:EXACT_READER_SUBJECT_DN' [--consumer-group EXACT_GROUP]` только печатает JSON-массив native `kafka-acls.sh` arguments. Группа временных зон использует `AELEV_ZIS_TEMPORARY_ZONE_GROUP_ID` с обычным fallback. Отдельный reader только читает собственные topics; исполняет декларацию отдельно оператор Kafka.
+
 Сервис получения и обработки доменных зон: каталог TLD из IANA, разрешённые файлы ICANN CZDS и временные zone files экспертной стадии.
 
 ## Основные возможности

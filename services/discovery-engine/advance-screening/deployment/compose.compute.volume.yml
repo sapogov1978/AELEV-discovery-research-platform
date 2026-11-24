@@ -1,0 +1,17 @@
+# Existing owner delivery updates public leaves/reports; private key is preplaced.
+services:
+  advance-screening-compute-provider:
+    volumes: !override
+      - type: volume
+        source: advance-screening-compute-tls
+        target: /run/secrets/compute-provider
+        read_only: true
+      - type: bind
+        source: ${AELEV_ASC_COMPUTE_PROVIDER_SECRET_FILE:?set provider API secret file}
+        target: /run/secrets/provider/credential.env
+        read_only: true
+        bind: {create_host_path: false}
+volumes:
+  advance-screening-compute-tls:
+    name: ${AELEV_ASC_COMPUTE_TLS_VOLUME:?set own delivered TLS volume}
+    external: true

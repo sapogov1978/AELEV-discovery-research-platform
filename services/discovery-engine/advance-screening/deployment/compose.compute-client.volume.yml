@@ -1,0 +1,12 @@
+services:
+  advance-screening-worker:
+    volumes: !override
+      - {type: bind, source: "${AELEV_ASC_DATABASE_SECRET_ROOT:?set database secret root}", target: /run/secrets/database, read_only: true, bind: {create_host_path: false}}
+      - {type: bind, source: "${AELEV_ASC_TELEMETRY_SECRET_ROOT:?set telemetry secret root}/client", target: /run/secrets/telemetry/client, read_only: true, bind: {create_host_path: false}}
+      - {type: volume, source: advance-screening-client-tls, target: /run/secrets/compute-client, read_only: true}
+      - {type: bind, source: "${AELEV_ASC_EGRESS_SECRET_ROOT:-./secrets/egress}", target: /run/secrets/egress, read_only: true, bind: {create_host_path: false}}
+      - {type: bind, source: "${AELEV_ASC_MODEL_ROOT:?set own model directory}", target: /run/model, read_only: true, bind: {create_host_path: false}}
+volumes:
+  advance-screening-client-tls:
+    name: ${AELEV_ASC_COMPUTE_CLIENT_TLS_VOLUME:?set own delivered client TLS volume}
+    external: true

@@ -1,0 +1,6 @@
+# Preserve owner-relative paths for standalone and aggregate optional delivery.
+include:
+  - path:
+      - ./compose.yml
+      - ${AELEV_DSS_MODEL_CLIENT_COMPOSE_FILE:-./deployment/compose.compute-client.directory.yml}
+    project_directory: .

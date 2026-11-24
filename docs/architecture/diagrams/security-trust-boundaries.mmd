@@ -1,8 +1,7 @@
 flowchart LR
     Human["Оператор"] -->|OIDC| Keycloak["Keycloak"]
     Keycloak -->|signed token| OwnerUI["Owner UI / API"]
-    Workload["Service workload"] -->|Workload API| SPIRE["SPIRE"]
-    SPIRE -->|X.509-SVID| Workload
+    Issuer["Owner PKI / automatic renewal"] -->|own PEM + lifecycle report| Workload["Service workload"]
     Workload -->|mTLS exact grant| Egress["Public Egress Gateway"]
     Egress -->|DNS/IP validated HTTPS| Public["Публичная сеть"]
     Workload -->|mTLS| Delivery["Telemetry Delivery"]
@@ -12,7 +11,7 @@ flowchart LR
     Secrets -. never browser-visible .-> OwnerUI
 
     click Keycloak "https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/54a941c4821889ac67e499d5497e5dbde819878e/keycloak/architecture.mmd" "Диаграмма Keycloak"
-    click SPIRE "https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/54a941c4821889ac67e499d5497e5dbde819878e/spire/architecture.mmd" "Диаграмма SPIRE"
+    click Issuer "https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/09ebda2e8e2b6a27718cec36da9c9e35694eb1ff/CERTIFICATE_DELIVERY.md" "Владельческий certificate lifecycle"
     click Egress "https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/54a941c4821889ac67e499d5497e5dbde819878e/public-egress-gateway/architecture.mmd" "Диаграмма gateway"
     click Delivery "https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/54a941c4821889ac67e499d5497e5dbde819878e/observability/delivery/architecture.mmd" "Диаграмма доставки телеметрии"
     click Kafka "https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/54a941c4821889ac67e499d5497e5dbde819878e/kafka/architecture.mmd" "Диаграмма Kafka"

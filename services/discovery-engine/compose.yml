@@ -12,5 +12,6 @@ include:
   - path: ./advance-screening/compose.yml
     project_directory: ./advance-screening
     env_file: ./advance-screening/.env
-  - path: ./deep-screening/compose.yml
+  - path: ./deep-screening/compose.selected.yml
     project_directory: ./deep-screening
+    env_file: ./deep-screening/.env

@@ -4,7 +4,7 @@
 
 | Группа | Компоненты | Состояние audit snapshot |
 |---|---|---|
-| Infrastructure | Kafka, PostgreSQL, MinIO, Keycloak, SPIRE, Observability, Platform UI, Public Egress Gateway, Translator | Код и владельческие проверки включены |
+| Infrastructure | Kafka, PostgreSQL, MinIO, Keycloak, Observability, Platform UI, Public Egress Gateway, Translator | Код и владельческие проверки включены |
 | Research Management | Policy Management, Discovery Scope | Код и контракты включены |
 | Discovery Engine | Zone, Base, Advance, Deep Screening | Код и контракты включены |
 
@@ -21,7 +21,7 @@
 ## Общие gates
 
 - exact image/artifact digests и supply-chain evidence;
-- SPIFFE/SPIRE identities, Keycloak clients/roles, TLS chains и owner secrets;
+- владельческие mTLS identities и certificate lifecycle, Keycloak clients/roles, TLS chains и owner secrets;
 - Kafka topics/ACL/consumer groups и compatibility verification;
 - PostgreSQL migration heads, MinIO buckets/policies и verified backup/restore;
 - Public Egress Gateway exact grants и bounded destination smoke;

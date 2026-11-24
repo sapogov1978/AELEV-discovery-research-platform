@@ -1,6 +1,6 @@
 {
-  "archive_sha256": "22a2da9426cc28c05c3abb50da526e10e16c0839ea82984d08603acb258b332f",
-  "archive_url": "https://github.com/sapogov1978/AELEV-platform-infrastructure/releases/download/v1.1.7/AELEV-platform-infrastructure-1.1.7.zip",
+  "archive_sha256": "c88df61a94c4be68be99406cc45744c661c570f904d93ec5536bfb20e5e6ee4e",
+  "archive_url": null,
   "excluded_roots": [
     ".codex",
     "graphify-out"
@@ -19,11 +19,11 @@
       "text": true
     },
     ".github/workflows/audit.yml": {
-      "sha256": "604b4bd35cdc53ca1842cd3b614125d572b61fee2e55f33dac08d25b0543ac9f",
+      "sha256": "16810db1b695218ae8f1432d3a128434f50609a22de3da219aa26f43d335fe34",
       "text": true
     },
     ".github/workflows/clean-room.yml": {
-      "sha256": "e95b9d1319199ddb9396c23ef4a45f87bfae7179f14471766c56a0a76d4fce71",
+      "sha256": "87f2c7a747d8234912ac9e17c5b8ddcfef812e049f74b189f3217b13856f0a38",
       "text": true
     },
     ".github/workflows/observability-delivery-release.yml": {
@@ -36,14 +36,6 @@
     },
     ".github/workflows/observability-sender-release.yml": {
       "sha256": "27c2961345fe718f51d487f5ba924fc8bb7cab24349d7d3d46a4dc4bdf2ee3b5",
-      "text": true
-    },
-    ".github/workflows/postgresql-fencing-release.yml": {
-      "sha256": "4f8ac2a4a8b651e810dd4147fe5cb7214d04a3f9bdc921dfaaa0f64e742bb933",
-      "text": true
-    },
-    ".github/workflows/postgresql-fencing-ssh.yml": {
-      "sha256": "afa1c7758ab7d999375f87be347b7b153813cdd5d04badee5f9fe111fe99c154",
       "text": true
     },
     ".github/workflows/translator-worker-admission.yml": {
@@ -67,11 +59,11 @@
       "text": true
     },
     "CERTIFICATE_DELIVERY.md": {
-      "sha256": "fcc6a8e12c53b1b2de1c79da5595ffc6354cb170473e3455a61ff1ce79590485",
+      "sha256": "ded183515d86c0b70977a456b76703746a2306cbb11278f352827b562ffec415",
       "text": true
     },
     "CHANGELOG.md": {
-      "sha256": "c63bd3876535e8c4e49bbddda632c15ed1d843438fecc42dc26380452bf73fb8",
+      "sha256": "8ff0fae4a7f60dcc7a360f1d2a2b6dc779726988050f2b59c638184cd0b22564",
       "text": true
     },
     "CONVENTIONS.md": {
@@ -83,15 +75,15 @@
       "text": true
     },
     "INDEX.md": {
-      "sha256": "4d631f8d83e66ae3a58dede8bef89839b8b7e1151ae45a63695d27e5f77cf42f",
+      "sha256": "27a1af117daabc9a1bc03510dd8604f499d58216b8dcadbac39d11b8057c6d5b",
       "text": true
     },
     "README.md": {
-      "sha256": "99095d85a7662ae0a67e622d7c0072fd6974e396e155c5433f900dad44cf025d",
+      "sha256": "bcd2354d16c01d5ce4e82812d06e478ff465d0a208100f3779739eb2590f9c09",
       "text": true
     },
     "SPEC.md": {
-      "sha256": "5b176edad55870c9b50d730dbd0ddceaebbd01bc7effb4ed8b6b63f315f3376a",
+      "sha256": "62538b0eb6eb77b858a53ed45421b1588fc9a25381e218c42b344b6ee7bd38ea",
       "text": true
     },
     "STATS.md": {
@@ -99,15 +91,15 @@
       "text": true
     },
     "TASKS.md": {
-      "sha256": "367e4dda5050832e5c3bce5ac5166efb71598d4cf323a2891a876e09797c6a12",
+      "sha256": "cbd82e6ba96e4412c2212f72a7b8f729b02d4be98cf8b5cf7cb735c385ef3361",
       "text": true
     },
     "USER_MANUAL.md": {
-      "sha256": "36b43bd2883d9775001f8e78a89e20d39a1018c20ea2bfa6fc7295d7f736842b",
+      "sha256": "075e791b6c920321e146b4ca1d78d066c8fc56653f04838b2646847f2db6889d",
       "text": true
     },
     "bootstrap.py": {
-      "sha256": "c46b0227c5cf3df95e22adfaa8329d13e6f1a0707847bb0d7e4b5af77408e3d7",
+      "sha256": "12efbc4de1e53db4c2581ae29b72728ce0123207a739290f1943f80c85d2b3af",
       "text": true
     },
     "certificate_authority.py": {
@@ -119,11 +111,11 @@
       "text": true
     },
     "compose.yml": {
-      "sha256": "e3cf494fa3a5b09fb5b7346061a3dfc75bf4108617036aa234187a58762b44c5",
+      "sha256": "d05444fe6f64169b3ff5bddc03999f465559bc7e3bcb7a3d7c76217b3f7f47a7",
       "text": true
     },
     "deployment-catalog.json": {
-      "sha256": "33f9f5dac3514ebdd3edd35ea34bad1a4261f809907f61154f21f10c6b01a4ae",
+      "sha256": "f6231a3356162f6d575141c63fc4e0bb91dfed99578b33ef0f0897ff82dda839",
       "text": true
     },
     "docs/00-vision.md": {
@@ -135,7 +127,7 @@
       "text": true
     },
     "docs/03-system-overview.md": {
-      "sha256": "3ef2411dcc6075d1aeb2eab3a1a9c90217118c98d7bc64a6089b6f1af24fdf30",
+      "sha256": "0c9430ebb0eaa902beb1b44697828c7ed7f73ed70a0363738dad6aab47076f29",
       "text": true
     },
     "docs/adr/00-INFRA-20261105-0001-independent-infrastructure-product.md": {
@@ -163,7 +155,7 @@
       "text": true
     },
     "docs/adr/00-INFRA-20261106-0007-workload-and-operator-identity.md": {
-      "sha256": "157195ccf3550ce531626f99e74d6820075f3d00999fccfc9285ceefb5f81184",
+      "sha256": "b555abdbdd4a4190f4d13441f165021805c2eb9418a6402a03853c40fa7a7ba4",
       "text": true
     },
     "docs/adr/00-INFRA-20261106-0008-platform-ui-owner-injection.md": {
@@ -203,15 +195,19 @@
       "text": true
     },
     "docs/adr/00-INFRA-20261112-0017-full-runtime-startup.md": {
-      "sha256": "e3e50dc293546dbf3c416d47c1592e21e38087ec12b4f7683ade25e8d785d21c",
+      "sha256": "037fbaa1ea5c563be8f579eb6fbf4140692b9de050b9897c42e0c8b689def050",
       "text": true
     },
     "docs/adr/00-INFRA-20261113-0018-independent-roles-and-translation-mtls.md": {
-      "sha256": "bb414510751026e874e667d513a34d3f55ac5145a2dc8f4fdb04fa0e0deab533",
+      "sha256": "84ce7ea7557457e6c12f65a03acd7f626b04bc9477b4de1b37ed3110ae4cc56b",
+      "text": true
+    },
+    "docs/adr/00-INFRA-20261124-0019-owner-managed-workload-pki-without-spire.md": {
+      "sha256": "e44b8f922ba2eb43d5a272c684e09e9d75204b2a4e074a22c659b9e7a0b41e51",
       "text": true
     },
     "docs/adr/INDEX.md": {
-      "sha256": "ff72d52f8607b42bb08759e1d550f8091e2a131a47edd33940f94806392bf55e",
+      "sha256": "85fa29cd860aa1e567f82efdd8c87d3649f60a222660908ce740235fbeeaa954",
       "text": true
     },
     "docs/api/INDEX.md": {
@@ -219,7 +215,7 @@
       "text": true
     },
     "docs/api/grpc.md": {
-      "sha256": "ea5077a7ba3cbe2ad606e1a0b8bbcc8f2b57343753273ed0422e2d6c1cd9ac64",
+      "sha256": "979fb14fe8674cba646ce191dcf2b7dcfdc0ba37456e0fad7fb40b3c7558b7e2",
       "text": true
     },
     "docs/api/health-readiness.md": {
@@ -227,7 +223,7 @@
       "text": true
     },
     "docs/api/installation.md": {
-      "sha256": "ae57822b468a7e892e717f6d2702ca8ffe0ea6ed3baeaf28be808a526735c375",
+      "sha256": "de80cbf7745207b5dbd363dcefa780c645557968c6dae75838b62dbab3f421a3",
       "text": true
     },
     "docs/api/internal-events.md": {
@@ -243,11 +239,11 @@
       "text": true
     },
     "docs/api/node-execution.md": {
-      "sha256": "9d6eb48e263778cfc2ba4b94f9f383895f260f26baf37e76920fd9e4a8dcfb63",
+      "sha256": "fdbd83e9e943090ac74c8a31507741729554a2f10ceb238fb21b103d71cf06b3",
       "text": true
     },
     "docs/api/placement.md": {
-      "sha256": "0ca973b74df13e3b9c6ebac04756600b21caabb247d021d2f71c39ff373a9ab7",
+      "sha256": "734ae3d511a697c3ace53a29b3506278715b985ed4c86c16967b1987f82d02b4",
       "text": true
     },
     "docs/api/platform-ui-injection.md": {
@@ -259,23 +255,23 @@
       "text": true
     },
     "docs/api/telemetry.md": {
-      "sha256": "476ab5857bcf26cacfadff6d96636d2b7a74b95431f8460fbabfa652699b6e34",
+      "sha256": "5f46e3ed26e4a4da1a2b2c06f6d2b158ba11f394d6f4bd6dedd5f7002769c61b",
       "text": true
     },
     "docs/api/translation.md": {
-      "sha256": "efe2689b6624a40280747b5e4033d7e281ac84605d2edbc01e97c7d3e53a4355",
+      "sha256": "deb014076f1575dee162b157de1579144ba9fdbecc96bdac452f119b2d60b674",
       "text": true
     },
     "docs/api/workload-identity.md": {
-      "sha256": "bad7fb0e868457aaef20544f56ca17ecf8a64019067acad79bf1f423369cbeaa",
+      "sha256": "ffac7234d75914bb0539bdac3acfac48c025ee19dc42c632a43980b9c3c30c80",
       "text": true
     },
     "docs/architecture/deployment.md": {
-      "sha256": "936a27e0268e9862a67e40b60e4cf40095df934b8cbfc0261b7dc43258155ca1",
+      "sha256": "6a3b2494161ee34e0ba86f6510d608ca38fc83c9e8adf94b118d587267319293",
       "text": true
     },
     "docs/architecture/full-runtime-startup.mmd": {
-      "sha256": "16d72c63b5b7a9cdb23dc7da42d16c2ae8dcfc14455648f0dab44c0b0b883f5a",
+      "sha256": "0a4886d1ab1b3c0a9f328167568a52b5c379134136f9825877e3dbcff691b2d2",
       "text": true
     },
     "docs/architecture/platform-ui.md": {
@@ -886,14 +882,6 @@
       "sha256": "a0fea6498c861ba8b84a693ef8782d3d39e2d612dc8ed7d04bc0e0ba0cbcbc11",
       "text": true
     },
-    "docs/audit/postgresql-fencing-ha-20261114.json": {
-      "sha256": "b758e81f326fe703210c33f5d8eb648f0c22bdb03f4af409476e8c355fbeea48",
-      "text": true
-    },
-    "docs/audit/postgresql-fencing-ssh-20261114.json": {
-      "sha256": "79f6f251f23f76ae9a5c3aff69964211a1c5cbf1f83323f00672601c552ce1f9",
-      "text": true
-    },
     "docs/audit/pre-1.0-api-documents.json": {
       "sha256": "aa40099531347d1757721d1150d7e6e1e6579dceaad14f3ea6393588adda5074",
       "text": true
@@ -951,15 +939,15 @@
       "text": true
     },
     "docs/operations/clean-room-reproduction.md": {
-      "sha256": "3b1a421ce29fc786477e4b109f7fac79048e70f09cedc45f6ebbb116200e4da4",
+      "sha256": "119686bce8524389a66be4cd693d6b2d333b64233df6099c59a1607397205690",
       "text": true
     },
     "docs/operations/release.md": {
-      "sha256": "dc1804e5faf6e590a84d9aa727d7b0f982ef6108deb8d057b16fd3fc744f7c24",
+      "sha256": "bb5508e8728d30e7e44139b43be5fdc049ea0aa8116cdcd7bcc85210bd34b900",
       "text": true
     },
     "docs/references/official-sources.md": {
-      "sha256": "900064131dded3f4f8e1681e4c52865618d77c19af1cd75e88402ec77502c3b8",
+      "sha256": "7b439237308726eb403adf3bb4f06fd1b4438d6d2ebc3c13fef3000dd24f28c0",
       "text": true
     },
     "docs/schemas/clean-room-evidence-v1.json": {
@@ -971,7 +959,7 @@
       "text": true
     },
     "full-local.json": {
-      "sha256": "b12d390390204814bf3dc39252888e5653906abc73089fb22e60a01bb41fbf71",
+      "sha256": "58aa2571bc11f5b1bd4c351c271ddacb7d6b48654349f7af7a384b00a6819573",
       "text": true
     },
     "infrastructure": {
@@ -979,7 +967,7 @@
       "text": true
     },
     "infrastructure.mmd": {
-      "sha256": "920c6b9313056af830d49174f4532cb05ea22267ccaaeefaa92997b5fc58a762",
+      "sha256": "00ca029a3aeef74dee6cdc173f5102eb2a9da8298f1017f303ccd9bec9ba61e3",
       "text": true
     },
     "kafka/.dockerignore": {
@@ -987,7 +975,7 @@
       "text": true
     },
     "kafka/.env.example": {
-      "sha256": "c9e1367d2b5bda8f68ebff3b6aedca39340a4af948bba46e61911ec3e4b19247",
+      "sha256": "a379b1c36ed4713d966e8afe64c2083f1290f5564269b30b783db558923bb6b5",
       "text": true
     },
     "kafka/.gitignore": {
@@ -995,7 +983,7 @@
       "text": true
     },
     "kafka/CHANGELOG.md": {
-      "sha256": "1dfdfee54d3fc0205cfbe07286f84f0ce975850728d210afdf17a29482bc3f93",
+      "sha256": "5c07a071478192ad5f3e162a859c1b1270d0ba12dc09066f79e6bdf9b73d9921",
       "text": true
     },
     "kafka/Dockerfile": {
@@ -1003,19 +991,19 @@
       "text": true
     },
     "kafka/Dockerfile.status": {
-      "sha256": "8bd5c384a121bd93458a4b7c86d624cdfe303db9ffa82d5db1cd1bdfe4585c5a",
+      "sha256": "9638701412d4f070cd63a63fc1085a67197dd1f1b8e0c43bd85edf60aa3cee32",
       "text": true
     },
     "kafka/INDEX.md": {
-      "sha256": "09d6afa657f05c4354c44af156df67c859827ad4c887ba527560138e0bf74c4a",
+      "sha256": "80b1d4142b6a4106a5d97a73435ac17e87edc761279456561da43e23d66578e3",
       "text": true
     },
     "kafka/README.md": {
-      "sha256": "50fa0e917887af28a99adbd0900d7e117a3b9481b803f3e93825be52104c46ff",
+      "sha256": "7cbf28da3c8d1a1b4fae1745c142a2012ea7b31e63a53d71c65571ccb7c40482",
       "text": true
     },
     "kafka/SPEC.md": {
-      "sha256": "0f7f84a32ebc68ddbdffac7c93e640aee5069959d426c6163a7547c51fa3ca37",
+      "sha256": "37683e3d14b97eb1262a49313f812ccffe44a020e43a49c48fe238988203d692",
       "text": true
     },
     "kafka/TASKS.md": {
@@ -1023,11 +1011,27 @@
       "text": true
     },
     "kafka/USER_MANUAL.md": {
-      "sha256": "0cbf42934c3b5548e38eea0a033d3eba79e80ddadcbbeae1d567c8247b72a690",
+      "sha256": "4672a726c22c17148e6f1a166e100e2428ee080172a17a014f46f25cd708f6fc",
       "text": true
     },
     "kafka/architecture.mmd": {
       "sha256": "a975c85011cb2bacb4bc0e06af80ccf9e8e3258786169a39405a1d207204587b",
+      "text": true
+    },
+    "kafka/compose.local.yml": {
+      "sha256": "c2648e5d1f857bfa01f5931280c0fb1d8e587484715b0577f9f621d0ded02a87",
+      "text": true
+    },
+    "kafka/compose.network.yml": {
+      "sha256": "2231043cede91757d40cb1717509b77d167a40178e34bf4bb46965808a2bf639",
+      "text": true
+    },
+    "kafka/compose.operator.yml": {
+      "sha256": "4c0736493f899b7d0932fc7e67405b214a588b89d2e6a483d5e6f963bc53cff9",
+      "text": true
+    },
+    "kafka/compose.selected.yml": {
+      "sha256": "2629985e859a7734c19dda10233f14d96187e0031ecd934d7b2667d39c038128",
       "text": true
     },
     "kafka/compose.yml": {
@@ -1047,7 +1051,7 @@
       "text": true
     },
     "kafka/status_publisher.py": {
-      "sha256": "25fcc01102a9aa1f9be819d7aebf12a0f348b425accbed526dd7de211a92152e",
+      "sha256": "96d80043ede341550e3da985611bd556741c918e1aaf9d83c62464ccd554ae97",
       "text": true
     },
     "kafka/test/cold_backup_verify.py": {
@@ -1099,7 +1103,7 @@
       "text": true
     },
     "kafka/test/test_configuration.py": {
-      "sha256": "5011576fb3dbb53ba6f271e8c2fdbd5476b59b36d6760cb74fce92a9c3ecd0bf",
+      "sha256": "28b9ac94862865a462899c71ff771386acac4a89203b87b7d0c63e4b8ea076d8",
       "text": true
     },
     "kafka/test/test_native_health.py": {
@@ -1111,7 +1115,7 @@
       "text": true
     },
     "kafka/test/test_status_publisher.py": {
-      "sha256": "50c36bec33ac244fb85917a12b9b63d77cf6ff53670e793f5667c30101949a2f",
+      "sha256": "4907df895d6a8018a22842cc57424dc56060f2d3585fa2dde893757b1a9d95b7",
       "text": true
     },
     "kafka/vendor/aelev_platform_ui_client-1.1.0-py3-none-any.whl": {
@@ -1163,7 +1167,7 @@
       "text": true
     },
     "keycloak/USER_MANUAL.md": {
-      "sha256": "ffea79119cc0fe42411c3e88f1fd7e18876c4bf4c8d83837c28171950dc43317",
+      "sha256": "59a0b167ab373cd8776cef38eff18ad442ba89f277e05acd4f4c09d31a8e060f",
       "text": true
     },
     "keycloak/architecture.mmd": {
@@ -1363,7 +1367,7 @@
       "text": true
     },
     "minio/USER_MANUAL.md": {
-      "sha256": "9d73b46f7d19ac746d0c018cb637c2b1c532820f177d9935bf90192498871d74",
+      "sha256": "f9c8517bbb59cf6e154807daafd352da2bfe751f1d37322f66bf2a5cb3c6e9f9",
       "text": true
     },
     "minio/architecture.mmd": {
@@ -1523,11 +1527,11 @@
       "text": true
     },
     "observability/TASKS.md": {
-      "sha256": "5a37b3743fab76c1eb9bf809eda1c2eaf1bd0440a7137483c37623d3b892488d",
+      "sha256": "e89a25a85fa0e3f54c776d80e03e7304ae0e12d91f2af6daee4295383e201d2c",
       "text": true
     },
     "observability/USER_MANUAL.md": {
-      "sha256": "1a81575c89b5e700364b1fc6f4091e43c0b97cdfcabe5484565eca6861ca2f54",
+      "sha256": "900e42cbe0c557686762b389fa6954c277fcb88dd25aa97c698b85a7d10ebb00",
       "text": true
     },
     "observability/blackbox-exporter/.dockerignore": {
@@ -1567,11 +1571,11 @@
       "text": true
     },
     "observability/blackbox-exporter/TASKS.md": {
-      "sha256": "a7eeeee4e98c157d2f4955a9b3a7a55fbf89a47bcf8e699e00a27e170da9787f",
+      "sha256": "9f2e361e06f8b48b62290c9ba13601206c6b0759fa1c34c85f90bdebb68e83fd",
       "text": true
     },
     "observability/blackbox-exporter/USER_MANUAL.md": {
-      "sha256": "34b27570972c90dee34b04007849531ac35820ed2a375b724be63ac9b6e12f05",
+      "sha256": "53a3e738bee0bfac8659558bda0325f4dd233aaa304f7572869e39cfcdf468e4",
       "text": true
     },
     "observability/blackbox-exporter/architecture.mmd": {
@@ -1735,7 +1739,7 @@
       "text": true
     },
     "observability/delivery/Dockerfile.renewal": {
-      "sha256": "81f1097ef4466025cb25ecfb6df0ce924dd0ff4ea57338e3678aa19200a66de2",
+      "sha256": "b5578b2af4164804139e3d715df4f4f3df162fbfc48055140ee5bbdb8ef403cc",
       "text": true
     },
     "observability/delivery/Dockerfile.sender": {
@@ -1755,7 +1759,7 @@
       "text": true
     },
     "observability/delivery/SPEC.md": {
-      "sha256": "823cbe06f6071825d2357b3af5e337228965e84c7420bad749ad57f7cafb1119",
+      "sha256": "73578bf435b1ef492a56bdf78665fb30dbf1dbfb5d64db8c47793656b1aba573",
       "text": true
     },
     "observability/delivery/TASKS.md": {
@@ -1763,11 +1767,15 @@
       "text": true
     },
     "observability/delivery/USER_MANUAL.md": {
-      "sha256": "bf8172db2ee16275f465c51a05aca2ed75e75c766eca34f101960c940996e6be",
+      "sha256": "a30f45c12ceea77bef293965fce43cfed925e7082b0a82b1990e528c246dacd4",
       "text": true
     },
     "observability/delivery/architecture.mmd": {
       "sha256": "fe49d08128109f38d14b64f8e8a634fff61bfaafa5af126b51999f21cbba0ed1",
+      "text": true
+    },
+    "observability/delivery/certificate_delivery.py": {
+      "sha256": "0cc0ad21f95a96a74881a5ffcacd4801109b7df34a7be03a13086897580c8d49",
       "text": true
     },
     "observability/delivery/compose.yml": {
@@ -1951,7 +1959,7 @@
       "text": true
     },
     "observability/grafana/CHANGELOG.md": {
-      "sha256": "b3570bf3fc157b290f718abe51dc731ed0b8997a8c25fada9dd3583d8eeeef21",
+      "sha256": "fb4978dd457e1ef842450cf4150899d45512ff049af29ae7356c670b203b658a",
       "text": true
     },
     "observability/grafana/Dockerfile.status": {
@@ -1963,7 +1971,7 @@
       "text": true
     },
     "observability/grafana/PROVIDER_OPERATIONS.md": {
-      "sha256": "731929cfe6fb33a5c28cc8fac1dd9170a445511cbb04bfae99243f326f222c38",
+      "sha256": "026bdc401e7ec7b37334098d1131c7e11664921195c954f7f613da327402f516",
       "text": true
     },
     "observability/grafana/README.md": {
@@ -1979,7 +1987,7 @@
       "text": true
     },
     "observability/grafana/USER_MANUAL.md": {
-      "sha256": "99672b84ad1713e5a15923db836d1f489bd81f718707486e87237225b6e61ae3",
+      "sha256": "acc2850e6e878a36a1b6b031b9877f3fa02dbaaf5a186f406fb80e17e05e7ebe",
       "text": true
     },
     "observability/grafana/architecture.mmd": {
@@ -2075,7 +2083,7 @@
       "text": true
     },
     "observability/grafana/test/local_publisher_e2e.py": {
-      "sha256": "9cd06554f00659a0f8583e4514fbd147a54791a381c0c664bc6361adfb50735a",
+      "sha256": "007903d4d47fe6a31028c96331c985fa1653ee20d8dce79638bb99a5299e0560",
       "text": true
     },
     "observability/grafana/test/onboarding-result.md": {
@@ -2139,7 +2147,7 @@
       "text": true
     },
     "observability/grafana/test/test_local_publisher.py": {
-      "sha256": "c9ba7a04c8ed78365cb1527a28e58f0547957501c40ae42125fc44b320b5d43e",
+      "sha256": "56c236b8141f3c2808ebe4407d498553e077dfcbb529ba135cb91e9452437542",
       "text": true
     },
     "observability/grafana/test/test_oidc_provision.py": {
@@ -2219,7 +2227,7 @@
       "text": true
     },
     "observability/loki/USER_MANUAL.md": {
-      "sha256": "ce53034c6bc7b734351990cfbdacc275f1fa85e3ae35c4943ca689a6d80c5fbf",
+      "sha256": "e5e063b37d3b97db18daa8fbc4adc84cfe243bdd33f309287207a82afb73e837",
       "text": true
     },
     "observability/loki/architecture.mmd": {
@@ -2367,7 +2375,7 @@
       "text": true
     },
     "observability/otel-collector/USER_MANUAL.md": {
-      "sha256": "8ef6be75c68679cd85142784be747e90309cfb110e31cf92abd2b237e24ad4cb",
+      "sha256": "b7d758d488c47f643a5adafbcf14234e1a4647183459c077d47c402a83c582c2",
       "text": true
     },
     "observability/otel-collector/architecture.mmd": {
@@ -2511,11 +2519,11 @@
       "text": true
     },
     "observability/prometheus/TASKS.md": {
-      "sha256": "0f1a49f7c2c900af665a7acabc72e933f2e2568f5755f20bfa4ede3459da40b5",
+      "sha256": "7829fc6d15dc2e3f9c61a64c1340c3b9975d3a685c8f35f6a34dda5d1ca989ad",
       "text": true
     },
     "observability/prometheus/USER_MANUAL.md": {
-      "sha256": "b52605dc823635d150df557bd36b65cd5cceda409a4b009c1c57cd29d9ee56f7",
+      "sha256": "18ffc3351f6e6b8471264908da36e161f7ddc0b0356c21b57d0e535197eed261",
       "text": true
     },
     "observability/prometheus/architecture.mmd": {
@@ -2711,7 +2719,7 @@
       "text": true
     },
     "observability/tempo/USER_MANUAL.md": {
-      "sha256": "e1fa7e9de8241a872245c76923e904421ed54217309f559825cc1d3b2ab45ac6",
+      "sha256": "50169197ac85da23f781c97380fca7d6777b8e589d75e6fc4fd6328872ef3c38",
       "text": true
     },
     "observability/tempo/architecture.mmd": {
@@ -2883,7 +2891,7 @@
       "text": true
     },
     "platform-ui/PROVIDER_OPERATIONS.md": {
-      "sha256": "4448beb0b88fb93a13cb6548e5ee8cf4cf78f4345f2047fb0d6cdd4f2aaf474f",
+      "sha256": "18ceb9601a8e6a7f80fd55bb227abfeb5c7c8f7c50fd6bd4a91be056de40e97e",
       "text": true
     },
     "platform-ui/README.md": {
@@ -3423,7 +3431,7 @@
       "text": true
     },
     "postgresql/.env.example": {
-      "sha256": "04cf64f1234a2a9ce1abdc615e7011f37c4eeda94c7dd636ba69e10b88e9bc76",
+      "sha256": "a7d85455be7cc3ec820f2a235effe996156c097de41fe1b722f79cf3ad73375a",
       "text": true
     },
     "postgresql/.gitignore": {
@@ -3431,11 +3439,11 @@
       "text": true
     },
     "postgresql/CHANGELOG.md": {
-      "sha256": "32feda02e0d1ea73eab16b31f638362180630149617f14183a8af17f135a6cd7",
+      "sha256": "80135857d07da5657fe48d823e5d5c8cdf162f07f228b71b848b5c78de590965",
       "text": true
     },
     "postgresql/Dockerfile": {
-      "sha256": "541f89e424da3aa06271f3f8e2b4a32f3193c4e487de3c161ad4d52e84b4fae0",
+      "sha256": "7416d154a50bbe1c02156029411e506207b98f92883cbad2954d0142297a907e",
       "text": true
     },
     "postgresql/Dockerfile.renewal": {
@@ -3443,23 +3451,19 @@
       "text": true
     },
     "postgresql/FENCING.md": {
-      "sha256": "7e39e93ad135a96357d8f16559de45a60c1cdb27301915f9de20fda0cd7c5e07",
-      "text": true
-    },
-    "postgresql/FENCING_SSH.md": {
-      "sha256": "9a7f1dea5d9a04b15bfe653f0bac4d1f18e5e394e328ab37053804223f7bfc78",
+      "sha256": "cc3c07a6dec48002ac3b73cdfa5230b20e29ff8283e0e8fff5e103a5e0f7b5b1",
       "text": true
     },
     "postgresql/INDEX.md": {
-      "sha256": "ba9865d7f2b2ecf51c3f899fb8377b856501794e9c987eb913a0b126b7ed7b99",
+      "sha256": "9409c48e6630dc5ebb95db978c715dee3cf85ad0bf62767bc02f47cadf677070",
       "text": true
     },
     "postgresql/README.md": {
-      "sha256": "32e12df840f0f6b27b0d3bf0fff26d7371146c9a79bac141faf295b5ca371e6a",
+      "sha256": "aac15c652899e99dd5af45d109a94e23c61002163a535826b3b66956f1c048e7",
       "text": true
     },
     "postgresql/SPEC.md": {
-      "sha256": "503dc8fb9815c12e04ce9d4973b6f68e98e792dbc085cd0bd0c33698627b3008",
+      "sha256": "7bd7e232c8ec810a25f352beec0a02a45495e78f24c69865c7de6f8ad30b1340",
       "text": true
     },
     "postgresql/TASKS.md": {
@@ -3467,7 +3471,7 @@
       "text": true
     },
     "postgresql/USER_MANUAL.md": {
-      "sha256": "962125a02d8132e4394f6e13cf020447033b0d04fa1be7e157fd212d049bffca",
+      "sha256": "1e47162343ab9f39997f8a720b1d3ce9c8480d139f24ca7dae16510f97f4ea18",
       "text": true
     },
     "postgresql/architecture.mmd": {
@@ -3476,10 +3480,6 @@
     },
     "postgresql/compose.docker.yml": {
       "sha256": "43e9bbbcdcdd39b602d625709986151e3e25d36db78129cc9b9a96319b0fea90",
-      "text": true
-    },
-    "postgresql/compose.fencing-ssh.yml": {
-      "sha256": "7cc92cf2a11cbfe58615a05e0ba606965495c708f32eed30a17a4035c98714de",
       "text": true
     },
     "postgresql/compose.kubernetes.yml": {
@@ -3502,10 +3502,6 @@
       "sha256": "5e737b0abfc1746b8240541a4203d2517e2aaf62b7edfd7c6d4885e05b0099a2",
       "text": true
     },
-    "postgresql/fencing-node.py": {
-      "sha256": "5e331894ced22891b82168eb09ac1cc46b5d8753976d3b6cf99a94ce1ee8d7f9",
-      "text": true
-    },
     "postgresql/kubernetes/fencing.env.example": {
       "sha256": "7b28c1c4c4355417d49ef89a2d1b792f2858c66e6582299ad0a55125aed3325c",
       "text": true
@@ -3519,7 +3515,7 @@
       "text": true
     },
     "postgresql/prepare-tls.py": {
-      "sha256": "a59f48cf88255759084d6720898e176a06204a8f2c2a69c71deb73eb4f5f2fa4",
+      "sha256": "ee5fc01dc5e790750f274df29c07ee8858dccea4f838deaf231cd00f75e5da49",
       "text": true
     },
     "postgresql/pyproject.toml": {
@@ -3555,19 +3551,11 @@
       "text": true
     },
     "postgresql/src/aelev_postgresql/fencing.py": {
-      "sha256": "25bf25b7c47295246adefccd2b58c4a935a32bd738f4be4cd1d4284c43c0c150",
-      "text": true
-    },
-    "postgresql/src/aelev_postgresql/fencing_executor.py": {
-      "sha256": "6fe2f767d129b6501a9a2fe5c71d58b02111908f16cc8093fef40a4d6fea2f74",
+      "sha256": "c283def0c4715c19797e94365adfbf59ed533e4c9b465e640353c299d9a902a7",
       "text": true
     },
     "postgresql/src/aelev_postgresql/fencing_intent.py": {
       "sha256": "0ae4bdbfd2d7a0d3b49cb3085a16f8df666e0d860995abb402ac3662e47de5de",
-      "text": true
-    },
-    "postgresql/src/aelev_postgresql/fencing_node.py": {
-      "sha256": "9fa136d5b4ec9de9eb08ee3c1792d9cc7748f9d3e5b5286ea048e1a9137ba940",
       "text": true
     },
     "postgresql/src/aelev_postgresql/fencing_probe.py": {
@@ -3576,10 +3564,6 @@
     },
     "postgresql/src/aelev_postgresql/fencing_return.py": {
       "sha256": "fa8f5df65968861958897eb866aa9c4f367cbd572b535a3f3ea86f9b90c3be5f",
-      "text": true
-    },
-    "postgresql/src/aelev_postgresql/fencing_ssh.py": {
-      "sha256": "5f9f7180960fc78e382e1f5370368aae94f02ac1f67bcc39d525b8bcb07c5b5f",
       "text": true
     },
     "postgresql/src/aelev_postgresql/health.py": {
@@ -3634,28 +3618,12 @@
       "sha256": "1846060901484c53a0038ce38869cc924d232ce3895771baca803da50c66dcb3",
       "text": true
     },
-    "postgresql/test/fencing-ssh-lifecycle.py": {
-      "sha256": "c619f7684949cfdc1d04336b83a1b22a55746c7aeaadfb186a0b5bdcb9cd2b09",
-      "text": true
-    },
     "postgresql/test/fencing-validation-result.md": {
       "sha256": "bcd450e4beaebff1a3b73d0eee4a744d7a3d8cd3d4d9141943d3e77f1e9628d1",
       "text": true
     },
     "postgresql/test/ha-lease-recovery-result-20261019.md": {
       "sha256": "28a596e2ade17a490ae02403f0a905ea49580d2e63788dcba42d3f4b17698d0f",
-      "text": true
-    },
-    "postgresql/test/ha_cleanup.py": {
-      "sha256": "b94044ba6c61a5e898cf1c0a0ede8fd3f3ca3a85c14363a932f0692d5c38d963",
-      "text": true
-    },
-    "postgresql/test/ha_observation.py": {
-      "sha256": "9858a9952513d252e9c7c108a7a6402ab07ff5ac62526b35dba74cdf5cfbcd36",
-      "text": true
-    },
-    "postgresql/test/ha_return_barrier.py": {
-      "sha256": "454c1ab9d0706682a929907364d3dd4ecbfcd1d5c37b5b2642aced0a5d6fb8bf",
       "text": true
     },
     "postgresql/test/operator-rejoin-result-20261021.md": {
@@ -3699,7 +3667,7 @@
       "text": true
     },
     "postgresql/test/test_configuration.py": {
-      "sha256": "3f28060f3647e75074d1c0b59e065088ce8d87e403339e8728df1976c60b2118",
+      "sha256": "4577b97728836b5adacc0cb42c0a01247df806a1fb6d1afa7daeffaa8c81ad6e",
       "text": true
     },
     "postgresql/test/test_dcs_transport.py": {
@@ -3710,36 +3678,8 @@
       "sha256": "3deb92c7260b8add9740401c7841da80a20f3b1a18b47a8eaf943f365bf6d66d",
       "text": true
     },
-    "postgresql/test/test_fencing_diagnostics.py": {
-      "sha256": "193efb1785aa351543317b0683200f6c5bcabd1ab4b9cff443e384ebe7b22263",
-      "text": true
-    },
-    "postgresql/test/test_fencing_launcher.py": {
-      "sha256": "f83330bad383c9152890e014860693272425cf37a16ee10d967faaf54b986b2a",
-      "text": true
-    },
-    "postgresql/test/test_fencing_node.py": {
-      "sha256": "00790822977f70e8ddb573a50ad8aa56c601f4cfe57486ed81a2353d94057099",
-      "text": true
-    },
     "postgresql/test/test_fencing_return.py": {
       "sha256": "98e2fcb2a7ee0f905d014f4f3430026bfd3383c380d0452144fd29e71b4281f2",
-      "text": true
-    },
-    "postgresql/test/test_fencing_ssh.py": {
-      "sha256": "7f964e2d186d546193e3b024c114cb7f9ef110b6db99092243814b2f0a60dbb3",
-      "text": true
-    },
-    "postgresql/test/test_ha_cleanup.py": {
-      "sha256": "10ade97e4f434484ab746077f5cc086cb69f430f53568a3a8468491a8f6aef30",
-      "text": true
-    },
-    "postgresql/test/test_ha_observation.py": {
-      "sha256": "47ab4e5453c6b957cd1384d2558eea0c247b12681a8d68a13e7190076e777b1f",
-      "text": true
-    },
-    "postgresql/test/test_ha_return_barrier.py": {
-      "sha256": "346791a1966ce6f5b1169f67b9b76802530dc65699b520ba1c6c095e39920ef7",
       "text": true
     },
     "postgresql/test/test_health.py": {
@@ -3751,7 +3691,7 @@
       "text": true
     },
     "postgresql/test/test_prepare_tls.py": {
-      "sha256": "62ab4fddc047710f9b2fd23f799dcfea95daf6bb35ea343a6769695ef8ea8a3e",
+      "sha256": "f85ff0d0e9e8a28e51eca50ddab5274f6a2680abcfe158f3dca68b86c17f57fa",
       "text": true
     },
     "postgresql/test/test_renewal.py": {
@@ -3785,6 +3725,10 @@
     "postgresql/vendor/aelev_platform_ui_client-1.1.2-py3-none-any.whl": {
       "sha256": "d7fc03eee7df98d906a5390505a15e67c008fbeccd856f73ac0d5c67f62efb86",
       "text": false
+    },
+    "prepare_identity_volume.py": {
+      "sha256": "6b632dd93cd3ef2215b29e0a81ef9b8fd5cd471350a67e23e2c26ce46e52ba49",
+      "text": true
     },
     "public-egress-gateway/.dockerignore": {
       "sha256": "de04eb1505b250117d13cabfd9c8995850e7418127a645c3d5caf026e1f7649e",
@@ -3823,15 +3767,15 @@
       "text": true
     },
     "public-egress-gateway/SPEC.md": {
-      "sha256": "2f5c52839c0aa5ae4a3f2df373953038166d5aa239172e64c724b0cdc5f76caa",
+      "sha256": "b792154680afa8ec283dbf0931e5dd20b6fd9d95cf7bf0992f4db53d8bf6da5d",
       "text": true
     },
     "public-egress-gateway/TASKS.md": {
-      "sha256": "fe058a7b1d764b8c78058b09c04e90e63030fa810b33342c6b7dd511a2d3a163",
+      "sha256": "3d850eadb2a517e89f223138ecc2a21c732dfd3e655457a5c267e0fc4a9e3e58",
       "text": true
     },
     "public-egress-gateway/USER_MANUAL.md": {
-      "sha256": "8f18478bd2d0732e67f0a5a65d99be53b91e44284807f020fb22bd194d608807",
+      "sha256": "637e7589a30c77151b642ac244443a655ce651bd0b75c66dc7bee0f1585d9ce7",
       "text": true
     },
     "public-egress-gateway/api_contract.py": {
@@ -3883,7 +3827,7 @@
       "text": true
     },
     "public-egress-gateway/prepare.py": {
-      "sha256": "1a10bf3f4a57fb5f2ae944c027bc60cdb0b81302b4fdee8970946a2e34e76a71",
+      "sha256": "5721b1fed7421e3c4468d1d395b4c7e676b52b81513d1b17004fe7b6cca051b2",
       "text": true
     },
     "public-egress-gateway/provision.py": {
@@ -3907,7 +3851,7 @@
       "text": true
     },
     "public-egress-gateway/secrets/USER_MANUAL.md": {
-      "sha256": "cfa854596c4b457c0bd699059016e8909f07153d32732095fb0c08edd1af4c02",
+      "sha256": "9aeb00c91d05575af889989a8b353060966629c9c009e8c14052685f329bfab4",
       "text": true
     },
     "public-egress-gateway/status_publisher.py": {
@@ -3927,7 +3871,7 @@
       "text": true
     },
     "public-egress-gateway/test/lifecycle.py": {
-      "sha256": "f29886b7f2dc03df4690ddd5d7557609a1c44dbe110a0d140808fc7a544ca6ba",
+      "sha256": "e4ab1b8abd99cda2577181ad9dc3ea1050b7aca6a40d3ff5aa01867bd19924d7",
       "text": true
     },
     "public-egress-gateway/test/production-readiness-result.md": {
@@ -3947,7 +3891,7 @@
       "text": true
     },
     "public-egress-gateway/test/status_lifecycle.py": {
-      "sha256": "df2cd78413c7771509d65e62fc49f01f9ae1339a63f9be2efdcb5e3178c4be41",
+      "sha256": "2e6638c4462b9e0d1603673f73b3bfa159d35355217df3fbeae0d8080ba58059",
       "text": true
     },
     "public-egress-gateway/test/swagger-result.md": {
@@ -4031,7 +3975,7 @@
       "text": true
     },
     "release.json": {
-      "sha256": "3d80bce9ec647a6673bb6829905c1a5051de81653be6d58233e7abfeb8070603",
+      "sha256": "22ea4011d604e15d123a4c42292b6dd353db6d96851d3cb5c82e5e7748ca78fd",
       "text": true
     },
     "release_renewal_delivery.py": {
@@ -4042,428 +3986,12 @@
       "sha256": "919108b283a2abc068f3f08718e159424e670a6af47b1bd5ca23bba8ab98a6f7",
       "text": true
     },
-    "spire/.dockerignore": {
-      "sha256": "3d957976b913e7ce31bb014c2f1c58b1d25507a84c8e7d256df3ad5cd7b9eabf",
-      "text": true
-    },
-    "spire/.env.example": {
-      "sha256": "1683470fc868b58892f1c1f23d34ba0c475b2e34ec96e8dc79f7d3679e2cf67d",
-      "text": true
-    },
-    "spire/.gitignore": {
-      "sha256": "4bc45d6895d8666d9611293b16c4b55957d935ef6169520cbe57196350214cd0",
-      "text": true
-    },
-    "spire/CHANGELOG.md": {
-      "sha256": "7fcc61730bf4963230e653abac0b7b63b18fd70aefbe80c10069498c99ef5dc8",
-      "text": true
-    },
-    "spire/Dockerfile": {
-      "sha256": "7d9ae4636475cd811991628407535f6cfab143e3e8ea724d94431f116c73a6f5",
-      "text": true
-    },
-    "spire/ENDPOINTS.md": {
-      "sha256": "59a7873d103f8a5cd3e756a07db53c67b2a5f0e3670a5efceeb41bb7d2b4296f",
-      "text": true
-    },
-    "spire/INDEX.md": {
-      "sha256": "d3271cf2f7fecfc66a2caf13d267f02f3094bd724dc7aa9b6bce736c56d69d2b",
-      "text": true
-    },
-    "spire/README.md": {
-      "sha256": "4ab44bd8b66926603764e77e13d670f5141a85044313f287507cd27b8a6cd611",
-      "text": true
-    },
-    "spire/SPEC.md": {
-      "sha256": "3b21c7037b1cafc292ab1da02d109558c6688532c12568fa911bdc8fca5a630b",
-      "text": true
-    },
-    "spire/TASKS.md": {
-      "sha256": "ce86ab64ad73c85fcc09dd08de561897f773b756f2277d2dc7921a5e1f423956",
-      "text": true
-    },
-    "spire/USER_MANUAL.md": {
-      "sha256": "3e10b40e68e89310fa8862037410f1e89b24e112a77d5da0a205d3450f58bcaf",
-      "text": true
-    },
-    "spire/architecture.mmd": {
-      "sha256": "37ec04e775d7e2ab49997353fc50089c135f3fd3d8c9c530692b1520c9f8a4c5",
-      "text": true
-    },
-    "spire/artifacts.lock.json": {
-      "sha256": "0400ae7d13c53bf358619208d1320233006a98515fc39170d70be439c01f8f30",
-      "text": true
-    },
-    "spire/bootstrap.py": {
-      "sha256": "91bc7a78c9574b2bf5167689c7fbef8a90706a7e58b249a34ecc06d2f8cebca8",
-      "text": true
-    },
-    "spire/build_artifacts.py": {
-      "sha256": "1a668dd1d2327be900ddf830dce0e3079098c66cbdc11385f0b938640df9a8c7",
-      "text": true
-    },
-    "spire/build_sqlite.py": {
-      "sha256": "5aa96faff617b993e2ce3dff310e977efd13435fed3e527cbd32b91ac7549cf2",
-      "text": true
-    },
-    "spire/compose.agent.yml": {
-      "sha256": "f67f798464e074de4461bfb295713bd96916598d8fd77acb22bbb0ae53f89b2a",
-      "text": true
-    },
-    "spire/compose.default.yml": {
-      "sha256": "4de915665db3af2563c196efcca463e925867ca3f40443fa219015074dc3eba5",
-      "text": true
-    },
-    "spire/compose.group.yml": {
-      "sha256": "ec178dbb9a283578992d90c419011c3807aef74101307d368c173f5ecd5b0611",
-      "text": true
-    },
-    "spire/compose.observation.yml": {
-      "sha256": "47b6606b8412e3c7dc3e186bfaf1e8f31df53e9876b88fa153f4e3e2982794d5",
-      "text": true
-    },
-    "spire/compose.yml": {
-      "sha256": "dd2933b2ad45d68d377c8b45fcc74008643511c0908559e3c1b0cf0a8ab502a5",
-      "text": true
-    },
-    "spire/deployment/certificate-delivery.py": {
-      "sha256": "446bf0aa142ced777a91b564d2662c46b368533c89656b2734b686e0a50a878c",
-      "text": true
-    },
-    "spire/export.ps1": {
-      "sha256": "11f95e0b29f08d47fcd60733882a99ec0b17d375dea626cbe369e616746f8d06",
-      "text": true
-    },
-    "spire/export.sh": {
-      "sha256": "73c1fbda25942d87f72e24778f4f613fa2c8a0e31dbac8ce675f414c11e4aa80",
-      "text": true
-    },
-    "spire/install.ps1": {
-      "sha256": "e9994284cdecdd2cbe2ce4ba9eaf5a200fd826a5cbab0143548409ca5dc014e3",
-      "text": true
-    },
-    "spire/install.sh": {
-      "sha256": "919eca5826acfab9529b3d7727b22b05928a9d3333c9ee18365a9960e9f06e48",
-      "text": true
-    },
-    "spire/licenses/README.md": {
-      "sha256": "0131bf030459554986b6d0f6a418a56da2bbb1fb97d4a1d1d20c693ee26e670d",
-      "text": true
-    },
-    "spire/licenses/SPIRE-LICENSE-1.15.4": {
-      "sha256": "39ce806fa2687a8d8d6a8a8d57bfec8b2fc29fe2a9ae2023020390aabb2de82d",
-      "text": true
-    },
-    "spire/local-inputs.py": {
-      "sha256": "c99e51a2b195933f7338c4663a79444e2d42cefe8f740d7c875b7718c8ec3679",
-      "text": true
-    },
-    "spire/poetry.lock": {
-      "sha256": "0027660ac9a8133255ef06cbf43e016e1d089d2dc4eb85f6bf81ac2fb9d42bfc",
-      "text": true
-    },
-    "spire/pyproject.toml": {
-      "sha256": "3fbfb68da9d34759601e9a13282b42b06eef144309aa95bc1656dde858956c60",
-      "text": true
-    },
-    "spire/src/aelev_spire/__init__.py": {
-      "sha256": "46a18d26080fee1d23532727303fb2c0eda7d8d0ff700e50be175c21435b8b19",
-      "text": true
-    },
-    "spire/src/aelev_spire/__main__.py": {
-      "sha256": "034a20cb3de8e0218db347e518f235857237ada7cd2efc610882d2a009b47aaa",
-      "text": true
-    },
-    "spire/src/aelev_spire/authority_rotation.py": {
-      "sha256": "1c059f28c77f34ac88cfdbd38a26b7626e4128bd4c439143448517d23ab9f73b",
-      "text": true
-    },
-    "spire/src/aelev_spire/backup.py": {
-      "sha256": "77bdbc23551dcf4c84fc4a749ffeb751a8f5ccd2003a264b6c053ca24a36133c",
-      "text": true
-    },
-    "spire/src/aelev_spire/bootstrap_export.py": {
-      "sha256": "4cc3464cfeb6bcbf1a01b1482eaed1f72ea84e64866531f2d776564e6f351da7",
-      "text": true
-    },
-    "spire/src/aelev_spire/certificate_delivery.py": {
-      "sha256": "7a584d7e3415458b2bdcc5f4d10e70e63ea62842569e52b6be26220ca381b00f",
-      "text": true
-    },
-    "spire/src/aelev_spire/components.py": {
-      "sha256": "d5bfcdfc33a29a67dc2df5cef93a6a2092a7e2112666699e432db426f7a34ef6",
-      "text": true
-    },
-    "spire/src/aelev_spire/composition.py": {
-      "sha256": "ce8cfb5e9a0652af66d7da403125a8ad49f1bc0a2cd515d8d2bb27b95e72d11b",
-      "text": true
-    },
-    "spire/src/aelev_spire/configuration.py": {
-      "sha256": "a51753812d6e0e1887f1010e438d87cf1c574807d3ce543ebc451e36b3d3855f",
-      "text": true
-    },
-    "spire/src/aelev_spire/desktop_host.py": {
-      "sha256": "437ce77d79f609acdc2b07263a8a79f840322cb12c0d8f3f85acf8812106ad6a",
-      "text": true
-    },
-    "spire/src/aelev_spire/exporter.py": {
-      "sha256": "a8b57f9668a5f9785a7877f1015bd3c1ffec587dd1b848017f3f9550adad09c6",
-      "text": true
-    },
-    "spire/src/aelev_spire/files.py": {
-      "sha256": "84403b00e6f3fe1bcf1f22c74bced545f04327022126822e87974ac7d961b658",
-      "text": true
-    },
-    "spire/src/aelev_spire/health.py": {
-      "sha256": "eb19c467e9ad78baacf5b4519a6d31da85a94cbd65679487638fb37f80e3ee30",
-      "text": true
-    },
-    "spire/src/aelev_spire/installation.py": {
-      "sha256": "a0c6fb8b4f9b80dbcd7f294a4683b40b0b54d5873ee79c12f28b90d7da539e3b",
-      "text": true
-    },
-    "spire/src/aelev_spire/journal.py": {
-      "sha256": "25db43918373b2d283be11edff3e1e34938ed4a69b4ca39661137b6673944b78",
-      "text": true
-    },
-    "spire/src/aelev_spire/network.py": {
-      "sha256": "61e75eabf4d1a557974bf3cac254ad01f111dbb9dec0b85d8db2324e9ea3b50c",
-      "text": true
-    },
-    "spire/src/aelev_spire/observation-inputs.json": {
-      "sha256": "0f677a5ea0218b8f896d1c61c9548aba9428434c67ca777edb482d0c5e3a38f0",
-      "text": true
-    },
-    "spire/src/aelev_spire/observation.py": {
-      "sha256": "ec54509f1cd506a363c7ae8f80d2c9ad7cdf30b35bfdf70ccaca33384c2fa417",
-      "text": true
-    },
-    "spire/src/aelev_spire/observation_diagnostics.py": {
-      "sha256": "489dcfe3b444845558ed043f0764f66e8416df7d55189e97ab05f7da03893d1d",
-      "text": true
-    },
-    "spire/src/aelev_spire/observation_setup.py": {
-      "sha256": "0dbedb79f342f8f5743a153336c8b87ddc77441d8460f6e5d177d88df4eac566",
-      "text": true
-    },
-    "spire/src/aelev_spire/operator.py": {
-      "sha256": "35ead87c26ab494bd21492e4f579a53dbe840c5f5a5cfd4cc7d2c4be3e0c7fa5",
-      "text": true
-    },
-    "spire/src/aelev_spire/public_state.py": {
-      "sha256": "3282010a03ed6988fd5f2b98a9a6c22c0e555837e42bc53209feb2e843249eb7",
-      "text": true
-    },
-    "spire/src/aelev_spire/recovery_history.py": {
-      "sha256": "793d9ac0ccbaa16cefdc17de1cd86236d54cd0d818d69200a08c59ad913259de",
-      "text": true
-    },
-    "spire/src/aelev_spire/sender_recovery.py": {
-      "sha256": "b537cc8986c70212890086dbf1146ddf3c8df0447dfff8306e81ccf47a71bab9",
-      "text": true
-    },
-    "spire/src/aelev_spire/settings.py": {
-      "sha256": "94a93494b903594cc517851ffb6e46213758b88b538e641d9f9b0ed948ea9ded",
-      "text": true
-    },
-    "spire/src/aelev_spire/source_setup.py": {
-      "sha256": "30b1c3ee059b4bf0554d173cbef386a1416fa6ec7a282c06f0a353947bb04229",
-      "text": true
-    },
-    "spire/src/aelev_spire/supervisor.py": {
-      "sha256": "08a0543e21fcc331adffac4b3ec3f530982087ec38f2a86c7577bad9191bba70",
-      "text": true
-    },
-    "spire/test/bootstrap-export-result-20261023.md": {
-      "sha256": "11a105ab4b58df258ab6ea0c98d8e074a31560c1aa5f114f066209815a6225cd",
-      "text": true
-    },
-    "spire/test/check_sender_snapshot.py": {
-      "sha256": "baabc7e653a5043e5db87feb2f38700d5954d88c0d4e28cc7dbc1aa7d29d1e5f",
-      "text": true
-    },
-    "spire/test/composition-export-20261023.md": {
-      "sha256": "c2e6b4b2ced8078f3728f1c37a85bde05aba0ee8201141df85221e50fedf7672",
-      "text": true
-    },
-    "spire/test/conftest.py": {
-      "sha256": "42c6b475a5a61f1584651f223e049ab6d11845dc32930ead88c03e99e54ba557",
-      "text": true
-    },
-    "spire/test/coordinator-result-20261023.md": {
-      "sha256": "29e9708305bebcc76a672d748cb19b9807e6a7ef654de31089e89d385d359a16",
-      "text": true
-    },
-    "spire/test/lifecycle-20261020.md": {
-      "sha256": "cf3890a1967bd361c6d15015af2c7d0489601b512ee30ea3c334a77d90349ddd",
-      "text": true
-    },
-    "spire/test/observer-context-20261022.md": {
-      "sha256": "2848bb2dd0b58ec897d03da35548cd1bf422f2745cf72c464266123d4d7a9790",
-      "text": true
-    },
-    "spire/test/observer-liveness-result-20261025.md": {
-      "sha256": "15d9cff066e7af8df37a4c375678ad761265cc1748372c0159f0496c778e8633",
-      "text": true
-    },
-    "spire/test/recovery-registration-result-20261025.md": {
-      "sha256": "882f08f86fc0da11976fbb7d16e01ff512b6b4312698d0f6a86ea473901c71a2",
-      "text": true
-    },
-    "spire/test/release-pair-20261022.md": {
-      "sha256": "994601d4ef8a9ac0862bea4a729fe1dee35d68d338c8849cca710b7047edbbee",
-      "text": true
-    },
-    "spire/test/sender-context-20261021.md": {
-      "sha256": "cb705947781f83a4e1c4103b808aa8417dfad0914df08fa0bb2bdb29131342c8",
-      "text": true
-    },
-    "spire/test/sender-recovery-20261020.md": {
-      "sha256": "3123d7af494153c21ed2659822e5690f28d8b2390ec03e8c4ce3065dbcf4fee7",
-      "text": true
-    },
-    "spire/test/server-update-20261022.md": {
-      "sha256": "c478da7c3dff83c397aac6b07947be86de9bc860529e0767efc07abba75b096f",
-      "text": true
-    },
-    "spire/test/stand-20261020.md": {
-      "sha256": "69a9f4cd076a1caec7b559b78945d74a4b1b3aa07dee9e53b46814b63bf24248",
-      "text": true
-    },
-    "spire/test/stand-status-20261020.png": {
-      "sha256": "de43caa0f7d8d80bfebb57613f192b53040606853b1c4bd16158245ce9144673",
-      "text": false
-    },
-    "spire/test/supervisor-recovery-20261024.md": {
-      "sha256": "43c41059177c681fcab6a01bc9a7fcb884131a4ad685f7191ff29f71986de25a",
-      "text": true
-    },
-    "spire/test/test_authority.py": {
-      "sha256": "7c754db20063d22ef9ca49b4eb61f69a8eab67b4314cadafe1baa3953d9756c3",
-      "text": true
-    },
-    "spire/test/test_authority_rotation.py": {
-      "sha256": "29b72ba039df994e6e30d64fd888e65dd28ba3362ce70b4f97dcf92f373ed0bd",
-      "text": true
-    },
-    "spire/test/test_backup.py": {
-      "sha256": "a2f163513bc2546e70135f3010eb7a9eb702230a4c6d2e41c27ef9227caecf04",
-      "text": true
-    },
-    "spire/test/test_backup_ownership.py": {
-      "sha256": "ee190ae0b7f897cc0a160487aa1bc10c04900f80b670bbc129fb2fc64d1d264d",
-      "text": true
-    },
-    "spire/test/test_bootstrap.py": {
-      "sha256": "9cd1e2d07f3c9a5b55099099b8d07bbc1a1929bb5e79dcc20dbc6496be772acd",
-      "text": true
-    },
-    "spire/test/test_certificate_delivery.py": {
-      "sha256": "28dfd604d39f5bd37e515e488aebde038d4f096653c6dfe25667e6286514c65f",
-      "text": true
-    },
-    "spire/test/test_components.py": {
-      "sha256": "213c1fd9f04f656a354b86ada73daf2020edb0906695700b9d107075ed1ffb58",
-      "text": true
-    },
-    "spire/test/test_composition.py": {
-      "sha256": "fa41bf460e15dec75296b14a0cac96c1788082406e6bcd401ced7f7fa1294798",
-      "text": true
-    },
-    "spire/test/test_coordinator.py": {
-      "sha256": "7df8babf5e4d7577a527e54f5519f1c89275f24d85277b7c7aa5f4003017f06d",
-      "text": true
-    },
-    "spire/test/test_desktop_host.py": {
-      "sha256": "f1a7d1080ec108ea6545ca22610ca463bf8ffcb57382fc2b08f0bb92113d7ef7",
-      "text": true
-    },
-    "spire/test/test_export_entrypoints.py": {
-      "sha256": "bdb1736932fef537e61c2bbce56a45d073ffa9d2835fb6ffc8a6fa16a310842b",
-      "text": true
-    },
-    "spire/test/test_exporter.py": {
-      "sha256": "d1088dcc0d64c0b2f2cf0d955bd47adeaaf143a65614ed0752bb9cdd22c6a77e",
-      "text": true
-    },
-    "spire/test/test_installation.py": {
-      "sha256": "ec11882df42a0807c8d1a056666a205e942b6d62e81ef6e060d8c6a2ebe3ae5e",
-      "text": true
-    },
-    "spire/test/test_local_inputs.py": {
-      "sha256": "2c3a7ad961085a6ec0bf0a763505169715c23689f806aa3c9bac82739e753e65",
-      "text": true
-    },
-    "spire/test/test_observation.py": {
-      "sha256": "30edac7957ba280c7ff67e28192e563464f82fdd54a2422b33631dd333731379",
-      "text": true
-    },
-    "spire/test/test_observation_diagnostics.py": {
-      "sha256": "4bdc372e815679d99b5d66cca4b0ffdc11668ea631bac3452f2bf0e350b7cce9",
-      "text": true
-    },
-    "spire/test/test_observation_liveness.py": {
-      "sha256": "8764deda9d38b9352794440479e70cc7568c336f734c2d3de3c2e7fcd57272b8",
-      "text": true
-    },
-    "spire/test/test_operator.py": {
-      "sha256": "8b62936c28217190f8d9361348fea0fad69a70ae3b37ec51679b25332d276370",
-      "text": true
-    },
-    "spire/test/test_operator_entrypoints.py": {
-      "sha256": "f2b1df7ee2c913721e6923c44627f5ad716cd3031c3686a1f19fe6ee337941a2",
-      "text": true
-    },
-    "spire/test/test_public_state.py": {
-      "sha256": "99aa2b1a42800eac4b4ff12e288a9bff26a621a540a38c80ad61991f73f0f513",
-      "text": true
-    },
-    "spire/test/test_real_grafana.py": {
-      "sha256": "c1957db8b3857327d16637d1b75e5b32c1450adb260efaf9902e68a1a9255140",
-      "text": true
-    },
-    "spire/test/test_real_installation.py": {
-      "sha256": "fe4265788ee5d0cd7ece3ecb03f1312a851d86cb4ee910a052c3807e84bc32be",
-      "text": true
-    },
-    "spire/test/test_real_observation.py": {
-      "sha256": "674b30b7f6bb87b54ac35a9ec04dcf35a62f70fbf5563420af349cb1682430d3",
-      "text": true
-    },
-    "spire/test/test_real_renewal.py": {
-      "sha256": "2268b74fc3f2090297e6431177d491613009b0b6a76e5c2ce5875630308791df",
-      "text": true
-    },
-    "spire/test/test_real_spire.py": {
-      "sha256": "e3c98e1c3fc41d33987208742d91b54a1a9037de25442d04f2a5afe62d2b834d",
-      "text": true
-    },
-    "spire/test/test_recovery_history.py": {
-      "sha256": "e7e50d31f29402d754da01fb2d8a3c260e5f87ee6d73695c89997809b52bfffc",
-      "text": true
-    },
-    "spire/test/test_restart_policy.py": {
-      "sha256": "1012ac0611a9dd6c6a0692e608bbee5cb09a447e8b828bdc859d15c70bce7beb",
-      "text": true
-    },
-    "spire/test/test_sender_recovery.py": {
-      "sha256": "97d2d56f842a18680b2332c73ac28f2634ca15600a3f190b813a18a9d6f79c33",
-      "text": true
-    },
-    "spire/vendor/aelev_platform_ui_client-1.1.1-py3-none-any.whl": {
-      "sha256": "6137c8f99afcbf317f9313b4ea739490564c8fe3a68892a811d323b0e29fb61b",
-      "text": false
-    },
-    "spire/vendor/aelev_platform_ui_client-1.1.2-py3-none-any.whl": {
-      "sha256": "d7fc03eee7df98d906a5390505a15e67c008fbeccd856f73ac0d5c67f62efb86",
-      "text": false
-    },
     "test_infrastructure/README.md": {
-      "sha256": "7d1eded756bcdb63646d897867f5ec009265f51ee7bb3010d6aca3630b3ed26f",
+      "sha256": "7e0395f9f1d114f39a5d2cd9b066c029bc3af05ff0ae164e4a3e19f0b9951bf1",
       "text": true
     },
     "test_infrastructure/USER_MANUAL.md": {
-      "sha256": "ed2e4bb17f006cc043fe0f3118192d7666d3b80afe358a7be6d42d79b6000401",
+      "sha256": "4807d66b6813fd349662df94f89a61a15cb6cf1a9bbc15dfa8b8aa1730231319",
       "text": true
     },
     "test_infrastructure/automatic-recovery-result-20261023.md": {
@@ -4483,7 +4011,7 @@
       "text": true
     },
     "test_infrastructure/clean_room_gate.py": {
-      "sha256": "6e84d14219d50c69595390e10acc59ca53c37573649b027cce10e8e90ccf45a3",
+      "sha256": "a1ed3b2a0b53ff6af5ff9a70d3129aca2671738566c0898884ea86d1dc3f6d8b",
       "text": true
     },
     "test_infrastructure/common-restart-result-20261023.md": {
@@ -4507,7 +4035,7 @@
       "text": false
     },
     "test_infrastructure/lifecycle.py": {
-      "sha256": "b17d6f9411212cd1ee7f400434063e424e7f6a109302ce68e3fb52601ed9f428",
+      "sha256": "2ed319bf60e2e131c132cdb236c9236ec708a3866442cf27b68e7665b5b087f5",
       "text": true
     },
     "test_infrastructure/light-probes-result-20261023.md": {
@@ -4603,27 +4131,11 @@
       "text": true
     },
     "test_infrastructure/root_routes.py": {
-      "sha256": "3a04740f303d04cb9403db51b93affbe52195e7de2c957d012115b18dec9c002",
-      "text": true
-    },
-    "test_infrastructure/runtime_diagnostic.py": {
-      "sha256": "b3fb4f3d8fd782c05994f9d06dc2ee93056676396ba1e38c93ae84dc0d8dd771",
+      "sha256": "2f503faf75afcc6be93399a45b062fe3ed2e84c1a717ecc0e85be16099d9b801",
       "text": true
     },
     "test_infrastructure/secrets-documentation-result.md": {
       "sha256": "feee9477e3d1d35e20a16b34cc70ab93c8ca372c65f4747783a3240f416d735e",
-      "text": true
-    },
-    "test_infrastructure/sender_diagnostic.py": {
-      "sha256": "8c0974de6d0a0283b1c3c376ef24d814a0273d79ea774b974f0304aad51c4e29",
-      "text": true
-    },
-    "test_infrastructure/spire_delivery_tls_check.py": {
-      "sha256": "0899111445a834dd3a82a7f2ad14595baeeaa0d6c66bc217261ef8b4f6a61fd6",
-      "text": true
-    },
-    "test_infrastructure/spire_fixture.py": {
-      "sha256": "56935919c41b67cb6f021446af402a305897b743e650f3503201aba5ceea523b",
       "text": true
     },
     "test_infrastructure/sqlite-boundaries-result.md": {
@@ -4646,6 +4158,10 @@
       "sha256": "5b9db5ebdbf8a45d9f624be47e8df161321692d9e2cecb8f5320fabdc7d3eab4",
       "text": true
     },
+    "test_infrastructure/test_certificate_delivery.py": {
+      "sha256": "538f06f1106707ba1e20096d996f76d92d1996ae1b6ad5112aa8e482b2f01ec2",
+      "text": true
+    },
     "test_infrastructure/test_certificate_lifecycle.py": {
       "sha256": "e5ebbd3411a9782d2fd7392e925167339c2c79c832644faa676a5143a3d9370b",
       "text": true
@@ -4659,7 +4175,7 @@
       "text": true
     },
     "test_infrastructure/test_orchestration.py": {
-      "sha256": "53c16d3e03925b352081df001309eb3409312c0f8b30d05a88c474fa37674916",
+      "sha256": "bc973fd00fdea8b6eefab8ac5150ede48eb166c0f20298b6ebc378754786539c",
       "text": true
     },
     "test_infrastructure/test_recovery.py": {
@@ -4710,18 +4226,6 @@
       "sha256": "6247dc68388806e3ab26275b22f7012d2b6a63aeb4f85a516b3b947d754cc983",
       "text": true
     },
-    "test_infrastructure/test_runtime_diagnostic.py": {
-      "sha256": "8d4e9ee3d2ac9f4857610b1627d772517d25e4a0ead00fd8c8f1e4bddf591645",
-      "text": true
-    },
-    "test_infrastructure/test_sender_diagnostic.py": {
-      "sha256": "632349ad92146092eadac283f112b17b99aa45360360651418e89aa0a5379273",
-      "text": true
-    },
-    "test_infrastructure/test_spire_fixture.py": {
-      "sha256": "7c1e4831602574272eb6c730517fa9d86530551d9ba7f3dbfdfeced8641d6fb8",
-      "text": true
-    },
     "test_infrastructure/user-schedulers-result-20261022.md": {
       "sha256": "9258228b21ce99ee4340b530f9c68732a2ec11547a5f2dee0e7435bb536d8a53",
       "text": true
@@ -4767,7 +4271,7 @@
       "text": true
     },
     "tools/check_documentation.py": {
-      "sha256": "022a34d8a97bb91ddf0fbede59bc226878d2c32e860554c3484144c62e9d8903",
+      "sha256": "bb6366a99a8c015599ed040303e465b36f0c418a3a578aaa3569ab38f9609c2a",
       "text": true
     },
     "tools/check_infrastructure.py": {
@@ -4799,15 +4303,15 @@
       "text": true
     },
     "tools/ci_suites.json": {
-      "sha256": "8aea0e840e02a319a6e085005725d874d1598fa6e0f8dd1781619e80a1f0f659",
+      "sha256": "30c97730806483641e316bf91ca95ce77fdf08ca67b72f40539324e16347c270",
       "text": true
     },
     "tools/full_local.py": {
-      "sha256": "68e576f1c4fc78421645a26ebc2d7d64540fb792827ac6e84c51b863dbdb1855",
+      "sha256": "2781513219794f0df86c93e9e59f5eb4060b8c1b0b1b2e56ef2e5f3dbb6ce6fd",
       "text": true
     },
     "tools/full_runtime.py": {
-      "sha256": "3a9792e6c983569559d07ea36428397de15b176ed55b1948365e287f4e936edf",
+      "sha256": "e31912e64ab471fd1bae77a19b580e1e93afd1c8170a63696a4c2b6b9e903630",
       "text": true
     },
     "tools/image_evidence.py": {
@@ -4823,7 +4327,7 @@
       "text": true
     },
     "tools/node_execution.py": {
-      "sha256": "a3cbc6fb3c12921631b253b0a11fac3c442d6435ff09a9b8e94bae52709882a9",
+      "sha256": "6485e4c073f0903ebbca41e738cf51254cbe2b123b0f2ac0f0d8697f00a3db35",
       "text": true
     },
     "tools/placement.py": {
@@ -4846,14 +4350,6 @@
       "sha256": "90db53d18cd7ddf61ad6c4ced74120a1811cbc1fbbb90030d8f6845f21d52c6d",
       "text": true
     },
-    "tools/spire_local.py": {
-      "sha256": "10ba57f7c63933d94fb98db3a5135b4644a49555d1f352f6ed45cd1d4e370557",
-      "text": true
-    },
-    "tools/spire_renewal.py": {
-      "sha256": "f296c7a8cc9d9aa5d7e784397a22094666bc786a01a23c128fa312702c52f3df",
-      "text": true
-    },
     "tools/test_bootstrap.py": {
       "sha256": "d9c04a1f58d8d8e9bc4e7a100aac8338474e58e206e42dfd9d6a384a8846d564",
       "text": true
@@ -4866,16 +4362,12 @@
       "sha256": "5ed903630217948e7209ce859a73f2938c5ced4b5a9350beca24c2efafc2781c",
       "text": true
     },
-    "tools/test_fencing_release.py": {
-      "sha256": "d8ce7690532665a1ec1415a79e33cc4829f00031fcdeb76227d952c98dc9db9a",
-      "text": true
-    },
     "tools/test_full_local.py": {
-      "sha256": "7b4d9ed9a9ddaae4f2cac952870dd69aa2cfaca24628018b81a732befa46dac8",
+      "sha256": "0820d75c42a95943e53ef0374333272c67ba85f53ca6f0aa8ba3ccd663f07023",
       "text": true
     },
     "tools/test_full_runtime.py": {
-      "sha256": "dff27b64dfbe8dd4cd67155224f6a9bfb540b8a2a359aebc5007859f54e4bbe3",
+      "sha256": "1a552fb43cc63cf65a5eeac0f48771426535c2712220169e2f35d19c9d61d893",
       "text": true
     },
     "tools/test_node_artifact.py": {
@@ -4894,18 +4386,6 @@
       "sha256": "a237f9c9bfb4bc5249690b1eb5014368ed356788423cd5ec86ff56a7261fcfbe",
       "text": true
     },
-    "tools/test_spire_local.py": {
-      "sha256": "0cc60e032b6333973935d165504e22f9852fe4dd850b5dee0d5adbee07166fbe",
-      "text": true
-    },
-    "tools/test_spire_renewal.py": {
-      "sha256": "bfa0cb1a9f3970c0a613d39e44b7fbca496fd98ba8291ac9f301fa6049b88e03",
-      "text": true
-    },
-    "tools/workflow_admission.py": {
-      "sha256": "eef8c94f857b390757c835bf199c3d802e103f8c1f87273f5e3c6e4ff01b208b",
-      "text": true
-    },
     "translator-service/.dockerignore": {
       "sha256": "e95909e2b9aa1bf35e1d18dd276068259efc0043129cbac517281c858247add0",
       "text": true
@@ -4919,7 +4399,7 @@
       "text": true
     },
     "translator-service/CHANGELOG.md": {
-      "sha256": "53117a6db1ad5726b1378a92dc0ea51041357edf895ed857eef445cb00adf122",
+      "sha256": "6b9ed463a03447fac8dcaf646b06d10fc10a6b55fee3795b48fb183b80027501",
       "text": true
     },
     "translator-service/Dockerfile": {
@@ -4935,11 +4415,11 @@
       "text": true
     },
     "translator-service/README.md": {
-      "sha256": "654f58b299fe62da3d4642a04eab64bb03aa4847c46a363d911a55f829f5781b",
+      "sha256": "ca653c9b7588f436ee24258f5319841d0e13e1f7ad85d406a8bbaac43acc6355",
       "text": true
     },
     "translator-service/SPEC.md": {
-      "sha256": "dd24a646c1dc46858acd85901d33298cc50d1438ac36868f1febf8cb070cb3a4",
+      "sha256": "030fc30c47a05ea0f7902b994bb54b07c37817a94e4b15cbf840f86e24292326",
       "text": true
     },
     "translator-service/TASKS.md": {
@@ -4947,7 +4427,7 @@
       "text": true
     },
     "translator-service/USER_MANUAL.md": {
-      "sha256": "6171eeb537ca560d78d06513eb1c0dc56f97e390251aea02d64ab1debfe8ebf3",
+      "sha256": "49e043187439638487755de4bf78d8b7fd0087ba686bb0ef11bd0f771e928035",
       "text": true
     },
     "translator-service/alembic.ini": {
@@ -4982,12 +4462,20 @@
       "sha256": "e1514f46ee40807dc99a8f6faf0f4bed1f0ffb0dc0dcf311d5056c633603b39b",
       "text": true
     },
+    "translator-service/compose.compute-provider.mtls-volume.yml": {
+      "sha256": "9fc7cfe46dde0411bea1d9851972d76fe06a743fc64168b93d1b44f603237edb",
+      "text": true
+    },
     "translator-service/compose.compute-provider.mtls.yml": {
-      "sha256": "0523764d87a2d145091bcfb4549a8d9fbff48bb287f394c0ca37c4f0dd125d0d",
+      "sha256": "bed9535c304dce6718653cee16ca424e546cbb7259695cc6512fe1db42e658d2",
+      "text": true
+    },
+    "translator-service/compose.compute-worker.mtls-volume.yml": {
+      "sha256": "36d513b400c2b7e6a688e8557d0df7190d226b629126840f9719d069fe59d37b",
       "text": true
     },
     "translator-service/compose.compute-worker.mtls.yml": {
-      "sha256": "ddaf932617f899cc0ab8a7822f7d28319de2018a14d22b590a370e448ed1e8da",
+      "sha256": "327533e5d6c4122d665ed57d9fb1804bebca7fd889063b0574dc8f661d337912",
       "text": true
     },
     "translator-service/compose.compute.yml": {
@@ -5007,7 +4495,7 @@
       "text": true
     },
     "translator-service/compute-runtime/README.md": {
-      "sha256": "8a7e18973436e1a7670cc4617d656f3968d79292fb0ec7cbe7217a1d4070f60c",
+      "sha256": "bd09583e9e6e47714bfd7881ea656b422fa71b01d4ede7efeda5590c0faa5a19",
       "text": true
     },
     "translator-service/compute-runtime/bootstrap.ps1": {
@@ -5023,15 +4511,15 @@
       "text": true
     },
     "translator-service/compute-runtime/compute.provider.env.example": {
-      "sha256": "1d2b216e21b8c96758aefa23b75dac975c1d68047bfe3d6424ec49709dc29654",
+      "sha256": "1a3d8792702801f15c1401ccd6cf8a8fca85de8527304e6217fd916a102a8573",
       "text": true
     },
     "translator-service/compute-runtime/compute.worker.env.example": {
-      "sha256": "2ff16ee2a122e01ef10f45e94b13b156a9b4967eb36f7ddfc317257faa15ecbd",
+      "sha256": "02efb50f56967f122b845f8141312134fe083c730a492514c9c9fc7ddcb3cf61",
       "text": true
     },
     "translator-service/compute-runtime/station.py": {
-      "sha256": "adb1259c66bbb3c8349cd0e715a55c8f9bb06b88bd0723dd6e5c6acebac9ace8",
+      "sha256": "44f4da429efd5f0b040f6b53a78c5996bdf3e0a7293b17e77f13ca9ede852c6d",
       "text": true
     },
     "translator-service/contracts/translation-v1.json": {
@@ -5106,6 +4594,10 @@
       "sha256": "0a1fbf0c74324279a38e5fffcfacf2d51ab7d2285412a874c9d945c5d70cc4ac",
       "text": true
     },
+    "translator-service/src/translator_service/kafka_permissions.py": {
+      "sha256": "258a61f2563d62e863e68ada856d02f04063414dfe0bd0f75376e493d0877230",
+      "text": true
+    },
     "translator-service/src/translator_service/local_health.py": {
       "sha256": "c691c660bc6778b923cb64ca939ea85dcaa0d71a47f13bfeb24078e95db1915c",
       "text": true
@@ -5143,11 +4635,11 @@
       "text": true
     },
     "translator-service/src/translator_service/provider_identity.py": {
-      "sha256": "19d4fd5bb1a00446bbbeb744edb212de1f69990f5a0ec37248e22d32858c87cf",
+      "sha256": "6ecfba50e5582701b5f1f08c49ad8aec8716dbcca488918f68986d0714c73bce",
       "text": true
     },
     "translator-service/src/translator_service/provider_transport.py": {
-      "sha256": "04386fd96f84b2d29e15ac6b6ad94c04b8594c222bb571239502a0205d68bc2f",
+      "sha256": "18afbaa23a186ae7ae824d9412e23458b17768e16f0a323fe3d3196bbe6330a7",
       "text": true
     },
     "translator-service/src/translator_service/repository.py": {
@@ -5371,7 +4863,7 @@
       "text": true
     },
     "translator-service/test/network_provider_bundle.py": {
-      "sha256": "be1ad7384e835a8e05a0048d626e073596f128b88d356a98776b629a6c7d12f4",
+      "sha256": "895dd32871615358731fdca3e42a97933e1c433adba017ed464d984b96592409",
       "text": true
     },
     "translator-service/test/operator-translation-result.md": {
@@ -5387,7 +4879,7 @@
       "text": true
     },
     "translator-service/test/provider_tls_fixtures.py": {
-      "sha256": "9c2c082b706ccb91027271feb987b51a3f9b730ed7b5c128ade52e31ebb33609",
+      "sha256": "22d64f7fd4b23704712f9e738818a68c99bfd1b97f11866133b28287444fa0f1",
       "text": true
     },
     "translator-service/test/provisioner-regression.md": {
@@ -5479,7 +4971,7 @@
       "text": true
     },
     "translator-service/test/test_compute_station.py": {
-      "sha256": "b28045d10efa4dcd58b7025660a991d6061b7754e7955a40ef9c23b26ac312b3",
+      "sha256": "5cd62d20413a3bb6f5da65ef974540196bbc19a99a5d9f137b3aa9d5dfc0cd72",
       "text": true
     },
     "translator-service/test/test_configuration.py": {
@@ -5488,6 +4980,10 @@
     },
     "translator-service/test/test_deployment.py": {
       "sha256": "d376532b5fd78d2cbcacbd4ab1f9ab436f5b159077a24af726467566c40a0851",
+      "text": true
+    },
+    "translator-service/test/test_kafka_permissions.py": {
+      "sha256": "32ed6c5f7742dc2a10a97330f49a77090a5ff4be27fbb29487afec841ed60181",
       "text": true
     },
     "translator-service/test/test_lifecycle_resources.py": {
@@ -5523,7 +5019,7 @@
       "text": true
     },
     "translator-service/test/test_provider_transport.py": {
-      "sha256": "1c9ad8336de123710bfcaba4d9474b432dd5bf46514d59abd7dfc723a157cbf7",
+      "sha256": "20dfadc4ef48d4aef41c2cf7c96355a00146482d9ce3c801f0a40e15f0550678",
       "text": true
     },
     "translator-service/test/test_repository.py": {
@@ -5561,6 +5057,6 @@
   },
   "repository": "sapogov1978/AELEV-platform-infrastructure",
   "schema_version": 2,
-  "source_commit": "9e915e3d833b46677bfc3e4ed84778f046816805",
-  "version": "1.1.7"
+  "source_commit": "fafa824ae27592dd6a9bbddb58559450e7c98c2d",
+  "version": "2.0.0-dev.20261124"
 }

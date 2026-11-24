@@ -128,7 +128,15 @@ class ProviderClient:
         ).strip()
         self.identity = (
             ClientIdentity(
-                Path(self.secret_root) if self.secret_root else None, self.environment
+                Path(self.secret_root) if self.secret_root else None,
+                self.environment,
+                Path(
+                    os.environ["AELEV_ASC_COMPUTE_CLIENT_CERTIFICATE_LIFECYCLE_CONFIG"]
+                )
+                if os.environ.get(
+                    "AELEV_ASC_COMPUTE_CLIENT_CERTIFICATE_LIFECYCLE_CONFIG"
+                )
+                else None,
             )
             if parsed.scheme == "https"
             else None

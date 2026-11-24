@@ -38,6 +38,17 @@ _LANGUAGE = re.compile(r"^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$")
 _INCOMING_ROUTE_STATES = ("DISCOVERED", "RUNNING", "RETRY_SCHEDULED")
 _WAITING_ROUTE_REASONS = ("POLICY_LOCALIZATION_PENDING",)
 
+# Shared by ordinary claims and the audited initial cohort selector. Selection
+# never grants processing authority: every exact-ID claim rechecks these gates.
+FRONTIER_AUTHORITY = """
+    AND EXISTS (SELECT 1 FROM frontier_provenance AS provenance
+        WHERE provenance.frontier_id=frontier_item.frontier_id
+        AND provenance.active AND provenance.origin_kind='ZONE_INGESTION_DOMAIN')
+    AND EXISTS (SELECT 1 FROM domain_delegation AS delegation
+        WHERE delegation.domain_name=frontier_item.domain_name AND delegation.active)
+    AND (CAST(:domain_name_scope AS text) IS NULL OR domain_name=:domain_name_scope)
+"""
+
 
 class InputConflictError(RuntimeError):
     pass
@@ -2189,10 +2200,36 @@ class Repository:
         lease_seconds: int,
         domain_name_scope: str | None = None,
         prefer_discovered: bool = True,
+        frontier_id_scope: str | None = None,
+        batch_request_id: str | None = None,
     ) -> FrontierLease | None:
         if lease_seconds < 10:
             raise ValueError("frontier lease must be at least 10 seconds")
         with self._engine.begin() as connection:
+            # Serialize the paused batch boundary with normal process commands.
+            control = connection.execute(
+                text(
+                    "SELECT desired_state FROM process_control WHERE role='triage' "
+                    "FOR UPDATE"
+                )
+            ).scalar_one()
+            if batch_request_id is not None:
+                selected = connection.execute(
+                    text(
+                        "SELECT EXISTS(SELECT 1 FROM frontier_batch WHERE "
+                        "request_id=:id "
+                        "AND state='RUNNING' AND selected_ids ? :frontier)"
+                    ),
+                    {"id": batch_request_id, "frontier": frontier_id_scope},
+                ).scalar_one()
+                if control != "PAUSED" or not selected:
+                    raise ValueError("BSS_BATCH_REQUIRES_DRAINED_PAUSE")
+            elif connection.execute(
+                text(
+                    "SELECT EXISTS(SELECT 1 FROM frontier_batch WHERE state='RUNNING')"
+                )
+            ).scalar_one():
+                return None
             connection.execute(
                 text("""
                     DELETE FROM frontier_worker AS worker
@@ -2226,6 +2263,8 @@ class Repository:
             ]
             if not prefer_discovered:
                 predicates.reverse()
+            if batch_request_id is not None:
+                predicates = ["state = 'DISCOVERED'"]
             row = None
             held_zones = list(
                 connection.execute(
@@ -2268,23 +2307,9 @@ class Repository:
                         FROM frontier_item
                         WHERE ({predicate})
                         {zone_predicate}
-                        AND EXISTS (
-                            SELECT 1 FROM frontier_provenance AS provenance
-                            WHERE provenance.frontier_id = frontier_item.frontier_id
-                              AND provenance.active
-                              AND provenance.origin_kind =
-                                  'ZONE_INGESTION_DOMAIN'
-                        )
-                        AND EXISTS (
-                            SELECT 1 FROM domain_delegation AS delegation
-                            WHERE delegation.domain_name =
-                                  frontier_item.domain_name
-                              AND delegation.active
-                        )
-                        AND (
-                            CAST(:domain_name_scope AS text) IS NULL
-                            OR domain_name = :domain_name_scope
-                        )
+                        {FRONTIER_AUTHORITY}
+                        AND (CAST(:frontier_id_scope AS text) IS NULL
+                             OR frontier_id=:frontier_id_scope)
                         ORDER BY {claim_order}
                         FOR UPDATE OF frontier_item SKIP LOCKED
                         LIMIT 1
@@ -2310,6 +2335,7 @@ class Repository:
                             "domain_name_scope": domain_name_scope,
                             "triage_zone_scope": self.triage_zone_scope,
                             "held_zones": held_zones,
+                            "frontier_id_scope": frontier_id_scope,
                         },
                     )
                     .mappings()

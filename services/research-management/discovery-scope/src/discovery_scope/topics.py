@@ -14,6 +14,12 @@ from confluent_kafka.admin import AdminClient, ConfigResource, NewTopic
 from .contracts import ADMITTED_TOPIC, MODE_TOPIC, REVOKED_TOPIC
 
 OWNED_TOPICS = (MODE_TOPIC, ADMITTED_TOPIC, REVOKED_TOPIC)
+COMPATIBILITY_TOPICS = (
+    "discovery.scope-mode.v1",
+    "discovery.user-domain-list-admissions.v1",
+    "discovery.user-domain-list-revocations.v1",
+)
+PROVISIONED_TOPICS = OWNED_TOPICS + COMPATIBILITY_TOPICS
 
 
 def required(name: str) -> str:
@@ -35,6 +41,7 @@ def topic_profile(
     if (
         declaration.get("owner") != "discovery-scope"
         or set(declaration.get("topics", ())) != set(OWNED_TOPICS)
+        or set(declaration.get("compatibility_topics", ())) != set(COMPATIBILITY_TOPICS)
         or partitions < 1
         or replication < 1
         or not 1 <= min_isr <= replication
@@ -123,7 +130,7 @@ def run() -> None:
     )
     admin = AdminClient(deployment_configuration())
     metadata = admin.list_topics(timeout=15)
-    for name in OWNED_TOPICS:
+    for name in PROVISIONED_TOPICS:
         if name in metadata.topics:
             _check_topic(
                 admin,
@@ -134,7 +141,7 @@ def run() -> None:
                 min_isr=min_isr,
                 expected=expected,
             )
-    missing = [name for name in OWNED_TOPICS if name not in metadata.topics]
+    missing = [name for name in PROVISIONED_TOPICS if name not in metadata.topics]
     if missing:
         futures = admin.create_topics(
             [
@@ -154,13 +161,13 @@ def run() -> None:
         metadata = admin.list_topics(timeout=2)
         if all(
             name in metadata.topics and metadata.topics[name].error is None
-            for name in OWNED_TOPICS
+            for name in PROVISIONED_TOPICS
         ):
             break
         if time.monotonic() >= deadline:
             raise RuntimeError("DSC_TOPIC_METADATA_NOT_READY")
         time.sleep(0.25)
-    for name in OWNED_TOPICS:
+    for name in PROVISIONED_TOPICS:
         _check_topic(
             admin,
             metadata,

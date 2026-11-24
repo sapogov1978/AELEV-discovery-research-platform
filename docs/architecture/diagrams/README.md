@@ -9,7 +9,7 @@
 | Кто владеет стадиями и как проходят основные Kafka-потоки? | [Карта владельцев](architecture.mmd) | 21 диаграмма владельцев и четыре композиции |
 | Как физические Compose-поставки размещаются и изолируются? | [Инфраструктурная оркестрация](infrastructure-orchestration.mmd) | Владелец env, secrets, volumes и networks показан отдельно |
 | Кто владеет состоянием и как данные переходят между владельцами? | [Владение хранилищами](storage-ownership.mmd) | Owner-local PostgreSQL, object namespace, SQLite, inbox и outbox |
-| Где проходят человеческие, workload, административные и сетевые границы доверия? | [Границы доверия](security-trust-boundaries.mmd) | Keycloak, SPIRE, Kafka identities, gateway и telemetry mTLS |
+| Где проходят человеческие, workload, административные и сетевые границы доверия? | [Границы доверия](security-trust-boundaries.mmd) | Keycloak, владельческая PKI, Kafka identities, gateway и telemetry mTLS |
 | Как UI публикуется без передачи предметного владения оболочке? | [Platform UI](platform-ui-flow.mmd) | Publisher acknowledgement, iframe origin и точный `postMessage` |
 | Как устроена доставка метрик, журналов и трасс? | [Наблюдаемость](infrastructure-observability.mmd) | Семь самостоятельных владельцев Observability |
 | Как восстановление сохраняет PAUSE и явный RESUME? | [Передача управления при восстановлении](recovery-handoff.mmd) | Drain, backup, restore, attestation и bounded smoke |

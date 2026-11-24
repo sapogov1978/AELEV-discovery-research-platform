@@ -2,11 +2,11 @@
   "schema_version": "1.0.0",
   "generated_from": "docs/adr",
   "counts": {
-    "total": 167,
-    "product": 15,
-    "direct": 71,
-    "lineage": 81,
-    "obsolete": 34
+    "total": 168,
+    "product": 16,
+    "direct": 70,
+    "lineage": 82,
+    "obsolete": 35
   },
   "entries": [
     {
@@ -52,14 +52,15 @@
       "title": "ADR-0017: Нулевое доверие и эксплуатационная безопасность",
       "path": "docs/adr/20260803-0017-zero-trust-and-operational-security.md",
       "kind": "direct",
-      "status": "Частично заменён [ADR-0091](20261008-0091-service-owned-kafka-topics.md) только в части владения созданием Kafka topic: издатель владеет декларацией и отдельной задачей развёртывания, а запрет `Create`/`Alter`/`Delete` для рабочего процесса и остальные требования этого ADR действуют",
+      "status": "Частично заменён [ADR-0091](20261008-0091-service-owned-kafka-topics.md) только в части владения созданием Kafka topic: издатель владеет декларацией и отдельной задачей развёртывания, а запрет `Create`/`Alter`/`Delete` для рабочего процесса и остальные требования этого ADR действуют; частично заменён [DRP-ADR-0016](20261124-0016-owner-managed-mtls-without-spire.md) в обязательности SPIRE/SVID/Workload API; mTLS и владельческое сопровождение сертификатов сохраняются",
       "supersedes": [],
       "superseded_by": [
-        "0091"
+        "0091",
+        "DRP-ADR-0016"
       ],
       "source_path": "docs/adr/20260803-0017-zero-trust-and-operational-security.md",
       "source_sha256": "7ce22f60ffa788dcb1fb9538609e2141d90fa51bc16aeb8d175acfbddff99359",
-      "standalone_sha256": "0e2afded3adba245da2adc13c46826309e6e918bbc5f826b8479f838568814f0"
+      "standalone_sha256": "604ef6148407336d231e50ef577a2a7206bad38ecea199e695fb2a57dbc8a7a7"
     },
     {
       "adr": "ADR-0042",
@@ -754,7 +755,7 @@
       "title": "ADR-0103: Инфраструктурная оркестрация без знания потребителей",
       "path": "docs/adr/20261010-0103-consumer-agnostic-infrastructure-orchestration.md",
       "kind": "direct",
-      "status": "Принят; частично заменён [ADR-0104](20261010-0104-owner-contained-compose-recipes.md) в части корневых поправок имён и локальных зависимостей и [ADR-0106](20261010-0106-selectable-postgresql-fencing.md) в части обязательного watchdog; остальные требования действуют",
+      "status": "Принят; частично заменён [ADR-0104](20261010-0104-owner-contained-compose-recipes.md) в части корневых поправок имён и локальных зависимостей и [ADR-0106](20261010-0106-selectable-postgresql-fencing.md) в части обязательного watchdog; остальные требования действуют; частично заменён [INFRA-ADR-0002](20261106-0002-infrastructure-repository-layout.md) только в размещении исходного дерева и имени репозитория",
       "supersedes": [
         "0088",
         "0090",
@@ -773,7 +774,7 @@
       "title": "ADR-0104: Все режимы Compose принадлежат сервисным поставкам",
       "path": "docs/adr/20261010-0104-owner-contained-compose-recipes.md",
       "kind": "direct",
-      "status": "Частично заменён [ADR-0107](20261011-0107-independent-observability-products.md) только в части общего `observability-configuration-init`; владение рецептами и остальные решения действуют",
+      "status": "Частично заменён [ADR-0107](20261011-0107-independent-observability-products.md) только в части общего `observability-configuration-init`; владение рецептами и остальные решения действуют; частично заменён [INFRA-ADR-0002](20261106-0002-infrastructure-repository-layout.md) только в размещении исходного дерева и имени репозитория",
       "supersedes": [
         "0103"
       ],
@@ -915,7 +916,7 @@
       "title": "ADR-0113: Неизменяемость плана инфраструктуры и согласование изменений",
       "path": "docs/adr/20261012-0113-infrastructure-plan-stability.md",
       "kind": "direct",
-      "status": "Частично заменён [ADR-0114](20261012-0114-infrastructure-public-egress-gateway.md) только явно согласованным добавлением gateway и изменением его владения, [ADR-0115](20261012-0115-owner-local-embedded-sqlite.md) только явно согласованным включением встроенной SQLite в техстек и [ADR-0154](20261020-0154-spire-workload-identity-provider.md) только явно согласованной самостоятельной поставкой SPIRE; строгий режим и все остальные ограничения действуют",
+      "status": "Частично заменён [ADR-0114](20261012-0114-infrastructure-public-egress-gateway.md) только явно согласованным добавлением gateway и изменением его владения, [ADR-0115](20261012-0115-owner-local-embedded-sqlite.md) только явно согласованным включением встроенной SQLite в техстек и [ADR-0154](obsolete/20261020-0154-spire-workload-identity-provider.md) только явно согласованной самостоятельной поставкой SPIRE; строгий режим и все остальные ограничения действуют",
       "supersedes": [],
       "superseded_by": [
         "0114",
@@ -924,7 +925,7 @@
       ],
       "source_path": "docs/adr/20261012-0113-infrastructure-plan-stability.md",
       "source_sha256": "0dd84f5545d98286ac7851df8b0bd52d3154219971b8066cdcfe7557581d2556",
-      "standalone_sha256": "69d2a2640415407ede27cbb556166e6bba37e7a13032a49ae484b83957972e3a"
+      "standalone_sha256": "ec51e685ac91dc0a62d06ead3f0a39007e8243884a6e14164b894e85e6b33b2f"
     },
     {
       "adr": "ADR-0114",
@@ -1574,16 +1575,18 @@
     {
       "adr": "ADR-0154",
       "title": "ADR-0154: Самостоятельная поставка SPIRE и обновление удостоверений",
-      "path": "docs/adr/20261020-0154-spire-workload-identity-provider.md",
-      "kind": "direct",
-      "status": "Принят по явному согласованию пользователя от 2026-10-20",
+      "path": "docs/adr/obsolete/20261020-0154-spire-workload-identity-provider.md",
+      "kind": "lineage",
+      "status": "Заменён [DRP-ADR-0016](../20261124-0016-owner-managed-mtls-without-spire.md)",
       "supersedes": [
         "0113"
       ],
-      "superseded_by": [],
+      "superseded_by": [
+        "DRP-ADR-0016"
+      ],
       "source_path": "docs/adr/20261020-0154-spire-workload-identity-provider.md",
       "source_sha256": "26ba25f8115aa188d14bcd685eb525cadfda96c9d67b5ed4deb735ec2f5e9986",
-      "standalone_sha256": "066bd4e19f07120b13b0a5992ce22d41fba81f30a38d991009e6f411e3b3df79"
+      "standalone_sha256": "357914f401c50173b7dbf9f077f8117cdd7b88abd849edbfafdf9537400b60b0"
     },
     {
       "adr": "ADR-0155",
@@ -1729,14 +1732,16 @@
       "title": "ADR-0166: Полный владельческий жизненный цикл конечных сертификатов",
       "path": "docs/adr/20261027-0166-owner-declared-certificate-lifecycle.md",
       "kind": "direct",
-      "status": "Принят по явному согласованию пользователя от 2026-10-27",
+      "status": "Принят по явному согласованию пользователя от 2026-10-27; частично заменён [DRP-ADR-0016](20261124-0016-owner-managed-mtls-without-spire.md) в обязательности SPIRE/SVID/Workload API; mTLS и владельческое сопровождение сертификатов сохраняются",
       "supersedes": [
         "0165"
       ],
-      "superseded_by": [],
+      "superseded_by": [
+        "DRP-ADR-0016"
+      ],
       "source_path": "docs/adr/20261027-0166-owner-declared-certificate-lifecycle.md",
       "source_sha256": "dea78f2fc448ef910efeedeccdfd65bad2dcdfddd5c8b00511813c08e1fc98d6",
-      "standalone_sha256": "3193f78af150abec9809bb9cd4191d4d9524e31c12ab20cd6ac8b80b98126c24"
+      "standalone_sha256": "871305056c09486cd748905cd2d9b986c5426ccac8ae1fc44d65c8308fed8f4f"
     },
     {
       "adr": "ADR-0167",
@@ -1998,10 +2003,12 @@
       "title": "ADR-0007: Инъекция владельческого UI и идентичность",
       "path": "docs/adr/20261101-0007-owner-ui-and-identity.md",
       "kind": "product",
-      "status": "Принят",
+      "status": "Принят; частично заменён [DRP-ADR-0016](20261124-0016-owner-managed-mtls-without-spire.md) в обязательности SPIRE/SVID/Workload API; mTLS и владельческое сопровождение сертификатов сохраняются",
       "supersedes": [],
-      "superseded_by": [],
-      "standalone_sha256": "843ac0decce48e9475dfeec6ec964ebd285655ffea7f5ef34b380bad7e58d904"
+      "superseded_by": [
+        "DRP-ADR-0016"
+      ],
+      "standalone_sha256": "9fe172538963905cf03877f1e33ae11cf21a41c88b8a0b4e7486a1b508aad252"
     },
     {
       "adr": "ADR-0008",
@@ -2018,7 +2025,7 @@
       "title": "ADR-0009: Последовательность функциональной навигации",
       "path": "docs/adr/20261102-0009-functional-navigation-sequence.md",
       "kind": "product",
-      "status": "Принят",
+      "status": "Принят по явному требованию пользователя от 2026-11-02",
       "supersedes": [],
       "superseded_by": [],
       "standalone_sha256": "75f244a43ccc5d058b7ffd3549b4cd15e8e87fcf2fc2fdee9c6181549d6d6470"
@@ -2028,12 +2035,13 @@
       "title": "ADR-0010: Воспроизводимый локальный запуск продукта",
       "path": "docs/adr/20261102-0010-local-product-quickstart.md",
       "kind": "product",
-      "status": "Частично заменён [DRP-ADR-0011](20261105-0011-independent-infrastructure-dependency.md) только в части размещения инфраструктурного кода и области остановки; остальные требования действуют",
+      "status": "Частично заменён [DRP-ADR-0011](20261105-0011-independent-infrastructure-dependency.md) в части размещения инфраструктурного кода и области остановки; явный opt-in полного owner runtime по [DRP-ADR-0016](20261124-0016-owner-managed-mtls-without-spire.md) описан в [full-runtime](../operations/full-runtime.md). Профиль управления по умолчанию и остальные требования действуют",
       "supersedes": [],
       "superseded_by": [
-        "0011"
+        "0011",
+        "DRP-ADR-0016"
       ],
-      "standalone_sha256": "55374765b31a3b5b175eecb7a585aaca50581225c3b3487a2f445a4284c4f9fb"
+      "standalone_sha256": "e1f01780f67a61fd48f5e21b05705de5689eb053d6d787ece501912a1ab5fd12"
     },
     {
       "adr": "ADR-0006",
@@ -2552,7 +2560,7 @@
       ],
       "source_path": "docs/adr/obsolete/20261027-0165-local-observation-certificate-lifecycle.md",
       "source_sha256": "995924407107982c7bc57d8171cae5dad817cd4ac3bdb20e0b9daf465ad016ec",
-      "standalone_sha256": "de550c2d59f9a37ecaa4658999ad0dd221750d3e068a1844b0b4494e91d22934"
+      "standalone_sha256": "c07b292efdb0e23e82a3cbfd4f67f268e6264aee19d85c63b412833dbf36ec23"
     },
     {
       "adr": "ADR-0174",
@@ -2643,7 +2651,7 @@
       "title": "DRP-ADR-0013: Исходящая сеть и секрет непрозрачных вычислительных провайдеров",
       "path": "docs/adr/20261109-0013-opaque-provider-runtime-egress.md",
       "kind": "standalone",
-      "status": "Принят по явному требованию владельца от 2026-11-09",
+      "status": "Принят",
       "supersedes": [],
       "superseded_by": [],
       "standalone_sha256": "c4767b5b9ef456f750199d7f8bce77f152b368a3ad2a8ed20233abff79d8c1e6"
@@ -2665,10 +2673,24 @@
       "title": "DRP-ADR-0015: Независимое физическое размещение компонентов и реплик",
       "path": "docs/adr/20261113-0015-independent-component-placement.md",
       "kind": "standalone",
-      "status": "Принят по явному подтверждению владельца от 2026-11-13",
+      "status": "Принят по явному подтверждению владельца от 2026-11-13; частично заменён [DRP-ADR-0016](20261124-0016-owner-managed-mtls-without-spire.md) в обязательности SPIRE/SVID/Workload API; mTLS и владельческое сопровождение сертификатов сохраняются",
       "supersedes": [],
+      "superseded_by": [
+        "DRP-ADR-0016"
+      ],
+      "standalone_sha256": "e4d25b758305fc7672d8ac26ec8b8abacc6012cb7614ff88fc499b98e5f8e40d"
+    },
+    {
+      "adr": "DRP-ADR-0016",
+      "title": "DRP-ADR-0016: Владельческая mTLS без SPIRE",
+      "path": "docs/adr/20261124-0016-owner-managed-mtls-without-spire.md",
+      "kind": "standalone",
+      "status": "Принят по явному решению владельца от 2026-11-24",
+      "supersedes": [
+        "0154"
+      ],
       "superseded_by": [],
-      "standalone_sha256": "f2a607b271921b4d587444a5f3dc94e712213e55a5ed561cd1afd8465d4e7d07"
+      "standalone_sha256": "25ef4bc0a8cd129b19e4ea7b83faccd41e9f60a736e19cbae1a85b8a17e0c337"
     }
   ]
 }

@@ -1,5 +1,13 @@
 # Нормативная спецификация Base Screening
 
+`base_screening.kafka_permissions` объявляет literal Read/Describe для deltas/lifecycle и обеих версий PMS published/localization-results, Write/Describe для stage-commands и localization-requests, Read/Write/Describe трёх технических delivery topics. Group Read ограничен intake и точными policy/delivery группами. Отдельный topic-admin получает Create/Describe/DescribeConfigs на четыре ресурса обычного provisioner. Единственная cluster-операция приложения — IdempotentWrite существующего producer; wildcard, Alter/Delete и cluster-admin отсутствуют. Декларация сама ничего не исполняет.
+
+## Ограниченная начальная когорта
+
+Владельческий CLI `base_screening.batch` допускает 1–10 начальных `DISCOVERED` записей при `triage=PAUSED` и отсутствии активных аренд. До создания сетевого клиента транзакционно сохраняются request UUID, seed UUID, actor, rationale, digest запроса, число допустимых записей и выбранные IDs. Порядок задаётся `md5(seed || ':' || frontier_id)` с точным tie-breaker ID; при закреплённом снимке очереди он воспроизводим и не зависит от priority. Каждый claim ограничен выбранным ID и повторно применяет существующие проверки активного Zone Ingestion provenance, делегации, остановленных snapshots и границ зоны. Общий worker не берёт задания при активном batch. Обычный triager сохраняет собственные правила и публикацию; CLI не выставляет `ACCEPT`, не создаёт искусственных данных и не подменяет политику.
+
+Повтор request ID не исполняет пакет снова, включая незавершённый после падения. Изменённые аргументы с тем же ID дают конфликт. Недопустимая к моменту claim запись не заменяется другой. `COMPLETED` у batch означает завершение ограниченного обхода выбранных IDs; оно не означает принятие сайтов, результат модели, Kafka ACK или пользовательское подтверждение качества.
+
 ## Устойчивость публикации и локальная живость
 
 Импорт общего `outbox_event` использует владельческий resolver `delivery_routes`. Для `policy.localization-requests.v3/v4` обязательны соответствующий контракт и тип, `source=urn:aelev:base-screening`, `requested_by=service:base-screening`, совпадение `request_id` с event ID и собственный `producer_id`. Эти события получают import ledger receipt без адресата: ordinary outbox остаётся единственным маршрутом публикации в PMS, исходные байты и состояние публикации сохраняются. Остальные маршруты передаются закрытому resolver закреплённого SDK; неизвестное событие или неверный policy request откатывает весь пакет вместе с его адресными архивными записями. API и worker создают журнал через одну владельческую фабрику; изменения Process Control не входят в импорт.

@@ -18,6 +18,8 @@ from cryptography import x509
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import serialization
 
+from .certificate_lifecycle import validate as validate_lifecycle
+
 OWNER = "deep-screening"
 
 
@@ -128,8 +130,11 @@ def verify_owned(
 
 
 class ClientIdentity:
-    def __init__(self, root: Path | None, environment: str) -> None:
-        self.root, self.environment = root, environment
+    def __init__(
+        self, root: Path | None, environment: str, lifecycle: Path | None = None
+    ) -> None:
+        self.root, self.environment, self.lifecycle = root, environment, lifecycle
+        self.lifecycle_raw: bytes | None = None
         self.policy_raw: bytes | None = None
         self.fingerprint: str | None = None
         self.context: ssl.SSLContext | None = None
@@ -137,11 +142,23 @@ class ClientIdentity:
     def current(self) -> tuple[ssl.SSLContext, str]:
         try:
             return self._current()
-        except (OSError, ValueError, KeyError, TypeError, x509.ExtensionNotFound):
+        except (
+            OSError,
+            ValueError,
+            KeyError,
+            TypeError,
+            OverflowError,
+            x509.ExtensionNotFound,
+        ):
             raise IdentityUnavailable from None
 
     def _current(self) -> tuple[ssl.SSLContext, str]:
-        if self.root is None:
+        if (
+            self.root is None
+            or not self.root.is_absolute()
+            or self.lifecycle is None
+            or not self.lifecycle.is_absolute()
+        ):
             raise IdentityUnavailable
         raw = file_bytes(self.root / "identity.json", 16384)
         policy = object_bytes(raw)
@@ -160,9 +177,7 @@ class ClientIdentity:
             or policy["schema_version"] != 1
             or self.environment not in {"local", "test", "production"}
             or policy["environment"] != self.environment
-            or policy["delivery"] not in {"spire-file-v1", "pem-files-v1"}
-            or self.environment == "production"
-            and policy["delivery"] != "spire-file-v1"
+            or policy["delivery"] != "pem-files-v1"
             or not scoped_uri(policy["server_spiffe_id"])
             or not scoped_uri(policy["client_spiffe_id"])
             or policy["server_spiffe_id"] == policy["client_spiffe_id"]
@@ -171,55 +186,39 @@ class ClientIdentity:
         ):
             raise IdentityUnavailable
         self.policy_raw = raw
-        metadata = None
-        if policy["delivery"] == "spire-file-v1":
-            metadata = object_bytes(file_bytes(self.root / "current.json", 16384))
-            now = datetime.now(UTC)
-            updated = datetime.fromisoformat(metadata["updated_at"])
-            expires = datetime.fromisoformat(metadata["expires_at"])
-            generation = metadata["generation"]
-            if (
-                metadata.get("owner") != "spire-svid-delivery"
-                or type(metadata.get("schema_version")) is not int
-                or metadata["schema_version"] != 1
-                or metadata.get("state") != "READY"
-                or metadata.get("environment") != self.environment
-                or metadata.get("spiffe_id") != policy["client_spiffe_id"]
-                or updated.tzinfo is None
-                or expires.tzinfo is None
-                or not 0 <= (now - updated).total_seconds() <= 20
-                or not 1 < (expires - now).total_seconds() <= 3900
-                or not isinstance(generation, str)
-                or re.fullmatch(r"[0-9a-f]{64}", generation) is None
-            ):
-                raise IdentityUnavailable
-            directory = self.root / "generations" / generation
-            cert, key, bundle = directory / "tls.pem", None, directory / "bundle.pem"
-        else:
-            cert, key, bundle = [
-                self.root / name for name in ("client.crt", "client.key", "ca.crt")
-            ]
+        cert, key, bundle = [
+            self.root / name for name in ("client.crt", "client.key", "ca.crt")
+        ]
+        lifecycle_raw = file_bytes(self.lifecycle, 65536)
+        if self.lifecycle_raw is not None and lifecycle_raw != self.lifecycle_raw:
+            raise IdentityUnavailable
+        self.lifecycle_raw = lifecycle_raw
         material = file_bytes(cert)
-        private = file_bytes(key) if key is not None else material
+        private = file_bytes(key)
         trust = file_bytes(bundle)
         if (key or cert).stat().st_mode & 0o077:
             raise IdentityUnavailable
-        if metadata is not None and (
-            hashlib.sha256(material).hexdigest() != metadata.get("tls_sha256")
-            or hashlib.sha256(trust).hexdigest() != metadata.get("bundle_sha256")
-        ):
-            raise IdentityUnavailable
-        leaf = verify_owned(material, private, trust, policy["client_spiffe_id"])
-        if metadata is not None and (
-            leaf.not_valid_after_utc != datetime.fromisoformat(metadata["expires_at"])
-            or str(leaf.serial_number) != metadata.get("serial")
+        verify_owned(material, private, trust, policy["client_spiffe_id"])
+        validate_lifecycle(
+            lifecycle_raw, owner=OWNER, own_certificate=cert, read=file_bytes
+        )
+        if (
+            material != file_bytes(cert)
+            or private != file_bytes(key)
+            or trust != file_bytes(bundle)
         ):
             raise IdentityUnavailable
         fingerprint = hashlib.sha256(material + private + trust).hexdigest()
         if self.context is None or fingerprint != self.fingerprint:
             context = ssl.create_default_context(cadata=trust.decode("ascii"))
             context.minimum_version = ssl.TLSVersion.TLSv1_2
-            context.load_cert_chain(str(cert), str(key) if key is not None else None)
+            context.load_cert_chain(str(cert), str(key))
+            if (
+                material != file_bytes(cert)
+                or private != file_bytes(key)
+                or trust != file_bytes(bundle)
+            ):
+                raise IdentityUnavailable
             self.context, self.fingerprint = context, fingerprint
         return self.context, cast(str, policy["server_spiffe_id"])
 

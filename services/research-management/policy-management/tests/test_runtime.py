@@ -89,10 +89,14 @@ def test_oidc_rejects_http_outside_local_mode(
 def test_existing_topics_are_verified_without_recreation(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    names = {
-        runtime.POLICY_PUBLISHED_TOPIC,
-        runtime.LOCALIZATION_REQUEST_TOPIC,
-        runtime.LOCALIZATION_RESULT_TOPIC,
+    names = set(runtime.OWNED_TOPICS)
+    assert names == {
+        "policy.published.v4",
+        "policy.localization-requests.v4",
+        "policy.localization-results.v4",
+        "policy.published.v3",
+        "policy.localization-requests.v3",
+        "policy.localization-results.v3",
     }
     expected = {
         "cleanup.policy": "delete",
@@ -149,3 +153,74 @@ def test_existing_topics_are_verified_without_recreation(
     runtime.provision_topics()
 
     assert checked == names
+
+
+def test_missing_legacy_topics_are_owned_and_created_without_external_names(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    names = {
+        "policy.published.v4",
+        "policy.localization-requests.v4",
+        "policy.localization-results.v4",
+    }
+    expected = {
+        "cleanup.policy": "delete",
+        "retention.ms": "-1",
+        "retention.bytes": "-1",
+        "max.message.bytes": "1048576",
+        "min.insync.replicas": "1",
+    }
+    created: list[str] = []
+
+    class Future:
+        def result(self, timeout: float) -> dict[str, SimpleNamespace]:
+            return {
+                key: SimpleNamespace(value=value) for key, value in expected.items()
+            }
+
+    class Admin:
+        def list_topics(self, timeout: float) -> SimpleNamespace:
+            return SimpleNamespace(
+                topics={
+                    name: SimpleNamespace(
+                        partitions={
+                            index: SimpleNamespace(replicas=[1]) for index in range(6)
+                        }
+                    )
+                    for name in names
+                }
+            )
+
+        def create_topics(self, values: list[Any]) -> dict[str, Future]:
+            for value in values:
+                assert value.config == expected
+                assert value.num_partitions == 6 and value.replication_factor == 1
+                created.append(value.topic)
+                names.add(value.topic)
+            return {name: Future() for name in created}
+
+        def describe_configs(self, resources: list[Any]) -> dict[Any, Future]:
+            return {resource: Future() for resource in resources}
+
+    def declaration(name: str, **settings: Any) -> SimpleNamespace:
+        return SimpleNamespace(topic=name, **settings)
+
+    monkeypatch.setattr(runtime, "AdminClient", lambda _config: Admin())
+    monkeypatch.setattr(runtime, "NewTopic", declaration)
+    monkeypatch.setattr(runtime, "kafka_configuration", lambda _client, **_options: {})
+    for key, value in {
+        "PARTITIONS": "6",
+        "REPLICATION_FACTOR": "1",
+        "RETENTION_MS": "-1",
+        "RETENTION_BYTES": "-1",
+        "MIN_INSYNC_REPLICAS": "1",
+        "MAX_MESSAGE_BYTES": "1048576",
+    }.items():
+        monkeypatch.setenv("AELEV_PMS_TOPIC_" + key, value)
+    runtime.provision_topics()
+    assert set(created) == {
+        "policy.published.v3",
+        "policy.localization-requests.v3",
+        "policy.localization-results.v3",
+    }
+    assert all(not name.startswith("translation.") for name in created)

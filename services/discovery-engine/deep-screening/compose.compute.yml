@@ -3,6 +3,8 @@ name: ${AELEV_DSS_MODEL_MODULE_PROJECT:?set model module project}
 services:
   deep-screening-model-module:
     image: ${AELEV_DSS_MODEL_MODULE_IMAGE:?set exact admitted Deep Screening compute image}
+    environment:
+      AELEV_PROVIDER_CERTIFICATE_LIFECYCLE_CONFIG: ${AELEV_DSS_MODEL_MODULE_CERTIFICATE_LIFECYCLE_CONFIG:?set explicit absolute container lifecycle settings path}
     ports:
       - "${AELEV_DSS_MODEL_MODULE_BIND_ADDRESS:-0.0.0.0}:${AELEV_DSS_MODEL_MODULE_PUBLIC_PORT:-18486}:18486"
     volumes:

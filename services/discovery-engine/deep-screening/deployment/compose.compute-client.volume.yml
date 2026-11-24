@@ -1,0 +1,33 @@
+x-client-volume: &client-volume
+  type: volume
+  source: deep-screening-client-tls
+  target: /run/secrets/model-client
+  read_only: true
+x-database: &database
+  type: volume
+  source: deep-screening-database-identity
+  target: /run/secrets/database
+  read_only: true
+x-admission: &admission
+  type: bind
+  source: ${AELEV_DSS_COMPUTE_ADMISSION_ROOT:-./runtime/compute-admission}
+  target: /run/compute-admission
+  read_only: true
+  bind: {create_host_path: false}
+services:
+  deep-screening-worker:
+    volumes: !override
+      - *database
+      - *client-volume
+      - *admission
+      - {type: bind, source: "${AELEV_DSS_EGRESS_SECRET_ROOT:-./secrets/egress}", target: /run/secrets/egress, read_only: true, bind: {create_host_path: false}}
+  deep-screening-api:
+    volumes: !override
+      - *database
+      - {type: bind, source: "${AELEV_DSS_OIDC_SECRET_ROOT:?set operator identity root}", target: /run/secrets/identity, read_only: true, bind: {create_host_path: false}}
+      - *client-volume
+      - *admission
+volumes:
+  deep-screening-client-tls:
+    name: ${AELEV_DSS_MODEL_CLIENT_TLS_VOLUME:?set own delivered client TLS volume}
+    external: true

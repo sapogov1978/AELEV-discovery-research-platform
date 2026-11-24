@@ -18,6 +18,35 @@ from .worker import Worker
 LOCK = 714260180012
 
 
+def paused_status(repository: Repository) -> dict[str, object]:
+    with repository.engine.connect() as connection:
+        connection.execute(text("SET TRANSACTION READ ONLY"))
+        desired = connection.execute(
+            text("SELECT desired_state FROM process_control WHERE role='worker'")
+        ).scalar_one()
+        leases = connection.execute(
+            text(
+                "SELECT count(*) FROM stage_job WHERE state='RUNNING' AND "
+                "lease_until>=now()"
+            )
+        ).scalar_one()
+        active_steps = connection.execute(
+            text(
+                "SELECT count(*) FROM stage_single_step WHERE state='RUNNING' AND "
+                "lease_until>=now()"
+            )
+        ).scalar_one()
+    return {
+        "owner": "advance-screening",
+        "desired_state": desired,
+        "active_leases": leases,
+        "active_steps": active_steps,
+        "ready_for_bounded_processing": desired == "PAUSED"
+        and leases == 0
+        and active_steps == 0,
+    }
+
+
 def step(
     repository: Repository,
     request_id: str,
@@ -142,12 +171,21 @@ def step(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--request-id", required=True)
+    parser.add_argument("--check-only", action="store_true")
+    parser.add_argument("--request-id")
     parser.add_argument("--job-id", help="Only this eligible job; never take another")
     arguments = parser.parse_args()
+    if not arguments.check_only and not arguments.request_id:
+        parser.error("step requires --request-id")
     repository = Repository(database_url(), mode=require_setting("AELEV_ASC_MODE"))
     try:
         repository.verify_schema()
+        if arguments.check_only:
+            value = paused_status(repository)
+            print(json.dumps(value))
+            if value["ready_for_bounded_processing"] is not True:
+                raise SystemExit(2)
+            return
         worker = Worker(
             repository,
             Path(require_setting("AELEV_ASC_MODEL_FILE")),

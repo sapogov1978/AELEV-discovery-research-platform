@@ -50,6 +50,7 @@ COPY --from=test-node /usr/local/bin/node /usr/local/bin/node
 COPY Dockerfile compose.yml .env.example ./
 COPY src ./src
 COPY tests ./tests
+COPY deployment ./deployment
 COPY contracts ./contracts
 COPY alembic.ini ./alembic.ini
 COPY alembic ./alembic

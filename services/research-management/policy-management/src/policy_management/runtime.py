@@ -31,8 +31,7 @@ from policy_management.contracts import (
     LEGACY_LOCALIZATION_REQUEST_TOPIC,
     LEGACY_TRANSLATION_RESULT_TOPIC,
     LOCALIZATION_REQUEST_TOPIC,
-    LOCALIZATION_RESULT_TOPIC,
-    POLICY_PUBLISHED_TOPIC,
+    OWNED_TOPICS,
     TRANSLATION_RESULT_TOPIC,
     validate_event,
 )
@@ -236,11 +235,7 @@ def provision_topics() -> None:
         "max.message.bytes": required("AELEV_PMS_TOPIC_MAX_MESSAGE_BYTES"),
         "min.insync.replicas": required("AELEV_PMS_TOPIC_MIN_INSYNC_REPLICAS"),
     }
-    names = (
-        POLICY_PUBLISHED_TOPIC,
-        LOCALIZATION_REQUEST_TOPIC,
-        LOCALIZATION_RESULT_TOPIC,
-    )
+    names = OWNED_TOPICS
     metadata = admin.list_topics(timeout=15)
     missing = [
         NewTopic(

@@ -21,7 +21,7 @@ flowchart TB
     Egress["Public Egress Gateway"] -. bounded fetch .-> Base
     Egress -. bounded fetch .-> Advance
     Egress -. bounded fetch .-> Deep
-    Identity["SPIRE + Keycloak"] -. identity .-> research
+    Identity["Owner PKI + Keycloak"] -. identity .-> research
     Identity -. identity .-> discovery
     UI["Platform UI"] -. owner projections .-> research
     UI -. owner projections .-> discovery

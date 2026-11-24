@@ -27,13 +27,37 @@ from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 
 from base_screening.zone_snapshot import tables_v1 as snapshot_tables
 
-SCHEMA_HEAD = "20261112_0078"
+SCHEMA_HEAD = "20261124_0079"
 metadata = MetaData()
 tables_v1(metadata)
 delivery_tables(metadata)
 count_tables(metadata)
 snapshot_tables(metadata)
 projection_tables(metadata)
+
+frontier_batch = Table(
+    "frontier_batch",
+    metadata,
+    Column("request_id", String(36), primary_key=True),
+    Column("seed", String(36), nullable=False),
+    Column("actor", String(240), nullable=False),
+    Column("rationale", Text, nullable=False),
+    Column("request_digest", String(71), nullable=False),
+    Column("eligible_count", BigInteger, nullable=False),
+    Column("selected_ids", JSONB, nullable=False),
+    Column("state", String(16), nullable=False),
+    Column("result", JSONB),
+    Column(
+        "created_at", DateTime(timezone=True), nullable=False, server_default=func.now()
+    ),
+    Column("finished_at", DateTime(timezone=True)),
+    CheckConstraint(
+        "state IN ('RUNNING','COMPLETED','INCOMPLETE')", name="ck_frontier_batch_state"
+    ),
+    CheckConstraint(
+        "jsonb_array_length(selected_ids)<=10", name="ck_frontier_batch_limit"
+    ),
+)
 
 delivery_cancellation_command = Table(
     "delivery_cancellation_command",

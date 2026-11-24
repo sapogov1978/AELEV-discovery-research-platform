@@ -5,7 +5,6 @@ flowchart TB
     Root --> PostgreSQL["PostgreSQL owner Compose"]
     Root --> MinIO["MinIO owner Compose"]
     Root --> Keycloak["Keycloak owner Compose"]
-    Root --> SPIRE["SPIRE owner Compose"]
     Root --> Translator["Translator Service owner Compose"]
     Root --> UI["Platform UI owner Compose"]
     Root --> Observability["Observability composition"]
@@ -15,7 +14,6 @@ flowchart TB
     Config -.-> PostgreSQL
     Config -.-> MinIO
     Config -.-> Keycloak
-    Config -.-> SPIRE
     Config -.-> Translator
     Config -.-> UI
     Config -.-> Observability
@@ -26,7 +24,6 @@ flowchart TB
     click PostgreSQL "https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/54a941c4821889ac67e499d5497e5dbde819878e/postgresql/architecture.mmd" "PostgreSQL"
     click MinIO "https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/54a941c4821889ac67e499d5497e5dbde819878e/minio/architecture.mmd" "MinIO"
     click Keycloak "https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/54a941c4821889ac67e499d5497e5dbde819878e/keycloak/architecture.mmd" "Keycloak"
-    click SPIRE "https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/54a941c4821889ac67e499d5497e5dbde819878e/spire/architecture.mmd" "SPIRE"
     click Translator "https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/54a941c4821889ac67e499d5497e5dbde819878e/translator-service/architecture.mmd" "Translator Service"
     click UI "https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/54a941c4821889ac67e499d5497e5dbde819878e/platform-ui/architecture.mmd" "Platform UI"
     click Observability "https://github.com/sapogov1978/AELEV-platform-infrastructure/blob/54a941c4821889ac67e499d5497e5dbde819878e/observability/observability.mmd" "Observability"

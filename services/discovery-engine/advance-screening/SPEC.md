@@ -1,5 +1,9 @@
 # Нормативная спецификация Advance Screening
 
+Владельческая `advance_screening.kafka_permissions` ограничена literal Read/Describe входных stage-commands/lifecycle, Write/Describe двух site-acceptance публикаций, Read/Write/Describe трёх технических delivery topics и Read двух закреплённых intake/delivery групп. Отдельный topic-admin получает Create/Describe/DescribeConfigs только на две собственные публикации. Единственная cluster-операция приложения — IdempotentWrite существующего producer; wildcard, Alter/Delete и cluster-admin отсутствуют. Старые Builder topics не создаются; native arguments не являются выполненной выдачей ACL.
+
+Опциональное владельческое TLS-volume назначение сохраняет контейнерные пути и пятичленную policy `pem-files-v1`. Station принимает только явный external volume read-only; клиентский overlay меняет только свой TLS mount, сохраняя database, telemetry, egress, release/admission и runtime identity. Private key/config подготавливаются один раз, публичные leaf/CA/report обновляются существующим renewal delivery; частичная identity и несовпадающий binding закрыто отклоняются. [Полный startup](../../../docs/operations/full-runtime.md) не выполняет RESUME и проверяет прежний PAUSED/leases через собственный read-only CLI.
+
 ## Граница владельца
 
 Advance Screening самостоятельно владеет Kafka contracts, PostgreSQL, inbox, карантином, очередью, операторскими решениями, Process Control, outbox, API, UI, telemetry и авторизацией. Он не читает каноническое хранилище другого сервиса. Межсервисные предметные данные передаются только через Kafka.
@@ -30,7 +34,7 @@ Owner runtime формирует исходный `model_request`, читает 
 
 `GET /v1/status` обязан вернуть точные owner, task, release digest, состояние `READY|STARTING|STOPPED|BLOCKED`, capability `INFERENCE` и свежее `observed_at`. `POST /v1/infer` получает envelope с request id, release digest и input из policy, site URL, coverage и фактически собранных документов. Ответ повторяет identity envelope и возвращает output с outcome `ACCEPT|REJECT|REVIEW`, непустыми reason codes и структурированным model response.
 
-HTTPS-соединитель следует [общему контракту identity](../../../docs/api/model-compute.md#состояние): отдельная immutable политика control/compute identities, свежая `spire-file-v1` доставка до каждого запроса и точный URI SAN сервера до HTTP. Смена leaf/CA обновляет SSL-контекст без рестарта; отсутствие, отзыв либо повреждение credentials закрыто блокируют запрос. Явный PEM допустим только local/test. Вычислительные credentials провайдера в client root не входят.
+HTTPS к непрозрачному провайдеру использует существующий `pem-files-v1` по [ADR-0016](../../../docs/adr/20261124-0016-owner-managed-mtls-without-spire.md): неизменяемую пятичленную identity-policy, отдельные клиентскую и серверную identities, проверку CA, hostname, назначения, пары ключ/leaf и точного URI SAN до HTTP. Перед каждым соединением проверяются действующие PEM и явно объявленная квитанция автоматического сопровождения; обновление leaf/CA перечитывается без рестарта. Отсутствующая, отрицательная, чужая или устаревшая квитанция закрыто блокирует вызов, включая production. Client root не содержит API-ключа провайдера.
 
 Core независимо валидирует envelope и доменный результат. Provider implementation и credentials остаются внутри отдельно поставленного black-box image. Compose не передаёт image `environment`, `command` или `entrypoint`. Mutable tag, auto-discovery и fallback запрещены.
 
@@ -52,6 +56,6 @@ Status publisher передаёт Platform UI только owner-local `ONLINE|O
 
 ## Поставка
 
-Station принимает явный `--native-svid-volume` для существующего публичного SVID volume и отдельной read-only identity-policy. Отдельный provider overlay не меняет образ, команду или окружение; core overlay меняет только control-identity mounts worker. API продолжает читать проекцию worker. Подготовка не запускает runtime, `stop`/`status` доступны без сохранившегося policy-файла, а все действия сохраняют Process Control и внешние тома.
+Station использует существующий минимальный read-only каталог PEM своего владельца; параметры, image, ресурсы и самостоятельный egress остаются явными. Разрешена только переменная `AELEV_PROVIDER_CERTIFICATE_LIFECYCLE_CONFIG` с абсолютным путём внутри этого каталога; другие environment overrides, command и entrypoint запрещены. Подготовка не запускает runtime, а stop/status не требуют сохранившихся конечных файлов и не меняют Process Control.
 
 Core image содержит только функциональный сервис. Provider поставляется отдельным immutable image через [deployment/compose.compute.yml](deployment/compose.compute.yml) и [compute-runtime/station.py](compute-runtime/station.py). Старые host, Metal, CUDA и training runtimes удалены. Очереди, PostgreSQL, Kafka offsets, secrets и runtime data при миграции не удаляются и автоматически не возобновляются.

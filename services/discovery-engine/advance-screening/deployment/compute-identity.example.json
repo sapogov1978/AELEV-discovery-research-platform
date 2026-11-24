@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "environment": "local",
-  "delivery": "spire-file-v1",
+  "delivery": "pem-files-v1",
   "server_spiffe_id": "spiffe://platform.example/advance-screening/compute/installation-1",
   "client_spiffe_id": "spiffe://platform.example/advance-screening/control/installation-1"
 }

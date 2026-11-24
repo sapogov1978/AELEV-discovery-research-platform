@@ -1,5 +1,7 @@
 # Спецификация реализации Zone Ingestion
 
+Чистая `zone_ingestion.kafka_permissions` отделяет runtime principal, topic-admin и operator-reader. Runtime имеет literal Write/Describe трёх выходов, Read/Describe optional temporary-zone input, Read его точной группы и IdempotentWrite существующего producer. Topic-admin получает Create/Describe/DescribeConfigs только на собственные три выхода; reader — Read/Describe/DescribeConfigs на них, без Write/Create и cluster-операций. Reader вручную назначает partition без присоединения к группе. Внешний temporary topic не создаётся и не считается закрытым этой декларацией; wildcard и cluster-admin отсутствуют.
+
 ## Локальная живость и конечное восстановление
 
 Docker-пробы API, worker, publisher и temporary-zone-consumer выполняют `python -S /opt/aelev/src/zone_ingestion/local_health.py`. Проба импортирует только `os`/`time`, читает атомарный сигнал из собственного tmpfs и проверяет owner-header, роль/слот, PID, идентичности процесса и нити по Linux `/proc`, права/владельца файла и ограниченный возраст монотонного времени. SQL, HTTP, драйверы, приложение и проверка зависимостей в пробе не запускаются. `/healthz` API остаётся живостью цикла событий, `/readyz` отдельно проверяет собственную PostgreSQL; локальный `/healthz` ingress не обращается к API.

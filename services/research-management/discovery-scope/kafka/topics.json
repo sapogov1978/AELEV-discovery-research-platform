@@ -5,6 +5,11 @@
     "discovery.user-research-target-admissions.v2",
     "discovery.user-research-target-revocations.v2"
   ],
+  "compatibility_topics": [
+    "discovery.scope-mode.v1",
+    "discovery.user-domain-list-admissions.v1",
+    "discovery.user-domain-list-revocations.v1"
+  ],
   "config": {
     "cleanup.policy": "delete",
     "retention.ms": "-1",
