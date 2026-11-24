@@ -1,5 +1,5 @@
 {
-  "archive_sha256": "c88df61a94c4be68be99406cc45744c661c570f904d93ec5536bfb20e5e6ee4e",
+  "archive_sha256": "67efbdb21b747056a72c6f498194968a305c61dbad62e051edd6c9a190dcc115",
   "archive_url": null,
   "excluded_roots": [
     ".codex",
@@ -63,7 +63,7 @@
       "text": true
     },
     "CHANGELOG.md": {
-      "sha256": "8ff0fae4a7f60dcc7a360f1d2a2b6dc779726988050f2b59c638184cd0b22564",
+      "sha256": "7749071890429aa2db97c8858cfe3595035eb301483959d6106c4ff35d3b747f",
       "text": true
     },
     "CONVENTIONS.md": {
@@ -115,7 +115,7 @@
       "text": true
     },
     "deployment-catalog.json": {
-      "sha256": "f6231a3356162f6d575141c63fc4e0bb91dfed99578b33ef0f0897ff82dda839",
+      "sha256": "0088153cb4bc786b69e7cced5507dd36ba2a9efd2af5a6d49bd92e41dfe4c39d",
       "text": true
     },
     "docs/00-vision.md": {
@@ -914,6 +914,10 @@
       "sha256": "586c3fc4a1c39932678e9eca3f773db2e27cab40a5cb5c6fc7ddfaefa1a1192a",
       "text": true
     },
+    "docs/audit/translation-local-native-pair-20261124.json": {
+      "sha256": "f5c4ac1f5e5a2f5c9e3065b8df47d136d78bd7449952cac1518c38ed342c65cd",
+      "text": true
+    },
     "docs/audit/translation-provider-v0.1.1-20261111.json": {
       "sha256": "60d0d11ac52eee7a78ef075d3452f1ff858c1141ba3cce2f415a2bc0a3a36fe0",
       "text": true
@@ -959,7 +963,7 @@
       "text": true
     },
     "full-local.json": {
-      "sha256": "58aa2571bc11f5b1bd4c351c271ddacb7d6b48654349f7af7a384b00a6819573",
+      "sha256": "95fa0f36e7a22d7b64aaec2736fbe4c78ad5eff59e04fdc4a294611287e577dc",
       "text": true
     },
     "infrastructure": {
@@ -983,7 +987,7 @@
       "text": true
     },
     "kafka/CHANGELOG.md": {
-      "sha256": "5c07a071478192ad5f3e162a859c1b1270d0ba12dc09066f79e6bdf9b73d9921",
+      "sha256": "80ab723368ba2ccb2291d0fcc6dac5a316c1fc4ce4fb574811d243304be415ff",
       "text": true
     },
     "kafka/Dockerfile": {
@@ -1003,7 +1007,7 @@
       "text": true
     },
     "kafka/SPEC.md": {
-      "sha256": "37683e3d14b97eb1262a49313f812ccffe44a020e43a49c48fe238988203d692",
+      "sha256": "b452c83d0d8287e2c6884a6200ba9eb7124c2353ee686b2bb59610a3914ab4cb",
       "text": true
     },
     "kafka/TASKS.md": {
@@ -1011,7 +1015,7 @@
       "text": true
     },
     "kafka/USER_MANUAL.md": {
-      "sha256": "4672a726c22c17148e6f1a166e100e2428ee080172a17a014f46f25cd708f6fc",
+      "sha256": "f743b0a307c5e89a98b7e1b139ee21b247d8b6667fa21965719cad3eb708c095",
       "text": true
     },
     "kafka/architecture.mmd": {
@@ -4307,7 +4311,7 @@
       "text": true
     },
     "tools/full_local.py": {
-      "sha256": "2781513219794f0df86c93e9e59f5eb4060b8c1b0b1b2e56ef2e5f3dbb6ce6fd",
+      "sha256": "c0e2ce2a041a0ca4bec5988a043b429d1e82302c2339dfcd38c2a17c1e7ffe7c",
       "text": true
     },
     "tools/full_runtime.py": {
@@ -4363,7 +4367,7 @@
       "text": true
     },
     "tools/test_full_local.py": {
-      "sha256": "0820d75c42a95943e53ef0374333272c67ba85f53ca6f0aa8ba3ccd663f07023",
+      "sha256": "37ab70f4db028da7a3c37836402dd5d3508eaba596f4634b9a926370e0fc13bd",
       "text": true
     },
     "tools/test_full_runtime.py": {
@@ -4391,7 +4395,7 @@
       "text": true
     },
     "translator-service/.env.example": {
-      "sha256": "698c0c56e9904bd9c5b4b6bcd76e6d5417bc60378e60a417bd5bc2deea42dd6e",
+      "sha256": "04a71d0dc77006a4df7bde8ba5d578ebbdd3600dfdf7c89e27ced95364b7fd09",
       "text": true
     },
     "translator-service/.gitignore": {
@@ -4399,7 +4403,7 @@
       "text": true
     },
     "translator-service/CHANGELOG.md": {
-      "sha256": "6b9ed463a03447fac8dcaf646b06d10fc10a6b55fee3795b48fb183b80027501",
+      "sha256": "3c816fbd9a09f3078a746f8a4c7077e6cb3764ba845886e669430e070a1ba1a7",
       "text": true
     },
     "translator-service/Dockerfile": {
@@ -4415,11 +4419,11 @@
       "text": true
     },
     "translator-service/README.md": {
-      "sha256": "ca653c9b7588f436ee24258f5319841d0e13e1f7ad85d406a8bbaac43acc6355",
+      "sha256": "35d98c8dc9ca556462620d25fb16b5ee545aa4da04e550196ec5f1a207c73aed",
       "text": true
     },
     "translator-service/SPEC.md": {
-      "sha256": "030fc30c47a05ea0f7902b994bb54b07c37817a94e4b15cbf840f86e24292326",
+      "sha256": "3f405f062654c385e42f9914925a3c113f10994730dad5db5d72c0483770cf40",
       "text": true
     },
     "translator-service/TASKS.md": {
@@ -4427,7 +4431,7 @@
       "text": true
     },
     "translator-service/USER_MANUAL.md": {
-      "sha256": "49e043187439638487755de4bf78d8b7fd0087ba686bb0ef11bd0f771e928035",
+      "sha256": "2834de5883e18e3649484907e4d20638e31fed35bade6c2cdd46f64cc943f25e",
       "text": true
     },
     "translator-service/alembic.ini": {
@@ -4495,7 +4499,7 @@
       "text": true
     },
     "translator-service/compute-runtime/README.md": {
-      "sha256": "bd09583e9e6e47714bfd7881ea656b422fa71b01d4ede7efeda5590c0faa5a19",
+      "sha256": "0a76535fc0e689c9a8011d37854daf0f21e84fdf662b4d66a2a7aa474116bd64",
       "text": true
     },
     "translator-service/compute-runtime/bootstrap.ps1": {
@@ -4507,19 +4511,19 @@
       "text": true
     },
     "translator-service/compute-runtime/compute.env.example": {
-      "sha256": "9512ab1a9d5fd5df950148f023d2f1d4ab997a2fd76a0c9ca32397fa8bc950c6",
+      "sha256": "80064d8b92eaca0d99f29649e420a842a7737c7f5da76e6dabe02e0556334d34",
       "text": true
     },
     "translator-service/compute-runtime/compute.provider.env.example": {
-      "sha256": "1a3d8792702801f15c1401ccd6cf8a8fca85de8527304e6217fd916a102a8573",
+      "sha256": "e3a8a7953adc1e5513b7161ab13aa7665f4b525af8252ae61509e35ef0c867ba",
       "text": true
     },
     "translator-service/compute-runtime/compute.worker.env.example": {
-      "sha256": "02efb50f56967f122b845f8141312134fe083c730a492514c9c9fc7ddcb3cf61",
+      "sha256": "b1be190543b3ecfb454489623f9b15f2594c9732c431da8790434986929692fb",
       "text": true
     },
     "translator-service/compute-runtime/station.py": {
-      "sha256": "44f4da429efd5f0b040f6b53a78c5996bdf3e0a7293b17e77f13ca9ede852c6d",
+      "sha256": "d4df588445ffa1f8a68139dfc75badacb77dc29b590a1105f589f135ded0f1dd",
       "text": true
     },
     "translator-service/contracts/translation-v1.json": {
@@ -4555,7 +4559,7 @@
       "text": true
     },
     "translator-service/prepare-local.py": {
-      "sha256": "b2c0b4cb21a320ace9fdbcdaea559272e61b1c781837858aceadab7824768cec",
+      "sha256": "aca08df1a0cd9156f46095da73460c14f9c9e1af500ccb3e6e7ec6d621d2b217",
       "text": true
     },
     "translator-service/pyproject.toml": {
@@ -4971,7 +4975,7 @@
       "text": true
     },
     "translator-service/test/test_compute_station.py": {
-      "sha256": "5cd62d20413a3bb6f5da65ef974540196bbc19a99a5d9f137b3aa9d5dfc0cd72",
+      "sha256": "01aac05ad0e4901a00b66e16a6c2dbe2126d3c9278537a9a96af611d267c1df7",
       "text": true
     },
     "translator-service/test/test_configuration.py": {
@@ -5011,7 +5015,7 @@
       "text": true
     },
     "translator-service/test/test_prepare_local.py": {
-      "sha256": "533640cb159aeef08c6a5fde1a9d8679b5744f163e0025f9d0c4084639f1b437",
+      "sha256": "cbfba9df668d70ccef27cccdca13354b3003f7baea5c864a1ae3eb97b72eade4",
       "text": true
     },
     "translator-service/test/test_presence.py": {
@@ -5057,6 +5061,6 @@
   },
   "repository": "sapogov1978/AELEV-platform-infrastructure",
   "schema_version": 2,
-  "source_commit": "fafa824ae27592dd6a9bbddb58559450e7c98c2d",
+  "source_commit": "dcbd9107f9bbdeae0f0ec5f1dc795f5c35e60320",
   "version": "2.0.0-dev.20261124"
 }

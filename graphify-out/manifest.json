@@ -6186,9 +6186,9 @@
     "semantic_hash": ""
   },
   "dependencies/infrastructure.lock.json": {
-    "mtime": 1795521722.0917013,
-    "seen": 1795522527.11778,
-    "ast_hash": "6efadc7908462380b23a2072be375833",
+    "mtime": 1795523592.317549,
+    "seen": 1795523641.148997,
+    "ast_hash": "bee5f2997845ff6d4dd3f64a1f4a16b4",
     "semantic_hash": ""
   },
   "tools/infrastructure_dependency.py": {
@@ -6228,9 +6228,9 @@
     "semantic_hash": ""
   },
   "docs/operations/multiple-repositories.md": {
-    "mtime": 1795521765.8207529,
-    "seen": 1795522527.12892,
-    "ast_hash": "870631c72ae72b9a72b869fc400ee93c",
+    "mtime": 1795523635.296941,
+    "seen": 1795523641.160387,
+    "ast_hash": "1c22a05c574410e4749b4f30016f5a4d",
     "semantic_hash": ""
   },
   "tools/test_infrastructure_ci.py": {
@@ -7107,6 +7107,12 @@
     "mtime": 1795521574.0265477,
     "seen": 1795522527.1261408,
     "ast_hash": "7b3d976d28e485bb4eb4de07999e7ada",
+    "semantic_hash": ""
+  },
+  "dependencies/infrastructure/2.0.0-dev.20261124-fafa824.lock.json": {
+    "mtime": 1795523592.3173962,
+    "seen": 1795523641.1490629,
+    "ast_hash": "6efadc7908462380b23a2072be375833",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {
