@@ -1,5 +1,7 @@
 # Deep Screening
 
+Каталог собственного egress-удостоверения задаётся `AELEV_DSS_EGRESS_CLIENT_SECRET_ROOT`: Compose монтирует его read-only в `/run/secrets/egress`, где worker читает `ca.crt`, `client.crt` и `client.key`. `ca.crt` доверяет серверу gateway; собственный issuer клиентского leaf не заменяет серверный trust. Endpoint задаётся отдельно через `AELEV_DSS_EGRESS_ENDPOINT`.
+
 Чистая декларация `python -m deep_screening.kafka_permissions --principal 'User:EXACT_SUBJECT_DN' --topic-admin-principal 'User:EXACT_ADMIN_SUBJECT_DN' [--consumer-group EXACT_GROUP]` печатает только native `kafka-acls.sh` arguments. Группа использует `AELEV_DSS_KAFKA_CONSUMER_GROUP` с обычным fallback. Исполняет декларацию отдельно оператор Kafka.
 
 Автоматическая владельческая доставка поддерживает явный `AELEV_DSS_MODEL_MODULE_TLS_VOLUME` в station env. Для клиента задаются `AELEV_DSS_MODEL_CLIENT_TLS_VOLUME` и `AELEV_DSS_MODEL_CLIENT_COMPOSE_FILE=./deployment/compose.compute-client.volume.yml`, а owner entry `compose.selected.yml` сохраняет относительные пути. Volume монтируется read-only; private key, identity-policy и lifecycle settings подготавливаются один раз, существующий renewal delivery обновляет public leaf/CA/report без issuer key в runtime. Имена/IDs остаются явными bindings. [Полный startup](../../../docs/operations/full-runtime.md) использует эти обычные owner entries и не выполняет RESUME.

@@ -1,7 +1,7 @@
 # Graph Report - DiscoveryResearchPlatform  (2026-11-24)
 
 ## Corpus Check
-- 1171 files · ~743,896 words
+- 1173 files · ~761,754 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 148 file(s) not represented in the graph (top: (none) 37, .whl 22, .mmd 19)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6910fdac`
+- Built from commit: `617c18d3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

@@ -3366,9 +3366,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795521765.3612063,
-    "seen": 1795522527.126667,
-    "ast_hash": "db65c7273dcb88fcb2803614e471926f",
+    "mtime": 1795525792.3818104,
+    "seen": 1795525829.9871309,
+    "ast_hash": "ea5aaa44540dd3b622db190f74f32aa8",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -5508,9 +5508,9 @@
     "semantic_hash": ""
   },
   "services/discovery-engine/deep-screening/README.md": {
-    "mtime": 1795520098.442245,
-    "seen": 1795520307.992946,
-    "ast_hash": "fc18f5fc942e604ab682090291971f6e",
+    "mtime": 1795523864.7121956,
+    "seen": 1795525829.991499,
+    "ast_hash": "0ea7d974148195fe6b802545ed6fd37e",
     "semantic_hash": ""
   },
   "services/discovery-engine/deep-screening/SPEC.md": {
@@ -6186,9 +6186,9 @@
     "semantic_hash": ""
   },
   "dependencies/infrastructure.lock.json": {
-    "mtime": 1795523592.317549,
-    "seen": 1795523641.148997,
-    "ast_hash": "bee5f2997845ff6d4dd3f64a1f4a16b4",
+    "mtime": 1795525764.6259892,
+    "seen": 1795525829.9779,
+    "ast_hash": "047f0c546d9fede119e5d104766d551c",
     "semantic_hash": ""
   },
   "tools/infrastructure_dependency.py": {
@@ -6228,9 +6228,9 @@
     "semantic_hash": ""
   },
   "docs/operations/multiple-repositories.md": {
-    "mtime": 1795523635.296941,
-    "seen": 1795523641.160387,
-    "ast_hash": "1c22a05c574410e4749b4f30016f5a4d",
+    "mtime": 1795525792.3807566,
+    "seen": 1795525829.989425,
+    "ast_hash": "bb8cf3dff555abaf1d8bc017a18d5d65",
     "semantic_hash": ""
   },
   "tools/test_infrastructure_ci.py": {
@@ -7113,6 +7113,12 @@
     "mtime": 1795523592.3173962,
     "seen": 1795523641.1490629,
     "ast_hash": "6efadc7908462380b23a2072be375833",
+    "semantic_hash": ""
+  },
+  "dependencies/infrastructure/2.0.0-dev.20261124-dcbd910.lock.json": {
+    "mtime": 1795525764.6256366,
+    "seen": 1795525829.9779682,
+    "ast_hash": "bee5f2997845ff6d4dd3f64a1f4a16b4",
     "semantic_hash": ""
   },
   "services/discovery-engine/advance-screening/ui/package-lock.json": {

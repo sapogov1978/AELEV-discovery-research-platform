@@ -1,5 +1,5 @@
 {
-  "archive_sha256": "67efbdb21b747056a72c6f498194968a305c61dbad62e051edd6c9a190dcc115",
+  "archive_sha256": "97d421030ff422717d2f9dbe3794fc86d13b2a6bb27ba93fa884c36bd06d1810",
   "archive_url": null,
   "excluded_roots": [
     ".codex",
@@ -63,7 +63,7 @@
       "text": true
     },
     "CHANGELOG.md": {
-      "sha256": "7749071890429aa2db97c8858cfe3595035eb301483959d6106c4ff35d3b747f",
+      "sha256": "0e0d4d6abaa2f50a2c0f4e57388e50dc9751ab101f75efb65cbde77b6a000324",
       "text": true
     },
     "CONVENTIONS.md": {
@@ -1739,7 +1739,7 @@
       "text": true
     },
     "observability/delivery/CHANGELOG.md": {
-      "sha256": "a53949cdc18759542ba86a29d128e8ec3b17889c8244741d019099f2f8920d5e",
+      "sha256": "fed92d53336fe4998d055145741f6d1ce029bb83e339a6bbfcb03b595d835518",
       "text": true
     },
     "observability/delivery/Dockerfile.renewal": {
@@ -1759,11 +1759,11 @@
       "text": true
     },
     "observability/delivery/README.md": {
-      "sha256": "18c8765e2081e0c2f19123fc4586a422e2ec37c17214b5ced83968d98b64025e",
+      "sha256": "6d461bfe71f9e8f3c2d6cf69a07051708ac5e3cb294913a8ad7b9fbd3bade6aa",
       "text": true
     },
     "observability/delivery/SPEC.md": {
-      "sha256": "73578bf435b1ef492a56bdf78665fb30dbf1dbfb5d64db8c47793656b1aba573",
+      "sha256": "5f525115992ba4822b8a411b4fd538d2d4ef02e0d6674239d58ae8defd345024",
       "text": true
     },
     "observability/delivery/TASKS.md": {
@@ -1771,7 +1771,7 @@
       "text": true
     },
     "observability/delivery/USER_MANUAL.md": {
-      "sha256": "a30f45c12ceea77bef293965fce43cfed925e7082b0a82b1990e528c246dacd4",
+      "sha256": "15724de2e7d2e185a23dabad9f2588541aad12b7603c7b32f9178700431b86bf",
       "text": true
     },
     "observability/delivery/architecture.mmd": {
@@ -1819,7 +1819,7 @@
       "text": true
     },
     "observability/delivery/renewal.py": {
-      "sha256": "675448a6173a4634c2be15770312d73a48acb2c846df5ba8129c4f8343c97ef1",
+      "sha256": "22f7957889197b388830b47f98cf8219981c2b63b829bc03703dc5a407aacc43",
       "text": true
     },
     "observability/delivery/sender.json.example": {
@@ -1907,7 +1907,7 @@
       "text": true
     },
     "observability/delivery/test/test_renewal.py": {
-      "sha256": "dfb06c34f9a3ac4acfe8f08a24b356c8ec4e8c33d9d0ef294783fe6569902a90",
+      "sha256": "3691c52206bde4b9795951b8e5ad0625720c1ff42bbfa3b8bd5da9b2c08a01d5",
       "text": true
     },
     "observability/delivery/test/test_status_publisher.py": {
@@ -5061,6 +5061,6 @@
   },
   "repository": "sapogov1978/AELEV-platform-infrastructure",
   "schema_version": 2,
-  "source_commit": "dcbd9107f9bbdeae0f0ec5f1dc795f5c35e60320",
+  "source_commit": "8b783ecc4caf056d6659075b793dbd9151902af5",
   "version": "2.0.0-dev.20261124"
 }

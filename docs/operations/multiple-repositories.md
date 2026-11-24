@@ -4,10 +4,10 @@ DRP содержит прикладной код Research Management и Discover
 
 ## Первый запуск
 
-Текущая локальная приёмка отказа от SPIRE закрепляет кандидат `2.0.0-dev.20261124`, source `dcbd9107f9bbdeae0f0ec5f1dc795f5c35e60320`, ZIP SHA-256 `67efbdb21b747056a72c6f498194968a305c61dbad62e051edd6c9a190dcc115` и 1263 публичных файла. Он собран штатным `tools/build_bundle.py` из committed tree инфраструктуры и проверен обычным валидатором DRP. Это локальный пакет: `archive_url=null`, стабильный GitHub release не опубликован. Перед командами первого запуска задайте `DRP_INFRASTRUCTURE_ARCHIVE` абсолютным путём к проверенному ZIP. Прежний опубликованный lock сохранён в [истории 1.1.7](../../dependencies/infrastructure/1.1.7.lock.json); сведения о выпуске 1.1.7 ниже относятся к истории, а не к новому допуску без SPIRE.
+Текущая локальная приёмка отказа от SPIRE закрепляет кандидат `2.0.0-dev.20261124`, source `8b783ecc4caf056d6659075b793dbd9151902af5`, ZIP SHA-256 `97d421030ff422717d2f9dbe3794fc86d13b2a6bb27ba93fa884c36bd06d1810` и 1263 публичных файла. Он собран штатным `tools/build_bundle.py` из committed tree инфраструктуры и проверен обычным валидатором DRP. Это локальный пакет: `archive_url=null`, стабильный GitHub release не опубликован. Перед командами первого запуска задайте `DRP_INFRASTRUCTURE_ARCHIVE` абсолютным путём к проверенному ZIP. Прежний опубликованный lock сохранён в [истории 1.1.7](../../dependencies/infrastructure/1.1.7.lock.json); сведения о выпуске 1.1.7 ниже относятся к истории, а не к новому допуску без SPIRE.
 
 ```sh
-export DRP_INFRASTRUCTURE_ARCHIVE=/absolute/owner/path/AELEV-platform-infrastructure-2.0.0-dev.20261124-r2.zip
+export DRP_INFRASTRUCTURE_ARCHIVE=/absolute/owner/path/AELEV-platform-infrastructure-2.0.0-dev.20261124-r3.zip
 ./drp plan --full-runtime
 ```
 
