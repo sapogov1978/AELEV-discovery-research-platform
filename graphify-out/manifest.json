@@ -1,8 +1,8 @@
 {
   ".github/workflows/audit.yml": {
-    "mtime": 1794369665.0348787,
-    "seen": 1794370480.3551779,
-    "ast_hash": "ef95028fa8df663e183f284ddcf104b1",
+    "mtime": 1795538543.4321783,
+    "seen": 1795538655.367677,
+    "ast_hash": "02e119b08e222bd96c474cab5780ed32",
     "semantic_hash": ""
   },
   "docs/audit/adr-lineage.json": {
@@ -3366,9 +3366,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795534401.4874947,
-    "seen": 1795534451.915933,
-    "ast_hash": "ac20c4aef060c4451aba53b0c3017744",
+    "mtime": 1795538637.4563096,
+    "seen": 1795538655.397203,
+    "ast_hash": "e3a9247a08689d838e94a03b05cd4793",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
