@@ -1767,6 +1767,8 @@ def up(
             "AELEV_INFRASTRUCTURE_MINIO_PROVISION_ACCESS_KEY",
             "-e",
             "AELEV_INFRASTRUCTURE_MINIO_PROVISION_SECRET_KEY",
+            "-e",
+            "AELEV_INFRASTRUCTURE_MINIO_PROVISION_POLICY",
             "bucket-provisioner",
             environment={
                 "AELEV_INFRASTRUCTURE_MINIO_PROVISION_BUCKET": (
@@ -1774,6 +1776,9 @@ def up(
                 ),
                 "AELEV_INFRASTRUCTURE_MINIO_PROVISION_ACCESS_KEY": access,
                 "AELEV_INFRASTRUCTURE_MINIO_PROVISION_SECRET_KEY": secret,
+                "AELEV_INFRASTRUCTURE_MINIO_PROVISION_POLICY": (
+                    "zone-ingestion-revisions"
+                ),
             },
         )
     else:

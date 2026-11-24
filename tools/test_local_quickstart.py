@@ -822,6 +822,77 @@ class FullRuntimeQuickstartTest(unittest.TestCase):
                     local_quickstart.preplace_private_identities(inputs)
                 run.assert_not_called()
 
+    def test_object_storage_provision_passes_complete_owned_policy_contract(
+        self,
+    ) -> None:
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            minio = root / "minio"
+            (minio / "secrets").mkdir(parents=True)
+            (minio / "secrets/sites-ca.crt").write_text("fixture CA\n")
+            discovery = root / "discovery"
+            secrets = discovery / "zone-ingestion/secrets/object-storage"
+            secrets.mkdir(parents=True)
+            (secrets / "access-key").write_text("owned-fixture-access\n")
+            (secrets / "secret-key").write_text("owned-fixture-secret\n")
+            inputs = self.inputs(root)
+            with contextlib.ExitStack() as stack:
+                stack.enter_context(
+                    mock.patch.dict(
+                        local_quickstart.os.environ, {"DRP_QUICKSTART_SKIP_BUILD": "1"}
+                    )
+                )
+                stack.enter_context(mock.patch.object(local_quickstart, "MINIO", minio))
+                stack.enter_context(
+                    mock.patch.object(local_quickstart, "DISCOVERY", discovery)
+                )
+                for function in (
+                    "initialize",
+                    "require_network_kafka",
+                    "require_owner_kafka_tls",
+                    "maintain_certificates",
+                    "infrastructure",
+                    "apply_kafka_permissions",
+                    "native_acl_commands",
+                    "wait_url",
+                    "provision_database",
+                    "run_task",
+                    "start_full_pipeline",
+                    "status",
+                ):
+                    stack.enter_context(mock.patch.object(local_quickstart, function))
+                compose = stack.enter_context(
+                    mock.patch.object(local_quickstart, "compose")
+                )
+                local_quickstart.up(full_runtime=True, full_inputs=inputs)
+            calls = [
+                call
+                for call in compose.call_args_list
+                if "bucket-provisioner" in call.args
+            ]
+            self.assertEqual(len(calls), 1)
+            call = calls[0]
+            environment = call.kwargs["environment"]
+            required = {
+                "AELEV_INFRASTRUCTURE_MINIO_PROVISION_BUCKET",
+                "AELEV_INFRASTRUCTURE_MINIO_PROVISION_ACCESS_KEY",
+                "AELEV_INFRASTRUCTURE_MINIO_PROVISION_SECRET_KEY",
+                "AELEV_INFRASTRUCTURE_MINIO_PROVISION_POLICY",
+            }
+            exported = {
+                call.args[index + 1]
+                for index, value in enumerate(call.args)
+                if value == "-e"
+            }
+            self.assertEqual(set(environment), required)
+            self.assertEqual(exported, required)
+            self.assertEqual(
+                environment["AELEV_INFRASTRUCTURE_MINIO_PROVISION_POLICY"],
+                "zone-ingestion-revisions",
+            )
+            self.assertNotIn("owned-fixture-access", call.args)
+            self.assertNotIn("owned-fixture-secret", call.args)
+
     def test_cold_full_start_delivers_before_receivers_and_acls_before_topics(
         self,
     ) -> None:

@@ -3366,9 +3366,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795526400.12989,
-    "seen": 1795526424.39713,
-    "ast_hash": "c9981e4239cdd1aade9eb932078bddc7",
+    "mtime": 1795528523.7956088,
+    "seen": 1795528643.0590699,
+    "ast_hash": "d3bb83401a96eca188402d059c7e7e13",
     "semantic_hash": ""
   },
   "CONVENTIONS.md": {
@@ -6000,15 +6000,15 @@
     "semantic_hash": ""
   },
   "tools/local_quickstart.py": {
-    "mtime": 1795521671.9870884,
-    "seen": 1795522527.126545,
-    "ast_hash": "2a38cfd45c681490fa4e8611b0b1b0fe",
+    "mtime": 1795528523.7945247,
+    "seen": 1795528643.058935,
+    "ast_hash": "34d4439527cba2289b9d4dc57858eb46",
     "semantic_hash": ""
   },
   "tools/test_local_quickstart.py": {
-    "mtime": 1795521574.1872587,
-    "seen": 1795522527.1266391,
-    "ast_hash": "6b2d35f53fe441f3c841b43812e744b8",
+    "mtime": 1795528538.0365577,
+    "seen": 1795528643.0590389,
+    "ast_hash": "ebbfde2c89df987f40067d1fb6fd82cf",
     "semantic_hash": ""
   },
   "docs/adr/20261102-0010-local-product-quickstart.md": {
@@ -7074,9 +7074,9 @@
     "semantic_hash": ""
   },
   "docs/operations/full-runtime.md": {
-    "mtime": 1795521746.073984,
-    "seen": 1795522527.128909,
-    "ast_hash": "956e88dc327c15faded9babb5eddad1d",
+    "mtime": 1795528567.8173203,
+    "seen": 1795528643.061579,
+    "ast_hash": "b883011e24c0c4fcd02dfc989b7dff33",
     "semantic_hash": ""
   },
   "dependencies/infrastructure/1.1.7.lock.json": {
