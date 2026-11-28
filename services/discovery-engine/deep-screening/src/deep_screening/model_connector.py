@@ -35,6 +35,7 @@ TASK = "SENSOR_SURFACE"
 STATES = frozenset({"READY", "STARTING", "STOPPED", "BLOCKED"})
 DIGEST = re.compile(r"^sha256:[0-9a-f]{64}$")
 MAX_RESPONSE_BYTES = 1024 * 1024
+READINESS_HEADER = "X-AELEV-Compute-Readiness"
 
 
 class ModelConnectorError(RuntimeError):
@@ -157,7 +158,15 @@ class ModelConnector:
         try:
             with response:
                 payload = response.read(MAX_RESPONSE_BYTES + 1)
-                if response.status != 200 or len(payload) > MAX_RESPONSE_BYTES:
+                status_code = response.status
+                readiness_header = (
+                    response.headers.get(READINESS_HEADER)
+                    if path == "/readyz"
+                    else None
+                )
+                if len(payload) > MAX_RESPONSE_BYTES or (
+                    status_code != 200 and (path != "/readyz" or status_code != 503)
+                ):
                     raise ModelConnectorError("DSS_MODEL_RESPONSE_INVALID")
         except (OSError, HTTPException) as error:
             raise ModelConnectorError("DSS_MODEL_UNREACHABLE") from error
@@ -167,13 +176,29 @@ class ModelConnector:
             raise ModelConnectorError("DSS_MODEL_RESPONSE_INVALID") from error
         if not isinstance(decoded, dict):
             raise ModelConnectorError("DSS_MODEL_RESPONSE_INVALID")
-        return cast(dict[str, object], decoded)
+        if path != "/readyz":
+            return cast(dict[str, object], decoded)
+        if readiness_header is None:
+            raise ModelConnectorError("DSS_MODEL_RESPONSE_INVALID")
+        try:
+            readiness = cast(object, json.loads(readiness_header))
+        except (ValueError, TypeError):
+            raise ModelConnectorError("DSS_MODEL_RESPONSE_INVALID") from None
+        if not isinstance(readiness, dict):
+            raise ModelConnectorError("DSS_MODEL_RESPONSE_INVALID")
+        ready = status_code == 200
+        expected_body = (
+            {"status": "ready"} if ready else {"detail": readiness.get("blocker")}
+        )
+        if decoded != expected_body or ready != (readiness.get("state") == "READY"):
+            raise ModelConnectorError("DSS_MODEL_RESPONSE_INVALID")
+        return cast(dict[str, object], readiness)
 
     def status(self) -> dict[str, object]:
         if self.endpoint is None:
             return self._unavailable("NOT_CONFIGURED", "DSS_MODEL_NOT_CONFIGURED")
         try:
-            value = self._request("/v1/status")
+            value = self._request("/readyz")
             validated = self._validate_status(value)
         except ModelConnectorError as error:
             return self._unavailable("UNREACHABLE", str(error))
@@ -277,7 +302,7 @@ class ModelConnector:
         if self.submission is not None:
             self.submission.before_send(body)
         try:
-            value = self._request("/v1/infer", body)
+            value = self._request("/v1/analyze", body)
         except ModelConnectorError as error:
             if self.submission is not None and str(error) in {
                 "DSS_MODEL_CREDENTIALS_UNAVAILABLE",

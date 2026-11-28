@@ -243,7 +243,7 @@ class TLSServer(ThreadingHTTPServer):
 
 class TransportClient(ModelConnector):
     def exchange(self, body: bytes = b"{}") -> dict[str, Any]:
-        return self._request("/v1/infer", body)
+        return self._request("/v1/analyze", body)
 
 
 @pytest.fixture

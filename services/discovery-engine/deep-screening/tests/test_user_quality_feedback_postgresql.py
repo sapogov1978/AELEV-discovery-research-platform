@@ -65,7 +65,7 @@ def completed_user(
     def request(
         _self: ModelConnector, path: str, body: bytes | None = None
     ) -> dict[str, object]:
-        if path == "/v1/status":
+        if path == "/readyz":
             return {
                 "schema_version": 1,
                 "owner": "deep-screening",
@@ -76,7 +76,7 @@ def completed_user(
                 "capabilities": ["INFERENCE"],
                 "observed_at": datetime.now(UTC).isoformat(),
             }
-        assert path == "/v1/infer" and body is not None
+        assert path == "/v1/analyze" and body is not None
         envelope = json.loads(body)
         sent.append(envelope["input"])
         return {

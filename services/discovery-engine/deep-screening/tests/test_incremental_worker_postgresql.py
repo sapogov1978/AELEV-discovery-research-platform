@@ -56,7 +56,7 @@ def test_actual_recursive_collector_continues_to_second_sql_attempt_and_held_pac
     def provider(
         _self: ModelConnector, path: str, body: bytes | None = None
     ) -> dict[str, object]:
-        if path == "/v1/status":
+        if path == "/readyz":
             return {
                 "schema_version": 1,
                 "owner": "deep-screening",
@@ -67,7 +67,7 @@ def test_actual_recursive_collector_continues_to_second_sql_attempt_and_held_pac
                 "capabilities": ["INFERENCE"],
                 "observed_at": datetime.now(UTC).isoformat(),
             }
-        assert path == "/v1/infer" and body is not None
+        assert path == "/v1/analyze" and body is not None
         envelope = cast(dict[str, Any], json.loads(body))
         task = cast(dict[str, Any], envelope["input"])
         sent.append(task)

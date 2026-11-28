@@ -17,7 +17,7 @@ python3 compute-runtime/station.py start --env-file compute-runtime/compute.env
 python3 compute-runtime/station.py status --env-file compute-runtime/compute.env
 ```
 
-Нужен локальный Docker в режиме Linux containers. Remote Docker, mutable tag, дополнительные services и provider overrides закрыто отклоняются. Provider image сам реализует `/v1/status` и `/v1/infer`; DRP не устанавливает weights, engine или training runtime.
+Нужен локальный Docker в режиме Linux containers. Remote Docker, mutable tag, дополнительные services и provider overrides закрыто отклоняются. Provider image сам реализует `GET /healthz`, `GET /readyz` и `POST /v1/analyze`; DRP не устанавливает weights, engine или training runtime.
 
 ## Подключение core
 

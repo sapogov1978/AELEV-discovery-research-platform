@@ -128,7 +128,7 @@ def test_inference_uses_stable_owner_task_and_release_envelope(
 
     def request(path: str, body: bytes | None = None) -> dict[str, object]:
         calls.append((path, body))
-        if path == "/v1/status":
+        if path == "/readyz":
             return status()
         return {
             "schema_version": 1,
@@ -145,8 +145,8 @@ def test_inference_uses_stable_owner_task_and_release_envelope(
         )
 
     assert value["output"] == {"suitable": True}
-    assert calls[0] == ("/v1/status", None)
-    assert calls[1][0] == "/v1/infer"
+    assert calls[0] == ("/readyz", None)
+    assert calls[1][0] == "/v1/analyze"
     assert calls[1][1] is not None
     assert "界".encode() in calls[1][1]
 
@@ -162,7 +162,7 @@ def test_oversized_request_is_rejected_before_inference_dispatch(
                 "job:1",
                 {"instruction_digest": INSTRUCTION_DIGEST, "text": "界" * 360_000},
             )
-        assert [call.args[0] for call in request.call_args_list] == ["/v1/status"]
+        assert [call.args[0] for call in request.call_args_list] == ["/readyz"]
 
 
 def test_unreachable_state_is_unknown_not_claimed_stopped() -> None:
@@ -208,7 +208,7 @@ def test_wrong_instruction_blocks_status_and_infer_before_dispatch(
         assert connector.status()["blocker"] == "DSS_COMPUTE_ADMISSION_SCOPE_MISMATCH"
         with pytest.raises(ModelConnectorError, match="SCOPE_MISMATCH"):
             connector.infer("job:1", {"instruction_digest": INSTRUCTION_DIGEST})
-        assert all(call.args[0] == "/v1/status" for call in request.call_args_list)
+        assert all(call.args[0] == "/readyz" for call in request.call_args_list)
 
 
 def test_status_rejects_timezone_missing_without_raising_to_api() -> None:

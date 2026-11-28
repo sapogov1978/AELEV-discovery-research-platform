@@ -1,6 +1,6 @@
 # Подключение непрозрачного провайдера Deep Screening
 
-Поставка запускает один точный black-box image Deep Screening. По [ADR-0012](../../../../docs/adr/20261109-0012-opaque-compute-providers.md) image обязан непосредственно реализовать владельческий контракт `/v1/status` и `/v1/infer`, серверную mTLS identity и собственную проверку готовности. Реализация модели, model lock, загрузчики, provider SDK, prompts, веса и обучение не находятся в DRP и не задаются его Compose.
+Поставка запускает один точный black-box image Deep Screening. По [ADR-0012](../../../../docs/adr/20261109-0012-opaque-compute-providers.md) image обязан непосредственно реализовать владельческий контракт `GET /healthz`, `GET /readyz` и `POST /v1/analyze`, серверную mTLS identity и собственную проверку готовности. Реализация модели, model lock, загрузчики, provider SDK, prompts, веса и обучение не находятся в DRP и не задаются его Compose.
 
 Возможности не задаются доверенной переменной окружения. Выпуск публикует их сам, а основной соединитель принимает статус только при точном совпадении owner `deep-screening`, task `SENSOR_SURFACE`, digest, свежести и capability `INFERENCE`. Пока точного image и решения о его испытании нет, рецепт не является работающей моделью и не должен запускаться с образом основного сервиса.
 

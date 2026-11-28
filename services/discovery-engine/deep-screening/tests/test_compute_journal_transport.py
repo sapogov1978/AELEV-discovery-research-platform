@@ -124,7 +124,7 @@ submission=Submission(engine,lease['job_id'],lease['attempt'],lease['worker_id']
 original=ModelConnector._request
 def accepted(self,path,body=None):
  result=original(self,path,body)
- if path=='/v1/infer':os._exit(73)
+ if path=='/v1/analyze':os._exit(73)
  return result
 ModelConnector._request=accepted
 client=ModelConnector(os.environ['AELEV_DSS_MODEL_ENDPOINT'],os.environ['COMPUTE_TEST_RELEASE'],2,30,submission=submission)

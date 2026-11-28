@@ -40,6 +40,7 @@ CAPABILITIES = frozenset({"INFERENCE"})
 STATES = frozenset({"READY", "STARTING", "STOPPED", "BLOCKED"})
 DIGEST = re.compile(r"^sha256:[0-9a-f]{64}$")
 MAX_RESPONSE_BYTES = 1024 * 1024
+READINESS_HEADER = "X-AELEV-Compute-Readiness"
 
 
 def release_identity(value: str) -> str:
@@ -251,7 +252,15 @@ class ProviderClient:
         try:
             with response:
                 payload = response.read(MAX_RESPONSE_BYTES + 1)
-                if response.status != 200 or len(payload) > MAX_RESPONSE_BYTES:
+                status_code = response.status
+                readiness_header = (
+                    response.headers.get(READINESS_HEADER)
+                    if path == "/readyz"
+                    else None
+                )
+                if len(payload) > MAX_RESPONSE_BYTES or (
+                    status_code != 200 and (path != "/readyz" or status_code != 503)
+                ):
                     raise ProviderFailure("ASC_COMPUTE_RESPONSE_INVALID")
         except (OSError, HTTPException) as error:
             raise ProviderFailure("ASC_COMPUTE_UNREACHABLE") from error
@@ -259,10 +268,24 @@ class ProviderClient:
             value = object_value(json.loads(payload))
         except (UnicodeDecodeError, ValueError, TypeError):
             raise ProviderFailure("ASC_COMPUTE_RESPONSE_INVALID") from None
-        return value
+        if path != "/readyz":
+            return value
+        if readiness_header is None:
+            raise ProviderFailure("ASC_COMPUTE_RESPONSE_INVALID")
+        try:
+            readiness = object_value(json.loads(readiness_header))
+        except (ValueError, TypeError):
+            raise ProviderFailure("ASC_COMPUTE_RESPONSE_INVALID") from None
+        ready = status_code == 200
+        expected_body = (
+            {"status": "ready"} if ready else {"detail": readiness.get("blocker")}
+        )
+        if value != expected_body or ready != (readiness.get("state") == "READY"):
+            raise ProviderFailure("ASC_COMPUTE_RESPONSE_INVALID")
+        return readiness
 
     def status(self) -> dict[str, Any]:
-        value = self._request("/v1/status")
+        value = self._request("/readyz")
         capabilities = value.get("capabilities")
         if (
             value.get("schema_version") != 1
@@ -304,7 +327,7 @@ class ProviderClient:
         if self.submission is not None:
             self.submission.before_send(raw)
         try:
-            result = self._request("/v1/infer", raw)
+            result = self._request("/v1/analyze", raw)
         except ProviderFailure as error:
             if self.submission is not None and str(error) in {
                 "ASC_COMPUTE_CREDENTIALS_UNAVAILABLE",

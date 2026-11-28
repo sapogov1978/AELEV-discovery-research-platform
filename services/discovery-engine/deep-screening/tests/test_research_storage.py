@@ -58,7 +58,7 @@ def test_collected_binary_bytes_and_owner_admission_commit_with_one_packet(
     def request(
         _self: ModelConnector, path: str, body: bytes | None = None
     ) -> dict[str, object]:
-        if path == "/v1/status":
+        if path == "/readyz":
             return {
                 "schema_version": 1,
                 "owner": "deep-screening",

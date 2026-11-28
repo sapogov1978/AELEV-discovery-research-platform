@@ -59,7 +59,7 @@ def exercise_retry(
     def provider(
         _connector: ModelConnector, path: str, body: bytes | None = None
     ) -> dict[str, object]:
-        if path == "/v1/status":
+        if path == "/readyz":
             return {
                 "schema_version": 1,
                 "owner": "deep-screening",
@@ -70,7 +70,7 @@ def exercise_retry(
                 "capabilities": ["INFERENCE"],
                 "observed_at": datetime.now(UTC).isoformat(),
             }
-        assert path == "/v1/infer" and body is not None
+        assert path == "/v1/analyze" and body is not None
         envelope = cast(dict[str, Any], json.loads(body))
         sent.append(envelope)
         return {

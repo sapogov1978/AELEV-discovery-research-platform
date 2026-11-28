@@ -137,7 +137,7 @@ def test_inference_uses_stable_task_envelope(
     monkeypatch.setattr(provider, "_request", request)
     output = provider.infer("job:1", {"documents": []})
     assert output["outcome"] == "REVIEW"
-    assert observed[0][0] == "/v1/infer"
+    assert observed[0][0] == "/v1/analyze"
     assert observed[0][1] is not None
 
 

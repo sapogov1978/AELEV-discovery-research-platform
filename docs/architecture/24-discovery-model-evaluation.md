@@ -10,7 +10,7 @@
 
 Каждый вычислительный выпуск закрепляет owner, task, image/artifact digest, instruction digest, input/output schema, limits и admission evidence. Семейство модели, движок, model/adapter digest и hardware profile являются закрытыми деталями поставщика и не входят в стабильный контракт DRP. Alias или mutable tag не является точной release identity.
 
-API/UI/queue release и compute release изменяются независимо. Connector владельца является единственным адаптером к `/v1/status` и `/v1/infer`; соседний сервис не вызывает compute module напрямую.
+Выпуски API, интерфейса, очереди и провайдера версионируются отдельно. Клиент каждого владельца обращается только к своему провайдеру по `GET /readyz` и `POST /v1/analyze`. При смене маршрута анализа клиент и образ провайдера развёртываются согласованно.
 
 Владельческий admission хранится отдельно от неизменяемого provider descriptor и связывает его digest с точным image digest, проверенными release/quality/deployment reports, actor, сроком действия и областью качества. Advance ограничивает выдачу аренды точными `policy_ref`, Deep — текущим digest исследовательской инструкции. Provider self-attestation и `READY` не заменяют это решение. Формат и независимые обязанности runtime/deployment определены в [контракте](../api/model-compute.md#владельческий-допуск).
 

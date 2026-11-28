@@ -16,7 +16,7 @@
 
 Только local/test могут явно объявить `delivery=pem-files-v1` с `client.crt`, `client.key`, `ca.crt` и той же обязательной политикой. Отсутствие native-доставки не включает PEM автоматически. Отсутствующая или неверная identity возвращает bounded `*_CREDENTIALS_UNAVAILABLE`, чужой сервер — `*_PEER_IDENTITY_REJECTED`; создание соединителя не читает credentials и не вызывает HTTP 500 из-за отсутствующей secret root. Эти проверки доказывают транспортную identity, а не качество или владельческий допуск вычислителя.
 
-`GET /v1/status` возвращает JSON:
+`GET /healthz` и `GET /readyz` соблюдают [единый контракт проб](health-readiness.md). Готовность возвращает HTTP 200 с точным телом `{"status":"ready"}` или HTTP 503 с безопасной причиной в `detail`. Провайдеры Advance и Deep передают непрозрачные сведения о выпуске JSON-объектом в заголовке `X-AELEV-Compute-Readiness` ответа `/readyz` с `Cache-Control: no-store`. Формат заголовка:
 
 ```json
 {
@@ -31,15 +31,17 @@
 }
 ```
 
-Допустимые состояния модуля: `READY`, `STARTING`, `STOPPED`, `BLOCKED`. Соединитель дополнительно создаёт локальные `NOT_CONFIGURED` и `UNREACHABLE`, когда endpoint отсутствует либо аттестацию невозможно получить. Основной runtime принимает `READY` только при точном совпадении owner, task, release digest, обязательных capabilities и свежем `observed_at`. Любое другое значение закрыто запрещает обработку.
+Допустимые состояния модуля: `READY`, `STARTING`, `STOPPED`, `BLOCKED`. Соединитель дополнительно создаёт локальные `NOT_CONFIGURED` и `UNREACHABLE`, когда endpoint отсутствует либо аттестацию невозможно получить. Основной runtime принимает `READY` только при каноническом теле HTTP 200, точном совпадении owner, task, release digest, обязательных capabilities и свежем `observed_at` в заголовке. HTTP 503 соответствует состоянию провайдера, отличному от `READY`. Любое другое значение закрыто запрещает обработку.
 
-## Вычисление
+## Анализ материалов
 
 По [DRP-ADR-0017](../adr/20261124-0017-screening-capability-evidence-and-quality-feedback.md) квалифицируемые Advance/Deep releases объявляют `semantic_contract_version=2` в нейтральном descriptor, сохраняя schema1 технического конверта. Advance использует `site-relevance-evidence-v2` с доказательствами активности, Deep — `sensor-surface-evidence-v2` с точной тематической проекцией PMS и SENSOR/ACTOR proofs. Feedback той же политики ограничен четырьмя примерами и32768 UTF-8 bytes, отделён от текущих документов и не задаёт заранее исход. Это изменение семантики требует новых точных image/evidence; прежний допуск изменённому артефакту не присваивается.
 
 Для ограниченного USER single step Deep получает ту же тематическую структуру по явно сохранённой собственной job → PMS привязке. Scope list digest остаётся идентичностью admission/пакета и не выдаётся за PMS ref. Этот путь не меняет opaque input schema, provider instruction, model release либо ответственность Connector Builder за целевые действия; provenance USER сохраняется отдельно от автоматического каскада.
 
-`POST /v1/infer` принимает стабильный технический конверт:
+`POST /v1/analyze` принимает материалы для анализа в конверте версии 1. При переходе на этот маршрут клиент и закреплённый образ провайдера обновляются согласованно.
+
+Тело запроса:
 
 ```json
 {

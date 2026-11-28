@@ -33,7 +33,7 @@ Operator routes требуют OIDC bearer identity с ролью `discovery.web
 
 Параметры `/jobs` следуют общей [маске операторского поиска](../../../docs/api/discovery-cascade.md#операторский-поиск): `*` соответствует любой последовательности, `?` — одному символу. Фильтр применяется до пагинации и не расширяет owner boundary.
 
-Compute provider реализует отдельные `/v1/status` и `/v1/infer` на приватном mTLS endpoint. Это не межсервисный API. Точный envelope определён в [SPEC.md](SPEC.md#непрозрачный-compute-provider).
+На закрытом интерфейсе mTLS провайдер предоставляет `GET /healthz` для проверки живости, `GET /readyz` для проверки готовности и `POST /v1/analyze` для анализа материалов сайта. Формат запроса и ответа определён в [SPEC.md](SPEC.md#непрозрачный-compute-provider).
 
 Машиночитаемая опись фактических GET/POST routes для проверки документации:
 

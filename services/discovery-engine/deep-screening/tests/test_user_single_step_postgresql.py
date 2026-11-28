@@ -126,7 +126,7 @@ def test_native_user_step_preserves_source_and_uses_explicit_theme(
                 ).scalar_one()
                 == "AWAITING_RESULT"
             )
-        if path == "/v1/status":
+        if path == "/readyz":
             return {
                 "schema_version": 1,
                 "owner": "deep-screening",
@@ -137,7 +137,7 @@ def test_native_user_step_preserves_source_and_uses_explicit_theme(
                 "capabilities": ["INFERENCE"],
                 "observed_at": datetime.now(UTC).isoformat(),
             }
-        assert path == "/v1/infer" and body is not None
+        assert path == "/v1/analyze" and body is not None
         envelope = json.loads(body)
         value = envelope["input"]
         sent.append(value)
