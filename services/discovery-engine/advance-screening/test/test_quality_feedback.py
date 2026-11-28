@@ -3,14 +3,17 @@
 from __future__ import annotations
 
 import copy
+import json
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
 from typing import Any, cast
+from unittest.mock import MagicMock
 from uuid import uuid4
 
 import pytest
 from runtime_fixtures import command, context
 from sqlalchemy import text
+from sqlalchemy.engine import Engine
 from sqlalchemy.exc import DBAPIError
 
 from advance_screening.compute_journal import Submission, completed
@@ -32,6 +35,123 @@ EXCERPT = "This project ceased operations after the final public update."
 RELEASE = "sha256:" + "a" * 64
 POLICY = "sha256:" + "b" * 64
 TABLE = "stage_quality_feedback"
+
+
+def test_feedback_sql_looking_values_are_bound_through_saved_source_and_insert() -> (
+    None
+):
+    value = record()
+    untrusted = "untrusted'); SELECT pg_sleep(9); --"
+    model_input = {
+        "policy_ref": POLICY,
+        "documents": [{"url": URL, "text": EXCERPT}],
+    }
+    value["job_id"] = untrusted
+    value["reason"] = untrusted
+    value["input"]["material_digest"] = fingerprint(model_input)
+    engine = MagicMock(spec=Engine)
+    connection = engine.begin.return_value.__enter__.return_value
+    saved = connection.execute.return_value
+    saved.mappings.return_value.one_or_none.return_value = None
+    saved.scalar_one_or_none.return_value = POLICY
+    saved.scalars.return_value = [
+        encoded(
+            {
+                "owner": "advance-screening",
+                "task": "SITE_RELEVANCE",
+                "input": model_input,
+            }
+        )
+    ]
+    command_id = str(uuid4())
+    response = record_feedback(
+        cast(Engine, engine),
+        value,
+        action="APPROVE",
+        command_id=command_id,
+        actor=untrusted,
+        expected_revision=0,
+    )
+    assert response["revision"] == 1
+    calls = connection.execute.call_args_list
+    assert all(untrusted not in str(call.args[0]) for call in calls)
+    command_query = next(
+        call for call in calls if "WHERE command_id=:command" in str(call.args[0])
+    )
+    assert command_query.args[1] == {"command": command_id}
+    case_query = next(
+        call for call in calls if "WHERE case_id=:case" in str(call.args[0])
+    )
+    assert case_query.args[1] == {"case": value["case_id"]}
+    source_query = next(
+        call
+        for call in calls
+        if "WHERE job_id=:job AND state='COMPLETED'" in str(call.args[0])
+    )
+    assert source_query.args[1] == {"job": untrusted}
+    insert = next(call for call in calls if "INSERT INTO" in str(call.args[0]))
+    parameters = insert.args[1]
+    assert parameters["job"] == parameters["actor"] == untrusted
+    assert parameters["case"] == value["case_id"]
+    assert parameters["command"] == command_id
+    assert json.loads(parameters["record"])["reason"] == untrusted
+    assert command_id not in str(insert.args[0])
+    assert value["case_id"] not in str(insert.args[0])
+
+
+@pytest.mark.parametrize("field", ["command_id", "case_id", "policy_ref"])
+def test_feedback_sql_looking_identity_refuses_before_storage(field: str) -> None:
+    value = record()
+    command_id = str(uuid4())
+    untrusted = "invalid'); SELECT pg_sleep(9); --"
+    if field == "command_id":
+        command_id = untrusted
+    else:
+        value[field] = untrusted
+    engine = MagicMock(spec=Engine)
+    with pytest.raises(ValueError):
+        record_feedback(
+            cast(Engine, engine),
+            value,
+            action="APPROVE",
+            command_id=command_id,
+            actor="test-owner",
+            expected_revision=0,
+        )
+    if field == "policy_ref":
+        with pytest.raises(ValueError, match="POLICY_INVALID"):
+            select_feedback(cast(Engine, engine), untrusted, "")
+    engine.begin.assert_not_called()
+    engine.connect.assert_not_called()
+
+
+def test_feedback_material_hint_changes_only_ranking_not_sql() -> None:
+    first, second = record(), record()
+    untrusted = "needle'); SELECT pg_sleep(9); --"
+    first["reason"] = "ordinary annotation"
+    second["reason"] = untrusted
+    identifiers = [
+        "00000000-0000-4000-8000-000000000001",
+        "00000000-0000-4000-8000-000000000002",
+    ]
+    engine = MagicMock(spec=Engine)
+    connection = engine.connect.return_value.__enter__.return_value
+    connection.execute.return_value.mappings.return_value.all.return_value = [
+        {"feedback_id": identifier, "record": value, "action": "APPROVE"}
+        for identifier, value in zip(identifiers, [first, second], strict=True)
+    ]
+    ordinary = select_feedback(cast(Engine, engine), POLICY, "")
+    selected = select_feedback(cast(Engine, engine), POLICY, untrusted)
+    assert ordinary is not None and selected is not None
+    ordinary_examples = cast(list[dict[str, Any]], ordinary["examples"])
+    selected_examples = cast(list[dict[str, Any]], selected["examples"])
+    assert ordinary_examples[0]["case_id"] == identifiers[0]
+    assert selected_examples[0]["case_id"] == identifiers[1]
+    first_call, second_call = connection.execute.call_args_list
+    assert str(first_call.args[0]) == str(second_call.args[0])
+    assert first_call.args[1] == second_call.args[1] == {"policy": POLICY}
+    assert POLICY not in str(second_call.args[0])
+    assert untrusted not in str(second_call.args[0])
 
 
 def record() -> dict[str, Any]:

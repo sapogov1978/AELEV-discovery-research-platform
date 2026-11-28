@@ -24,6 +24,7 @@ aelev-platform-ui-client = {path = "vendor/aelev_platform_ui_client-1.1.2-py3-no
 
 [tool.poetry.group.dev.dependencies]
 httpx2 = "2.13.0"
+jsonschema = "4.25.1"
 pyright = "1.1.414"
 pytest = "9.0.3"
 ruff = "0.12.11"

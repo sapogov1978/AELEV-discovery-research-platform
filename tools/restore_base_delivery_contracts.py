@@ -66,9 +66,9 @@ def main() -> None:
         name: loaded["asyncapi.json"]["components"]["messages"][name]
         for name in DELIVERY_EVENTS
     }
-    common_roots = refs(event_definitions, external="common.schema.json") | refs(
-        messages, external="common.schema.json"
-    )
+    common_roots = refs(
+        {"$defs": event_definitions}, external="common.schema.json"
+    ) | refs({"components": {"messages": messages}}, external="common.schema.json")
     common_definitions = closure(
         loaded["schemas/common.schema.json"]["$defs"], common_roots
     )

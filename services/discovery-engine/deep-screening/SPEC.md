@@ -98,6 +98,8 @@ Worker сначала проверяет свежую готовность вы�
 
 ## Process Control и API
 
+Точка `python -m deep_screening.runtime` принимает только точные роли `api`, `consumer`, `worker`, `outbox` и `topics`. Обработчик выбранной роли импортируется после распознавания команды; неизвестная или снятая роль завершается кодом 2 с `DSS_RUNTIME_ROLE_INVALID` без загрузки приложения, клиента вычислителя или обращения к хранилищу.
+
 `consumer` и `outbox` при нормальной установке работают постоянно; `worker` впервые устанавливается в `PAUSED`. `POST /processes/worker/commands` принимает только `PAUSE` или `RESUME`, точную ожидаемую редакцию, actor и rationale; конфликт редакции не меняет состояние, а каждая успешная команда сохраняется в журнале. UI разрешает `RESUME` только при `READY` точного вычислительного выпуска. Выключенная либо недоступная модель означает `UNAVAILABLE`, а не здоровую паузу. Постоянные `consumer`, `worker` и `outbox` записывают ограниченный локальный сигнал фазы и продвижения в `tmpfs`; их Docker-проба исполняется через `python -S`, проверяет точную инкарнацию PID и свежесть, не импортирует приложение, SQL или сетевые клиенты. Все постоянные роли имеют явную метку `io.aelev.recovery.registration=unguarded-automatic-v1` и `restart=no`; одноразовые migrator, provision и data-init не регистрируются.
 
 API предоставляет согласованные снимки `/overview`, `/surfaces`, `/model/status`, `/healthz`, `/readyz` и `/metrics` из собственного PostgreSQL. `/internal/modelz` отдаёт status publisher только owner и техническое `ONLINE`/`OFFLINE`/`UNKNOWN`, не endpoint или реализацию. Наличие готовых API/UI не скрывает состояние модели и не утверждает активную предметную обработку.

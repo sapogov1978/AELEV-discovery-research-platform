@@ -1,11 +1,11 @@
 {
-  "artifact_version": "1.0.0",
+  "artifact_version": "1.0.1",
   "canonical_source": "service-owned standalone contract snapshot",
   "catalog_source": "tools/prune_contract_artifacts.py",
   "files": {
     "asyncapi.json": "9502855cd5c7809bde6a1ae909c34e588e0d5bcf410d4892bd77d685d09e7f7f",
     "examples/DomainDelegationDeltaBatch.json": "66fcb4fd405fd75fa6ea1e628401cd8f49a3568aa44e3f45208e8519ac74c9d0",
-    "schemas/common.schema.json": "dd2bee98a0070fcf2d0859b5422e3d68de245de9f51cc8212ea4e612a18937f6",
+    "schemas/common.schema.json": "668b5c8d1e7bfebe50095da7bd127d6540a637b09a77cf2e8d48b57bdc27ac6c",
     "schemas/discovery-cascade.schema.json": "66d07c5bb162c059b42d5702e8267bdcbc5e9dad69cc4381f93f22407a0b3148",
     "schemas/discovery-compressed-json.schema.json": "8899b128aa29c57d4eded1f96d3c485015e54094a284ebfee39b28cd45840da7",
     "schemas/discovery-research-result-reference.schema.json": "8785e5d3006b4b096dde59fc0779b2facdc6f8eecaca2abaa2c1df8d33e5c261",
@@ -40,5 +40,16 @@
     "PolicyPublishedV4",
     "PolicyLocalizationRequestedV4",
     "PolicyLocalizationProvidedV4"
-  ]
+  ],
+  "restored_common_definitions_provenance": {
+    "repository": "https://github.com/sapogov1978/AELEV",
+    "source_commit": "24937b4071e1710e263516979e45172bbac75bb8",
+    "source_path": "shared/contracts/schemas/common.schema.json",
+    "source_file_sha256": "08eb8291728109e2b18a08f9153b851ba811d9037fc7dbfa760f2dd8d7e140b9",
+    "definitions": [
+      "UuidV7",
+      "UuidV7Urn",
+      "Probability"
+    ]
+  }
 }

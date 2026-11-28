@@ -8,6 +8,12 @@ import json
 import shutil
 from pathlib import Path
 from typing import Any
+from urllib.parse import unquote, urlsplit
+
+if __package__:
+    from tools.check_contract_digests import _references, artifact_reference_errors
+else:
+    from check_contract_digests import _references, artifact_reference_errors
 
 ROOT = Path(__file__).resolve().parents[1]
 DISCOVERY_PREFIXES = (
@@ -43,23 +49,20 @@ def dump(path: Path, value: Any) -> None:
 
 def refs(value: Any, *, external: str | None = None) -> set[str]:
     found: set[str] = set()
-    if isinstance(value, dict):
-        for key, item in value.items():
-            if (
-                key == "$ref"
-                and isinstance(item, str)
-                and (
-                    (external is None and item.startswith("#/$defs/"))
-                    or (
-                        external is not None and external in item and "#/$defs/" in item
-                    )
-                )
-            ):
-                found.add(item.rsplit("/", 1)[-1])
-            found.update(refs(item, external=external))
-    elif isinstance(value, list):
-        for item in value:
-            found.update(refs(item, external=external))
+    for kind, reference, _ in _references(value):
+        if kind != "$ref":
+            continue
+        uri = urlsplit(reference)
+        fragment = unquote(uri.fragment, errors="strict")
+        if fragment.startswith("/$defs/") and (
+            external is None
+            and not uri.path
+            and not uri.scheme
+            or external is not None
+            and external in uri.path
+        ):
+            token = fragment[len("/$defs/") :].split("/", 1)[0]
+            found.add(token.replace("~1", "/").replace("~0", "~"))
     return found
 
 
@@ -68,8 +71,10 @@ def closure(definitions: dict[str, Any], roots: set[str]) -> dict[str, Any]:
     pending = list(roots)
     while pending:
         name = pending.pop()
-        if name in selected or name not in definitions:
+        if name in selected:
             continue
+        if name not in definitions:
+            raise ValueError("CONTRACT_DEFINITION_MISSING:" + name)
         selected.add(name)
         pending.extend(refs(definitions[name]) - selected)
     return {name: definitions[name] for name in definitions if name in selected}
@@ -130,19 +135,17 @@ def prune_bundle(contract_root: Path) -> None:
         if operation_channel(operation) in asyncapi["channels"]
     }
     asyncapi["info"]["title"] = "Discovery Research Platform event contracts"
-    dump(asyncapi_path, asyncapi)
 
     events_path = contract_root / "schemas" / "events.schema.json"
     events = json.loads(events_path.read_text(encoding="utf-8"))
     event_defs = events.get("$defs", {})
     selected_events = closure(event_defs, set(selected))
     events["$defs"] = selected_events
-    dump(events_path, events)
 
     common_path = contract_root / "schemas" / "common.schema.json"
     common = json.loads(common_path.read_text(encoding="utf-8"))
     common_roots = refs(asyncapi, external="common.schema.json") | refs(
-        selected_events, external="common.schema.json"
+        {"$defs": selected_events}, external="common.schema.json"
     )
     # A retained context can reference common types through another local schema.
     for schema_path in sorted((contract_root / "schemas").glob("*.json")):
@@ -159,29 +162,67 @@ def prune_bundle(contract_root: Path) -> None:
         )
     common["$defs"] = closure(common.get("$defs", {}), common_roots)
     scrub_enums(common)
-    dump(common_path, common)
 
-    excluded = (
-        ROOT.parent
-        / "DiscoveryResearchPlatform-excluded-contract-schemas"
-        / contract_root.relative_to(ROOT)
-    )
-    excluded.mkdir(parents=True, exist_ok=True)
-    for name in EXCLUDED_SCHEMAS:
-        path = contract_root / "schemas" / name
-        if path.exists():
-            shutil.move(str(path), excluded / name)
+    # Assemble the complete proposed artifact before changing even one source
+    # file. Existing file hashes alone cannot prove reference closure.
+    proposed = {
+        path.relative_to(contract_root).as_posix(): json.loads(path.read_bytes())
+        for path in contract_root.rglob("*.json")
+        if path.name not in {"manifest.json", *EXCLUDED_SCHEMAS}
+    }
+    proposed["asyncapi.json"] = asyncapi
+    proposed["schemas/events.schema.json"] = events
+    proposed["schemas/common.schema.json"] = common
+    errors = artifact_reference_errors(proposed)
+    if errors:
+        raise ValueError("CONTRACT_REFERENCE_INVALID:" + errors[0])
 
     manifest["canonical_source"] = "service-owned standalone contract snapshot"
     manifest["catalog_source"] = "tools/prune_contract_artifacts.py"
     manifest.pop("catalog_source_digest", None)
     manifest["events"] = list(selected)
-    files: dict[str, str] = {}
+    payloads: dict[str, bytes] = {}
     for path in sorted(contract_root.rglob("*")):
-        if path.is_file() and path.name not in {"manifest.json", "manifest.sha256"}:
+        if path.is_file() and path.name not in {
+            "manifest.json",
+            "manifest.sha256",
+            *EXCLUDED_SCHEMAS,
+        }:
             relative = path.relative_to(contract_root).as_posix()
-            files[relative] = hashlib.sha256(path.read_bytes()).hexdigest()
-    manifest["files"] = files
+            payloads[relative] = path.read_bytes()
+    for relative in (
+        "asyncapi.json",
+        "schemas/events.schema.json",
+        "schemas/common.schema.json",
+    ):
+        payloads[relative] = (
+            json.dumps(proposed[relative], indent=2, ensure_ascii=False) + "\n"
+        ).encode("utf-8")
+    manifest["files"] = {
+        name: hashlib.sha256(raw).hexdigest() for name, raw in sorted(payloads.items())
+    }
+
+    # Only validated outputs reach the existing artifact publication procedure.
+    for relative in (
+        "asyncapi.json",
+        "schemas/events.schema.json",
+        "schemas/common.schema.json",
+    ):
+        (contract_root / relative).write_bytes(payloads[relative])
+    excluded_paths = [
+        contract_root / "schemas" / name
+        for name in EXCLUDED_SCHEMAS
+        if (contract_root / "schemas" / name).exists()
+    ]
+    if excluded_paths:
+        excluded = (
+            ROOT.parent
+            / "DiscoveryResearchPlatform-excluded-contract-schemas"
+            / contract_root.relative_to(ROOT)
+        )
+        excluded.mkdir(parents=True, exist_ok=True)
+        for path in excluded_paths:
+            shutil.move(str(path), excluded / path.name)
     dump(manifest_path, manifest)
     (contract_root / "manifest.sha256").write_text(
         hashlib.sha256(manifest_path.read_bytes()).hexdigest() + "\n",

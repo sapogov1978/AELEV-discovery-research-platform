@@ -92,7 +92,19 @@
     "services/research-management/policy-management/src/policy_management/restore.py|B608|b306b01688005b2e2b1b7ffdbce75ae5c3d5f0826fbf42716552805e36e380c9": 1,
     "services/research-management/policy-management/src/policy_management/runtime.py|B104|4d0697e87e38f4d6572b9808e48e555c7602018346a32a06615cac3c8ca1d2a4": 1,
     "services/research-management/policy-management/src/policy_management/status_publisher.py|B310|b53e4af41b4950273acd7c83a7b74e12bbb0fd54aabdaf99cb2c974595a2f47d": 1,
-    "tools/local_quickstart.py|B310|9982cd762db67c2a13e70c73c76d785f6c1d7241f1943e31fbd9e84bceae7023": 1
+    "tools/local_quickstart.py|B310|9982cd762db67c2a13e70c73c76d785f6c1d7241f1943e31fbd9e84bceae7023": 1,
+    "services/discovery-engine/advance-screening/src/advance_screening/quality_feedback.py|B608|f1a1dcd5b5280746ac29156f78e1dc76c7effbdb6dec235eb81b6a450e6e29a6": 1,
+    "services/discovery-engine/advance-screening/src/advance_screening/quality_feedback.py|B608|4d43212ad8b3c10b3d5426347e699f4bb04ce94372784e5a697afb3f4c4d8296": 1,
+    "services/discovery-engine/advance-screening/src/advance_screening/quality_feedback.py|B608|d9e948f59e43e4dd6a1c4a038694051e6acb581bc438f0662523a0cb71e003ec": 1,
+    "services/discovery-engine/advance-screening/src/advance_screening/quality_feedback.py|B608|05981096c9152df8bdf85447edebd0bcfe50be4be9815b0a1dd4e2c812bb86fc": 1,
+    "services/discovery-engine/base-screening/src/base_screening/batch.py|B608|787939910727652cdab64d870b41cc68f8e0dc2e989cafd65babab0a404c454f": 1,
+    "services/discovery-engine/base-screening/src/base_screening/batch.py|B608|51b3d6d529d460da73e6b64ba2ff72e3cd530b4b6fcb57608ccec2f569c2f57b": 1,
+    "services/discovery-engine/base-screening/src/base_screening/batch.py|B608|5f754ffecbcff3382ce8ee98288cf9e4137119958ee73417fcda38d032fc3e30": 1,
+    "services/discovery-engine/base-screening/src/base_screening/repository.py|B608|68e08b38dfa1d572f94474aaaf43046343e4daf366d5f9bc96c1e09bc8ca39e1": 1,
+    "services/discovery-engine/deep-screening/src/deep_screening/quality_feedback.py|B608|f1a1dcd5b5280746ac29156f78e1dc76c7effbdb6dec235eb81b6a450e6e29a6": 1,
+    "services/discovery-engine/deep-screening/src/deep_screening/quality_feedback.py|B608|4d43212ad8b3c10b3d5426347e699f4bb04ce94372784e5a697afb3f4c4d8296": 1,
+    "services/discovery-engine/deep-screening/src/deep_screening/quality_feedback.py|B608|d9e948f59e43e4dd6a1c4a038694051e6acb581bc438f0662523a0cb71e003ec": 1,
+    "services/discovery-engine/deep-screening/src/deep_screening/quality_feedback.py|B608|05981096c9152df8bdf85447edebd0bcfe50be4be9815b0a1dd4e2c812bb86fc": 1
   },
   "reviewed_infrastructure_1_1_7": {
     "source_commit": "9e915e3d833b46677bfc3e4ed84778f046816805",
@@ -106,11 +118,49 @@
     }
   },
   "maximum_medium_findings": {
-    "B104": {"count": 17, "disposition": "Current source has 17 reviewed explicit TLS listener or wildcard-rejection findings; exact fingerprints and occurrence counts are enforced. No interface is switched to loopback to satisfy this rule."},
-    "B108": {"count": 17, "disposition": "Private temporary paths are used inside isolated containers or are combined with owner and permission checks."},
-    "B310": {"count": 20, "disposition": "URL inputs are validated against exact scheme, host, redirect and destination rules before retrieval."},
-    "B314": {"count": 4, "disposition": "XML input is bounded and used for platform-owned launch metadata; no entity expansion or network resolution is admitted."},
-    "B608": {"count": 26, "disposition": "Dynamic SQL fragments come only from fixed owner tables, inspected-and-quoted identifiers or closed internal enum fragments; values remain bound parameters. Advance queue eligibility is static SQL with bound scope and recheck parameters."},
-    "B615": {"count": 1, "disposition": "The model acquisition path verifies the immutable owner source lock and artifact digests before activation; model runtime remains outside the default product profile."}
+    "B104": {
+      "count": 17,
+      "disposition": "Current source has 17 reviewed explicit TLS listener or wildcard-rejection findings; exact fingerprints and occurrence counts are enforced. No interface is switched to loopback to satisfy this rule."
+    },
+    "B108": {
+      "count": 17,
+      "disposition": "Private temporary paths are used inside isolated containers or are combined with owner and permission checks."
+    },
+    "B310": {
+      "count": 20,
+      "disposition": "URL inputs are validated against exact scheme, host, redirect and destination rules before retrieval."
+    },
+    "B314": {
+      "count": 4,
+      "disposition": "XML input is bounded and used for platform-owned launch metadata; no entity expansion or network resolution is admitted."
+    },
+    "B608": {
+      "count": 26,
+      "disposition": "Dynamic SQL fragments come only from fixed owner tables, inspected-and-quoted identifiers or closed internal enum fragments; values remain bound parameters. Advance queue eligibility is static SQL with bound scope and recheck parameters."
+    },
+    "B615": {
+      "count": 1,
+      "disposition": "The model acquisition path verifies the immutable owner source lock and artifact digests before activation; model runtime remains outside the default product profile."
+    }
+  },
+  "reviewed_parameterized_sql_20261128": {
+    "source_commit": "d807b6e3a6b5153e97bb57c7b9e827610737708c",
+    "scope": "Exactly 12 reviewed fixed-syntax/parameter-bound B608 findings; no new production SQL or blanket suppression.",
+    "review": "docs/audit/bandit-sql-review-20261128.md",
+    "proof": "docs/audit/bandit-sql-review-20261128.json",
+    "findings": {
+      "services/discovery-engine/advance-screening/src/advance_screening/quality_feedback.py|B608|f1a1dcd5b5280746ac29156f78e1dc76c7effbdb6dec235eb81b6a450e6e29a6": 1,
+      "services/discovery-engine/advance-screening/src/advance_screening/quality_feedback.py|B608|4d43212ad8b3c10b3d5426347e699f4bb04ce94372784e5a697afb3f4c4d8296": 1,
+      "services/discovery-engine/advance-screening/src/advance_screening/quality_feedback.py|B608|d9e948f59e43e4dd6a1c4a038694051e6acb581bc438f0662523a0cb71e003ec": 1,
+      "services/discovery-engine/advance-screening/src/advance_screening/quality_feedback.py|B608|05981096c9152df8bdf85447edebd0bcfe50be4be9815b0a1dd4e2c812bb86fc": 1,
+      "services/discovery-engine/base-screening/src/base_screening/batch.py|B608|787939910727652cdab64d870b41cc68f8e0dc2e989cafd65babab0a404c454f": 1,
+      "services/discovery-engine/base-screening/src/base_screening/batch.py|B608|51b3d6d529d460da73e6b64ba2ff72e3cd530b4b6fcb57608ccec2f569c2f57b": 1,
+      "services/discovery-engine/base-screening/src/base_screening/batch.py|B608|5f754ffecbcff3382ce8ee98288cf9e4137119958ee73417fcda38d032fc3e30": 1,
+      "services/discovery-engine/base-screening/src/base_screening/repository.py|B608|68e08b38dfa1d572f94474aaaf43046343e4daf366d5f9bc96c1e09bc8ca39e1": 1,
+      "services/discovery-engine/deep-screening/src/deep_screening/quality_feedback.py|B608|f1a1dcd5b5280746ac29156f78e1dc76c7effbdb6dec235eb81b6a450e6e29a6": 1,
+      "services/discovery-engine/deep-screening/src/deep_screening/quality_feedback.py|B608|4d43212ad8b3c10b3d5426347e699f4bb04ce94372784e5a697afb3f4c4d8296": 1,
+      "services/discovery-engine/deep-screening/src/deep_screening/quality_feedback.py|B608|d9e948f59e43e4dd6a1c4a038694051e6acb581bc438f0662523a0cb71e003ec": 1,
+      "services/discovery-engine/deep-screening/src/deep_screening/quality_feedback.py|B608|05981096c9152df8bdf85447edebd0bcfe50be4be9815b0a1dd4e2c812bb86fc": 1
+    }
   }
 }

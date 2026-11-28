@@ -31,6 +31,143 @@ def fixture_repository(responses: list[MagicMock]) -> MagicMock:
     return repository
 
 
+def test_random_batch_binds_zone_seed_actor_and_reason_without_sql_interpolation() -> (
+    None
+):
+    untrusted = "untrusted'); SELECT pg_sleep(9); --"
+    seed = str(uuid4())
+    statements: list[list[str]] = []
+    for zone in ("", untrusted):
+        previous = MagicMock()
+        previous.mappings.return_value.one_or_none.return_value = None
+        chosen = MagicMock()
+        chosen.scalars.return_value = []
+        repository = fixture_repository(
+            [
+                previous,
+                result("PAUSED"),
+                result(False),
+                result(100),
+                chosen,
+                MagicMock(),
+                MagicMock(),
+            ]
+        )
+        repository.triage_zone_scope = zone
+        factory = MagicMock()
+        outcome = run_batch(
+            cast(Repository, repository),
+            request_id=str(uuid4()),
+            seed=seed,
+            limit=10,
+            actor=untrusted,
+            rationale=untrusted,
+            worker_factory=factory,
+        )
+        assert outcome["state"] == "COMPLETED"
+        factory.assert_not_called()
+        connection = repository._engine.begin.return_value.__enter__.return_value
+        calls = connection.execute.call_args_list
+        assert all(untrusted not in str(call.args[0]) for call in calls)
+        selection = calls[3:5]
+        statements.append([str(call.args[0]) for call in selection])
+        for call in selection:
+            assert call.args[1] == {
+                "zone": zone,
+                "domain_name_scope": None,
+                "seed": seed,
+                "limit": 10,
+            }
+            assert seed not in str(call.args[0])
+        assert calls[5].args[1]["actor"] == calls[5].args[1]["rationale"] == untrusted
+    assert statements[0] == statements[1]
+
+
+def test_sql_looking_random_seed_refuses_before_storage_or_worker() -> None:
+    repository = fixture_repository([])
+    factory = MagicMock()
+    with pytest.raises(ValueError):
+        run_batch(
+            cast(Repository, repository),
+            request_id=str(uuid4()),
+            seed="invalid'); SELECT pg_sleep(9); --",
+            limit=10,
+            actor="test-owner",
+            rationale="test",
+            worker_factory=factory,
+        )
+    repository._engine.connect.assert_not_called()
+    repository._engine.begin.assert_not_called()
+    factory.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    ("scoped", "prefer_discovered", "batch"),
+    [(False, True, False), (True, False, False), (True, True, True)],
+)
+def test_frontier_claim_keeps_closed_sql_branches_and_untrusted_bound_values(
+    scoped: bool,
+    prefer_discovered: bool,
+    batch: bool,
+) -> None:
+    untrusted = "untrusted'); SELECT pg_sleep(9); --"
+    held_zone = "held'); SELECT pg_sleep(8); --"
+    repository = fixture_repository([])
+    repository.triage_zone_scope = untrusted if scoped else ""
+    connection = repository._engine.begin.return_value.__enter__.return_value
+    held = MagicMock()
+    held.scalars.return_value = [held_zone]
+    absent = MagicMock()
+    absent.mappings.return_value.one_or_none.return_value = None
+    responses = [
+        result("PAUSED" if batch else "RUNNING"),
+        result(batch),
+        MagicMock(),
+        result(False, "scalar_one_or_none"),
+        held,
+    ]
+    if scoped:
+        responses.append(MagicMock())
+    responses.extend([absent] * (1 if batch else 2))
+    responses.append(MagicMock())
+    connection.execute.side_effect = responses
+    outcome = Repository.claim_frontier(
+        cast(Repository, repository),
+        worker_id=untrusted,
+        lease_seconds=120,
+        domain_name_scope=untrusted,
+        prefer_discovered=prefer_discovered,
+        frontier_id_scope=untrusted,
+        batch_request_id=str(uuid4()) if batch else None,
+    )
+    assert outcome is None
+    calls = connection.execute.call_args_list
+    assert all(
+        untrusted not in str(call.args[0]) and held_zone not in str(call.args[0])
+        for call in calls
+    )
+    candidates = [call for call in calls if "WITH candidate AS" in str(call.args[0])]
+    assert len(candidates) == (1 if batch else 2)
+    for call in candidates:
+        assert call.args[1] == {
+            "worker_id": untrusted,
+            "lease_seconds": 120,
+            "domain_name_scope": untrusted,
+            "triage_zone_scope": untrusted if scoped else "",
+            "held_zones": [held_zone],
+            "frontier_id_scope": untrusted,
+        }
+        assert "FOR UPDATE OF frontier_item SKIP LOCKED" in str(call.args[0])
+        assert "ANY(:held_zones)" in str(call.args[0])
+        assert (
+            "priority DESC, first_seen_at, url"
+            if scoped
+            else "priority DESC, frontier_id"
+        ) in str(call.args[0])
+    first_sql = str(candidates[0].args[0])
+    assert ("WHERE (state = 'DISCOVERED')" in first_sql) == (batch or prefer_discovered)
+
+
 def test_audit_commit_precedes_selected_work_and_preserves_the_hard_cap() -> None:
     identifiers = ["frontier-" + str(i) for i in range(10)]
     previous = MagicMock()

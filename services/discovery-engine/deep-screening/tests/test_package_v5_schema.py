@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import importlib
 import json
 from pathlib import Path
 from typing import Any, NoReturn, cast
@@ -27,8 +28,8 @@ from deep_screening.contracts import (
 from deep_screening.research import Document, ResearchResult, verify_evidence
 from deep_screening.storage import Repository
 
-jsonschema = pytest.importorskip("jsonschema")
-referencing = pytest.importorskip("referencing")
+jsonschema = importlib.import_module("jsonschema")
+referencing = importlib.import_module("referencing")
 CONTRACTS = Path(__file__).resolve().parents[1] / "contracts"
 SCHEMA = json.loads((CONTRACTS / "sensor-surface-package-v5.schema.json").read_text())
 

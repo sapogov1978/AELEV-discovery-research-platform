@@ -17,3 +17,5 @@ The API layer contains fourteen complete product contracts. Service-local AsyncA
 The boundary excludes source documents, schemas and services that are used only by unrelated bounded contexts. A historical ADR can remain in `obsolete` only when it is part of the supersedence chain of an included decision; historical placement does not make it normative.
 
 The executable boundary is purpose-neutral. It contains no trading, investment, financial-market, market-data, portfolio, capital-allocation, brokerage, or order-execution service, contract, runtime role, data model, example profile, or operational workflow. The repository audit rejects those application-domain terms while allowing protocol-specific technical uses such as a Kafka broker or a message exchange.
+
+Application-specific target addresses and manual quality decisions belong to the application owner's documentary collection. Local DRP reports retain technical lineage, counts, immutable identifiers, evidence digests and checks; a reference to the application report does not copy its policy semantics into this product or become a build/runtime dependency.

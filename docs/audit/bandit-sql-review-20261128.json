@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "classification": "REVIEWED_PARAMETERIZED_QUERIES_NOT_SQL_INJECTION",
+  "source_commit": "d807b6e3a6b5153e97bb57c7b9e827610737708c",
+  "bandit_version": "1.8.6",
+  "reviewed_new_fingerprints": 12,
+  "existing_sql_source_changed": false,
+  "records": [
+    {
+      "fingerprint": "services/discovery-engine/advance-screening/src/advance_screening/quality_feedback.py|B608|f1a1dcd5b5280746ac29156f78e1dc76c7effbdb6dec235eb81b6a450e6e29a6",
+      "occurrences": 1,
+      "path": "services/discovery-engine/advance-screening/src/advance_screening/quality_feedback.py",
+      "line": 122,
+      "source_sha256": "2ccc1a4cf29952c8ef05e6fa645d20d949f9e425c40ffb2c7e11660fe73caa4f",
+      "verdict": "REVIEWED_FIXED_SYNTAX_AND_BOUND_VALUES",
+      "proof": {
+        "dynamic_syntax": [
+          "PREFIX"
+        ],
+        "origin": "Single module constant stage (Advance) or deep (Deep); no reassignment.",
+        "bound_values": [
+          "job"
+        ],
+        "source_points": [
+          "validate_saved_source",
+          "PREFIX"
+        ]
+      }
+    },
+    {
+      "fingerprint": "services/discovery-engine/advance-screening/src/advance_screening/quality_feedback.py|B608|4d43212ad8b3c10b3d5426347e699f4bb04ce94372784e5a697afb3f4c4d8296",
+      "occurrences": 1,
+      "path": "services/discovery-engine/advance-screening/src/advance_screening/quality_feedback.py",
+      "line": 209,
+      "source_sha256": "2ccc1a4cf29952c8ef05e6fa645d20d949f9e425c40ffb2c7e11660fe73caa4f",
+      "verdict": "REVIEWED_FIXED_SYNTAX_AND_BOUND_VALUES",
+      "proof": {
+        "dynamic_syntax": [
+          "PREFIX"
+        ],
+        "origin": "Single module constant; command UUID canonicalized before transaction.",
+        "bound_values": [
+          "command"
+        ],
+        "source_points": [
+          "record_feedback",
+          "PREFIX"
+        ]
+      }
+    },
+    {
+      "fingerprint": "services/discovery-engine/advance-screening/src/advance_screening/quality_feedback.py|B608|d9e948f59e43e4dd6a1c4a038694051e6acb581bc438f0662523a0cb71e003ec",
+      "occurrences": 1,
+      "path": "services/discovery-engine/advance-screening/src/advance_screening/quality_feedback.py",
+      "line": 224,
+      "source_sha256": "2ccc1a4cf29952c8ef05e6fa645d20d949f9e425c40ffb2c7e11660fe73caa4f",
+      "verdict": "REVIEWED_FIXED_SYNTAX_AND_BOUND_VALUES",
+      "proof": {
+        "dynamic_syntax": [
+          "PREFIX"
+        ],
+        "origin": "Single module constant; case UUID canonicalized by clean_record.",
+        "bound_values": [
+          "case"
+        ],
+        "source_points": [
+          "record_feedback",
+          "clean_record",
+          "PREFIX"
+        ]
+      }
+    },
+    {
+      "fingerprint": "services/discovery-engine/advance-screening/src/advance_screening/quality_feedback.py|B608|05981096c9152df8bdf85447edebd0bcfe50be4be9815b0a1dd4e2c812bb86fc",
+      "occurrences": 1,
+      "path": "services/discovery-engine/advance-screening/src/advance_screening/quality_feedback.py",
+      "line": 299,
+      "source_sha256": "2ccc1a4cf29952c8ef05e6fa645d20d949f9e425c40ffb2c7e11660fe73caa4f",
+      "verdict": "REVIEWED_FIXED_SYNTAX_AND_BOUND_VALUES",
+      "proof": {
+        "dynamic_syntax": [
+          "PREFIX"
+        ],
+        "origin": "Single module constant; policy fullmatch validation before connection; material_hint used only after SQL for Python ranking.",
+        "bound_values": [
+          "policy"
+        ],
+        "source_points": [
+          "select_feedback",
+          "PREFIX"
+        ]
+      }
+    },
+    {
+      "fingerprint": "services/discovery-engine/base-screening/src/base_screening/batch.py|B608|787939910727652cdab64d870b41cc68f8e0dc2e989cafd65babab0a404c454f",
+      "occurrences": 1,
+      "path": "services/discovery-engine/base-screening/src/base_screening/batch.py",
+      "line": 20,
+      "source_sha256": "e16ecb27d4fbc459ddb095a881a11a720f12f6a59c74baadeb4db92e1a82bcd8",
+      "verdict": "REVIEWED_FIXED_SYNTAX_AND_BOUND_VALUES",
+      "proof": {
+        "dynamic_syntax": [
+          "FRONTIER_AUTHORITY"
+        ],
+        "origin": "ELIGIBLE concatenates only two fixed module literals; FRONTIER_AUTHORITY imported from repository module constant.",
+        "bound_values": [
+          "zone",
+          "domain_name_scope"
+        ],
+        "source_points": [
+          "batch.ELIGIBLE",
+          "repository.FRONTIER_AUTHORITY"
+        ]
+      }
+    },
+    {
+      "fingerprint": "services/discovery-engine/base-screening/src/base_screening/batch.py|B608|51b3d6d529d460da73e6b64ba2ff72e3cd530b4b6fcb57608ccec2f569c2f57b",
+      "occurrences": 1,
+      "path": "services/discovery-engine/base-screening/src/base_screening/batch.py",
+      "line": 146,
+      "source_sha256": "e16ecb27d4fbc459ddb095a881a11a720f12f6a59c74baadeb4db92e1a82bcd8",
+      "verdict": "REVIEWED_FIXED_SYNTAX_AND_BOUND_VALUES",
+      "proof": {
+        "dynamic_syntax": [
+          "ELIGIBLE"
+        ],
+        "origin": "Fixed module constant only; triage_zone_scope value is a parameter, never formatted.",
+        "bound_values": [
+          "zone",
+          "domain_name_scope",
+          "seed",
+          "limit"
+        ],
+        "source_points": [
+          "run_batch",
+          "ELIGIBLE"
+        ]
+      }
+    },
+    {
+      "fingerprint": "services/discovery-engine/base-screening/src/base_screening/batch.py|B608|5f754ffecbcff3382ce8ee98288cf9e4137119958ee73417fcda38d032fc3e30",
+      "occurrences": 1,
+      "path": "services/discovery-engine/base-screening/src/base_screening/batch.py",
+      "line": 151,
+      "source_sha256": "e16ecb27d4fbc459ddb095a881a11a720f12f6a59c74baadeb4db92e1a82bcd8",
+      "verdict": "REVIEWED_FIXED_SYNTAX_AND_BOUND_VALUES",
+      "proof": {
+        "dynamic_syntax": [
+          "ELIGIBLE"
+        ],
+        "origin": "Fixed module constant only; seed canonical UUID; limit validated 1..10; every variable value passed in parameter dictionary.",
+        "bound_values": [
+          "zone",
+          "domain_name_scope",
+          "seed",
+          "limit"
+        ],
+        "source_points": [
+          "run_batch",
+          "ELIGIBLE"
+        ]
+      }
+    },
+    {
+      "fingerprint": "services/discovery-engine/base-screening/src/base_screening/repository.py|B608|68e08b38dfa1d572f94474aaaf43046343e4daf366d5f9bc96c1e09bc8ca39e1",
+      "occurrences": 1,
+      "path": "services/discovery-engine/base-screening/src/base_screening/repository.py",
+      "line": 2301,
+      "source_sha256": "441fbdc577be2bb6b3dff81fae8d1b878a9af310c4d13402ec114d14ef6ee32e",
+      "verdict": "REVIEWED_FIXED_SYNTAX_AND_BOUND_VALUES",
+      "proof": {
+        "dynamic_syntax": [
+          "predicate",
+          "zone_predicate",
+          "FRONTIER_AUTHORITY",
+          "claim_order"
+        ],
+        "origin": "predicate selected from two fixed literals (or DISCOVERED-only); zone_predicate concatenates only two fixed optional literals; claim_order is one of two fixed literals; FRONTIER_AUTHORITY fixed module literal. Flags/scopes/DB held_zones affect branch choice or binds, not SQL syntax.",
+        "bound_values": [
+          "worker_id",
+          "lease_seconds",
+          "domain_name_scope",
+          "triage_zone_scope",
+          "held_zones",
+          "frontier_id_scope"
+        ],
+        "source_points": [
+          "Repository.claim_frontier",
+          "FRONTIER_AUTHORITY"
+        ]
+      }
+    },
+    {
+      "fingerprint": "services/discovery-engine/deep-screening/src/deep_screening/quality_feedback.py|B608|f1a1dcd5b5280746ac29156f78e1dc76c7effbdb6dec235eb81b6a450e6e29a6",
+      "occurrences": 1,
+      "path": "services/discovery-engine/deep-screening/src/deep_screening/quality_feedback.py",
+      "line": 124,
+      "source_sha256": "7f4ccf09b7aed8894176a61909eaf920afbbdc4cbed33d77629c50c54a214075",
+      "verdict": "REVIEWED_FIXED_SYNTAX_AND_BOUND_VALUES",
+      "proof": {
+        "dynamic_syntax": [
+          "PREFIX"
+        ],
+        "origin": "Single module constant stage (Advance) or deep (Deep); no reassignment.",
+        "bound_values": [
+          "job"
+        ],
+        "source_points": [
+          "validate_saved_source",
+          "PREFIX"
+        ]
+      }
+    },
+    {
+      "fingerprint": "services/discovery-engine/deep-screening/src/deep_screening/quality_feedback.py|B608|4d43212ad8b3c10b3d5426347e699f4bb04ce94372784e5a697afb3f4c4d8296",
+      "occurrences": 1,
+      "path": "services/discovery-engine/deep-screening/src/deep_screening/quality_feedback.py",
+      "line": 221,
+      "source_sha256": "7f4ccf09b7aed8894176a61909eaf920afbbdc4cbed33d77629c50c54a214075",
+      "verdict": "REVIEWED_FIXED_SYNTAX_AND_BOUND_VALUES",
+      "proof": {
+        "dynamic_syntax": [
+          "PREFIX"
+        ],
+        "origin": "Single module constant; command UUID canonicalized before transaction.",
+        "bound_values": [
+          "command"
+        ],
+        "source_points": [
+          "record_feedback",
+          "PREFIX"
+        ]
+      }
+    },
+    {
+      "fingerprint": "services/discovery-engine/deep-screening/src/deep_screening/quality_feedback.py|B608|d9e948f59e43e4dd6a1c4a038694051e6acb581bc438f0662523a0cb71e003ec",
+      "occurrences": 1,
+      "path": "services/discovery-engine/deep-screening/src/deep_screening/quality_feedback.py",
+      "line": 236,
+      "source_sha256": "7f4ccf09b7aed8894176a61909eaf920afbbdc4cbed33d77629c50c54a214075",
+      "verdict": "REVIEWED_FIXED_SYNTAX_AND_BOUND_VALUES",
+      "proof": {
+        "dynamic_syntax": [
+          "PREFIX"
+        ],
+        "origin": "Single module constant; case UUID canonicalized by clean_record.",
+        "bound_values": [
+          "case"
+        ],
+        "source_points": [
+          "record_feedback",
+          "clean_record",
+          "PREFIX"
+        ]
+      }
+    },
+    {
+      "fingerprint": "services/discovery-engine/deep-screening/src/deep_screening/quality_feedback.py|B608|05981096c9152df8bdf85447edebd0bcfe50be4be9815b0a1dd4e2c812bb86fc",
+      "occurrences": 1,
+      "path": "services/discovery-engine/deep-screening/src/deep_screening/quality_feedback.py",
+      "line": 320,
+      "source_sha256": "7f4ccf09b7aed8894176a61909eaf920afbbdc4cbed33d77629c50c54a214075",
+      "verdict": "REVIEWED_FIXED_SYNTAX_AND_BOUND_VALUES",
+      "proof": {
+        "dynamic_syntax": [
+          "PREFIX"
+        ],
+        "origin": "Single module constant; policy fullmatch validation before connection; material_hint used only after SQL for Python ranking.",
+        "bound_values": [
+          "policy"
+        ],
+        "source_points": [
+          "select_feedback",
+          "PREFIX"
+        ]
+      }
+    }
+  ],
+  "verification": "Adversarial tests are maintained in the three owner suites; full source and test results accompany the commit."
+}

@@ -85,9 +85,10 @@ jobs:
           POSTGRES_DB: test_dss
           POSTGRES_USER: tester
           POSTGRES_HOST_AUTH_METHOD: trust
+        volumes:
+          - /var/lib/postgresql/data
         options: >-
           --read-only --memory 384m --cpus 1
-          --tmpfs /var/lib/postgresql/data:rw,size=256m
           --tmpfs /var/run/postgresql:rw,size=8m
           --tmpfs /tmp:rw,size=32m
           --health-cmd "pg_isready -U tester -d test_dss"
