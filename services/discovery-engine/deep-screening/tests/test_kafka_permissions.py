@@ -43,9 +43,10 @@ def test_exact_scope_legacy_names_and_configured_group_are_read_only() -> None:
         "discovery.user-domain-list-admissions.v1",
         "discovery.user-domain-list-revocations.v1",
     } <= reads
-    assert len(reads) == 8
+    assert {"policy.published.v3", "policy.published.v4"} <= reads
+    assert len(reads) == 10
     creates = {row[row.index("--topic") + 1] for row in rows if "Create" in row}
-    assert len(creates) == 6 and all(
+    assert len(creates) == 8 and all(
         "sensor-surface-package" in name for name in creates
     )
     assert not creates.intersection(reads)

@@ -21,7 +21,9 @@ from .database_retry import DatabaseRetries, transient_database_error
 from .events import encode
 from .handoff import outgoing
 from .health import publish, withdraw
+from .model_input import model_request
 from .model_runtime import ModelUnavailable, Predictor, PredictorLoader
+from .quality_feedback import select_feedback
 from .queue import Lease, Queue
 from .repository import Repository
 from .site_gateway import GatewayError
@@ -204,7 +206,15 @@ class Worker:
                         lease, url, response.status, response.headers, response.body
                     )
                 )
-            outcome, result = self.screener.classify(lease.context)
+            context = dict(lease.context)
+            if isinstance(self.screener, OpaqueComputeProvider):
+                hint = model_request(context)["document"]["text"]
+                feedback = select_feedback(
+                    self.repository.engine, context["policy_ref"], hint
+                )
+                if feedback is not None:
+                    context["quality_feedback"] = feedback
+            outcome, result = self.screener.classify(context)
             if lost.is_set():
                 return False
             completed = self.queue.complete(

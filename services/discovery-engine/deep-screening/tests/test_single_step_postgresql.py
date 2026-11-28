@@ -6,18 +6,23 @@ import json
 from uuid import uuid4
 
 import pytest
+from semantic_fixtures import accepted_event, publication
 from sqlalchemy import text
-from test_pipeline_contracts import accepted_event
 
-from deep_screening.contracts import digest
+from deep_screening.contracts import digest, encode
+from deep_screening.policy_projection import PolicyProjection
 from deep_screening.storage import Repository
 
 
 def test_target_is_selected_before_fifo_and_general_worker_remains_paused(
     repository: Repository,
 ) -> None:
+    policy = publication()
+    assert PolicyProjection(repository.engine).ingest(
+        encode(policy), topic="policy.published.v4"
+    )
     for index in (1, 2):
-        event = json.loads(accepted_event())
+        event = json.loads(accepted_event(policy["data"]["policy_ref"]))
         event["id"] = str(uuid4())
         event["data"].update(
             {
@@ -44,9 +49,12 @@ def test_target_is_selected_before_fifo_and_general_worker_remains_paused(
             ),
             {"id": request, "job": jobs[1], "digest": digest(b"fixture")},
         )
-    assert repository.claim("ordinary-worker") is None
+    assert repository.claim("ordinary-worker", require_subject=True) is None
     assert (
-        repository.claim("wrong-target", target_job_id=jobs[0], step_id=request) is None
+        repository.claim(
+            "wrong-target", target_job_id=jobs[0], step_id=request, require_subject=True
+        )
+        is None
     )
     with pytest.raises(ValueError, match="SINGLE_STEP_ALREADY_RUNNING"):
         repository.command(
@@ -56,10 +64,13 @@ def test_target_is_selected_before_fifo_and_general_worker_remains_paused(
             "test",
             "must stay paused",
         )
-    lease = repository.claim("exact-worker", target_job_id=jobs[1], step_id=request)
+    lease = repository.claim(
+        "exact-worker", target_job_id=jobs[1], step_id=request, require_subject=True
+    )
     assert lease is not None and lease.job_id == jobs[1]
     assert lease.selection_source == "MODEL" and not lease.override_previous_stages
     assert lease.admission_source == "ADVANCE_SCREENING"
+    assert lease.policy_ref == policy["data"]["policy_ref"]
     assert repository.desired_state("worker")[0] == "PAUSED"
     with repository.engine.connect() as connection:
         assert (

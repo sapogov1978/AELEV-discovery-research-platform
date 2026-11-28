@@ -27,6 +27,7 @@ RUN groupadd --system --gid 10001 aelev \
 WORKDIR /opt/aelev
 COPY --from=dependencies /opt/aelev/.venv ./.venv
 COPY src ./src
+COPY contracts ./contracts
 COPY kafka ./kafka
 COPY alembic ./alembic
 COPY alembic.ini ./alembic.ini

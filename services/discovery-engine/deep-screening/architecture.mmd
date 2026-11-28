@@ -4,6 +4,11 @@ flowchart LR
     Inbox --> Queue[("Owner PostgreSQL: jobs and evidence")]
     SQL["Infrastructure PostgreSQL cluster"] -.->|isolated database, own role and mTLS| Queue
     Queue --> Worker["Deep worker"]
+    PMS["Policy Management"] -->|Kafka exact PMS snapshots| Policy[("Own immutable policy projection")]
+    Step["Explicit USER single step: job, URL, PMS ref"] --> Binding[("Immutable job → PMS binding")]
+    Policy --> Binding
+    Queue --> Binding
+    Binding -->|effective PMS ref; original Scope refs preserved| Worker
     Admission["Owner admission: image, descriptor, instruction scope"] -.-> Worker
     Admission -.-> API
     Worker -->|target-bounded fetch| Egress["Public Egress Gateway"]
@@ -13,6 +18,7 @@ flowchart LR
     Compute --> Worker
     Worker -->|validated points and local execution evidence| Queue
     Queue --> Outbox[("Transactional outbox")]
+    Hold["Exact-byte publication review for USER step"] -.-> Outbox
     Outbox -->|research package| Consumer["External consumer boundary"]
     Outbox -->|verified temporary zone file| Zone["Zone Ingestion"]
     API["Operator API and UI"] --> Queue

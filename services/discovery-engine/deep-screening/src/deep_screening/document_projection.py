@@ -16,6 +16,7 @@ from .contracts import normalize_location_url
 
 MAX_TEXT = 16_000
 MAX_TEXT_BYTES = 131_072
+MAX_HTML_BYTES = 524_288
 MAX_LINKS = 512
 MAX_ATTACHMENT = 524_288
 MAX_ZIP_MEMBERS = 512
@@ -231,8 +232,13 @@ def project(target: str, url: str, header: str, body: bytes) -> Projection:
         if kind in TEXT_TYPES:
             source = decode_text(body, header)
             encoded = source.encode("utf-8")
-            if len(encoded) > MAX_TEXT_BYTES:
-                source = encoded[:MAX_TEXT_BYTES].decode("utf-8", errors="ignore")
+            maximum = (
+                MAX_HTML_BYTES
+                if kind in {"text/html", "application/xhtml+xml"}
+                else MAX_TEXT_BYTES
+            )
+            if len(encoded) > maximum:
+                source = encoded[:maximum].decode("utf-8", errors="ignore")
                 limited = True
             if kind in {"text/html", "application/xhtml+xml"}:
                 parsed = HtmlProjection()

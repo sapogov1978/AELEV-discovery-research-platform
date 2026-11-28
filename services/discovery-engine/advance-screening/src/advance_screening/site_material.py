@@ -81,7 +81,6 @@ def page_url(value: str) -> str:
         or parsed.username is not None
         or parsed.password is not None
         or parsed.port not in {None, 80, 443}
-        or parsed.query
     ):
         raise CollectionError("UNSUPPORTED_URL")
     host = parsed.hostname.encode("idna").decode("ascii").lower()
@@ -102,7 +101,7 @@ def page_url(value: str) -> str:
     default_port = 80 if parsed.scheme == "http" else 443
     if parsed.port not in {None, default_port}:
         authority += ":" + str(parsed.port)
-    return urlunsplit((parsed.scheme, authority, parsed.path or "/", "", ""))
+    return urlunsplit((parsed.scheme, authority, parsed.path or "/", parsed.query, ""))
 
 
 def origin(value: str) -> str:

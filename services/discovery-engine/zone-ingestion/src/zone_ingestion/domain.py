@@ -7,12 +7,20 @@ import hashlib
 import heapq
 import json
 import os
+import re
 import tempfile
 from collections.abc import Callable, Iterator
 from contextlib import ExitStack
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TextIO
+
+_MASTER_SYNTAX = re.compile(r'[();"\\]')
+_TTL = re.compile(r"[0-9]+(?:[WDHMS][0-9]+)*[WDHMS]?", re.IGNORECASE | re.ASCII)
+_CLASSES = frozenset({"IN", "CH", "HS", "CS"})
+# A DNS RR has at most 65535 wire-data bytes. Allow ample presentation/escape
+# overhead while bounding an unfinished quoted or parenthesized record.
+_MAX_MASTER_RECORD = 1_048_576
 
 
 @dataclass(frozen=True, slots=True)
@@ -69,9 +77,7 @@ def normalize_zone_file(
         ) as stream:
             origin = zone
             previous_owner: str | None = None
-            for line_number, raw_line in enumerate(stream, start=1):
-                if checkpoint is not None and line_number % 100_000 == 0:
-                    checkpoint()
+            for raw_line in _logical_records(stream, checkpoint=checkpoint):
                 parsed, origin, previous_owner = _parse_ns_record(
                     raw_line, origin=origin, previous_owner=previous_owner
                 )
@@ -274,13 +280,92 @@ def _snapshot_line(domain: str, nameservers: list[str]) -> bytes:
     return f"{domain}\t{','.join(nameservers)}\n".encode("ascii")
 
 
+def _logical_records(
+    stream: TextIO, *, checkpoint: Callable[[], None] | None = None
+) -> Iterator[str]:
+    """Join master-file continuations; comments apply outside quoted strings."""
+    parts: list[str] = []
+    depth = 0
+    quoted = False
+    escaped = False
+    size = 0
+    for line_number, raw_line in enumerate(stream, start=1):
+        if checkpoint is not None and line_number % 100_000 == 0:
+            checkpoint()
+        if not parts and not _MASTER_SYNTAX.search(raw_line):
+            if len(raw_line) > _MAX_MASTER_RECORD:
+                raise ValueError("DNS master record exceeds the presentation limit")
+            yield raw_line.rstrip("\r\n")
+            continue
+        text: list[str] = []
+        for character in raw_line.rstrip("\r\n"):
+            if escaped:
+                text.append(character)
+                escaped = False
+            elif character == "\\":
+                text.append(character)
+                escaped = True
+            elif character == '"':
+                text.append(character)
+                quoted = not quoted
+            elif character == ";" and not quoted:
+                break
+            elif character in "()" and not quoted:
+                depth += 1 if character == "(" else -1
+                if depth < 0:
+                    raise ValueError("Unmatched DNS master record parenthesis")
+                text.append(" ")
+            else:
+                text.append(character)
+        part = "".join(text)
+        if part.strip():
+            if size + len(part) + 1 > _MAX_MASTER_RECORD:
+                raise ValueError("DNS master record exceeds the presentation limit")
+            parts.append(part)
+            size += len(part) + 1
+        if not depth and not quoted:
+            if parts:
+                yield " ".join(parts).rstrip()
+            parts = []
+            size = 0
+            escaped = False
+    if depth or quoted or parts:
+        raise ValueError("Unterminated DNS master record")
+
+
+def _record_type_index(tokens: list[str]) -> int:
+    """Skip optional TTL/class in either RFC 1035 order, never scan RDATA."""
+    position = 0
+    ttl_seen = False
+    class_seen = False
+    for _ in range(2):
+        if position >= len(tokens):
+            break
+        token = tokens[position].upper()
+        if not ttl_seen and _TTL.fullmatch(token):
+            ttl_seen = True
+        elif not class_seen and (
+            token in _CLASSES
+            or (
+                token.startswith("CLASS")
+                and token[5:].isascii()
+                and token[5:].isdigit()
+            )
+        ):
+            class_seen = True
+        else:
+            break
+        position += 1
+    return position
+
+
 def _parse_ns_record(
     raw_line: str, *, origin: str, previous_owner: str | None
 ) -> tuple[tuple[str, str] | None, str, str | None]:
-    without_comment = raw_line.split(";", 1)[0].rstrip()
-    if not without_comment:
+    logical_record = raw_line.rstrip()
+    if not logical_record:
         return None, origin, previous_owner
-    tokens = without_comment.split()
+    tokens = logical_record.split()
     if tokens[0].upper() == "$ORIGIN":
         if len(tokens) != 2:
             return None, origin, previous_owner
@@ -301,12 +386,10 @@ def _parse_ns_record(
         except ValueError:
             return None, origin, previous_owner
         previous_owner = owner
-    upper = [token.upper() for token in tokens]
-    try:
-        ns_index = upper.index("NS")
-    except ValueError:
+    ns_index = _record_type_index(tokens)
+    if ns_index >= len(tokens) or tokens[ns_index].upper() != "NS":
         return None, origin, previous_owner
-    if ns_index + 1 >= len(tokens):
+    if ns_index + 2 != len(tokens):
         return None, origin, previous_owner
     try:
         nameserver = _absolute_dns_name(tokens[ns_index + 1], origin)
@@ -316,7 +399,13 @@ def _parse_ns_record(
 
 
 def _looks_like_ns_record(line: str) -> bool:
-    return " NS " in f" {line.upper()} "
+    tokens = line.split()
+    if not tokens or tokens[0].startswith("$"):
+        return False
+    if not line[:1].isspace():
+        tokens = tokens[1:]
+    position = _record_type_index(tokens)
+    return position < len(tokens) and tokens[position].upper() == "NS"
 
 
 def _absolute_dns_name(value: str, origin: str) -> str:

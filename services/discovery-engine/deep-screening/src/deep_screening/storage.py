@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING, Any, TypedDict, cast
 
-from sqlalchemy import Engine, create_engine, text
+from sqlalchemy import Connection, Engine, create_engine, text
 
 from . import compute_journal
 from .contracts import (
@@ -25,6 +25,9 @@ from .contracts import (
     PACKAGE_V3_REVOKED_TOPIC,
     PACKAGE_V3_REVOKED_TYPE,
     PACKAGE_V3_TYPE,
+    PACKAGE_V4_REVOKED_TOPIC,
+    PACKAGE_V4_REVOKED_TYPE,
+    PACKAGE_V4_TYPE,
     REVOKED_TYPE,
     SCOPE_TYPE,
     SCOPE_V2_TYPE,
@@ -40,16 +43,81 @@ from .contracts import (
     validate_operator_output,
 )
 from .database import database_url as _database_url
+from .publication_review import bind_result as bind_publication_review
 
 if TYPE_CHECKING:
     from .research import Document
 
-HEAD = "20261124_0010"
+HEAD = "20261126_0014"
 ROLES = ("consumer", "worker", "outbox")
 
 
 def database_url() -> str:
     return _database_url()
+
+
+def save_document_snapshot(
+    connection: Connection, lease: Lease, document: Document, kind: str
+) -> str:
+    """Share the existing immutable snapshot write with a cursor transaction."""
+    from .research import SAFE_HEADERS
+
+    if kind not in {"ROBOTS", "DOCUMENT"} or len(document.body) > 524_288:
+        raise ValueError("DSS_DOCUMENT_SNAPSHOT_INVALID")
+    headers = {
+        key: value for key, value in document.headers.items() if key in SAFE_HEADERS
+    }
+    projection = document.projection()
+    identifier = digest(
+        encode(
+            {
+                "job_id": lease.job_id,
+                "attempt": lease.attempt,
+                "url": document.url,
+                "status": document.status,
+                "kind": kind,
+                "headers": headers,
+                "body_digest": document.content_digest,
+                "projection": projection,
+            }
+        )
+    )
+    current = connection.execute(
+        text(
+            "SELECT j.job_id FROM deep_job j "
+            "JOIN deep_acceptance a USING(acceptance_id) "
+            "WHERE j.job_id=:job AND j.attempt=:attempt AND j.worker_id=:worker "
+            "AND j.state='RUNNING' AND j.lease_until>=now() "
+            "AND a.active FOR UPDATE OF j"
+        ),
+        {"job": lease.job_id, "attempt": lease.attempt, "worker": lease.worker_id},
+    ).scalar_one_or_none()
+    if current is None:
+        raise ValueError("DSS_WORK_LEASE_LOST")
+    connection.execute(
+        text(
+            "INSERT INTO deep_document_snapshot("
+            "snapshot_id,job_id,attempt,target_id,kind,url,status,headers,content_type,"
+            "body,body_digest,projection) VALUES(:id,:job,:attempt,:target,:kind,:url,"
+            ":status,CAST(:headers AS jsonb),:content_type,:body,:digest,"
+            "CAST(:projection AS jsonb)) ON CONFLICT(snapshot_id) DO NOTHING"
+        ),
+        {
+            "id": identifier,
+            "job": lease.job_id,
+            "attempt": lease.attempt,
+            "target": lease.target_id,
+            "kind": kind,
+            "url": document.url,
+            "status": document.status,
+            "headers": encode(headers).decode(),
+            "content_type": document.content_type,
+            "body": document.body,
+            "digest": document.content_digest,
+            "projection": encode(projection).decode(),
+        },
+    )
+    return identifier
 
 
 @dataclass(frozen=True)
@@ -72,6 +140,7 @@ class Lease:
     selection_source: str
     selection_id: str | None
     operator_guidance: dict[str, object] | None
+    effective_policy_ref: str | None = None
 
 
 class Snapshot(TypedDict):
@@ -118,7 +187,7 @@ class Repository:
             roles = connection.execute(
                 text("SELECT role FROM deep_process_control ORDER BY role")
             ).scalars()
-            if identity != ("deep-screening", 10) or head != HEAD:
+            if identity != ("deep-screening", 14) or head != HEAD:
                 raise RuntimeError("DSS_SCHEMA_NOT_READY")
             if set(roles) != set(ROLES):
                 raise RuntimeError("DSS_PROCESS_CONTROL_INVALID")
@@ -425,9 +494,11 @@ class Repository:
                 "target": current_target_id,
                 "target_url": data.get("target_url", data["site_url"]),
                 "target_kind": data.get("target_kind", "ORIGIN"),
-                "source": "USER_RESEARCH_TARGET"
-                if event_type == USER_TARGET_ADMITTED_TYPE
-                else "USER_DOMAIN_LIST",
+                "source": (
+                    "USER_RESEARCH_TARGET"
+                    if event_type == USER_TARGET_ADMITTED_TYPE
+                    else "USER_DOMAIN_LIST"
+                ),
                 "scope": data["list_digest"],
                 "entry": data["entry_id"],
                 "event": event_id,
@@ -536,7 +607,8 @@ class Repository:
             )
         connection.execute(
             text(
-                "UPDATE deep_acceptance SET active=(acceptance_id=:selected) "
+                "UPDATE deep_acceptance SET "
+                "active=coalesce(acceptance_id=:selected,false) "
                 "WHERE target_id=:site"
             ),
             {"selected": selected, "site": site_id},
@@ -680,9 +752,11 @@ class Repository:
             connection,
             acceptance_id,
             current_target_id,
-            "USER_LIST_OVERRIDE_REVOKED"
-            if admission_source in {"USER_DOMAIN_LIST", "USER_RESEARCH_TARGET"}
-            else "UPSTREAM_ADMISSION_REVOKED",
+            (
+                "USER_LIST_OVERRIDE_REVOKED"
+                if admission_source in {"USER_DOMAIN_LIST", "USER_RESEARCH_TARGET"}
+                else "UPSTREAM_ADMISSION_REVOKED"
+            ),
         )
 
     @staticmethod
@@ -706,6 +780,10 @@ class Repository:
             if published_type == PACKAGE_TYPE:
                 revoked_type = PACKAGE_REVOKED_TYPE
                 revoked_topic = PACKAGE_REVOKED_TOPIC
+                contract_version = "5.0.0"
+            elif published_type == PACKAGE_V4_TYPE:
+                revoked_type = PACKAGE_V4_REVOKED_TYPE
+                revoked_topic = PACKAGE_V4_REVOKED_TOPIC
                 contract_version = "4.0.0"
             elif published_type == PACKAGE_V3_TYPE:
                 revoked_type = PACKAGE_V3_REVOKED_TYPE
@@ -736,7 +814,7 @@ class Repository:
                 "package_version": package["package_version"],
             }
             partition_key = cast(str, package["site_id"])
-            if published_type == PACKAGE_TYPE:
+            if published_type in {PACKAGE_TYPE, PACKAGE_V4_TYPE}:
                 partition_key = cast(str, package["target_id"])
                 data.update(
                     target_id=package["target_id"],
@@ -787,6 +865,7 @@ class Repository:
         *,
         target_job_id: str | None = None,
         step_id: str | None = None,
+        require_subject: bool = False,
     ) -> Lease | None:
         if step_id is None:
             compute_journal.hold_expired(self.engine)
@@ -827,17 +906,58 @@ class Repository:
                         "a.source_job_id,"
                         "a.admission_source,a.source_event_id,"
                         "a.source_reference_id,a.override_previous_stages,"
-                        "guidance.decision_id,guidance.payload guidance_payload FROM "
+                        "guidance.decision_id,guidance.payload guidance_payload,"
+                        "user_binding.policy_ref effective_policy_ref FROM "
                         "deep_job j JOIN deep_acceptance a USING(acceptance_id) "
+                        "LEFT JOIN deep_user_policy_step user_step ON "
+                        "user_step.request_id=CAST(:step AS uuid) "
+                        "AND user_step.job_id=j.job_id "
+                        "LEFT JOIN deep_user_policy_binding user_binding ON "
+                        "user_binding.job_id=user_step.job_id "
+                        "AND user_binding.binding_digest=user_step.binding_digest "
+                        "AND user_binding.acceptance_id=a.acceptance_id "
+                        "AND user_binding.target_id=j.target_id "
+                        "AND user_binding.target_url=a.target_url "
+                        "AND user_binding.source_scope_ref=a.policy_ref "
+                        "AND user_step.request_digest=(SELECT request_digest "
+                        "FROM deep_single_step WHERE request_id=CAST(:step AS uuid) "
+                        "AND job_id=j.job_id AND state='RUNNING') "
                         "LEFT JOIN LATERAL (SELECT og.decision_id,og.payload FROM "
                         "deep_operator_guidance og WHERE og.job_id=j.job_id ORDER BY "
                         "og.guidance_version DESC LIMIT 1) guidance ON true "
                         "WHERE a.active "
+                        "AND (NOT :require_subject OR ("
+                        "EXISTS(SELECT 1 FROM deep_policy_context pc "
+                        "WHERE pc.policy_ref=coalesce(user_binding.policy_ref,"
+                        "a.policy_ref)) AND NOT EXISTS("
+                        "SELECT 1 FROM deep_policy_context_conflict pc "
+                        "WHERE pc.policy_ref=coalesce(user_binding.policy_ref,"
+                        "a.policy_ref)))) "
                         "AND (CAST(:target AS text) IS NULL OR j.job_id=:target) "
                         "AND (CAST(:step AS text) IS NULL OR "
-                        "(a.admission_source='ADVANCE_SCREENING' "
+                        "((a.admission_source='ADVANCE_SCREENING' "
                         "AND NOT a.override_previous_stages "
-                        "AND guidance.decision_id IS NULL)) "
+                        "AND guidance.decision_id IS NULL "
+                        "AND user_step.request_id IS NULL) OR ("
+                        "a.admission_source IN ('USER_DOMAIN_LIST',"
+                        "'USER_RESEARCH_TARGET') AND a.override_previous_stages "
+                        "AND guidance.decision_id IS NULL "
+                        "AND user_binding.job_id IS NOT NULL "
+                        "AND :worker='single-step:' || CAST(:step AS text) "
+                        "AND EXISTS(SELECT 1 FROM deep_publication_review review "
+                        "WHERE review.step_request_id=CAST(:step AS uuid) "
+                        "AND review.job_id=j.job_id "
+                        "AND review.state='AWAITING_RESULT') "
+                        "AND EXISTS(SELECT 1 FROM deep_scope_state scope "
+                        "WHERE scope.scope_id='discovery' AND scope.mode IN "
+                        "('USER_LIST','INTERNET_AND_USER_LIST') "
+                        "AND scope.list_digest=a.policy_ref) "
+                        "AND EXISTS(SELECT 1 FROM deep_policy_context pc "
+                        "WHERE pc.policy_ref=user_binding.policy_ref "
+                        "AND pc.publication_id=user_binding.publication_id "
+                        "AND pc.snapshot_digest=user_binding.snapshot_digest) "
+                        "AND NOT EXISTS(SELECT 1 FROM deep_policy_context_conflict "
+                        "pc WHERE pc.policy_ref=user_binding.policy_ref)))) "
                         "AND NOT EXISTS(SELECT 1 FROM "
                         "deep_compute_submission s WHERE s.job_id=j.job_id "
                         "AND s.state IN ('SENDING','RECEIVED','UNKNOWN')) "
@@ -848,7 +968,12 @@ class Repository:
                         "ORDER BY j.created_at,j.job_id FOR UPDATE OF j "
                         "SKIP LOCKED LIMIT 1"
                     ),
-                    {"target": target_job_id, "step": step_id},
+                    {
+                        "target": target_job_id,
+                        "step": step_id,
+                        "worker": worker_id,
+                        "require_subject": require_subject,
+                    },
                 )
                 .mappings()
                 .one_or_none()
@@ -894,74 +1019,12 @@ class Repository:
                     if row["guidance_payload"] is not None
                     else None
                 ),
+                effective_policy_ref=cast(str | None, row["effective_policy_ref"]),
             )
 
     def save_document(self, lease: Lease, document: Document, kind: str) -> str:
-        from .research import SAFE_HEADERS
-
-        if kind not in {"ROBOTS", "DOCUMENT"} or len(document.body) > 524_288:
-            raise ValueError("DSS_DOCUMENT_SNAPSHOT_INVALID")
-        headers = {
-            key: value for key, value in document.headers.items() if key in SAFE_HEADERS
-        }
-        projection = document.projection()
-        identifier = digest(
-            encode(
-                {
-                    "job_id": lease.job_id,
-                    "attempt": lease.attempt,
-                    "url": document.url,
-                    "status": document.status,
-                    "kind": kind,
-                    "headers": headers,
-                    "body_digest": document.content_digest,
-                    "projection": projection,
-                }
-            )
-        )
         with self.engine.begin() as connection:
-            current = connection.execute(
-                text(
-                    "SELECT j.job_id FROM deep_job j "
-                    "JOIN deep_acceptance a USING(acceptance_id) "
-                    "WHERE j.job_id=:job AND j.attempt=:attempt "
-                    "AND j.worker_id=:worker AND j.state='RUNNING' "
-                    "AND j.lease_until>=now() AND a.active FOR UPDATE OF j"
-                ),
-                {
-                    "job": lease.job_id,
-                    "attempt": lease.attempt,
-                    "worker": lease.worker_id,
-                },
-            ).scalar_one_or_none()
-            if current is None:
-                raise ValueError("DSS_WORK_LEASE_LOST")
-            connection.execute(
-                text(
-                    "INSERT INTO deep_document_snapshot("
-                    "snapshot_id,job_id,attempt,target_id,kind,"
-                    "url,status,headers,content_type,body,body_digest,projection) "
-                    "VALUES(:id,:job,:attempt,:target,:kind,:url,:status,"
-                    "CAST(:headers AS jsonb),"
-                    ":content_type,:body,:digest,CAST(:projection AS jsonb)) "
-                    "ON CONFLICT(snapshot_id) DO NOTHING"
-                ),
-                {
-                    "id": identifier,
-                    "job": lease.job_id,
-                    "attempt": lease.attempt,
-                    "target": lease.target_id,
-                    "kind": kind,
-                    "url": document.url,
-                    "status": document.status,
-                    "headers": encode(headers).decode(),
-                    "content_type": document.content_type,
-                    "body": document.body,
-                    "digest": document.content_digest,
-                    "projection": encode(projection).decode(),
-                },
-            )
-        return identifier
+            return save_document_snapshot(connection, lease, document, kind)
 
     def complete(
         self,
@@ -972,6 +1035,7 @@ class Repository:
         model_release_digest: str,
         instruction_digest: str,
         execution_evidence: dict[str, object] | None = None,
+        research_batch_ordinal: int | None = None,
     ) -> None:
         with self.engine.begin() as connection:
             locked = connection.execute(
@@ -994,6 +1058,73 @@ class Repository:
             ).scalar_one()
             if locked is None or not active:
                 raise ValueError("DSS_WORK_LEASE_LOST")
+            if lease.effective_policy_ref is not None:
+                from .user_policy_binding import read_user_policy_binding
+
+                binding = read_user_policy_binding(connection, lease.job_id)
+                if binding is None or any(
+                    binding[key] != value
+                    for key, value in {
+                        "acceptance_id": lease.acceptance_id,
+                        "target_id": lease.target_id,
+                        "target_url": lease.target_url,
+                        "source_scope_ref": lease.policy_ref,
+                        "policy_ref": lease.effective_policy_ref,
+                    }.items()
+                ):
+                    raise ValueError("DSS_USER_POLICY_BINDING_CONFLICT")
+                authorized_review = connection.execute(
+                    text(
+                        "SELECT review.review_id FROM deep_user_policy_step user_step "
+                        "JOIN deep_single_step step ON step.request_id="
+                        "user_step.request_id AND step.job_id=user_step.job_id "
+                        "AND step.request_digest=user_step.request_digest "
+                        "AND step.state='RUNNING' "
+                        "JOIN deep_publication_review review ON "
+                        "review.step_request_id=user_step.request_id "
+                        "AND review.job_id=user_step.job_id "
+                        "AND review.state='AWAITING_RESULT' "
+                        "WHERE user_step.job_id=:job "
+                        "AND user_step.binding_digest=:binding "
+                        "AND :worker='single-step:' || "
+                        "CAST(user_step.request_id AS text) FOR UPDATE OF review"
+                    ),
+                    {
+                        "job": lease.job_id,
+                        "binding": binding["binding_digest"],
+                        "worker": lease.worker_id,
+                    },
+                ).scalar_one_or_none()
+                if authorized_review is None:
+                    raise ValueError("DSS_USER_POLICY_STEP_NOT_AUTHORIZED")
+            if (
+                execution_evidence is not None
+                and connection.execute(
+                    text(
+                        "SELECT EXISTS(SELECT 1 FROM deep_policy_context_conflict "
+                        "WHERE policy_ref=:policy)"
+                    ),
+                    {"policy": lease.effective_policy_ref or lease.policy_ref},
+                ).scalar_one()
+            ):
+                raise ValueError("DSS_POLICY_CONTEXT_CONFLICT")
+            if research_batch_ordinal is not None:
+                from .research_state import ResearchState
+
+                if execution_evidence is None:
+                    raise ValueError("DSS_RESEARCH_FINAL_EVIDENCE_REQUIRED")
+                ResearchState(self.engine).finalize(
+                    connection,
+                    lease,
+                    batch_ordinal=research_batch_ordinal,
+                    task_input=cast(
+                        dict[str, object], execution_evidence["task_input"]
+                    ),
+                    response=cast(
+                        dict[str, object], execution_evidence["task_response"]
+                    ),
+                    result=result,
+                )
             compute_journal.completed(connection, lease.job_id, lease.attempt)
             model_verdict = cast(str, result["decision"])
             if lease.selection_source == "OPERATOR" and model_verdict == "UNSUITABLE":
@@ -1054,6 +1185,7 @@ class Repository:
                 },
             )
             if model_verdict != "SUITABLE":
+                bind_publication_review(connection, lease.worker_id, lease.job_id)
                 return
             candidates = cast(list[dict[str, object]], result["candidates"])
             package_version = connection.execute(
@@ -1066,7 +1198,9 @@ class Repository:
             package_id = (
                 "sensor-surface-package:"
                 + digest(
-                    f"{lease.target_id}\0{package_version}\0{lease.acceptance_id}".encode()
+                    (
+                        f"{lease.target_id}\0{package_version}\0{lease.acceptance_id}"
+                    ).encode()
                 )[7:]
             )
             wire_candidates = [
@@ -1098,11 +1232,11 @@ class Repository:
             )
             data: dict[str, object] = {
                 "recorded_at": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
-                "schema_version": "4.0.0",
+                "schema_version": "5.0.0",
                 "provenance": {
                     "owner_context": "DEEP_SCREENING",
                     "producer_id": "deep-screening-worker",
-                    "producer_version": "4.0.0",
+                    "producer_version": "5.0.0",
                     "input_refs": [
                         cast(str, selection["decision_id"]),
                         enrichment["decision_id"],
@@ -1132,7 +1266,8 @@ class Repository:
                     "INSERT INTO deep_package(package_id,package_version,site_id,"
                     "target_id,"
                     "acceptance_id,policy_ref,content_digest,payload,event_type) "
-                    "VALUES(:package,:version,:site,:target,:acceptance,:policy,:digest,"
+                    "VALUES(:package,:version,:site,:target,:acceptance,:policy,"
+                    ":digest,"
                     ":payload,:event_type)"
                 ),
                 {
@@ -1158,6 +1293,15 @@ class Repository:
                     "key": lease.target_id,
                     "payload": payload,
                 },
+            )
+
+            bind_publication_review(
+                connection,
+                lease.worker_id,
+                lease.job_id,
+                package_id,
+                event_id,
+                payload,
             )
 
     def fail(self, lease: Lease, code: str) -> None:
@@ -1440,8 +1584,11 @@ class Repository:
             row = (
                 connection.execute(
                     text(
-                        "SELECT event_id,topic,partition_key,payload FROM deep_outbox "
-                        "WHERE published_at IS NULL ORDER BY created_at,event_id "
+                        "SELECT o.event_id,o.topic,o.partition_key,o.payload "
+                        "FROM deep_outbox o WHERE o.published_at IS NULL "
+                        "AND NOT EXISTS(SELECT 1 FROM deep_publication_review r "
+                        "WHERE r.event_id=o.event_id AND r.state<>'APPROVED') "
+                        "ORDER BY o.created_at,o.event_id "
                         "LIMIT 1"
                     )
                 )

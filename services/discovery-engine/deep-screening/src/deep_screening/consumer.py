@@ -18,6 +18,7 @@ from .contracts import (
     USER_TARGET_REVOKED_TOPIC,
 )
 from .health_heartbeat import monitor, operation, progress
+from .policy_projection import POLICY_TOPICS, PolicyProjection
 from .storage import Repository, database_url
 
 
@@ -53,6 +54,7 @@ def run() -> None:
     repository = Repository(database_url())
     repository.verify_schema()
     kafka = import_module("confluent_kafka")
+    policies = PolicyProjection(repository.engine)
     consumer = kafka.Consumer(configuration())
     consumer.subscribe(
         [
@@ -64,6 +66,7 @@ def run() -> None:
             SCOPE_V2_TOPIC,
             USER_TARGET_ADMITTED_TOPIC,
             USER_TARGET_REVOKED_TOPIC,
+            *POLICY_TOPICS,
         ]
     )
     try:
@@ -86,7 +89,15 @@ def run() -> None:
                 raw = cast(bytes, message.value())
                 with operation("database"):
                     try:
-                        repository.ingest(raw)
+                        if message.topic() in POLICY_TOPICS:
+                            policies.ingest(
+                                raw,
+                                topic=message.topic(),
+                                partition=message.partition(),
+                                offset=message.offset(),
+                            )
+                        else:
+                            repository.ingest(raw)
                     except (ValueError, TypeError) as error:
                         repository.quarantine(
                             raw, str(error) or "DSS_INPUT_EVENT_INVALID"

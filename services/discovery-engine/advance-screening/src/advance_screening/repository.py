@@ -9,7 +9,7 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.exc import DBAPIError
 
 OWNER = "advance-screening"
-HEAD = "20261111_0015"
+HEAD = "20261124_0016"
 ROLES = ("consumer", "worker", "outbox", "durable-delivery")
 TRAINING_HOLD_SQL = (
     "SELECT EXISTS(SELECT 1 FROM stage_training_job "
@@ -76,7 +76,7 @@ class Repository:
             head = connection.execute(
                 text("SELECT version_num FROM alembic_version")
             ).scalar_one()
-            if identity != (OWNER, 13) or head != HEAD:
+            if identity != (OWNER, 14) or head != HEAD:
                 raise RuntimeError("ASC_SCHEMA_NOT_READY")
             states = connection.execute(
                 text("SELECT role, desired_state FROM process_control")
@@ -95,16 +95,11 @@ class Repository:
             state = connection.execute(
                 text("SELECT desired_state FROM process_control WHERE role='worker'")
             ).scalar_one()
-            statuses = [
-                dict(row)
-                for row in connection.execute(
-                    text("""
+            statuses = [dict(row) for row in connection.execute(text("""
                             SELECT role,worker_id,heartbeat_at,blocker,model_ref FROM
                             stage_runtime_status WHERE heartbeat_at>now()-interval
                             '30 seconds' ORDER BY role,worker_id
-                        """)
-                ).mappings()
-            ]
+                        """)).mappings()]
             training_hold = connection.execute(text(TRAINING_HOLD_SQL)).scalar_one()
         workers = [row for row in statuses if row["role"] == "worker"]
         blocker = (
@@ -370,8 +365,7 @@ class Repository:
                 .mappings()
                 .one()
             )
-            published_jobs = connection.execute(
-                text("""
+            published_jobs = connection.execute(text("""
                     SELECT count(DISTINCT o.job_id) FROM stage_outbox o
                     JOIN stage_job j ON j.job_id=o.job_id
                     WHERE o.published_at IS NOT NULL AND o.published_at<=now()
@@ -392,8 +386,7 @@ class Repository:
                          convert_from(o.payload,'UTF8')::jsonb->'data'->>'action'=
                             'REQUEST')
                       )
-                """)
-            ).scalar_one()
+                """)).scalar_one()
             return {
                 "owner": self.owner,
                 "items": [

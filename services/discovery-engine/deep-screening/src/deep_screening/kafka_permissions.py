@@ -17,6 +17,7 @@ from .contracts import (
     USER_TARGET_ADMITTED_TOPIC,
     USER_TARGET_REVOKED_TOPIC,
 )
+from .policy_projection import POLICY_TOPICS
 from .topics import OWNED_TOPICS
 
 INPUT_TOPICS = (
@@ -28,6 +29,7 @@ INPUT_TOPICS = (
     USER_REVOKED_TOPIC,
     USER_TARGET_ADMITTED_TOPIC,
     USER_TARGET_REVOKED_TOPIC,
+    *POLICY_TOPICS,
 )
 
 

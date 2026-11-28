@@ -20,6 +20,8 @@
 - `DRP-ADR-0014` — [исходные документы и доказательства Deep](20261111-0014-deep-research-source-evidence.md)
 - `DRP-ADR-0015` — [независимое физическое размещение компонентов и реплик](20261113-0015-independent-component-placement.md)
 - `DRP-ADR-0016` — [владельческая mTLS без SPIRE](20261124-0016-owner-managed-mtls-without-spire.md)
+- `DRP-ADR-0017` — [доказательства возможностей и ручные коррекции Advance/Deep](20261124-0017-screening-capability-evidence-and-quality-feedback.md)
+- `DRP-ADR-0018` — [исследование Deep без общего лимита страниц](20261126-0018-incremental-deep-research.md)
 - `INFRA-ADR-0001` — [проекция решения владельца инфраструктуры](20261105-0001-independent-infrastructure-product.md); канонический источник закреплён в реестре происхождения.
 
 ## Основной маршрут чтения

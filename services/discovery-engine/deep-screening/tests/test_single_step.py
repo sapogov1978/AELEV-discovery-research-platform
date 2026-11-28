@@ -51,6 +51,7 @@ def test_exact_dispatch_follows_durable_audit_without_forcing_a_positive(
         response(True),
         MagicMock(),
         actual,
+        response(False),
         MagicMock(),
     ]
     called: list[dict[str, object]] = []
@@ -90,7 +91,7 @@ def test_exact_dispatch_follows_durable_audit_without_forcing_a_positive(
         "state": "RUNNING",
         "result": None,
     }
-    connection.execute.side_effect = [previous]
+    connection.execute.side_effect = [previous, response(False)]
     value = single_step.step(
         cast(Repository, repository),
         request_id,

@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "generated_from": "docs/adr",
   "counts": {
-    "total": 168,
-    "product": 16,
+    "total": 170,
+    "product": 18,
     "direct": 70,
     "lineage": 82,
     "obsolete": 35
@@ -1768,18 +1768,19 @@
       "title": "ADR-0168: Устойчивый конвейер пакетов сенсорной поверхности Deep Screening",
       "path": "docs/adr/20261028-0168-deep-screening-durable-sensor-surface-pipeline.md",
       "kind": "direct",
-      "status": "Принят по явному требованию пользователя от 2026-10-28; частично заменён [ADR-0172](20261028-0172-discovery-scope-and-deep-operator-admission.md) в исключительности входа Advance Screening, v1 как контракте новых публикаций и обязательности модельного происхождения положительного пакета, [DRP-ADR-0014](20261111-0014-deep-research-source-evidence.md) в едином byte limit исходного документа; owner-local устойчивость и Process Control сохраняются",
+      "status": "Принят по явному требованию пользователя от 2026-10-28; частично заменён [ADR-0172](20261028-0172-discovery-scope-and-deep-operator-admission.md) в исключительности входа Advance Screening, v1 как контракте новых публикаций и обязательности модельного происхождения положительного пакета, [DRP-ADR-0014](20261111-0014-deep-research-source-evidence.md) в едином byte limit исходного документа, [DRP-ADR-0018](20261126-0018-incremental-deep-research.md) в общих пределах страниц, запросов и глубины; owner-local устойчивость и Process Control сохраняются",
       "supersedes": [
         "0158",
         "0159"
       ],
       "superseded_by": [
         "0172",
-        "DRP-ADR-0014"
+        "DRP-ADR-0014",
+        "DRP-ADR-0018"
       ],
       "source_path": "docs/adr/20261028-0168-deep-screening-durable-sensor-surface-pipeline.md",
       "source_sha256": "52c8e2166d73a27eeddcff0929d82c1d44af1c944957e61fbf6f315978e85de8",
-      "standalone_sha256": "83944cdf7bed1812be0229de5beac38de72d1c93aa60bf6023d3d757bf859e69"
+      "standalone_sha256": "3d1d80e36782467dda2e9333b01c5d920843fe6b71aac3e5e4136438edddd4d6"
     },
     {
       "adr": "ADR-0169",
@@ -2661,12 +2662,14 @@
       "title": "DRP-ADR-0014: Исходные документы и проверяемые доказательства Deep Screening",
       "path": "docs/adr/20261111-0014-deep-research-source-evidence.md",
       "kind": "standalone",
-      "status": "Принят в рамках доведения исследовательской платформы до production-ready",
+      "status": "Принят; частично заменён [DRP-ADR-0018](20261126-0018-incremental-deep-research.md) в общих пределах страниц, HTTP-запросов и глубины исследования; MIME, snapshots и пределы отдельного ресурса сохраняются",
       "supersedes": [
         "0168"
       ],
-      "superseded_by": [],
-      "standalone_sha256": "5d40fd3c23eee88939e3063b58d778638aebd2400ef6709e8e019aa0d9396007"
+      "superseded_by": [
+        "DRP-ADR-0018"
+      ],
+      "standalone_sha256": "9104dbf895111cc4f2448c3267173cec87b52b20065ae8811b46aadad6d7e403"
     },
     {
       "adr": "DRP-ADR-0015",
@@ -2691,6 +2694,29 @@
       ],
       "superseded_by": [],
       "standalone_sha256": "25ef4bc0a8cd129b19e4ea7b83faccd41e9f60a736e19cbae1a85b8a17e0c337"
+    },
+    {
+      "adr": "DRP-ADR-0017",
+      "title": "DRP-ADR-0017: Доказательства возможностей и ручные коррекции Advance/Deep",
+      "path": "docs/adr/20261124-0017-screening-capability-evidence-and-quality-feedback.md",
+      "kind": "standalone",
+      "status": "Принят по требованиям и разрешению владельца от 2026-11-24",
+      "supersedes": [],
+      "superseded_by": [],
+      "standalone_sha256": "b8351b3b2112761eeedd42e955437503a014940e0979493c619647e5119ff68b"
+    },
+    {
+      "adr": "DRP-ADR-0018",
+      "title": "DRP-ADR-0018: Порционное исследование Deep без общего лимита страниц",
+      "path": "docs/adr/20261126-0018-incremental-deep-research.md",
+      "kind": "standalone",
+      "status": "Принят как исправление расхождения с требованием владельца от 2026-11-26; реализация и runtime-приёмка выполняются отдельно",
+      "supersedes": [
+        "0168",
+        "DRP-ADR-0014"
+      ],
+      "superseded_by": [],
+      "standalone_sha256": "b6232a3906a717219dbfc6eb9553e3e38f6836556634d08990e8ab20f45e581f"
     }
   ]
 }

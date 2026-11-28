@@ -44,7 +44,8 @@ def workbook(
 class Source(GatewayClient):
     def __init__(self, responses: dict[str, tuple[int, dict[str, str], bytes]]) -> None:
         self.responses = {
-            ORIGIN + "robots.txt": (
+            ORIGIN
+            + "robots.txt": (
                 200,
                 {"content-type": "text/plain"},
                 b"User-agent: *\nAllow: /\n",
@@ -72,12 +73,19 @@ def mixed_source() -> Source:
                 b'<a href="table.xlsx">Table</a><img src="image.png">',
             ),
             ORIGIN + "report.pdf": (200, {"content-type": "application/pdf"}, PDF),
-            ORIGIN + "data.csv": (
+            ORIGIN
+            + "data.csv": (
                 200,
                 {"content-type": "text/csv"},
                 b"name,url\nPublic,https://example.test/observed.csv\n",
             ),
             ORIGIN + "table.xlsx": (200, {"content-type": XLSX}, workbook()),
             ORIGIN + "image.png": (200, {"content-type": "image/png"}, PNG),
+            ORIGIN
+            + "observed.csv": (
+                200,
+                {"content-type": "text/csv"},
+                b"label,value\nObserved,42\n",
+            ),
         }
     )

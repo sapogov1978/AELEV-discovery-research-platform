@@ -6,7 +6,9 @@
     "discovery.sensor-surface-packages.v3",
     "discovery.sensor-surface-package-revocations.v3",
     "discovery.sensor-surface-packages.v4",
-    "discovery.sensor-surface-package-revocations.v4"
+    "discovery.sensor-surface-package-revocations.v4",
+    "discovery.sensor-surface-packages.v5",
+    "discovery.sensor-surface-package-revocations.v5"
   ],
   "config": {
     "cleanup.policy": "delete",

@@ -10,7 +10,7 @@ from unittest.mock import Mock
 import pytest
 from admission_fixtures import RELEASE, configure
 from sqlalchemy import text
-from test_research_storage import ready
+from test_pipeline_contracts import accepted_event
 
 from deep_screening.compute_journal import BLOCKER, Submission
 from deep_screening.contracts import digest, encode
@@ -20,7 +20,16 @@ from deep_screening.storage import Lease, Repository
 
 
 def leased(repository: Repository) -> tuple[Lease, Submission]:
-    ready(repository)
+    # This low-level journal fixture also runs before policy projection existed.
+    # The current worker v2 fixture exercises its required subject separately.
+    assert repository.ingest(accepted_event())
+    repository.command(
+        "worker",
+        "RESUME",
+        repository.desired_state("worker")[1],
+        "synthetic-test-operator",
+        "Disposable journal regression",
+    )
     lease = repository.claim("worker-before-crash")
     assert lease is not None
     return lease, Submission(

@@ -2,6 +2,31 @@
   "schema_version": "1.0.0",
   "entries": [
     {
+      "id": "screening-capability-evidence-and-feedback",
+      "behavior": "Advance требует доказанной активности; Deep использует точную Kafka-тему и типизированные SENSOR/ACTOR proofs. Собственные коррекции направляют будущие вызовы; опциональная приёмка удерживает готовый V5 до решения по точным байтам.",
+      "owner": "advance-screening and deep-screening independently",
+      "adrs": [
+        "docs/adr/20261124-0017-screening-capability-evidence-and-quality-feedback.md",
+        "docs/adr/20261014-0127-policy-target-actions.md"
+      ],
+      "contracts": [
+        "docs/api/discovery-cascade.md",
+        "services/discovery-engine/deep-screening/contracts/sensor-surface-package-v5.schema.json"
+      ],
+      "artifacts": [
+        "services/discovery-engine/advance-screening/src/advance_screening/quality_feedback.py",
+        "services/discovery-engine/deep-screening/src/deep_screening/policy_projection.py",
+        "services/discovery-engine/deep-screening/src/deep_screening/publication_review.py"
+      ],
+      "tests": [
+        "services/discovery-engine/advance-screening/test/test_activity_evidence.py",
+        "services/discovery-engine/advance-screening/test/test_quality_feedback.py",
+        "services/discovery-engine/deep-screening/tests/test_policy_projection_postgresql.py",
+        "services/discovery-engine/deep-screening/tests/test_publication_review_postgresql.py",
+        "services/discovery-engine/deep-screening/tests/test_package_v5_schema.py"
+      ]
+    },
+    {
       "id": "kafka-only-domain-transport",
       "behavior": "Межсервисный предметный обмен выполняется только через Kafka CloudEvents с owner-local durable handling.",
       "owner": "all functional services",
@@ -287,21 +312,32 @@
     },
     {
       "id": "deep-source-evidence",
-      "behavior": "Deep сохраняет исходные MIME-документы под арендой до inference, ограничивает общий input и подтверждает access points по конкретному наблюдённому evidence document.",
+      "behavior": "Deep сохраняет MIME-документы и frontier, продолжает обход без общих численных пределов и ограничивает отдельный infer. Атомарные порции сохраняют UNKNOWN/failure budget; один пакет проверяется по конкретной квалифицирующей порции.",
       "owner": "deep-screening",
       "adrs": [
-        "docs/adr/20261111-0014-deep-research-source-evidence.md"
+        "docs/adr/20261111-0014-deep-research-source-evidence.md",
+        "docs/adr/20261126-0018-incremental-deep-research.md"
       ],
       "contracts": [
         "docs/api/model-compute.md"
       ],
       "artifacts": [
         "services/discovery-engine/deep-screening/src/deep_screening/research.py",
+        "services/discovery-engine/deep-screening/src/deep_screening/research_batches.py",
+        "services/discovery-engine/deep-screening/src/deep_screening/research_state.py",
+        "services/discovery-engine/deep-screening/src/deep_screening/research_execution.py",
         "services/discovery-engine/deep-screening/src/deep_screening/document_projection.py",
+        "services/discovery-engine/deep-screening/alembic/versions/20261126_0014_incremental_research.py",
         "services/discovery-engine/deep-screening/alembic/versions/20261111_0007_research_snapshots.py"
       ],
       "tests": [
         "services/discovery-engine/deep-screening/tests/test_research_collection.py",
+        "services/discovery-engine/deep-screening/tests/test_research_batches.py",
+        "services/discovery-engine/deep-screening/tests/test_worker_incremental.py",
+        "services/discovery-engine/deep-screening/tests/test_research_execution.py",
+        "services/discovery-engine/deep-screening/tests/test_incremental_research_postgresql.py",
+        "services/discovery-engine/deep-screening/tests/test_incremental_worker_postgresql.py",
+        "services/discovery-engine/deep-screening/tests/test_single_step_incremental_postgresql.py",
         "services/discovery-engine/deep-screening/tests/test_research_storage.py"
       ]
     },

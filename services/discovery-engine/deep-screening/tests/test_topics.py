@@ -13,6 +13,8 @@ def test_topic_profile_is_complete() -> None:
         "discovery.sensor-surface-package-revocations.v3",
         "discovery.sensor-surface-packages.v4",
         "discovery.sensor-surface-package-revocations.v4",
+        "discovery.sensor-surface-packages.v5",
+        "discovery.sensor-surface-package-revocations.v5",
     }
     assert topic_profile(3, 3, 2, 1_048_576) == {
         "cleanup.policy": "delete",

@@ -187,6 +187,7 @@ def test_transport_ready_without_owner_decision_cannot_claim_work(
     monkeypatch.delenv("AELEV_DSS_COMPUTE_ADMISSION_FILE", raising=False)
     connector = ModelConnector("https://model.invalid", DIGEST, 2, 30)
     repository = Mock()
+    repository.desired_state.return_value = ("RUNNING", 0)
     repository.claim.side_effect = AssertionError("must not claim without admission")
     with patch.object(ModelConnector, "_request", return_value=status()):
         observed = connector.status()

@@ -18,7 +18,7 @@ from advance_screening.compute_provider import (
 from advance_screening.events import digest, encode
 
 
-def release(admission: str = "NOT_ADMITTED") -> bytes:
+def release(admission: str = "NOT_ADMITTED", *, semantic_version: int = 2) -> bytes:
     return encode(
         {
             "schema_version": 1,
@@ -27,6 +27,7 @@ def release(admission: str = "NOT_ADMITTED") -> bytes:
             "capabilities": ["INFERENCE"],
             "admission": admission,
             "admission_scopes": [],
+            "semantic_contract_version": semantic_version,
         }
     )
 
@@ -178,7 +179,7 @@ def test_owner_admission_preserves_descriptor_and_rejects_unvalidated_policy(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    raw = release()
+    raw = release(semantic_version=2)
     configure(tmp_path, monkeypatch, release=digest(raw))
     monkeypatch.setenv("AELEV_ASC_COMPUTE_ENDPOINT", "http://127.0.0.1:18485")
     provider = OpaqueComputeProvider.selected(raw, digest(raw))

@@ -1,0 +1,8 @@
+# Local query history and machine state are not repository knowledge sources.
+# Graphify 0.9.96 separately rescans output/memory despite these rules.
+# Preserve query history outside this tree; use save-result --memory-dir there.
+graphify-out/memory/
+graphify-out/reflections/
+graphify-out/cache/
+graphify-out/.graphify_python
+graphify-out/.graphify_learning.json

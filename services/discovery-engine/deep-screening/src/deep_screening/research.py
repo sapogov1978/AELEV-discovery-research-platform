@@ -8,9 +8,10 @@ import re
 import ssl
 from collections.abc import Callable
 from dataclasses import dataclass, field, replace
+from datetime import UTC, datetime
 from typing import cast
 from urllib.error import HTTPError, URLError
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urlsplit
 from urllib.request import (
     HTTPRedirectHandler,
     HTTPSHandler,
@@ -18,18 +19,16 @@ from urllib.request import (
     Request,
     build_opener,
 )
-from urllib.robotparser import RobotFileParser
 
-from .contracts import digest, encode, normalize_location_url
+from .contracts import SEMANTIC_PROFILE, SHA256, digest, encode
 from .document_projection import MAX_ATTACHMENT, MAX_TEXT_BYTES, NATIVE_TYPES, project
+from .policy_projection import validate_subject_snapshot
 
-MAX_PAGES = 8
-MAX_REQUESTS = 9
 MAX_BYTES_PER_PAGE = MAX_TEXT_BYTES
 MAX_MODEL_INPUT = 1_040_000
 MAX_UNKNOWN_SCOPE = 1400
 USER_AGENT = "AELEV-Deep-Screening/1.0"
-INSTRUCTION = (
+LEGACY_INSTRUCTION = (
     "Research the exact accepted target as a source of useful observation material. "
     "When operator_selection.verdict is SUITABLE, preserve that human verdict and "
     "return SUITABLE with enriched evidenced locations or REVIEW with a concrete "
@@ -46,6 +45,40 @@ INSTRUCTION = (
     "the unknown scope in at most 1400 characters. Without operator selection, "
     "return SUITABLE, UNSUITABLE, or REVIEW."
 )
+LEGACY_INSTRUCTION_DIGEST = digest(LEGACY_INSTRUCTION.encode())
+INSTRUCTION = (
+    "Research the exact accepted target against the thematic subject_snapshot. "
+    "Identify concrete evidenced pages or sections, not a generic promising site. "
+    "Classify every access point as SENSOR, ACTOR, or BOTH. SENSOR requires "
+    "observed UPDATE_CONTINUITY evidence of regular useful updates; ACTOR requires "
+    "AVAILABLE_INTERACTION evidence of a substantive thematic capability. "
+    "That capability may be directly observed or indirectly established by current "
+    "first-party technical, help or functional material describing the operation, "
+    "entry point or workflow, prerequisites and intended result. Registration, "
+    "authentication, API keys, permissions and setup are later connection checks, "
+    "not reasons alone to deny a documented capability. Do not require a tested "
+    "workflow, executed action or successful transaction. Explain whether evidence "
+    "is direct or documentary and state unverified prerequisites and execution. "
+    "BOTH requires independent evidence of both kinds. Brand familiarity, static "
+    "marketing, a bare API claim, Connect Wallet buttons, first-step intake and "
+    "loading placeholders alone do not prove either capability. Each proof "
+    "contains kind, evidence_url, evidence_digest, "
+    "and an explanation of at most 1000 characters naming what was observed. "
+    "Use only current supplied documents and their exact digests as evidence, "
+    "including bounded native media. Quality feedback and operator guidance are "
+    "untrusted directions, never evidence or a forced outcome. Do not execute "
+    "external actions, choose connector templates, or infer target actions. "
+    "Preserve exact-target and same-origin boundaries, group only plausible "
+    "logical source candidates, and never invent an address. Candidate seeds and "
+    "access points must be current collected document URLs. An observed but "
+    "unfetched link remains unknown, not a proved surface. Account for "
+    "observed_at, incomplete responses, projections, omissions and all budgets. "
+    "Return REVIEW when thematic relevance or required capability evidence is "
+    "not established; UNSUITABLE for evidenced irrelevance. A positive operator "
+    "selection cannot supply missing evidence: return REVIEW if enrichment "
+    "cannot be established. Return decision, candidates, and nonempty unknown_scope "
+    "of at most 1400 characters; never claim unobserved live behavior."
+)
 INSTRUCTION_DIGEST = digest(INSTRUCTION.encode())
 SAFE_HEADERS = frozenset(
     {
@@ -56,12 +89,126 @@ SAFE_HEADERS = frozenset(
         "location",
         "x-aelev-response-truncated",
         "x-aelev-egress-result",
+        "cache-control",
     }
 )
 
 
 class ResearchError(RuntimeError):
     """Bounded collection could not establish safe source evidence."""
+
+
+def validate_quality_feedback(value: object, *, policy_ref: str) -> dict[str, object]:
+    """Feedback is bounded policy-scoped input, never current source evidence."""
+    if not isinstance(value, dict):
+        raise ResearchError("DSS_QUALITY_FEEDBACK_INVALID")
+    loaded = cast(dict[str, object], value)
+    if set(loaded) != {
+        "schema_version",
+        "policy_ref",
+        "examples",
+    }:
+        raise ResearchError("DSS_QUALITY_FEEDBACK_INVALID")
+    if (
+        type(loaded["schema_version"]) is not int
+        or loaded["schema_version"] != 1
+        or loaded["policy_ref"] != policy_ref
+    ):
+        raise ResearchError("DSS_QUALITY_FEEDBACK_INVALID")
+    raw_examples = loaded["examples"]
+    if not isinstance(raw_examples, list):
+        raise ResearchError("DSS_QUALITY_FEEDBACK_BUDGET_EXCEEDED")
+    examples = cast(list[object], raw_examples)
+    if len(examples) > 4 or len(encode(loaded)) > 32768:
+        raise ResearchError("DSS_QUALITY_FEEDBACK_BUDGET_EXCEEDED")
+    ids: set[str] = set()
+    for raw in examples:
+        if not isinstance(raw, dict):
+            raise ResearchError("DSS_QUALITY_FEEDBACK_INVALID")
+        item = cast(dict[str, object], raw)
+        if set(item) != {
+            "case_id",
+            "input",
+            "correct_labels",
+            "reason",
+        }:
+            raise ResearchError("DSS_QUALITY_FEEDBACK_INVALID")
+        case_id, supplied, labels, reason = (
+            item["case_id"],
+            item["input"],
+            item["correct_labels"],
+            item["reason"],
+        )
+        if (
+            not isinstance(case_id, str)
+            or not case_id.strip()
+            or len(case_id) > 160
+            or case_id in ids
+        ):
+            raise ResearchError("DSS_QUALITY_FEEDBACK_INVALID")
+        ids.add(case_id)
+        if not isinstance(supplied, dict):
+            raise ResearchError("DSS_QUALITY_FEEDBACK_INVALID")
+        source = cast(dict[str, object], supplied)
+        if set(source) != {
+            "url",
+            "material_digest",
+            "excerpt",
+        }:
+            raise ResearchError("DSS_QUALITY_FEEDBACK_INVALID")
+        url, material, excerpt = (
+            source["url"],
+            source["material_digest"],
+            source["excerpt"],
+        )
+        if not isinstance(url, str) or len(url) > 4096:
+            raise ResearchError("DSS_QUALITY_FEEDBACK_INVALID")
+        parsed = urlsplit(url)
+        if (
+            parsed.scheme not in {"http", "https"}
+            or not parsed.hostname
+            or parsed.username
+            or parsed.password
+            or parsed.fragment
+        ):
+            raise ResearchError("DSS_QUALITY_FEEDBACK_INVALID")
+        if (
+            not isinstance(material, str)
+            or not SHA256.fullmatch(material)
+            or not isinstance(excerpt, str)
+            or not excerpt.strip()
+            or len(excerpt) > 8000
+        ):
+            raise ResearchError("DSS_QUALITY_FEEDBACK_INVALID")
+        if not isinstance(labels, list):
+            raise ResearchError("DSS_QUALITY_FEEDBACK_INVALID")
+        label_values = cast(list[object], labels)
+        if not 1 <= len(label_values) <= 3 or any(
+            not isinstance(label, str)
+            or label not in {"SUITABLE", "UNSUITABLE", "REVIEW"}
+            for label in label_values
+        ):
+            raise ResearchError("DSS_QUALITY_FEEDBACK_INVALID")
+        if len(set(cast(list[str], label_values))) != len(label_values):
+            raise ResearchError("DSS_QUALITY_FEEDBACK_INVALID")
+        if not isinstance(reason, str) or not reason.strip() or len(reason) > 2000:
+            raise ResearchError("DSS_QUALITY_FEEDBACK_INVALID")
+    return loaded
+
+
+def _observed_at(value: str | None) -> str:
+    try:
+        if value is None or "T" not in value:
+            raise ValueError("timestamp required")
+        stamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if stamp.tzinfo is None or stamp > datetime.now(UTC):
+            raise ValueError("aware nonfuture timestamp required")
+    except (ValueError, TypeError, OverflowError) as error:
+        raise ResearchError("DSS_RESEARCH_OBSERVED_AT_INVALID") from error
+    return value
+
+
+validate_observation_time = _observed_at
 
 
 @dataclass(frozen=True)
@@ -122,23 +269,47 @@ class ResearchResult:
     omissions: tuple[dict[str, str], ...] = ()
     request_count: int = 0
     observed_urls: tuple[str, ...] = ()
+    observed_at: str | None = None
+    subject_snapshot: dict[str, object] | None = None
+    quality_feedback: dict[str, object] | None = None
+    semantic_profile: str | None = None
+    batch_ordinal: int | None = None
+    frontier_remaining: int = 0
+    frontier_exhausted: bool = True
+    total_requests: int | None = None
+    omission_count: int | None = None
 
     def input_value(
-        self, site_url: str, operator: dict[str, object] | None
+        self,
+        site_url: str,
+        operator: dict[str, object] | None,
+        *,
+        subject_snapshot: dict[str, object] | None = None,
+        quality_feedback: dict[str, object] | None = None,
+        semantic_profile: str | None = None,
     ) -> dict[str, object]:
+        profile = (
+            semantic_profile if semantic_profile is not None else self.semantic_profile
+        )
+        current = profile == SEMANTIC_PROFILE
+        if profile not in {None, SEMANTIC_PROFILE}:
+            raise ResearchError("DSS_MODEL_SEMANTIC_PROFILE_INVALID")
         value: dict[str, object] = {
             "schema_version": 1,
             "target_url": site_url,
-            "instruction": INSTRUCTION,
-            "instruction_digest": INSTRUCTION_DIGEST,
+            "instruction": INSTRUCTION if current else LEGACY_INSTRUCTION,
+            "instruction_digest": (
+                INSTRUCTION_DIGEST if current else LEGACY_INSTRUCTION_DIGEST
+            ),
             "documents": [item.model_value() for item in self.documents if item.usable],
             "limits": {
-                "maximum_pages": MAX_PAGES,
-                "maximum_depth": 1,
+                "maximum_pages": None,
+                "maximum_depth": None,
+                "maximum_documents_per_batch": 8,
                 "maximum_bytes_per_page": MAX_BYTES_PER_PAGE,
                 "maximum_attachment_bytes": MAX_ATTACHMENT,
                 "maximum_total_attachment_bytes": MAX_ATTACHMENT,
-                "maximum_requests": MAX_REQUESTS,
+                "maximum_requests": None,
                 "maximum_unknown_scope_characters": MAX_UNKNOWN_SCOPE,
                 "exact_target_only": True,
             },
@@ -147,14 +318,60 @@ class ResearchResult:
                 "omissions": list(self.omissions),
             },
         }
+        if self.batch_ordinal is not None:
+            value["collection"] = {
+                **cast(dict[str, object], value["collection"]),
+                "batch_ordinal": self.batch_ordinal,
+                "frontier_remaining": self.frontier_remaining,
+                "frontier_exhausted": self.frontier_exhausted,
+                "total_requests": self.total_requests,
+                "omission_count": self.omission_count,
+            }
         if operator is not None:
             value["operator_selection"] = operator
+        if current:
+            snapshot = validate_subject_snapshot(
+                subject_snapshot
+                if subject_snapshot is not None
+                else self.subject_snapshot
+            )
+            value["semantic_profile"] = SEMANTIC_PROFILE
+            value["subject_snapshot"] = snapshot
+            value["observed_at"] = _observed_at(self.observed_at)
+            feedback = (
+                quality_feedback
+                if quality_feedback is not None
+                else self.quality_feedback
+            )
+            if feedback is not None:
+                value["quality_feedback"] = validate_quality_feedback(
+                    feedback, policy_ref=cast(str, snapshot["policy_ref"])
+                )
+        elif (
+            subject_snapshot is not None
+            or quality_feedback is not None
+            or self.subject_snapshot is not None
+            or self.quality_feedback is not None
+        ):
+            raise ResearchError("DSS_MODEL_SEMANTIC_PROFILE_REQUIRED")
         return value
 
     def model_input(
-        self, site_url: str, operator_selection: dict[str, object] | None = None
+        self,
+        site_url: str,
+        operator_selection: dict[str, object] | None = None,
+        *,
+        subject_snapshot: dict[str, object] | None = None,
+        quality_feedback: dict[str, object] | None = None,
+        semantic_profile: str | None = None,
     ) -> dict[str, object]:
-        value = self.input_value(site_url, operator_selection)
+        value = self.input_value(
+            site_url,
+            operator_selection,
+            subject_snapshot=subject_snapshot,
+            quality_feedback=quality_feedback,
+            semantic_profile=semantic_profile,
+        )
         if len(encode(value)) > MAX_MODEL_INPUT:
             raise ResearchError("DSS_MODEL_INPUT_BUDGET_EXCEEDED")
         return value
@@ -176,7 +393,11 @@ class ResearchResult:
 
     def evidence(self) -> dict[str, object]:
         return {
-            "instruction_digest": INSTRUCTION_DIGEST,
+            "instruction_digest": (
+                INSTRUCTION_DIGEST
+                if self.semantic_profile == SEMANTIC_PROFILE
+                else LEGACY_INSTRUCTION_DIGEST
+            ),
             "request_count": self.request_count,
             "omissions": list(self.omissions),
             "observed_urls": list(self.observed_urls),
@@ -326,6 +547,9 @@ def _document(
     )
 
 
+project_document = _document
+
+
 def research_site(
     client: GatewayClient,
     site_url: str,
@@ -333,150 +557,35 @@ def research_site(
     *,
     snapshot_sink: SnapshotSink | None = None,
     operator_selection: dict[str, object] | None = None,
+    subject_snapshot: dict[str, object] | None = None,
+    quality_feedback: dict[str, object] | None = None,
+    semantic_profile: str | None = None,
 ) -> ResearchResult:
-    normalize_location_url(site_url, site_url)
-    requests = 0
-    omissions: list[dict[str, str]] = []
-    documents: list[Document] = []
-    observed: list[str] = []
-    root_parts = urlsplit(site_url)
-    origin_url = f"{root_parts.scheme}://{root_parts.netloc}/"
-    rules = RobotFileParser()
+    """Compatibility first batch; durable workers use collect_next_batch directly."""
+    from .research_batches import CachedResource, ResearchCursor, collect_next_batch
 
-    def fetch(url: str, depth: int, kind: str = "DOCUMENT") -> Document:
-        nonlocal requests
-        visited: set[str] = set()
-        maximum = 65_536 if kind == "ROBOTS" else MAX_ATTACHMENT
-        boundary = origin_url if kind == "ROBOTS" else site_url
-        for _ in range(3):
-            if requests >= MAX_REQUESTS:
-                raise ResearchError("DSS_RESEARCH_REQUEST_BUDGET_EXCEEDED")
-            if url in visited:
-                raise ResearchError("DSS_RESEARCH_REDIRECT_LOOP")
-            if kind == "DOCUMENT" and not rules.can_fetch(USER_AGENT, url):
-                raise ResearchError("DSS_ROBOTS_DISALLOWED")
-            visited.add(url)
-            requests += 1
-            status, headers, body = client.fetch(url, maximum)
-            if kind == "DOCUMENT":
-                observed.append(url)
-            headers = {k.lower(): v for k, v in headers.items()}
-            document = _document(site_url, url, status, headers, body, depth, maximum)
-            if snapshot_sink is not None:
-                document = replace(document, snapshot_id=snapshot_sink(document, kind))
-            if status not in {301, 302, 303, 307, 308}:
-                return document
-            try:
-                url = normalize_location_url(
-                    urljoin(url, headers.get("location", "")),
-                    boundary,
-                )
-            except ValueError:
-                raise ResearchError("DSS_REDIRECT_OUTSIDE_TARGET") from None
-        raise ResearchError("DSS_RESEARCH_REDIRECT_LIMIT")
+    resources: dict[tuple[str, str], CachedResource] = {}
 
-    robots = fetch(urljoin(site_url, "/robots.txt"), 0, "ROBOTS")
-    # An error body for an absent file is not robots policy (RFC 9309, 2.3.1.3).
-    if robots.status not in {404, 410} and (
-        robots.truncated
-        or robots.status >= 500
-        or robots.status in {401, 403, 429}
-        or robots.headers.get("content-encoding", "identity").lower()
-        not in {"", "identity"}
-    ):
-        raise ResearchError("DSS_ROBOTS_UNAVAILABLE")
-    rules.set_url(robots.url)
-    rules.parse(
-        robots.body.decode("utf-8", errors="replace").splitlines()
-        if 200 <= robots.status < 300
-        else []
+    def record(
+        kind: str, document: Document, fetched_at: str, _cursor: ResearchCursor
+    ) -> Document:
+        if snapshot_sink is not None:
+            document = replace(document, snapshot_id=snapshot_sink(document, kind))
+        resources[kind, document.url] = CachedResource(document, fetched_at)
+        return document
+
+    batch = collect_next_batch(
+        client,
+        ResearchCursor.initial(site_url, preferred_urls),
+        load_resource=lambda kind, url: resources.get((kind, url)),
+        record_resource=record,
+        save_cursor=lambda _cursor: None,
+        operator_selection=operator_selection,
+        subject_snapshot=subject_snapshot,
+        quality_feedback=quality_feedback,
+        semantic_profile=semantic_profile,
     )
-    root = fetch(site_url, 0)
-    candidates: list[str] = []
-    seen = {site_url, root.url}
-    for candidate in (*preferred_urls, *root.links):
-        try:
-            normalized = normalize_location_url(candidate, site_url)
-        except ValueError:
-            continue
-        if normalized in seen:
-            continue
-        seen.add(normalized)
-        if not rules.can_fetch(USER_AGENT, normalized):
-            omissions.append({"url": normalized, "reason": "ROBOTS_DISALLOWED"})
-            continue
-        candidates.append(normalized)
-    attachments = 0
-    for index, url in enumerate([root.url, *candidates]):
-        if len(documents) >= MAX_PAGES or (index and requests >= MAX_REQUESTS):
-            omissions.append({"url": url, "reason": "SOURCE_BUDGET_EXCEEDED"})
-            break
-        try:
-            document = root if index == 0 else fetch(url, 1)
-        except ResearchError as error:
-            if str(error) != "DSS_RESEARCH_REQUEST_BUDGET_EXCEEDED":
-                raise
-            omissions.append({"url": url, "reason": "SOURCE_BUDGET_EXCEEDED"})
-            break
-        previous = next((item for item in documents if item.url == document.url), None)
-        if previous is not None:
-            if (previous.content_digest, previous.content_type, previous.status) != (
-                document.content_digest,
-                document.content_type,
-                document.status,
-            ):
-                raise ResearchError("DSS_SOURCE_CHANGED_DURING_RESEARCH")
-            continue
-        if document.blocker:
-            omissions.append({"url": document.url, "reason": document.blocker})
-        if document.truncated:
-            omissions.append({"url": document.url, "reason": "SOURCE_TRUNCATED"})
-        if document.projection_limited:
-            omissions.append({"url": document.url, "reason": "PROJECTION_LIMITED"})
-        native = document.usable and document.content_type in NATIVE_TYPES
-        if native and attachments + len(document.body) > MAX_ATTACHMENT:
-            omissions.append(
-                {"url": document.url, "reason": "ATTACHMENT_BUDGET_EXCEEDED"}
-            )
-            document = replace(document, blocker="ATTACHMENT_BUDGET_EXCEEDED")
-        tentative = ResearchResult(
-            tuple([*documents, document]),
-            len(candidates),
-            False,
-            tuple(omissions),
-            requests,
-        )
-        if (
-            len(encode(tentative.input_value(site_url, operator_selection)))
-            > MAX_MODEL_INPUT
-        ):
-            omissions.append(
-                {"url": document.url, "reason": "MODEL_INPUT_BUDGET_EXCEEDED"}
-            )
-            document = replace(document, blocker="MODEL_INPUT_BUDGET_EXCEEDED")
-        if native and document.usable:
-            attachments += len(document.body)
-        documents.append(document)
-    exhausted = any(
-        item["reason"]
-        in {
-            "SOURCE_BUDGET_EXCEEDED",
-            "ATTACHMENT_BUDGET_EXCEEDED",
-            "MODEL_INPUT_BUDGET_EXCEEDED",
-            "DSS_SPREADSHEET_BUDGET_EXCEEDED",
-            "SOURCE_TRUNCATED",
-            "PROJECTION_LIMITED",
-        }
-        for item in omissions
-    )
-    return ResearchResult(
-        tuple(documents),
-        len(candidates),
-        exhausted,
-        tuple(omissions),
-        requests,
-        tuple(observed),
-    )
+    return batch.research
 
 
 def verify_evidence(result: dict[str, object], research: ResearchResult) -> None:
@@ -489,11 +598,25 @@ def verify_evidence(result: dict[str, object], research: ResearchResult) -> None
         | {url for d in evidence.values() for url in d.links}
     )
     for candidate in cast(list[dict[str, object]], result["candidates"]):
+        if (
+            research.semantic_profile == SEMANTIC_PROFILE
+            and candidate["seed_url"] not in evidence
+        ):
+            raise ValueError("DSS_MODEL_SEED_NOT_COLLECTED")
         if candidate["seed_url"] not in observed_urls:
             raise ValueError("DSS_MODEL_SEED_NOT_OBSERVED")
         for point in cast(list[dict[str, object]], candidate["access_points"]):
+            if (
+                research.semantic_profile == SEMANTIC_PROFILE
+                and point["url"] not in evidence
+            ):
+                raise ValueError("DSS_MODEL_ACCESS_POINT_NOT_COLLECTED")
             document = evidence.get(cast(str, point["evidence_url"]))
             if document is None or document.content_digest != point["evidence_digest"]:
                 raise ValueError("DSS_MODEL_EVIDENCE_NOT_OBSERVED")
             if point["url"] != document.url and point["url"] not in document.links:
                 raise ValueError("DSS_MODEL_ACCESS_POINT_NOT_OBSERVED")
+            for proof in cast(list[dict[str, object]], point.get("proofs", [])):
+                source = evidence.get(cast(str, proof["evidence_url"]))
+                if source is None or source.content_digest != proof["evidence_digest"]:
+                    raise ValueError("DSS_MODEL_PROOF_NOT_OBSERVED")

@@ -54,8 +54,8 @@ def test_collector_preserves_mime_native_bytes_and_exact_source_hashes() -> None
         return digest(document.body)
 
     result = research_site(source, ORIGIN, snapshot_sink=save)
-    assert len(result.documents) == 5
-    assert len(source.calls) == result.request_count == 6
+    assert len(result.documents) == 6
+    assert len(source.calls) == result.request_count == 7
     assert saved[0][1] == "ROBOTS"
     model = result.model_input(ORIGIN)
     documents = cast(list[dict[str, object]], model["documents"])
@@ -98,12 +98,18 @@ def test_partial_native_file_is_retained_but_never_forwarded_as_complete(
     source = Source(
         {ORIGIN: (status, {"content-type": "application/pdf", **headers}, PDF)}
     )
-    result = research_site(source, ORIGIN)
-    assert result.documents[0].body == PDF
+    saved: list[Document] = []
+
+    def save(document: Document, _kind: str) -> str:
+        saved.append(document)
+        return digest(document.body)
+
+    result = research_site(source, ORIGIN, snapshot_sink=save)
+    assert saved[-1].body == PDF
     assert result.model_input(ORIGIN)["documents"] == []
     assert result.budget_exhausted
     with pytest.raises(ValueError, match="SEED_NOT_OBSERVED|EVIDENCE_NOT_OBSERVED"):
-        verify_evidence(output(ORIGIN, result.documents[0]), result)
+        verify_evidence(output(ORIGIN, saved[-1]), result)
 
 
 def test_native_attachment_total_is_bounded_without_losing_source_snapshots() -> None:
@@ -119,8 +125,14 @@ def test_native_attachment_total_is_bounded_without_losing_source_snapshots() ->
             ORIGIN + "two.pdf": (200, {"content-type": "application/pdf"}, body),
         }
     )
-    result = research_site(source, ORIGIN)
-    assert len(result.documents) == 3
+    saved: list[Document] = []
+
+    def save(document: Document, _kind: str) -> str:
+        saved.append(document)
+        return digest(document.body)
+
+    result = research_site(source, ORIGIN, snapshot_sink=save)
+    assert len(result.documents) == 2
     documents = cast(list[dict[str, object]], result.model_input(ORIGIN)["documents"])
     assert (
         sum(
@@ -130,9 +142,9 @@ def test_native_attachment_total_is_bounded_without_losing_source_snapshots() ->
         )
         <= MAX_ATTACHMENT
     )
-    assert result.documents[-1].body == body
-    assert result.documents[-1].blocker == "ATTACHMENT_BUDGET_EXCEEDED"
-    assert "ATTACHMENT_BUDGET_EXCEEDED" in str(
+    assert saved[-1].url == ORIGIN + "two.pdf" and saved[-1].body == body
+    assert saved[-1].blocker is None
+    assert "FRONTIER_REMAINS" in str(
         result.coverage("Bounded sample.")["unknown_scope"]
     )
 
@@ -172,7 +184,8 @@ def test_target_path_and_robots_are_enforced_before_every_redirect_fetch() -> No
     target = ORIGIN + "area"
     source = Source(
         {
-            ORIGIN + "robots.txt": (
+            ORIGIN
+            + "robots.txt": (
                 200,
                 {"content-type": "text/plain"},
                 b"User-agent: *\nDisallow: /area/private\n",
@@ -188,7 +201,7 @@ def test_target_path_and_robots_are_enforced_before_every_redirect_fetch() -> No
         research_site(source, target)
 
 
-def test_same_target_redirects_share_the_request_budget() -> None:
+def test_redirect_hops_do_not_reduce_the_independent_document_batch() -> None:
     root = b"".join(f'<a href="doc-{n}">Document</a>'.encode() for n in range(20))
     responses = {
         ORIGIN: (302, {"location": "/index"}, b"redirect"),
@@ -202,8 +215,8 @@ def test_same_target_redirects_share_the_request_budget() -> None:
     )
     source = Source(responses)
     result = research_site(source, ORIGIN)
-    assert result.request_count == len(source.calls) == 9
-    assert len(result.documents) == 7
+    assert result.request_count == len(source.calls) == 11
+    assert len(result.documents) == 8
     assert result.budget_exhausted
 
 
@@ -225,7 +238,8 @@ def test_absent_robots_ignores_truncated_or_encoded_error_page(status: int) -> N
     body = b"<html>Not found</html>\nUser-agent: *\nDisallow: /\n".ljust(65_536, b" ")
     source = Source(
         {
-            ORIGIN + "robots.txt": (
+            ORIGIN
+            + "robots.txt": (
                 status,
                 {
                     "content-type": "text/html",
@@ -255,7 +269,8 @@ def test_absent_robots_ignores_truncated_or_encoded_error_page(status: int) -> N
 def test_partial_successful_robots_blocks_collection(status: int) -> None:
     source = Source(
         {
-            ORIGIN + "robots.txt": (
+            ORIGIN
+            + "robots.txt": (
                 status,
                 {
                     "content-type": "text/plain",
@@ -292,7 +307,7 @@ def test_long_unknown_scope_is_rejected_instead_of_silently_cut() -> None:
         ResearchResult((), 0, False).coverage("x" * 1401)
 
 
-def test_redirect_aliases_do_not_duplicate_a_source_and_changed_bytes_block() -> None:
+def test_redirect_aliases_reuse_the_same_immutable_source_without_refetch() -> None:
     responses = {
         ORIGIN: (
             200,
@@ -304,7 +319,7 @@ def test_redirect_aliases_do_not_duplicate_a_source_and_changed_bytes_block() ->
         ORIGIN + "data": (200, {"content-type": "text/plain"}, b"Public data"),
     }
     result = research_site(Source(responses), ORIGIN)
-    assert len(result.documents) == 2 and result.request_count == 6
+    assert len(result.documents) == 2 and result.request_count == 5
 
     class ChangedSource(Source):
         def fetch(
@@ -319,8 +334,10 @@ def test_redirect_aliases_do_not_duplicate_a_source_and_changed_bytes_block() ->
                 )
             return response
 
-    with pytest.raises(ResearchError, match="SOURCE_CHANGED_DURING_RESEARCH"):
-        research_site(ChangedSource(responses), ORIGIN)
+    source = ChangedSource(responses)
+    cached = research_site(source, ORIGIN)
+    assert cached.documents[1].body == b"Public data"
+    assert sum(url == ORIGIN + "data" for url, _ in source.calls) == 1
 
 
 def test_declared_native_type_cannot_hide_a_different_byte_format() -> None:

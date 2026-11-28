@@ -18,8 +18,10 @@ USER_REVOKED_TOPIC = "discovery.user-domain-list-revocations.v1"
 SCOPE_V2_TOPIC = "discovery.scope-mode.v2"
 USER_TARGET_ADMITTED_TOPIC = "discovery.user-research-target-admissions.v2"
 USER_TARGET_REVOKED_TOPIC = "discovery.user-research-target-revocations.v2"
-PACKAGE_TOPIC = "discovery.sensor-surface-packages.v4"
-PACKAGE_REVOKED_TOPIC = "discovery.sensor-surface-package-revocations.v4"
+PACKAGE_TOPIC = "discovery.sensor-surface-packages.v5"
+PACKAGE_REVOKED_TOPIC = "discovery.sensor-surface-package-revocations.v5"
+PACKAGE_V4_TOPIC = "discovery.sensor-surface-packages.v4"
+PACKAGE_V4_REVOKED_TOPIC = "discovery.sensor-surface-package-revocations.v4"
 PACKAGE_V1_REVOKED_TOPIC = "discovery.sensor-surface-package-revocations.v1"
 PACKAGE_V2_REVOKED_TOPIC = "discovery.sensor-surface-package-revocations.v2"
 PACKAGE_V3_REVOKED_TOPIC = "discovery.sensor-surface-package-revocations.v3"
@@ -31,8 +33,10 @@ USER_REVOKED_TYPE = "com.aelev.user-domain-list-entry-revoked.v1"
 SCOPE_V2_TYPE = "com.aelev.discovery-scope-mode-changed.v2"
 USER_TARGET_ADMITTED_TYPE = "com.aelev.user-research-target-admitted.v2"
 USER_TARGET_REVOKED_TYPE = "com.aelev.user-research-target-revoked.v2"
-PACKAGE_TYPE = "com.aelev.sensor-surface-package-published.v4"
-PACKAGE_REVOKED_TYPE = "com.aelev.sensor-surface-package-revoked.v4"
+PACKAGE_TYPE = "com.aelev.sensor-surface-package-published.v5"
+PACKAGE_REVOKED_TYPE = "com.aelev.sensor-surface-package-revoked.v5"
+PACKAGE_V4_TYPE = "com.aelev.sensor-surface-package-published.v4"
+PACKAGE_V4_REVOKED_TYPE = "com.aelev.sensor-surface-package-revoked.v4"
 PACKAGE_V1_TYPE = "com.aelev.sensor-surface-package-published.v1"
 PACKAGE_V1_REVOKED_TYPE = "com.aelev.sensor-surface-package-revoked.v1"
 PACKAGE_V2_TYPE = "com.aelev.sensor-surface-package-published.v2"
@@ -42,6 +46,15 @@ PACKAGE_V3_REVOKED_TYPE = "com.aelev.sensor-surface-package-revoked.v3"
 SHA256 = re.compile(r"^sha256:[0-9a-f]{64}$")
 MAX_EVENT_BYTES = 1_048_576
 MAX_LOCATIONS = 128
+SEMANTIC_PROFILE = "sensor-surface-evidence-v2"
+PROOF_KINDS = frozenset({"UPDATE_CONTINUITY", "AVAILABLE_INTERACTION"})
+ROLE_PROOFS = {
+    "SENSOR": frozenset({"UPDATE_CONTINUITY"}),
+    "ACTOR": frozenset({"AVAILABLE_INTERACTION"}),
+    "BOTH": PROOF_KINDS,
+}
+MAX_PROOFS = 8
+MAX_PROOF_EXPLANATION = 1000
 
 
 def now() -> str:
@@ -335,10 +348,64 @@ def validate_operator_output(value: object, *, site_url: str) -> dict[str, objec
     }
 
 
-def validate_model_output(value: object, *, site_url: str) -> dict[str, object]:
+def _proofs(value: object, *, site_url: str, role: str) -> list[dict[str, object]]:
+    if not isinstance(value, list):
+        raise ValueError("DSS_MODEL_ROLE_PROOF_MISSING")
+    values = cast(list[object], value)
+    if not 1 <= len(values) <= MAX_PROOFS:
+        raise ValueError("DSS_MODEL_ROLE_PROOF_MISSING")
+    proofs: list[dict[str, object]] = []
+    seen: set[bytes] = set()
+    for item in values:
+        if not isinstance(item, dict):
+            raise ValueError("DSS_MODEL_ROLE_PROOF_INVALID")
+        proof = cast(dict[str, object], item)
+        if set(proof) != {
+            "kind",
+            "evidence_url",
+            "evidence_digest",
+            "explanation",
+        }:
+            raise ValueError("DSS_MODEL_ROLE_PROOF_INVALID")
+        kind = proof["kind"]
+        if not isinstance(kind, str) or kind not in PROOF_KINDS:
+            raise ValueError("DSS_MODEL_ROLE_PROOF_INVALID")
+        normalized: dict[str, object] = {
+            "kind": kind,
+            "evidence_url": normalize_location_url(proof["evidence_url"], site_url),
+            "evidence_digest": _sha256(
+                proof["evidence_digest"], "DSS_MODEL_EVIDENCE_DIGEST_INVALID"
+            ),
+            "explanation": _text(
+                proof["explanation"],
+                "DSS_MODEL_ROLE_PROOF_INVALID",
+                maximum=MAX_PROOF_EXPLANATION,
+            ),
+        }
+        if not str(normalized["explanation"]).strip():
+            raise ValueError("DSS_MODEL_ROLE_PROOF_INVALID")
+        raw = encode(normalized)
+        if raw in seen:
+            raise ValueError("DSS_MODEL_ROLE_PROOF_DUPLICATE")
+        seen.add(raw)
+        proofs.append(normalized)
+    kinds = {str(proof["kind"]) for proof in proofs}
+    if ROLE_PROOFS[role] != frozenset(kinds):
+        raise ValueError("DSS_MODEL_ROLE_PROOF_MISSING")
+    return proofs
+
+
+def validate_model_output(
+    value: object, *, site_url: str, semantic_profile: str | None = None
+) -> dict[str, object]:
+    if semantic_profile not in {None, SEMANTIC_PROFILE}:
+        raise ValueError("DSS_MODEL_SEMANTIC_PROFILE_INVALID")
+    current = semantic_profile == SEMANTIC_PROFILE
     if not isinstance(value, dict):
         raise ValueError("DSS_MODEL_OUTPUT_INVALID")
     output = cast(dict[str, object], value)
+    if current and set(output) != {"decision", "candidates", "unknown_scope"}:
+        raise ValueError("DSS_MODEL_OUTPUT_INVALID")
     decision = output.get("decision")
     if decision not in {"SUITABLE", "UNSUITABLE", "REVIEW"}:
         raise ValueError("DSS_MODEL_DECISION_INVALID")
@@ -363,6 +430,8 @@ def validate_model_output(value: object, *, site_url: str) -> dict[str, object]:
         if not isinstance(raw_candidate, dict):
             raise ValueError("DSS_MODEL_CANDIDATE_INVALID")
         candidate = cast(dict[str, object], raw_candidate)
+        if current and set(candidate) != {"seed_url", "description", "access_points"}:
+            raise ValueError("DSS_MODEL_CANDIDATE_INVALID")
         seed_url = normalize_location_url(candidate.get("seed_url"), site_url)
         description = _text(
             candidate.get("description"),
@@ -373,11 +442,22 @@ def validate_model_output(value: object, *, site_url: str) -> dict[str, object]:
         if not isinstance(raw_points_value, list) or not raw_points_value:
             raise ValueError("DSS_MODEL_ACCESS_POINTS_INVALID")
         raw_points = cast(list[object], raw_points_value)
+        if current and len(raw_points) > MAX_LOCATIONS:
+            raise ValueError("DSS_MODEL_ACCESS_POINTS_INVALID")
         access_points: list[dict[str, object]] = []
         for raw_point in raw_points:
             if not isinstance(raw_point, dict):
                 raise ValueError("DSS_MODEL_ACCESS_POINT_INVALID")
             point = cast(dict[str, object], raw_point)
+            if current and set(point) != {
+                "url",
+                "description",
+                "evidence_url",
+                "evidence_digest",
+                "role",
+                "proofs",
+            }:
+                raise ValueError("DSS_MODEL_ACCESS_POINT_INVALID")
             url = normalize_location_url(point.get("url"), site_url)
             point_description = _text(
                 point.get("description", point.get("semantic_role")),
@@ -391,14 +471,21 @@ def validate_model_output(value: object, *, site_url: str) -> dict[str, object]:
             if url in seen_urls:
                 raise ValueError("DSS_MODEL_ACCESS_POINT_DUPLICATE")
             seen_urls.add(url)
-            access_points.append(
-                {
-                    "url": url,
-                    "description": point_description,
-                    "evidence_url": evidence_url,
-                    "evidence_digest": evidence_digest,
-                }
-            )
+            normalized_point: dict[str, object] = {
+                "url": url,
+                "description": point_description,
+                "evidence_url": evidence_url,
+                "evidence_digest": evidence_digest,
+            }
+            if current:
+                role = point.get("role")
+                if not isinstance(role, str) or role not in ROLE_PROOFS:
+                    raise ValueError("DSS_MODEL_ACCESS_POINT_ROLE_INVALID")
+                normalized_point["role"] = role
+                normalized_point["proofs"] = _proofs(
+                    point.get("proofs"), site_url=site_url, role=role
+                )
+            access_points.append(normalized_point)
         candidates.append(
             {
                 "candidate_id": "source-candidate:"
@@ -417,7 +504,9 @@ def validate_model_output(value: object, *, site_url: str) -> dict[str, object]:
     if decision != "SUITABLE" and candidates:
         raise ValueError("DSS_MODEL_NON_SUITABLE_WITH_CANDIDATES")
     unknown_scope = _text(
-        output.get("unknown_scope"), "DSS_MODEL_UNKNOWN_SCOPE_INVALID", maximum=2000
+        output.get("unknown_scope"),
+        "DSS_MODEL_UNKNOWN_SCOPE_INVALID",
+        maximum=1400 if current else 2000,
     )
     return {
         "decision": decision,

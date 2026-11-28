@@ -12,20 +12,27 @@ from typing import cast
 import pytest
 from admission_fixtures import RELEASE, configure
 from research_fixtures import ORIGIN, PDF, mixed_source
+from semantic_fixtures import accepted_event as semantic_accepted_event
+from semantic_fixtures import model_output, publication
 from sqlalchemy import text
 from test_pipeline_contracts import accepted_event
 
 from alembic import command
 from alembic.config import Config
-from deep_screening.contracts import digest
+from deep_screening.contracts import PACKAGE_TYPE, SEMANTIC_PROFILE, digest, encode
 from deep_screening.model_connector import ModelConnector
+from deep_screening.policy_projection import PolicyProjection
 from deep_screening.research import Document
 from deep_screening.storage import Repository
 from deep_screening.worker import run_once
 
 
-def ready(repository: Repository) -> None:
-    assert repository.ingest(accepted_event())
+def ready(repository: Repository) -> dict[str, object]:
+    event = publication()
+    projection = PolicyProjection(repository.engine)
+    assert projection.ingest(encode(event), topic="policy.published.v4")
+    policy_ref = event["data"]["policy_ref"]
+    assert repository.ingest(semantic_accepted_event(policy_ref))
     repository.command(
         "worker",
         "RESUME",
@@ -33,15 +40,18 @@ def ready(repository: Repository) -> None:
         "synthetic-test-operator",
         "Disposable owner regression",
     )
+    return projection.resolve(policy_ref)
 
 
+@pytest.mark.parametrize("role", ["SENSOR", "ACTOR", "BOTH"])
 def test_collected_binary_bytes_and_owner_admission_commit_with_one_packet(
     repository: Repository,
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
+    role: str,
 ) -> None:
     configure(tmp_path, monkeypatch)
-    ready(repository)
+    subject = ready(repository)
     source = mixed_source()
     sent: list[dict[str, object]] = []
 
@@ -63,6 +73,10 @@ def test_collected_binary_bytes_and_owner_admission_commit_with_one_packet(
         envelope = cast(dict[str, object], json.loads(body))
         value = cast(dict[str, object], envelope["input"])
         sent.append(value)
+        assert value["semantic_profile"] == SEMANTIC_PROFILE
+        assert value["subject_snapshot"] == subject
+        observed = datetime.fromisoformat(cast(str, value["observed_at"]))
+        assert observed.utcoffset() is not None and observed <= datetime.now(UTC)
         documents = cast(list[dict[str, object]], value["documents"])
         for document in documents:
             if "content_base64" in document:
@@ -82,24 +96,7 @@ def test_collected_binary_bytes_and_owner_admission_commit_with_one_packet(
                     "release_digest",
                 )
             },
-            "output": {
-                "decision": "SUITABLE",
-                "candidates": [
-                    {
-                        "seed_url": selected["url"],
-                        "description": "Public observations",
-                        "access_points": [
-                            {
-                                "url": selected["url"],
-                                "description": "Published table",
-                                "evidence_url": selected["url"],
-                                "evidence_digest": selected["content_digest"],
-                            }
-                        ],
-                    }
-                ],
-                "unknown_scope": "Only a bounded source sample was read.",
-            },
+            "output": model_output(selected, role),
         }
 
     monkeypatch.setattr(ModelConnector, "_request", request)
@@ -113,7 +110,7 @@ def test_collected_binary_bytes_and_owner_admission_commit_with_one_packet(
                 "ORDER BY recorded_at,snapshot_id"
             )
         ).all()
-        assert len(documents) == 6
+        assert len(documents) == 7
         for row in documents:
             assert digest(bytes(row.body)) == row.body_digest
             assert bytes(row.body) == source.responses[row.url][2]
@@ -128,7 +125,15 @@ def test_collected_binary_bytes_and_owner_admission_commit_with_one_packet(
         payload = bytes(
             connection.execute(text("SELECT payload FROM deep_outbox")).scalar_one()
         )
-        assert "execution_evidence" not in json.loads(payload)["data"]
+        event = json.loads(payload)
+        assert event["type"] == PACKAGE_TYPE
+        assert event["data"]["schema_version"] == "5.0.0"
+        assert "execution_evidence" not in event["data"]
+        point = event["data"]["candidates"][0]["access_points"][0]
+        assert point["role"] == role
+        expected_output = evidence["task_response"]["output"]
+        expected_proofs = expected_output["candidates"][0]["access_points"][0]["proofs"]
+        assert point["proofs"] == expected_proofs
         assert b"content_base64" not in payload
     assert not run_once(repository, connector, source, "worker-test")
     assert len(sent) == 1
@@ -201,20 +206,24 @@ def upgrade(repository: Repository) -> None:
         command.upgrade(config, "head")
 
 
-def retained_rows(repository: Repository) -> dict[str, list[str]]:
+def retained_rows(
+    repository: Repository, *, tables: tuple[str, ...] | None = None
+) -> dict[str, list[str]]:
     with repository.engine.connect() as connection:
-        names = (
-            connection.execute(
-                text(
-                    "SELECT tablename FROM pg_tables WHERE schemaname=current_schema() "
-                    "AND tablename NOT IN "
-                    "('alembic_version','deep_identity','deep_document_snapshot',"
-                    "'deep_compute_submission','deep_compute_reconciliation')"
+        names = tables
+        if names is None:
+            names = tuple(
+                connection.execute(
+                    text(
+                        "SELECT tablename FROM pg_tables "
+                        "WHERE schemaname=current_schema() AND tablename NOT IN "
+                        "('alembic_version','deep_identity','deep_document_snapshot',"
+                        "'deep_compute_submission','deep_compute_reconciliation')"
+                    )
                 )
+                .scalars()
+                .all()
             )
-            .scalars()
-            .all()
-        )
         return {
             name: list(
                 connection.execute(
@@ -235,7 +244,8 @@ def test_v7_migration_preserves_prior_queue_bytes_and_pause(
     before = retained_rows(legacy_repository)
     upgrade(legacy_repository)
     legacy_repository.verify_schema()
-    assert retained_rows(legacy_repository) == before
+    # New history tables belong to later migrations; compare every pre-existing row.
+    assert retained_rows(legacy_repository, tables=tuple(before)) == before
     assert legacy_repository.desired_state("worker") == ("PAUSED", 0)
     with legacy_repository.engine.connect() as connection:
         assert (

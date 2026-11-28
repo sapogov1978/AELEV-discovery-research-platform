@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.aelev.dev/deep-screening/sensor-surface-package-v5.schema.json",
+  "title": "Deep Screening sensor surface package and revocation v5",
+  "$comment": "Owner Kafka wire contract. Provenance, digest equality, target containment, current evidence membership and semantic truth also require the owner runtime checks. No v4 contract is replaced by this schema.",
+  "oneOf": [
+    {"$ref": "#/$defs/published"},
+    {"$ref": "#/$defs/revoked"}
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "identifier": {"type": "string", "minLength": 1},
+    "url": {"type": "string", "format": "uri", "minLength": 1, "maxLength": 4096},
+    "package_id": {
+      "type": "string",
+      "pattern": "^sensor-surface-package:[0-9a-f]{64}$"
+    },
+    "envelope": {
+      "type": "object",
+      "required": [
+        "specversion", "id", "source", "type", "time", "subject",
+        "datacontenttype", "dataschema", "correlationid", "causationid",
+        "traceparent", "data"
+      ],
+      "properties": {
+        "specversion": {"const": "1.0"},
+        "id": {"type": "string", "format": "uuid"},
+        "source": {"const": "urn:aelev:deep-screening"},
+        "type": {"type": "string"},
+        "time": {"type": "string", "format": "date-time"},
+        "subject": {"$ref": "#/$defs/sha256"},
+        "datacontenttype": {"const": "application/json"},
+        "dataschema": {"const": "https://schemas.aelev.dev/events/v1"},
+        "correlationid": {"type": "string", "format": "uuid"},
+        "causationid": {"type": "string", "format": "uuid"},
+        "traceparent": {
+          "type": "string",
+          "pattern": "^00-[0-9a-f]{32}-[0-9a-f]{16}-01$"
+        },
+        "data": {"type": "object"}
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner_context", "producer_id", "producer_version", "input_refs"],
+      "properties": {
+        "owner_context": {"const": "DEEP_SCREENING"},
+        "producer_id": {"type": "string"},
+        "producer_version": {"const": "5.0.0"},
+        "input_refs": {"type": "array", "items": {"$ref": "#/$defs/identifier"}}
+      }
+    },
+    "admission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source", "admission_id", "source_event_id", "source_reference_id",
+        "override_previous_stages"
+      ],
+      "properties": {
+        "source": {"enum": ["ADVANCE_SCREENING", "USER_RESEARCH_TARGET"]},
+        "admission_id": {"$ref": "#/$defs/identifier"},
+        "source_event_id": {"$ref": "#/$defs/identifier"},
+        "source_reference_id": {"$ref": "#/$defs/identifier"},
+        "override_previous_stages": {"type": "boolean"}
+      }
+    },
+    "selection": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source", "decision_id", "verdict"],
+          "properties": {
+            "source": {"const": "MODEL"},
+            "decision_id": {"$ref": "#/$defs/identifier"},
+            "verdict": {"const": "SUITABLE"}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source", "decision_id", "verdict", "guidance_id", "guidance_version",
+            "guidance_digest"
+          ],
+          "properties": {
+            "source": {"const": "OPERATOR"},
+            "decision_id": {"$ref": "#/$defs/identifier"},
+            "verdict": {"const": "SUITABLE"},
+            "guidance_id": {"$ref": "#/$defs/identifier"},
+            "guidance_version": {"type": "integer", "minimum": 1},
+            "guidance_digest": {"$ref": "#/$defs/sha256"}
+          }
+        }
+      ]
+    },
+    "enrichment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "decision_id", "release_digest", "instruction_digest", "state"],
+      "properties": {
+        "source": {"const": "MODEL"},
+        "decision_id": {"$ref": "#/$defs/identifier"},
+        "release_digest": {"$ref": "#/$defs/sha256"},
+        "instruction_digest": {"$ref": "#/$defs/sha256"},
+        "state": {"const": "COMPLETED"}
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observed_url_count", "candidate_url_count", "maximum_depth_reached",
+        "budget_exhausted", "unknown_scope"
+      ],
+      "properties": {
+        "observed_url_count": {"type": "integer", "minimum": 0},
+        "candidate_url_count": {"type": "integer", "minimum": 0},
+        "maximum_depth_reached": {"type": "integer", "minimum": 0},
+        "budget_exhausted": {"type": "boolean"},
+        "unknown_scope": {
+          "type": "string",
+          "$comment": "Includes the owner collector omission prefix in addition to the bounded model unknown_scope."
+        }
+      }
+    },
+    "wire_candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_id", "seed_url", "description", "grouping_basis", "access_points"
+      ],
+      "properties": {
+        "candidate_id": {
+          "type": "string", "pattern": "^source-candidate:[0-9a-f]{64}$"
+        },
+        "seed_url": {
+          "$ref": "sensor-surface-evidence-v2.json#/$defs/output/properties/candidates/items/properties/seed_url"
+        },
+        "description": {
+          "$ref": "sensor-surface-evidence-v2.json#/$defs/output/properties/candidates/items/properties/description"
+        },
+        "grouping_basis": {"const": "MODEL_HYPOTHESIS"},
+        "access_points": {
+          "$ref": "sensor-surface-evidence-v2.json#/$defs/output/properties/candidates/items/properties/access_points"
+        }
+      }
+    },
+    "published_data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recorded_at", "schema_version", "provenance", "package_id",
+        "package_version", "target_id", "target_url", "target_kind", "origin_id",
+        "origin_url", "scope_ref", "source_job_id", "sensor_suitability",
+        "admission", "selection", "enrichment", "candidates", "coverage", "content_digest"
+      ],
+      "properties": {
+        "recorded_at": {"type": "string", "format": "date-time"},
+        "schema_version": {"const": "5.0.0"},
+        "provenance": {
+          "allOf": [
+            {"$ref": "#/$defs/provenance"},
+            {"properties": {
+              "producer_id": {"const": "deep-screening-worker"},
+              "input_refs": {"minItems": 2, "maxItems": 2}
+            }}
+          ]
+        },
+        "package_id": {"$ref": "#/$defs/package_id"},
+        "package_version": {"type": "integer", "minimum": 1},
+        "target_id": {"$ref": "#/$defs/sha256"},
+        "target_url": {"$ref": "#/$defs/url"},
+        "target_kind": {"enum": ["ORIGIN", "EXACT_URL"]},
+        "origin_id": {"$ref": "#/$defs/sha256"},
+        "origin_url": {"$ref": "#/$defs/url"},
+        "scope_ref": {"$ref": "#/$defs/sha256"},
+        "source_job_id": {"$ref": "#/$defs/identifier"},
+        "sensor_suitability": {"const": "SUITABLE"},
+        "admission": {"$ref": "#/$defs/admission"},
+        "selection": {"$ref": "#/$defs/selection"},
+        "enrichment": {"$ref": "#/$defs/enrichment"},
+        "candidates": {
+          "type": "array", "minItems": 1, "maxItems": 128,
+          "items": {"$ref": "#/$defs/wire_candidate"}
+        },
+        "coverage": {"$ref": "#/$defs/coverage"},
+        "content_digest": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "revoked_data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recorded_at", "schema_version", "provenance", "revocation_id",
+        "package_id", "package_version", "target_id", "origin_id", "admission_id",
+        "scope_ref", "reason"
+      ],
+      "properties": {
+        "recorded_at": {"type": "string", "format": "date-time"},
+        "schema_version": {"const": "5.0.0"},
+        "provenance": {
+          "allOf": [
+            {"$ref": "#/$defs/provenance"},
+            {"properties": {
+              "producer_id": {"const": "deep-screening-outbox"},
+              "input_refs": {"maxItems": 0}
+            }}
+          ]
+        },
+        "revocation_id": {
+          "type": "string", "pattern": "^sensor-surface-revocation:[0-9a-f]{64}$"
+        },
+        "package_id": {"$ref": "#/$defs/package_id"},
+        "package_version": {"type": "integer", "minimum": 1},
+        "target_id": {"$ref": "#/$defs/sha256"},
+        "origin_id": {"$ref": "#/$defs/sha256"},
+        "admission_id": {"$ref": "#/$defs/identifier"},
+        "scope_ref": {"$ref": "#/$defs/sha256"},
+        "reason": {"enum": [
+          "ADMISSION_SUPERSEDED", "USER_LIST_OVERRIDE_REVOKED", "UPSTREAM_ADMISSION_REVOKED"
+        ]}
+      }
+    },
+    "published": {
+      "allOf": [
+        {"$ref": "#/$defs/envelope"},
+        {"properties": {
+          "type": {"const": "com.aelev.sensor-surface-package-published.v5"},
+          "data": {"$ref": "#/$defs/published_data"}
+        }}
+      ]
+    },
+    "revoked": {
+      "allOf": [
+        {"$ref": "#/$defs/envelope"},
+        {"properties": {
+          "type": {"const": "com.aelev.sensor-surface-package-revoked.v5"},
+          "data": {"$ref": "#/$defs/revoked_data"}
+        }}
+      ]
+    }
+  }
+}

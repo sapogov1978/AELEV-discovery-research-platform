@@ -1,0 +1,347 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.aelev.dev/deep-screening/sensor-surface-evidence-v2",
+  "title": "Deep Screening sensor/actor semantic payload v2",
+  "description": "Opaque envelope remains version1. Runtime additionally checks snapshot SHA, same-policy feedback<=32768 UTF8 bytes, nonfuture time, current-document proofs and role/kind consistency. Schema compliance does not establish semantic quality or human acceptance.",
+  "$comment": "No provider implementation, model parameters or authority crosses the opaque port.",
+  "$defs": {
+    "release_descriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capabilities", "owner", "schema_version", "semantic_contract_version", "task"],
+      "properties": {
+        "capabilities": {"const": ["INFERENCE"]},
+        "owner": {"const": "deep-screening"},
+        "schema_version": {"const": 1},
+        "semantic_contract_version": {"const": 2},
+        "task": {"const": "SENSOR_SURFACE"}
+      }
+    },
+    "subject_snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy_ref",
+        "publication_id",
+        "snapshot_digest",
+        "title",
+        "description",
+        "source_language",
+        "positive_terms",
+        "negative_terms"
+      ],
+      "properties": {
+        "policy_ref": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "publication_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "snapshot_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "source_language": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$",
+          "maxLength": 35
+        },
+        "positive_terms": {
+          "type": "array",
+          "maxItems": 499,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12000
+          },
+          "minItems": 1
+        },
+        "negative_terms": {
+          "type": "array",
+          "maxItems": 499,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12000
+          }
+        }
+      }
+    },
+    "quality_feedback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "policy_ref",
+        "examples"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "policy_ref": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "examples": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "case_id",
+              "input",
+              "correct_labels",
+              "reason"
+            ],
+            "properties": {
+              "case_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "input": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "url",
+                  "material_digest",
+                  "excerpt"
+                ],
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "material_digest": {
+                    "type": "string",
+                    "pattern": "^sha256:[0-9a-f]{64}$"
+                  },
+                  "excerpt": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 8000
+                  }
+                }
+              },
+              "correct_labels": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 3,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "SUITABLE",
+                    "UNSUITABLE",
+                    "REVIEW"
+                  ]
+                }
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              }
+            }
+          }
+        }
+      }
+    },
+    "input": {
+      "type": "object",
+      "required": [
+        "semantic_profile",
+        "subject_snapshot",
+        "observed_at",
+        "target_url",
+        "documents"
+      ],
+      "properties": {
+        "semantic_profile": {
+          "const": "sensor-surface-evidence-v2"
+        },
+        "subject_snapshot": {
+          "$ref": "#/$defs/subject_snapshot"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "target_url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "documents": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "required": [
+              "url",
+              "content_digest"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "content_digest": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            }
+          }
+        },
+        "quality_feedback": {
+          "$ref": "#/$defs/quality_feedback"
+        }
+      },
+      "additionalProperties": true
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "candidates",
+        "unknown_scope"
+      ],
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "SUITABLE",
+            "UNSUITABLE",
+            "REVIEW"
+          ]
+        },
+        "candidates": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "seed_url",
+              "description",
+              "access_points"
+            ],
+            "properties": {
+              "seed_url": {
+                "type": "string",
+                "maxLength": 4096
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 160
+              },
+              "access_points": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 128,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "url",
+                    "description",
+                    "evidence_url",
+                    "evidence_digest",
+                    "role",
+                    "proofs"
+                  ],
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "description": {
+                      "type": "string",
+                      "maxLength": 160
+                    },
+                    "evidence_url": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "evidence_digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "SENSOR",
+                        "ACTOR",
+                        "BOTH"
+                      ]
+                    },
+                    "proofs": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 8,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "kind",
+                          "evidence_url",
+                          "evidence_digest",
+                          "explanation"
+                        ],
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "UPDATE_CONTINUITY",
+                              "AVAILABLE_INTERACTION"
+                            ]
+                          },
+                          "evidence_url": {
+                            "type": "string",
+                            "maxLength": 4096
+                          },
+                          "evidence_digest": {
+                            "type": "string",
+                            "pattern": "^sha256:[0-9a-f]{64}$"
+                          },
+                          "explanation": {
+                            "type": "string",
+                            "maxLength": 1000
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "unknown_scope": {
+          "type": "string",
+          "maxLength": 1400
+        }
+      }
+    }
+  }
+}

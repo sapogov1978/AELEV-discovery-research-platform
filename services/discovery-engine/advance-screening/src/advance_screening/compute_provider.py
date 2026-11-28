@@ -82,7 +82,10 @@ def verify_release(
         or release.get("owner") != OWNER
         or release.get("task") != TASK
         or release.get("capabilities") != ["INFERENCE"]
-        or release.get("admission") not in {"NOT_ADMITTED", "QUALITY_ADMITTED"}
+        or release.get("admission", "NOT_ADMITTED")
+        not in {"NOT_ADMITTED", "QUALITY_ADMITTED"}
+        or type(release.get("semantic_contract_version", 1)) is not int
+        or release.get("semantic_contract_version", 1) not in {1, 2}
         or set(release)
         - {
             "schema_version",
@@ -91,13 +94,64 @@ def verify_release(
             "capabilities",
             "admission",
             "admission_scopes",
+            "semantic_contract_version",
         }
     ):
         raise ProviderFailure("ASC_COMPUTE_RELEASE_INVALID")
     scopes = release.get("admission_scopes", [])
-    if release["admission"] == "QUALITY_ADMITTED" and not isinstance(scopes, list):
+    if release.get("admission") == "QUALITY_ADMITTED" and not isinstance(scopes, list):
         raise ProviderFailure("ASC_COMPUTE_RELEASE_INVALID")
     return release
+
+
+def validate_activity(answer: dict[str, Any], documents: list[dict[str, Any]]) -> None:
+    """Check consistency and current-document support, never relabel a model."""
+    raw_response = answer.get("model_response")
+    if not isinstance(raw_response, dict):
+        raise ProviderFailure("ASC_COMPUTE_ACTIVITY_RESULT_INVALID")
+    response = cast(dict[str, Any], raw_response)
+    if set(response) != {
+        "matches_policy",
+        "relevance_score",
+        "rationale",
+        "site_state",
+        "activity_evidence",
+    }:
+        raise ProviderFailure("ASC_COMPUTE_ACTIVITY_RESULT_INVALID")
+    state, outcome = response["site_state"], answer.get("outcome")
+    raw_evidence = response["activity_evidence"]
+    if not isinstance(raw_evidence, list):
+        raise ProviderFailure("ASC_COMPUTE_ACTIVITY_RESULT_INVALID")
+    evidence = cast(list[object], raw_evidence)
+    if (
+        state not in {"ACTIVE", "CLOSED", "UNKNOWN"}
+        or (state == "CLOSED" and outcome != "REJECT")
+        or (state == "UNKNOWN" and outcome != "REVIEW")
+        or (
+            outcome == "ACCEPT"
+            and (state != "ACTIVE" or response["matches_policy"] is not True)
+        )
+        or len(evidence) > 4
+        or (state in {"ACTIVE", "CLOSED"} and not evidence)
+    ):
+        raise ProviderFailure("ASC_COMPUTE_ACTIVITY_RESULT_INVALID")
+    current = {item["url"]: " ".join(item["text"].split()) for item in documents}
+    for raw_item in evidence:
+        if not isinstance(raw_item, dict):
+            raise ProviderFailure("ASC_COMPUTE_ACTIVITY_EVIDENCE_INVALID")
+        item = cast(dict[str, Any], raw_item)
+        if set(item) != {"evidence_url", "excerpt"}:
+            raise ProviderFailure("ASC_COMPUTE_ACTIVITY_EVIDENCE_INVALID")
+        url, excerpt = item["evidence_url"], item["excerpt"]
+        if (
+            not isinstance(url, str)
+            or url not in current
+            or not isinstance(excerpt, str)
+            or not excerpt.strip()
+            or len(excerpt) > 2000
+            or " ".join(excerpt.split()) not in current[url]
+        ):
+            raise ProviderFailure("ASC_COMPUTE_ACTIVITY_EVIDENCE_INVALID")
 
 
 class ProviderClient:
@@ -130,13 +184,17 @@ class ProviderClient:
             ClientIdentity(
                 Path(self.secret_root) if self.secret_root else None,
                 self.environment,
-                Path(
-                    os.environ["AELEV_ASC_COMPUTE_CLIENT_CERTIFICATE_LIFECYCLE_CONFIG"]
-                )
-                if os.environ.get(
-                    "AELEV_ASC_COMPUTE_CLIENT_CERTIFICATE_LIFECYCLE_CONFIG"
-                )
-                else None,
+                (
+                    Path(
+                        os.environ[
+                            "AELEV_ASC_COMPUTE_CLIENT_CERTIFICATE_LIFECYCLE_CONFIG"
+                        ]
+                    )
+                    if os.environ.get(
+                        "AELEV_ASC_COMPUTE_CLIENT_CERTIFICATE_LIFECYCLE_CONFIG"
+                    )
+                    else None
+                ),
             )
             if parsed.scheme == "https"
             else None
@@ -309,6 +367,8 @@ class OpaqueComputeProvider:
         self.info.update(admission_status="NOT_ADMITTED", quality_admitted=False)
         for key in ("admission_id", "admission_digest", "image_digest"):
             self.info.pop(key, None)
+        if self.release.get("semantic_contract_version", 1) != 2:
+            raise ProviderFailure("ASC_COMPUTE_SEMANTIC_CONTRACT_REQUIRED")
         if self.client.status()["state"] != "READY":
             raise ProviderFailure("ASC_COMPUTE_NOT_READY")
         try:
@@ -330,6 +390,8 @@ class OpaqueComputeProvider:
     def classify(self, context: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         from .site_gateway import Gateway
 
+        if self.release.get("semantic_contract_version", 1) != 2:
+            raise ProviderFailure("ASC_COMPUTE_SEMANTIC_CONTRACT_REQUIRED")
         self.ready()
         assert self.admission is not None
         try:
@@ -338,6 +400,7 @@ class OpaqueComputeProvider:
             raise ProviderFailure(str(error)) from None
         request = model_request(context)
         seed = request["document"]["text"]
+        observed_at = datetime.now(UTC).isoformat()
         started = monotonic()
         gateway = Gateway()
         snapshots: list[dict[str, str]] = []
@@ -367,11 +430,16 @@ class OpaqueComputeProvider:
         material["collection"]["snapshot_refs"] = snapshots
         provider_input = {
             "unit": "SITE",
+            "semantic_profile": "site-relevance-evidence-v2",
+            "policy_ref": context["policy_ref"],
+            "observed_at": observed_at,
             "policy": request["profile"],
             "site_url": context["url"],
             "coverage": material["coverage"],
             "documents": material["documents"],
         }
+        if context.get("quality_feedback") is not None:
+            provider_input["quality_feedback"] = context["quality_feedback"]
         started = monotonic()
         request_id = str(context.get("decision_id") or context["material_digest"])
         answer = self.client.infer(request_id, provider_input)
@@ -389,6 +457,7 @@ class OpaqueComputeProvider:
             )
         ):
             raise ProviderFailure("ASC_COMPUTE_RESULT_INVALID")
+        validate_activity(answer, material["documents"])
         documents: list[dict[str, Any]] = []
         for item in material["documents"]:
             document_request = copy.deepcopy(request)
