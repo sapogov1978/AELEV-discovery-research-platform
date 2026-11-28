@@ -1,5 +1,7 @@
 # Repository Instructions
 
+Keep README.md linked to the local documentation map in DOCUMENTATION.md and to https://github.com/sapogov1978/aelev/blob/main/docs/encyclopedia/drp.md. Retain this repository's normative and operational documentation with every release. Use the documentation from the exact release commit; AELEV's encyclopedia pins source snapshots that may predate this checkout and is neither a substitute for local release documentation nor a build/runtime input.
+
 This file applies to the entire Discovery Research Platform repository. Read `CONVENTIONS.md`, `docs/00-vision.md`, `docs/01-axioms.md`, `docs/03-system-overview.md`, every applicable accepted ADR, the relevant architecture/API document, and the affected service `README.md` and `SPEC.md` before editing.
 
 The product is domain-neutral. Do not introduce semantics, examples, contracts, identifiers, or dependencies from an unrelated application domain.
